@@ -1,0 +1,4 @@
+/* Fase 18 · peoples.js: mezcla de pueblos de cada ciudad */
+.ppl-stack { display: flex; height: 8px; margin: 4px 0 6px; border: 1px solid var(--line, #333); background: #111; }
+.ppl-stack i { display: block; height: 100%; }
+.ppl-stack i + i { box-shadow: inset 1px 0 0 rgba(0, 0, 0, 0.5); }

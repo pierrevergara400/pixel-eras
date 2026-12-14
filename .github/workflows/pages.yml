@@ -1,0 +1,43 @@
+# Publica PIXEL ERAS en GitHub Pages con cada push a la rama main.
+# Solo se sube el juego (index.html, js/ y css/); los planes y el README se quedan en el repositorio.
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar la carpeta del sitio
+        run: |
+          mkdir _site
+          cp -r index.html js css _site/
+          # ?v=<commit> en cada script y hoja de estilo: así los navegadores
+          # descargan la versión nueva en vez de usar la que tenían guardada
+          v=$(echo "$GITHUB_SHA" | cut -c1-8)
+          sed -i -E "s#(src|href)=\"((js|css)/[^\"?]+)\"#\1=\"\2?v=$v\"#g" _site/index.html
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

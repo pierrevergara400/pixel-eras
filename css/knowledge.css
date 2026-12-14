@@ -1,0 +1,7 @@
+/* Fase 18 · knowledge.js: las doce ramas del saber */
+.kno-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; margin: 4px 0 6px; }
+.kno-cell { display: flex; align-items: center; gap: 4px; font-size: 11px; min-width: 0; }
+.kno-n { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kno-pips { display: flex; gap: 1px; }
+.kno-pips i { display: block; width: 5px; height: 7px; }
+.kno-st { width: 0; overflow: hidden; }

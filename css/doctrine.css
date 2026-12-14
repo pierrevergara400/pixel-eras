@@ -1,0 +1,9 @@
+/* Fase 18 · doctrine.js: los doce ejes de una doctrina */
+.doc-row { display: flex; align-items: center; gap: 5px; font-size: 10px; margin: 1px 0; }
+.doc-lo, .doc-hi { width: 34%; color: var(--muted, #9a927f); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.doc-lo { text-align: right; }
+.doc-bar { position: relative; flex: 1; height: 6px; background: #0006; border: 1px solid var(--line, #333); }
+.doc-bar i, .doc-bar b { position: absolute; top: -2px; width: 3px; height: 8px; margin-left: -1px; }
+.doc-bar i { background: #f1c94b; }
+.doc-bar b { background: #e0483a88; }
+.doc-row.chg .doc-lo, .doc-row.chg .doc-hi { color: #e8c070; }

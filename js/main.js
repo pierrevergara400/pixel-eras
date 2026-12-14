@@ -1,0 +1,367 @@
+// Arranque, bucle principal, entrada de usuario.
+(function () {
+  'use strict';
+  const { fmtNum, fmtYear } = PX;
+  const $ = s => document.querySelector(s);
+  const cv = $('#map');
+  const rend = new PX.Renderer(cv);
+  const ui = new PX.UI();
+  const G = { sim: null, speed: 1, acc: 0, limit: 5000, scKey: 'isla', lastYearUI: -1 };
+  window.GAME = G; G.rend = rend; G.ui = ui;
+
+  // ───────── modal de nuevo mundo
+  const scBox = $('#scenarios');
+  scBox.innerHTML = Object.entries(PX.SCENARIOS).map(([k, s]) => `<div class="scn${k === G.scKey ? ' on' : ''}" data-k="${k}"><b>${s.n}</b><span>${s.d}</span></div>`).join('');
+  scBox.querySelectorAll('.scn').forEach(el => el.onclick = () => { G.scKey = el.dataset.k; scBox.querySelectorAll('.scn').forEach(e => e.classList.toggle('on', e === el)); });
+  $('#opt-size').innerHTML = Object.entries(PX.SIZES).map(([k, s]) => `<option value="${k}"${k === 'mediano' ? ' selected' : ''}>${s.n}</option>`).join('');
+  const randSeed = () => String(Math.floor(Math.random() * 1e8));
+  $('#opt-seed').value = randSeed();
+  $('#opt-dice').onclick = () => { $('#opt-seed').value = randSeed(); };
+  $('#btn-new').onclick = () => { G.prevSpeed = G.speed; setSpeed(0); $('#opt-cancel').classList.remove('hidden'); $('#modal').classList.remove('hidden'); };
+  $('#opt-cancel').onclick = () => { $('#modal').classList.add('hidden'); setSpeed(G.prevSpeed || 1); };
+  $('#opt-start').onclick = () => {
+    const seedTxt = $('#opt-seed').value.trim() || randSeed();
+    const seed = /^\d+$/.test(seedTxt) ? (+seedTxt >>> 0) : PX.hashStr(seedTxt);
+    start(G.scKey, seed, $('#opt-size').value, +$('#opt-years').value);
+    $('#modal').classList.add('hidden');
+  };
+
+  function start(scKey, seed, size, limit) {
+    const world = PX.generateWorld(scKey, seed, size);
+    const sim = new PX.Sim(world, scKey, seed);
+    G.sim = sim; G.limit = limit; G.acc = 0; G.lastYearUI = -1;
+    rend.attach(sim);
+    rend.mode = document.querySelector('#modes [data-mode].on').dataset.mode;
+    ui.attach(sim, rend);
+    setSpeed(1);
+  }
+
+  // ───────── controles
+  function setSpeed(v) {
+    if (v === 0 && G.speed > 0 && G.autosave) setTimeout(G.autosave, 300);
+    G.speed = v;
+    document.querySelectorAll('#speed button').forEach(b => b.classList.toggle('on', +b.dataset.speed === v));
+  }
+  document.querySelectorAll('#speed button').forEach(b => b.onclick = () => setSpeed(+b.dataset.speed));
+  G.setSpeed = setSpeed;
+  function setMode(m) {
+    rend.mode = m;
+    document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+    const pb = document.querySelector('#mode-pueblos'); const pm = { cultura: 'Cultura', idioma: 'Lengua', religion: 'Religión' }[m];
+    if (pb) { pb.classList.toggle('on', !!pm); pb.querySelector('span').textContent = pm || 'Pueblos'; }
+    if (G.sim) ui.renderLegend();
+  }
+  document.querySelectorAll('#modes [data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+  ui.onPause = () => setSpeed(0);
+  ui.onResume = () => { if (G.resume && G.sim && !G.sim.pending) { setSpeed(G.resume); G.resume = 0; } };
+  $('#btn-search').onclick = () => ui.openSearch();
+  $('#btn-help').onclick = () => $('#help').classList.remove('hidden');
+  $('#help-close').onclick = () => $('#help').classList.add('hidden');
+  $('#help').addEventListener('mousedown', e => { if (e.target.id === 'help') $('#help').classList.add('hidden'); });
+  function togglePanel() { $('#app').classList.toggle('nopanel'); rend.resize(); }
+  $('#btn-panel').onclick = togglePanel;
+  $('#zin').onclick = () => rend.zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, 1.4);
+  $('#zout').onclick = () => rend.zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, 1 / 1.4);
+  $('#zfit').onclick = () => rend.fit();
+
+  window.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    if (!$('#modal').classList.contains('hidden') || !$('#saves').classList.contains('hidden')) return;
+    if (!$('#help').classList.contains('hidden')) { if (e.key === 'Escape' || e.key === '?') $('#help').classList.add('hidden'); return; }
+    if (!$('#decision').classList.contains('hidden')) { // ventana de decisión: 1–4 elige, Intro continúa
+      const bs = $('#decision').querySelectorAll('[data-act=decide],[data-act=decok]');
+      const n = +e.key; if (n >= 1 && n <= bs.length) { e.preventDefault(); bs[n - 1].click(); }
+      else if (e.key === 'Enter' && bs.length === 1) { e.preventDefault(); bs[0].click(); }
+      return;
+    }
+    if (e.key === '/' || (e.ctrlKey && e.key.toLowerCase() === 'k')) { e.preventDefault(); ui.openSearch(); return; }
+    if (e.key === '?') { $('#help').classList.remove('hidden'); return; }
+    if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); ui.back(); return; }
+    if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); ui.forward(); return; }
+    if (e.key === 'Escape') { if (!$('#timebar').classList.contains('hidden')) ui.closePast(); else if (ui.tab === 'inspector') ui.closeDrawer(); return; }
+    if (e.shiftKey && /^Digit[1-5]$/.test(e.code)) { ui.setTab(['world', 'chronicle', 'history', 'atlas', 'inspector'][+e.code.slice(5) - 1]); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const kl = e.key.toLowerCase();
+    if (kl === 'h' && !e.ctrlKey && !e.metaKey) { if ($('#timebar').classList.contains('hidden')) ui.openPast(); else ui.closePast(); return; }
+    if (kl === 'f' && e.shiftKey) { ui.toggleFollow(ui.cur); return; }
+    if (kl === 'f') { const f = ui.mineRef && ui.mineRef(); if (f) { ui.inspect({ k: 'f', id: f.id }); ui.focusRef({ k: 'f', id: f.id }); } return; }
+    if (kl === 'j') { ui.stepEvent(-1); return; }
+    if (kl === 'k') { ui.stepEvent(1); return; }
+    if (kl === 'c') { ui.focusRef(ui.cur); return; }
+    if (kl === 'p') { togglePanel(); return; }
+    const speeds = { '1': 1, '2': 5, '3': 20, '4': 80, '5': 300 };
+    if (e.code === 'Space') { e.preventDefault(); setSpeed(G.speed ? 0 : (G.lastSpeed || 1)); if (G.speed) return; }
+    if (speeds[e.key]) setSpeed(speeds[e.key]);
+    const modes = { q: 'politico', o: 'titulos', w: 'terreno', e: 'religion', r: 'cultura', t: 'idioma', y: 'casas', u: 'comercio' };
+    if (modes[e.key.toLowerCase()]) setMode(modes[e.key.toLowerCase()]);
+    const pan = 60;
+    if (e.key === 'ArrowLeft' || kl === 'a') rend.pan(pan, 0);
+    if (e.key === 'ArrowRight' || kl === 'd') rend.pan(-pan, 0);
+    if (e.key === 'ArrowUp') rend.pan(0, pan);
+    if (e.key === 'ArrowDown' || kl === 's') rend.pan(0, -pan);
+    if (e.key === '+' || e.key === '=') rend.zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, 1.3);
+    if (e.key === '-') rend.zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, 1 / 1.3);
+  });
+  const origSet = setSpeed;
+  setSpeed = function (v) { if (G.speed) G.lastSpeed = G.speed; origSet(v); };
+
+  // ratón: arrastrar, zoom, clic
+  let drag = null;
+  cv.addEventListener('mousedown', e => { drag = { x: e.clientX, y: e.clientY, moved: 0 }; cv.classList.add('drag'); });
+  window.addEventListener('mouseup', e => {
+    if (drag && drag.moved < 5 && e.target === cv && G.sim) clickMap(e);
+    drag = null; cv.classList.remove('drag');
+  });
+  window.addEventListener('mousemove', e => {
+    if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved += Math.abs(dx) + Math.abs(dy); rend.pan(dx, dy); drag.x = e.clientX; drag.y = e.clientY; }
+    if (e.target === cv && G.sim) hoverMap(e); else { rend.hover = null; $('#tooltip').classList.add('hidden'); }
+  });
+  cv.addEventListener('wheel', e => { e.preventDefault(); const r = cv.getBoundingClientRect(); rend.zoomAt(e.clientX - r.left, e.clientY - r.top, e.deltaY < 0 ? 1.18 : 1 / 1.18); }, { passive: false });
+  window.addEventListener('resize', () => rend.resize());
+
+  // táctil: un dedo arrastra, dos dedos hacen zoom, un toque corto selecciona
+  let tch = null;
+  const tPts = e => [...e.touches].map(t => ({ x: t.clientX, y: t.clientY }));
+  cv.addEventListener('touchstart', e => {
+    e.preventDefault();
+    const p = tPts(e);
+    tch = { p, moved: tch && p.length > 1 ? 99 : 0, x0: p[0].x, y0: p[0].y };
+  }, { passive: false });
+  cv.addEventListener('touchmove', e => {
+    e.preventDefault();
+    if (!tch) return;
+    const p = tPts(e), o = tch.p;
+    if (p.length >= 2 && o.length >= 2) {
+      const r = cv.getBoundingClientRect();
+      const d0 = Math.hypot(o[0].x - o[1].x, o[0].y - o[1].y), d1 = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+      const cx = (p[0].x + p[1].x) / 2, cy = (p[0].y + p[1].y) / 2, ocx = (o[0].x + o[1].x) / 2, ocy = (o[0].y + o[1].y) / 2;
+      rend.pan(cx - ocx, cy - ocy);
+      if (d0 > 0 && d1 > 0) rend.zoomAt(cx - r.left, cy - r.top, d1 / d0);
+      tch.moved = 99;
+    } else if (p.length === 1 && o.length >= 1) {
+      const dx = p[0].x - o[0].x, dy = p[0].y - o[0].y;
+      tch.moved += Math.abs(dx) + Math.abs(dy);
+      rend.pan(dx, dy);
+    }
+    tch.p = p;
+    if (G.director) { G.director.fly = null; G.director.userT = performance.now(); }
+  }, { passive: false });
+  cv.addEventListener('touchend', e => {
+    e.preventDefault();
+    if (!tch) return;
+    if (e.touches.length) { tch.p = tPts(e); return; }
+    if (tch.moved < 10 && G.sim) clickMap({ clientX: tch.x0, clientY: tch.y0, target: cv });
+    tch = null;
+  }, { passive: false });
+
+  function cityAt(tx, ty) {
+    const s = G.sim; let best = null, bd = 2.3;
+    for (const c of s.cities) { if (!c.alive) continue; const d = Math.hypot(c.x - tx, c.y - ty); if (d < bd) { bd = d; best = c; } }
+    return best;
+  }
+  function clickMap(e) {
+    const r = cv.getBoundingClientRect();
+    const fg = rend.figAt && rend.figAt(e.clientX - r.left, e.clientY - r.top);
+    if (fg) { ui.inspect({ k: 'p', id: fg.id }); return; }
+    const t = rend.screenToTile(e.clientX - r.left, e.clientY - r.top);
+    const s = G.sim, w = s.w;
+    if (t.x < 0 || t.y < 0 || t.x >= w.W || t.y >= w.H) return;
+    const c = cityAt(t.x + 0.5, t.y + 0.5);
+    if (c) { ui.inspect({ k: 'c', id: c.id }); return; }
+    const own = s.cityOf[t.y * w.W + t.x];
+    if (own >= 0) {
+      const city = s.cities[own];
+      if (rend.mode === 'religion') ui.inspect({ k: 'r', id: city.religion });
+      else if (rend.mode === 'cultura') ui.inspect({ k: 'u', id: city.culture });
+      else if (rend.mode === 'idioma') ui.inspect({ k: 'u', id: city.culture });
+      else if (rend.mode === 'casas' && s.factions[city.faction].house >= 0) ui.inspect({ k: 'h', id: s.factions[city.faction].house });
+      else if (rend.mode === 'comercio' && w.res[t.y * w.W + t.x] >= 0) ui.inspect({ k: 't', id: t.y * w.W + t.x });
+      else ui.inspect({ k: 'f', id: city.faction });
+    } else ui.inspect({ k: 't', id: t.y * w.W + t.x });
+  }
+  function hoverMap(e) {
+    const r = cv.getBoundingClientRect();
+    const sx = e.clientX - r.left, sy = e.clientY - r.top;
+    const t = rend.screenToTile(sx, sy);
+    const s = G.sim, w = s.w;
+    const tip = $('#tooltip');
+    if (t.x < 0 || t.y < 0 || t.x >= w.W || t.y >= w.H) { rend.hover = null; tip.classList.add('hidden'); return; }
+    rend.hover = t;
+    const fg = rend.figAt && rend.figAt(sx, sy);
+    if (fg) {
+      const ch = s.chars[fg.id], f = fg.f || s.factions[ch.court >= 0 ? ch.court : ch.faction];
+      const last = ch.fig && ch.fig.works.length ? ch.fig.works[ch.fig.works.length - 1] : null;
+      tip.innerHTML = `<b>${s.charName(ch)}</b><br>${fg.ruler ? 'Soberano de ' + (f ? f.name : '') : ch.role}${s.age(ch) ? ' · ' + s.age(ch) + ' años' : ''}${last ? '<br><i>«' + last.n + '»</i>' : ''}<br><span class="muted">Clic para ver su vida</span>`;
+      tip.classList.remove('hidden'); tip.style.left = Math.min(sx + 16, cv.clientWidth - 270) + 'px'; tip.style.top = (sy + 16) + 'px';
+      cv.style.cursor = 'pointer';
+      return;
+    }
+    cv.style.cursor = '';
+    const i = t.y * w.W + t.x;
+    const c = cityAt(t.x + 0.5, t.y + 0.5);
+    let html;
+    // el cuadrito de color es el mismo que se ve en el mapa: el vasallo lleva el color de su señor
+    const sqCol = f => (rend.mode === 'politico' || rend.mode === 'comercio') && f.overlord >= 0 && s.liegeOf && f.vassalOf !== s.liegeOf(f).id ? PX.rgbCss(PX.shade(s.liegeOf(f).color, 0.82)) : f.css;
+    if (c) {
+      const f = s.factions[c.faction];
+      if (rend.mode === 'casas' && f.house >= 0) { html = `<b>${c.name}</b><br>Casa ${s.houses[f.house].name}<br><span style="color:${f.css}">■</span> ${f.name}`; tip.innerHTML = html; tip.classList.remove('hidden'); tip.style.left = Math.min(sx + 16, cv.clientWidth - 270) + 'px'; tip.style.top = (sy + 16) + 'px'; return; }
+      html = `<b>${c.name}</b> · ${PX.LEVEL_NAME[c.level]}<br>${fmtNum(c.pop)} habitantes<br><span style="color:${sqCol(f)}">■</span> ${f.name}${PX.realmTip ? PX.realmTip(s, f, c) : ''}<br>${s.religions[c.religion].name}`;
+      if (c.res.length) html += '<br>' + [...new Set(c.res)].map(k => PX.RES[k].n).join(', ');
+    } else {
+      const own = s.cityOf[i];
+      html = `<b>${PX.BIOMES[w.biome[i]].n}</b>${w.river[i] >= 0 ? ' · río' : ''}${w.res[i] >= 0 ? ' · <span style="color:' + PX.RES[w.res[i]].c + '">' + PX.RES[w.res[i]].n + '</span>' : ''}`;
+      if (own >= 0) { const f = s.factions[s.cities[own].faction]; html += `<br><span style="color:${sqCol(f)}">■</span> ${f.name}${PX.realmTip ? PX.realmTip(s, f, s.cities[own]) : ''}`; }
+    }
+    if (PX.markAt && rend.mode !== 'terreno') { // una marca de suceso bajo el ratón: qué pasó y cuándo
+      const m = PX.markAt(s, t.x, t.y);
+      if (m) {
+        let ev = null; for (let q = s.chron.length - 1; q >= 0 && q > s.chron.length - 8000; q--) if (s.chron[q].id === m.e) { ev = s.chron[q]; break; }
+        const tx = ev ? ev.parts.map(p => typeof p === 'string' ? p : p.n || '').join('') : '';
+        html += `<br><span style="color:${PX.MARK[m.k].c}">■</span> <b>${PX.MARK[m.k].n}</b> · ${m.yr}` + (tx ? `<br><span class="muted">${tx.length > 110 ? tx.slice(0, 107) + '…' : tx}</span>` : '');
+      }
+    }
+    tip.innerHTML = html;
+    tip.classList.remove('hidden');
+    tip.style.left = Math.min(sx + 16, cv.clientWidth - 270) + 'px';
+    tip.style.top = (sy + 16) + 'px';
+  }
+
+  // ───────── partidas: guardar y cargar
+  const sv = $('#saves');
+  const svMsg = t => { $('#sv-msg').textContent = t; };
+  const metaOf = (name) => {
+    const s = G.sim, ages = s.worldAges(), age = ages[ages.length - 1];
+    const top = s.factions.filter(f => f.alive).sort((a, b) => b.cities.length - a.cities.length)[0];
+    return { name: name || (top ? top.baseName : 'Mundo') + ' · año ' + s.year, year: s.year, era: PX.ERAS[s.leadingEra()].n, age: age ? age.n : '', scKey: s.scKey, limit: G.limit, date: Date.now(), cam: Object.assign({}, rend.cam), mode: rend.mode };
+  };
+  async function saveTo(slot, name) {
+    const meta = metaOf(name);
+    const blob = await PX.saveBlob(G.sim, meta);
+    await PX.saves.put(slot, { meta, blob });
+    G.lastAuto = G.sim.year;
+    return blob;
+  }
+  async function listSaves() {
+    let L = [];
+    try { L = await PX.saves.list(); } catch (e) { svMsg('Este navegador no permite guardar partidas: ' + e.message); }
+    L.sort((a, b) => (b.meta.date || 0) - (a.meta.date || 0));
+    $('#sv-list').innerHTML = L.length ? L.map(x => `<div class="sv-row"><div class="grow"><b>${x.slot === 'auto' ? 'Automático · ' : ''}${String(x.meta.name).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m])}</b><div class="small muted">Año ${fmtNum(x.meta.year)} · ${x.meta.era || ''}${x.meta.age ? ' · ' + x.meta.age : ''} · ${new Date(x.meta.date).toLocaleString()} · ${(x.size / 1e6).toFixed(1)} MB</div></div><button data-load="${x.slot}" class="accent">Cargar</button><button data-del="${x.slot}" title="Borrar">${PX.ico ? PX.ico('close') : '×'}</button></div>`).join('') : '<p class="muted">Todavía no hay partidas guardadas.</p>';
+    $('#sv-list').querySelectorAll('[data-load]').forEach(b => b.onclick = async () => {
+      svMsg('Cargando…');
+      try { const rec = await PX.saves.get(b.dataset.load); await loadFrom(rec.blob); sv.classList.add('hidden'); } catch (e) { svMsg('No se pudo cargar: ' + e.message); }
+    });
+    $('#sv-list').querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
+      if (!confirm('¿Borrar esta partida guardada? No se puede deshacer.')) return;
+      await PX.saves.del(b.dataset.del); listSaves();
+    });
+  }
+  async function loadFrom(blob) {
+    const { sim, meta } = await PX.loadBlob(blob);
+    G.sim = sim; G.limit = meta.limit || 5000; G.acc = 0; G.lastYearUI = -1; G.lastAuto = sim.year;
+    rend.attach(sim);
+    if (meta.mode) setMode(meta.mode);
+    if (meta.cam) Object.assign(rend.cam, meta.cam);
+    ui.attach(sim, rend);
+    setSpeed(0);
+    $('#modal').classList.add('hidden');
+  }
+  function openSaves() {
+    if (!G.sim) return;
+    G.prevSpeed = G.speed; setSpeed(0);
+    $('#sv-name').value = metaOf().name; svMsg('');
+    sv.classList.remove('hidden'); listSaves();
+  }
+  $('#btn-saves').onclick = openSaves;
+  $('#sv-close').onclick = () => sv.classList.add('hidden');
+  $('#sv-save').onclick = async () => {
+    svMsg('Guardando…');
+    try { const b = await saveTo('p' + Date.now(), $('#sv-name').value.trim()); svMsg(`Guardada (${(b.size / 1e6).toFixed(1)} MB).`); listSaves(); } catch (e) { svMsg('No se pudo guardar: ' + e.message); }
+  };
+  $('#sv-down').onclick = async () => {
+    svMsg('Preparando el archivo…');
+    const meta = metaOf($('#sv-name').value.trim());
+    const blob = await PX.saveBlob(G.sim, meta);
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = meta.name.replace(/[^\w\-áéíóúñÁÉÍÓÚÑ ]+/g, '').replace(/\s+/g, '_') + '.pxe';
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    svMsg('Archivo descargado.');
+  };
+  $('#sv-file').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    svMsg('Cargando ' + f.name + '…');
+    try { await loadFrom(f); sv.classList.add('hidden'); } catch (er) { svMsg('No se pudo abrir: ' + er.message); }
+    e.target.value = '';
+  };
+  // guardado automático: al pausar (si pasaron 100 años) y al terminar; en pausa nadie nota el segundo que tarda
+  G.autosave = async () => {
+    if (!G.sim || G.sim.year - (G.lastAuto || 0) < 100 || G.saving) return;
+    G.saving = true;
+    try { await saveTo('auto'); } catch (e) { /* sin espacio: se ignora */ }
+    G.saving = false;
+  };
+  window.addEventListener('keydown', e => {
+    if (e.ctrlKey && e.key.toLowerCase() === 's') { e.preventDefault(); openSaves(); }
+    if (e.key === 'Escape' && !sv.classList.contains('hidden')) sv.classList.add('hidden');
+  });
+
+  // ───────── bucle
+  let last = performance.now();
+  // un fallo de la interfaz nunca debe detener la simulación: se avisa y se sigue
+  function frame(now) {
+    try { frameBody(now); } catch (e) {
+      console.error(e);
+      if (!G.errShown || performance.now() - G.errShown > 10000) { G.errShown = performance.now(); const sb = $('#statusbar'); if (sb) sb.insertAdjacentHTML('afterbegin', '<b style="color:#e0483a">Error de la interfaz (la partida sigue) · </b>'); }
+    }
+    requestAnimationFrame(frame);
+  }
+  function frameBody(now) {
+    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    const s = G.sim;
+    if (s) {
+      if (G.speed > 0 && s.year < G.limit) {
+        G.acc += dt * G.speed;
+        const t0 = performance.now();
+        while (G.acc >= 1 && s.year < G.limit) {
+          if (s.pending) { G.acc = 0; setSpeed(0); ui.showDecision(); break; }
+          s.step(); G.acc -= 1;
+          if (s.pending) { G.acc = 0; G.resume = G.speed; setSpeed(0); ui.refresh(true); ui.showDecision(); break; }
+          // presupuesto por cuadro: deja tiempo para dibujar y que la animación no dé tirones
+          if (performance.now() - t0 > (G.speed >= 300 ? 26 : G.speed >= 80 ? 18 : 12)) { G.acc = Math.min(G.acc, 1); break; }
+        }
+        if (s.year >= G.limit) {
+          setSpeed(0); G.lastAuto = -1e9;
+          s.log(3, 'politica', [`Fin de la simulación: ${G.limit} años de historia. Quedan ${s.factions.filter(f => f.alive).length} reinos y ${fmtNum(s.worldPop())} habitantes.`]);
+        }
+      }
+      // el reloj de las animaciones solo corre si el tiempo corre: en pausa, todo queda quieto
+      if (G.speed > 0) G.animT = (G.animT || 0) + dt * 1000;
+      rend.paused = !(G.speed > 0);
+      rend.fast = G.speed >= 20;
+      ui.fast = G.speed >= 20;
+      rend.draw(s.year + (G.speed > 0 ? Math.min(G.acc, 0.999) : 0), G.animT || 0);
+      if (s.year !== G.lastYearUI && (!(G.speed >= 20) || performance.now() - (G.lastBar || 0) > 200)) {
+        G.lastBar = performance.now();
+        G.lastYearUI = s.year;
+        $('#year').textContent = 'Año ' + fmtNum(s.year);
+        const era = PX.ERAS[s.leadingEra()].n;
+        $('#era').textContent = era;
+        $('#progress-bar').style.width = Math.min(100, s.year / G.limit * 100) + '%';
+        let nr = 0; for (const r of s.religions) if (r.alive) nr++;
+        const ages = s.worldAges(); const age = ages[ages.length - 1];
+        $('#statusbar').innerHTML = (age ? `<b class="age-now">${age.n}</b> · ` : '') + `Población <b>${fmtNum(s.worldPop())}</b> · Estados <b>${s.factions.filter(f => f.alive).length}</b> · Ciudades <b>${s.aliveCities}</b> · Religiones <b>${nr}</b> · Guerras activas <b>${s.wars.filter(w => w.active).length}</b>${s.plague ? ' · <b style="color:#8fdc5a">' + s.plague.name + '</b>' : ''}`;
+        ui.toasts(G.speed);
+        ui.refresh(false);
+        G.pendingUI = true;
+      } else if (G.pendingUI && performance.now() - ui.lastRefresh >= 500) {
+        // el último año simulado también llega al panel aunque la partida se detenga
+        G.pendingUI = false;
+        ui.refresh(true);
+      }
+    }
+  }
+  requestAnimationFrame(frame);
+
+  // arranque: mundo de fondo detrás del modal
+  start('isla', +$('#opt-seed').value, 'mediano', 5000);
+  setSpeed(0); G.lastSpeed = 1;
+})();

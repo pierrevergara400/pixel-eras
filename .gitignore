@@ -1,0 +1,6 @@
+# configuración local del editor y de Claude
+.claude/
+__pycache__/
+*.log
+.DS_Store
+Thumbs.db
