@@ -266,29 +266,33 @@ var PX = globalThis.PX || (globalThis.PX = {});
 
     // ───────────────────────── bucle anual
     step() {
-      this.year++;
-      this.updateTerritory();
-      this.rebuildFactions();
-      this.updateCities();
-      this.buildGrid();
-      this.updateFactions();
-      this.updateCharacters();
-      this.updateReligion();
-      this.updateCulture();
-      if (this.year % 5 === 0) this.updateNeighbors();
-      this.updateDiplomacy();
-      this.updateWars();
-      this.updateArmies();
-      this.updateVoyages();
-      if (this.year % 5 === 2) this.updateTrade();
-      this.tradeStep();
-      this.buildStep();
-      this.sagaStep();
-      this.updateTheocracies();
-      this.randomEvents();
-      if (this.year % 10 === 0) this.recordStats();
-      this.fx = this.fx.filter(e => this.year - e.yr < 2);
-      this.version++;
+      // una fase puede devolver un generador (un cálculo largo que cede el turno): aquí se agota entero
+      for (const f of this.stepPhases()) { const it = f(); if (it && it.next) while (!it.next().done); }
+    }
+    // el año en fases, en el mismo orden de siempre: el juego puede repartirlas entre varios
+    // cuadros de animación para que un año costoso no congele la pantalla (la historia es idéntica)
+    stepPhases() {
+      return [
+        () => { this.year++; this.updateTerritory(); },
+        () => { this.rebuildFactions(); this.updateCities(); this.buildGrid(); },
+        () => { this.updateFactions(); },
+        () => { this.updateCharacters(); this.updateReligion(); this.updateCulture(); },
+        () => { if (this.year % 5 === 0) this.updateNeighbors(); },
+        () => { this.updateDiplomacy(); },
+        () => { this.updateWars(); },
+        () => { this.updateArmies(); this.updateVoyages(); },
+        () => { if (this.year % 5 === 2) return this.tradeGen(); },
+        () => { this.tradeStep(); },
+        () => this.buildGen(),
+        () => { this.sagaStep(); },
+        () => {
+          this.updateTheocracies();
+          this.randomEvents();
+          if (this.year % 10 === 0) this.recordStats();
+          this.fx = this.fx.filter(e => this.year - e.yr < 2);
+          this.version++;
+        },
+      ];
     }
 
     // ───────────────────────── territorio (Dijkstra por ciudad con coste de terreno)
@@ -358,26 +362,38 @@ var PX = globalThis.PX || (globalThis.PX = {});
 
     buildGrid() {
       const g = new Map();
+      // posiciones en arrays planos: citiesNear mira la distancia sin tocar el objeto ciudad (mucho más rápido)
+      const n = this.cities.length;
+      if (!this._gcx || this._gcx.length < n) { this._gcx = new Float64Array(n * 2 + 64); this._gcy = new Float64Array(n * 2 + 64); }
+      const gcx = this._gcx, gcy = this._gcy;
+      let mx = 0, my = 0;
       for (const c of this.cities) {
         if (!c.alive) continue;
-        const k = ((c.x / CELL) | 0) * 1000 + ((c.y / CELL) | 0);
+        gcx[c.id] = c.x; gcy[c.id] = c.y;
+        const cx = (c.x / CELL) | 0, cy = (c.y / CELL) | 0;
+        if (cx > mx) mx = cx; if (cy > my) my = cy;
+        const k = cx * 1000 + cy;
         let a = g.get(k); if (!a) { a = []; g.set(k, a); } a.push(c.id);
       }
-      this.grid = g;
+      this.grid = g; this._gmx = mx; this._gmy = my;
     }
     citiesNear(c, R) {
       const out = [];
-      const x0 = Math.max(0, ((c.x - R) / CELL) | 0), x1 = ((c.x + R) / CELL) | 0;
-      const y0 = Math.max(0, ((c.y - R) / CELL) | 0), y1 = ((c.y + R) / CELL) | 0;
-      const R2 = R * R;
+      const gcx = this._gcx, gcy = this._gcy;
+      if (!gcx) return out;
+      // mismo recorrido y mismo orden que siempre, pero sin salirse de las celdas ocupadas
+      const x0 = Math.max(0, ((c.x - R) / CELL) | 0), x1 = Math.min(this._gmx, ((c.x + R) / CELL) | 0);
+      const y0 = Math.max(0, ((c.y - R) / CELL) | 0), y1 = Math.min(this._gmy, ((c.y + R) / CELL) | 0);
+      const R2 = R * R, px = c.x, py = c.y, me = c.id, C = this.cities, grid = this.grid;
       for (let gx = x0; gx <= x1; gx++) for (let gy = y0; gy <= y1; gy++) {
-        const a = this.grid.get(gx * 1000 + gy); if (!a) continue;
-        for (const id of a) {
-          if (id === c.id) continue;
-          const o = this.cities[id];
-          if (!o.alive) continue;
-          const dx = o.x - c.x, dy = o.y - c.y;
-          if (dx * dx + dy * dy <= R2) out.push(o);
+        const a = grid.get(gx * 1000 + gy); if (!a) continue;
+        for (let j = 0; j < a.length; j++) {
+          const id = a[j];
+          if (id === me) continue;
+          const dx = gcx[id] - px, dy = gcy[id] - py;
+          if (dx * dx + dy * dy > R2) continue;
+          const o = C[id];
+          if (o.alive) out.push(o);
         }
       }
       return out;

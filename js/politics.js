@@ -7,7 +7,10 @@ var PX = globalThis.PX || (globalThis.PX = {});
   const P = PX.Sim.prototype;
 
   // ───────────────────────── comercio
-  P.updateTrade = function () {
+  // el comercio se recalcula como generador: cede el turno cada 40 ciudades para que el juego pueda
+  // repartir el cálculo entre varios cuadros (mismo orden, mismo resultado). updateTrade lo ejecuta entero.
+  P.updateTrade = function () { const it = this.tradeGen(); while (!it.next().done); };
+  P.tradeGen = function* () {
     const old = new Map(this.routes.map(rt => [rt.key, rt]));
     const routes = [];
     const used = new Set();
@@ -15,8 +18,11 @@ var PX = globalThis.PX || (globalThis.PX = {});
     const cities = this.cities.filter(c => c.alive && (c.level >= 2 || c.id === this.factions[c.faction].capital) && this.factions[c.faction].era >= 1)
       .sort((a, b) => b.pop - a.pop).slice(0, 240);
     const RES = PX.RES;
-    const luxOf = c => { const s = new Set(); for (const k of c.res) if (RES[k].lux) s.add(k); return s; };
+    const luxC = new Map(); // los lujos de cada ciudad, calculados una vez por llamada
+    const luxOf = c => { let s = luxC.get(c.id); if (s) return s; s = new Set(); for (const k of c.res) if (RES[k].lux) s.add(k); luxC.set(c.id, s); return s; };
+    let nC = 0;
     for (const c of cities) {
+      if (++nC % 40 === 0) yield;
       const f = this.factions[c.faction];
       const maxR = 1 + (c.level >= 3 ? 1 : 0) + (c.level >= 5 ? 1 : 0) + (c.coastal ? 1 : 0);
       if ((links.get(c.id) || 0) >= maxR) continue;

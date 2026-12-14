@@ -24,13 +24,15 @@
     }
     const adj = new Map();
     const link = (a, b) => { if (a === b || a < 0 || b < 0) return; let s = adj.get(a); if (!s) adj.set(a, s = new Set()); s.add(b); let t = adj.get(b); if (!t) adj.set(b, t = new Set()); t.add(a); };
+    // vecinos a una y a dos casillas: un estrecho no separa colores en el mapa
+    const ODX = [1, 2, 0, 0, 1, -1], ODY = [0, 0, 1, 2, 1, 1];
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const o = own[y * W + x]; if (o < 0) continue;
-      const a = rootOfCity[o];
-      // vecinos a una y a dos casillas: un estrecho no separa colores en el mapa
-      for (const [dx, dy] of [[1, 0], [2, 0], [0, 1], [0, 2], [1, 1], [-1, 1]]) {
-        const xx = x + dx, yy = y + dy; if (xx < 0 || xx >= W || yy >= H) continue;
-        const o2 = own[yy * W + xx]; if (o2 >= 0) link(a, rootOfCity[o2]);
+      const a = rootOfCity[o]; if (a < 0) continue;
+      for (let q = 0; q < 6; q++) {
+        const xx = x + ODX[q], yy = y + ODY[q]; if (xx < 0 || xx >= W || yy >= H) continue;
+        const o2 = own[yy * W + xx]; if (o2 < 0) continue;
+        const b = rootOfCity[o2]; if (b !== a && b >= 0) link(a, b);
       }
     }
     const roots = [...size.keys()].sort((a, b) => size.get(b) - size.get(a) || a - b);

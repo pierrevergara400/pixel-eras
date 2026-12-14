@@ -63,9 +63,13 @@ var PX = globalThis.PX || (globalThis.PX = {});
   };
 
   // ───────────────────────── uso del suelo (cada 5 años)
-  P.updateLand = function () {
+  // como generador: cede el turno cada 60 ciudades para repartir el cálculo entre cuadros (mismo orden y resultado)
+  P.updateLand = function () { const it = this.landGen(); while (!it.next().done); };
+  P.landGen = function* () {
     const w = this.w, W = w.W, H = w.H, L = this.land;
+    let nC = 0;
     for (const c of this.cities) {
+      if (++nC % 60 === 0) yield;
       if (!c.urban) { c.urban = []; c.fields = []; c.mines = []; }
       if (!c.alive) {
         if (c.urban.length || c.fields.length || c.mines.length) {
@@ -249,9 +253,10 @@ var PX = globalThis.PX || (globalThis.PX = {});
   };
 
   // ───────────────────────── paso anual
-  P.buildStep = function () {
+  P.buildStep = function () { const it = this.buildGen(); while (!it.next().done); };
+  P.buildGen = function* () {
     if (!this.land) this.initLand();
-    if (this.year % 5 === 4) { this.updateLand(); this.updateRoads(); }
+    if (this.year % 5 === 4) { yield* this.landGen(); this.updateRoads(); }
     if (this.year % 50 === 0) this.battlefields = this.battlefields.filter(b => this.year - b.yr < 120);
   };
 })();

@@ -164,8 +164,8 @@
     }
   };
 
-  const _ut = P.updateTrade;
-  P.updateTrade = function () { _ut.call(this); this.riverRoutes(); };
+  const _tg = P.tradeGen;
+  P.tradeGen = function* () { yield* _tg.call(this); this.riverRoutes(); };
   const _saga = P.sagaStep;
   P.sagaStep = function () {
     _saga.call(this);

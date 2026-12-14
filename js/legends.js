@@ -508,7 +508,10 @@
     if (!fs.length) return;
     const f = r.pick(fs), tg = f.neighbors.map(i => this.factions[i]).filter(o => o && o.alive && o.mil < f.mil * 1.3 && f.overlord !== o.id)[0];
     if (!tg) return;
-    const k = tg.cities.map(id => this.cities[id]).filter(c => c && c.alive).sort((a, b) => Math.min(...f.cities.map(i => Math.hypot(this.cities[i].x - a.x, this.cities[i].y - a.y))) - Math.min(...f.cities.map(i => Math.hypot(this.cities[i].x - b.x, this.cities[i].y - b.y))))[0];
+    // distancia de cada ciudad objetivo a la más cercana propia, calculada una vez (no en cada comparación)
+    const dmin = new Map();
+    const dOf = c => { let d = dmin.get(c.id); if (d == null) { d = Math.min(...f.cities.map(i => Math.hypot(this.cities[i].x - c.x, this.cities[i].y - c.y))); dmin.set(c.id, d); } return d; };
+    const k = tg.cities.map(id => this.cities[id]).filter(c => c && c.alive).sort((a, b) => dOf(a) - dOf(b))[0];
     if (!k) return;
     const nm = PX.Lang.male(this.cultures[f.culture].lang, r), doc = `Donación de ${nm}`;
     const m = this.mkMyth({ sub: f.id, sk: 'f', fs: [f.id, tg.id], k: 'falsificacion', real: `La «${doc}» la redactó hace pocos años un monje de la cancillería ${DEL(this, f)}; ${nm} nunca existió.`,

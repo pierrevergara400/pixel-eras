@@ -37,7 +37,19 @@
   }
 
   // ───────── controles
+  // termina de golpe el año que se estaba simulando por fases (al pausar o guardar, la partida queda entera)
+  G.finishYear = function () {
+    const P = G.phase; if (!P) return;
+    G.phase = null;
+    if (P.sim !== G.sim) return;
+    if (P.it) while (!P.it.next().done);
+    while (P.i < P.list.length) { const it = P.list[P.i++](); if (it && it.next) while (!it.next().done); }
+    G.acc = Math.max(0, G.acc - 1);
+  };
+  const _saveBlob = PX.saveBlob;
+  PX.saveBlob = function (sim, meta) { if (sim === G.sim) G.finishYear(); return _saveBlob.call(this, sim, meta); };
   function setSpeed(v) {
+    if (v === 0) G.finishYear();
     if (v === 0 && G.speed > 0 && G.autosave) setTimeout(G.autosave, 300);
     G.speed = v;
     document.querySelectorAll('#speed button').forEach(b => b.classList.toggle('on', +b.dataset.speed === v));
@@ -318,17 +330,46 @@
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
     const s = G.sim;
     if (s) {
-      if (G.speed > 0 && s.year < G.limit) {
+      // el año se simula por fases (sim.stepPhases) repartidas entre cuadros: cada cuadro gasta
+      // como mucho su presupuesto y el resto queda para dibujar, así un año de 20-50 ms ya no congela la pantalla.
+      // Mientras la cámara vuela (director, arrastre, zoom) la simulación cede casi todo el cuadro.
+      const cam = rend.cam, pc = G._cam;
+      const moving = !!pc && (cam.x !== pc.x || cam.y !== pc.y || cam.z !== pc.z);
+      G._cam = { x: cam.x, y: cam.y, z: cam.z };
+      const heavy = (G.stepMs || 0) > 6;
+      const uiDue = s.year !== G.lastYearUI && (!(G.speed >= 20) || performance.now() - (G.lastBar || 0) > 200);
+      const refreshDue = uiDue && performance.now() - (ui.lastRefresh || 0) >= (ui.fast ? 1200 : 500);
+      const busy = refreshDue || (rend.ovDue && rend.ovDue()); // este cuadro ya tiene otro trabajo pesado
+      // presupuesto (ms) para empezar fases en este cuadro; 0 = este cuadro no simula
+      const budget = busy && heavy ? 0 : moving ? (heavy ? 2 : 8) : G.speed >= 300 ? 22 : G.speed >= 80 ? 14 : 9;
+      if (G.phase && G.phase.sim !== s) G.phase = null; // partida nueva o cargada
+      let simMs = 0;
+      if (G.speed > 0 && (s.year < G.limit || G.phase)) {
         G.acc += dt * G.speed;
         const t0 = performance.now();
-        while (G.acc >= 1 && s.year < G.limit) {
-          if (s.pending) { G.acc = 0; setSpeed(0); ui.showDecision(); break; }
-          s.step(); G.acc -= 1;
+        while (true) {
+          if (!G.phase) {
+            if (G.acc < 1 || s.year >= G.limit) break;
+            if (s.pending) { G.acc = 0; setSpeed(0); ui.showDecision(); break; }
+            G.phase = { sim: s, list: s.stepPhases(), i: 0, ms: 0 };
+          }
+          const P = G.phase;
+          while ((P.it || P.i < P.list.length) && performance.now() - t0 < budget) {
+            const ts = performance.now();
+            if (P.it) { if (P.it.next().done) P.it = null; } // fase larga que cede el turno a trozos
+            else { const it = P.list[P.i++](); if (it && it.next) P.it = it; }
+            P.ms += performance.now() - ts;
+          }
+          if (P.it || P.i < P.list.length) break; // el año sigue en el próximo cuadro
+          G.phase = null; G.acc -= 1;
+          G.stepMs = G.stepMs == null ? P.ms : G.stepMs * 0.8 + P.ms * 0.2;
           if (s.pending) { G.acc = 0; G.resume = G.speed; setSpeed(0); ui.refresh(true); ui.showDecision(); break; }
-          // presupuesto por cuadro: deja tiempo para dibujar y que la animación no dé tirones
-          if (performance.now() - t0 > (G.speed >= 300 ? 26 : G.speed >= 80 ? 18 : 12)) { G.acc = Math.min(G.acc, 1); break; }
+          if (performance.now() - t0 >= budget) break;
         }
-        if (s.year >= G.limit) {
+        simMs = performance.now() - t0;
+        if (!busy && !moving && simMs < budget - 3 && PX.portraitWork) PX.portraitWork(Math.min(4, budget - simMs));
+        G.acc = Math.min(G.acc, 1.5); // si el ordenador no da para la velocidad pedida, se va más lento, sin atracones
+        if (s.year >= G.limit && !G.phase) {
           setSpeed(0); G.lastAuto = -1e9;
           s.log(3, 'politica', [`Fin de la simulación: ${G.limit} años de historia. Quedan ${s.factions.filter(f => f.alive).length} reinos y ${fmtNum(s.worldPop())} habitantes.`]);
         }
@@ -338,8 +379,10 @@
       rend.paused = !(G.speed > 0);
       rend.fast = G.speed >= 20;
       ui.fast = G.speed >= 20;
-      rend.draw(s.year + (G.speed > 0 ? Math.min(G.acc, 0.999) : 0), G.animT || 0);
-      if (s.year !== G.lastYearUI && (!(G.speed >= 20) || performance.now() - (G.lastBar || 0) > 200)) {
+      rend.holdOv = heavy && simMs > 4; // el recoloreado del mapa espera al próximo cuadro
+      // a mitad de un año, el reloj de las animaciones se queda al final del anterior
+      rend.draw(G.phase ? s.year - 0.001 : s.year + (G.speed > 0 ? Math.min(G.acc, 0.999) : 0), G.animT || 0);
+      if (s.year !== G.lastYearUI && (!(G.speed >= 20) || performance.now() - (G.lastBar || 0) > 200) && !(heavy && simMs > 4 && refreshDue)) {
         G.lastBar = performance.now();
         G.lastYearUI = s.year;
         $('#year').textContent = 'Año ' + fmtNum(s.year);

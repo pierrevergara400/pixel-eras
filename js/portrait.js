@@ -385,13 +385,56 @@ var PX = globalThis.PX || (globalThis.PX = {});
     return cv.toDataURL();
   }
 
-  PX.portraitURL = function (sim, ch, hi) {
+  PX.portraitURL = function (sim, ch, hi, soft) {
     const ab = Math.min(5, Math.floor(sim.age(ch) / 14));
     const key = (hi ? 'H' : 'L') + ch.id + '|' + (ch.died != null ? 'd' : 'a') + ab + '|' + (ch.rulerOf >= 0 && ch.reignStart != null ? ch.govAt || 'r' : '') + '|' + (hi ? (sim.eraFirstY || []).filter(y => y != null && y <= sim.year).length + (ch.legend ? ch.legend.length : 0) * 10 : '');
     let u = cache.get(key);
-    if (!u) { u = hi ? draw2(sim, ch) : draw(sim, ch); if (cache.size > 3000) cache.clear(); cache.set(key, u); }
+    if (!u) {
+      // a velocidad alta los personajes cambian tan deprisa que el panel pedía decenas de retratos nuevos
+      // por refresco (≈2,5 ms cada uno): se dibujan unos pocos cada momento y, mientras, se usa el último
+      const now = performance.now(); if (now - pWin > 250) { pWin = now; pN = 0; }
+      if (soft && globalThis.GAME && GAME.speed >= 20) {
+        const prev = lastOf.get((hi ? 'H' : 'L') + ch.id);
+        if (prev) { later(sim, ch, hi, key); return prev; } // ya tenía cara: la nueva (más vieja, coronada…) llega luego
+        if (pN >= 3) { later(sim, ch, hi, key); return blank(); }
+      }
+      pN++;
+      u = hi ? draw2(sim, ch) : draw(sim, ch); if (cache.size > 3000) cache.clear(); cache.set(key, u);
+    }
+    if (lastOf.size > 4000) lastOf.clear(); lastOf.set((hi ? 'H' : 'L') + ch.id, u);
     return u;
   };
-  PX.portraitHTML = (sim, ch, size) => `<img class="portrait${size ? ' ' + size : ''}" src="${PX.portraitURL(sim, ch, size && size !== 'sm')}" alt="">`;
+  let pWin = 0, pN = 0;
+  // los retratos aplazados se dibujan en los ratos libres del navegador: en el próximo refresco ya están
+  const queue = new Map(); let idleOn = false;
+  const idle = globalThis.requestIdleCallback || (f => setTimeout(() => f({ timeRemaining: () => 8 }), 60));
+  function later(sim, ch, hi, key) {
+    if (queue.has(key) || queue.size > 120) return;
+    queue.set(key, { sim, ch, hi });
+    if (!idleOn) { idleOn = true; idle(work); }
+  }
+  // el bucle principal también reparte este trabajo en los cuadros que van sobrados
+  PX.portraitWork = function (ms) { if (queue.size) work({ timeRemaining: (t0 => () => ms - (performance.now() - t0) + 4)(performance.now()) }, true); };
+  function work(dl, direct) {
+    for (const [key, q] of queue) {
+      if (dl.timeRemaining() < 4) break;
+      queue.delete(key);
+      if (!cache.has(key)) { const u = q.hi ? draw2(q.sim, q.ch) : draw(q.sim, q.ch); cache.set(key, u); lastOf.set((q.hi ? 'H' : 'L') + q.ch.id, u); }
+    }
+    if (direct) return;
+    if (queue.size) idle(work); else idleOn = false;
+  }
+  const lastOf = new Map();
+  // silueta genérica para una cara que aún no se ha pintado (se sustituye en el próximo refresco)
+  let blankURL = null;
+  const blank = () => {
+    if (blankURL) return blankURL;
+    const W = 20, H = 24, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const g = cv.getContext('2d'); const px = (x, y, c, w = 1, h = 1) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+    px(0, 0, '#16100c', W, H); px(1, 1, '#3a2e24', W - 2, H - 2); px(2, 2, '#241c16', W - 4, H - 4);
+    px(7, 6, '#4a3e34', 6, 7); px(8, 5, '#4a3e34', 4, 1); px(4, 15, '#4a3e34', 12, 7); px(6, 14, '#4a3e34', 8, 1);
+    return (blankURL = cv.toDataURL());
+  };
+  PX.portraitHTML = (sim, ch, size) => `<img class="portrait${size ? ' ' + size : ''}" src="${PX.portraitURL(sim, ch, size && size !== 'sm', size !== 'big')}" alt="">`;
   PX.clearPortraits = () => cache.clear();
 })();

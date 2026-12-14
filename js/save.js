@@ -7,7 +7,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
   'use strict';
   const VERSION = 1;
   // lo que se puede reconstruir no se guarda
-  const SKIP = new Set(['pather', 'pathCache', '_best', '_seen', '_cost', 'toastQ', 'grid']);
+  const SKIP = new Set(['pather', 'pathCache', '_best', '_seen', '_cost', 'toastQ', 'grid', '_gcx', '_gcy']);
   const CLASSES = () => ({ Rand: PX.Rand });
   const TYPED = { Int32Array, Uint8Array, Float32Array, Int16Array, Uint16Array, Int8Array, Uint32Array, Float64Array, Uint8ClampedArray };
 

@@ -95,6 +95,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
   // los pueblos dan nombre a lo que tienen cerca
   P.nameGeo = function () {
     const W = this.w.W, H = this.w.H, r = this.rng, gOf = this.geoOf;
+    const ARRS = [gOf.sea, gOf.mtn, gOf.riv, gOf.reg, gOf.isl], geo = this.geo; // fuera del bucle: antes se creaba por casilla
     for (const c of this.cities) {
       if (!c.alive) continue;
       const R = 4 + (this.factions[c.faction].era >= 2 ? 2 : 0);
@@ -102,7 +103,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
       for (let dy = -R; dy <= R; dy += 1) for (let dx = -R; dx <= R; dx += 1) {
         const x = c.x + dx, y = c.y + dy; if (x < 0 || y < 0 || x >= W || y >= H) continue;
         const t = y * W + x;
-        for (const arr of [gOf.sea, gOf.mtn, gOf.riv, gOf.reg, gOf.isl]) { const id = arr[t]; if (id >= 0 && !this.geo[id].name) seen.add(id); }
+        for (let q = 0; q < 5; q++) { const id = ARRS[q][t]; if (id >= 0 && !geo[id].name) seen.add(id); }
       }
       for (const id of seen) {
         const g = this.geo[id], u = this.cultures[c.culture];

@@ -707,6 +707,9 @@ var PX = globalThis.PX || (globalThis.PX = {});
       }
     }
 
+    // ¿toca recolorear el mapa político? (el bucle principal no simula en ese mismo cuadro)
+    ovDue() { return !!this._ovPending && performance.now() - this.lastOv > (this.fast ? 260 : 140); }
+
     sprite(style, level, variant, cs) {
       const k = style * 100 + level * 10 + variant + (CSI[cs] || 0) * 1000;
       let s = this.sprites.get(k);
@@ -731,7 +734,9 @@ var PX = globalThis.PX || (globalThis.PX = {});
       if (this.built && !past) { this.built.budget = this.fast ? 3 : 8; this.built.update(); ctx.drawImage(this.built.cv, 0, 0); }
       const key = s.version + '|' + this.mode + '|' + (this.sel ? this.sel.k + this.sel.id : '') + '|' + (past ? past.y : '');
       const rnow = performance.now();
-      if (key !== this.ovKey && (rnow - this.lastOv > (this.fast ? 260 : 140) || this.ovKey.split('|')[1] !== this.mode || this.paused)) { this.buildOverlay(); this.ovKey = key; this.lastOv = rnow; }
+      // holdOv: en este cuadro ya se simuló un año costoso; el recoloreado espera al siguiente
+      if (key !== this.ovKey && ((rnow - this.lastOv > (this.fast ? 260 : 140) && !this.holdOv) || this.ovKey.split('|')[1] !== this.mode || this.paused)) { this.buildOverlay(); this.ovKey = key; this.lastOv = rnow; }
+      this._ovPending = key !== this.ovKey;
       // al acercarse, el color del reino se atenúa para dejar ver el mundo construido
       ctx.globalAlpha = this.mode === 'terreno' ? 1 : this.cam.z > 3 ? 0.32 : this.cam.z > 2.2 ? 0.42 : this.cam.z > 1.2 ? 0.72 : 1;
       ctx.drawImage(this.ov, 0, 0, s.w.W * T, s.w.H * T);

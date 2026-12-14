@@ -10,14 +10,33 @@ var PX = globalThis.PX || (globalThis.PX = {});
   const SKIN = ['#f3d2b3', '#e8bf98', '#d6a57a', '#b98458', '#93623e'];
 
   // una persona de 3×6 px de mundo (k = escala): cabeza, cuerpo, piernas que alternan al andar
-  function person(ctx, x, y, k, body, skin, step, extra) {
-    const p = (dx, dy, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x + dx * k, y + dy * k, w * k, h * k); };
+  // se pinta una vez en un lienzo pequeño (×4) y luego es un solo drawImage: cientos de figuritas
+  // con 5-9 rectángulos cada una saturaban el lienzo y daban tirones al acercar la cámara
+  const PSP = new Map(), PS = 4, POX = -1.5, POY = -8.5, PW = 5, PH = 9;
+  function personShape(p, body, skin, step, extra) {
     p(-1, -6, 3, 6.2, 'rgba(15,10,6,0.55)');        // contorno
     p(-0.5, -5.5, 2, 2, skin);                       // cabeza
     p(-1, -3.5, 3, 2.5, body);                        // cuerpo
     p(step ? -1 : -0.5, -1, 1, 1, '#3a2a1a');          // piernas
     p(step ? 1 : 0.5, -1, 1, 1, '#3a2a1a');
     if (extra) extra(p);
+  }
+  // xk: nombre del adorno (herramienta, corona…); sin él, el adorno no se puede guardar y se pinta a mano
+  function person(ctx, x, y, k, body, skin, step, extra, xk) {
+    if (extra && xk == null) {
+      personShape((dx, dy, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x + dx * k, y + dy * k, w * k, h * k); }, body, skin, step, extra);
+      return;
+    }
+    const key = body + '|' + skin + '|' + (step ? 1 : 0) + '|' + (xk || '');
+    let sp = PSP.get(key);
+    if (!sp) {
+      if (PSP.size > 3000) PSP.clear();
+      sp = document.createElement('canvas'); sp.width = PW * PS; sp.height = PH * PS;
+      const g = sp.getContext('2d');
+      personShape((dx, dy, w, h, c) => { g.fillStyle = c; g.fillRect((dx - POX) * PS, (dy - POY) * PS, w * PS, h * PS); }, body, skin, step, extra);
+      PSP.set(key, sp);
+    }
+    ctx.drawImage(sp, x + POX * k, y + POY * k, PW * k, PH * k);
   }
 
   R.lifeCache = function (s) {
@@ -99,12 +118,18 @@ var PX = globalThis.PX || (globalThis.PX = {});
     if (zc < 1.0) return;
     const W = s.w.W;
     // ── edificios notables sobre los barrios de la ciudad
+    // caché fuera de la partida (no se guarda): edificios una vez por año, barrios ordenados mientras no cambien
+    const LC = this._lifeCity || (this._lifeCity = new WeakMap());
     if (zc >= 1.4) for (const c of o.cities) {
       if (!c.alive || !c.urban || !c.urban.length) continue;
       const f = s.factions[c.faction];
-      const B = this.cityBuildings(s, c, f); if (!B.length) continue;
+      let e = LC.get(c); if (!e) { e = {}; LC.set(c, e); }
+      if (e.by !== s.year || e.bf !== c.faction) { e.by = s.year; e.bf = c.faction; e.B = this.cityBuildings(s, c, f); }
+      const B = e.B; if (!B.length) continue;
       const rel = s.religions[c.religion];
-      const tiles = c.urban.slice().sort((a, b) => Math.hypot((a % W) - c.x, ((a / W) | 0) - c.y) - Math.hypot((b % W) - c.x, ((b / W) | 0) - c.y));
+      const uk = c.urban.length + ':' + c.urban[0] + ':' + c.urban[c.urban.length - 1];
+      if (e.uk !== uk) { e.uk = uk; e.tiles = c.urban.slice().sort((a, b) => Math.hypot((a % W) - c.x, ((a / W) | 0) - c.y) - Math.hypot((b % W) - c.x, ((b / W) | 0) - c.y)); }
+      const tiles = e.tiles;
       for (let q = 0; q < Math.min(B.length, tiles.length); q++) {
         const t = tiles[q]; const x = (t % W) * T - 1.5, y = ((t / W) | 0) * T - 3;
         if (!vis(x, y, 12)) continue;
@@ -116,7 +141,13 @@ var PX = globalThis.PX || (globalThis.PX = {});
     }
     // ── vecinos y campesinos
     if (zc >= 1.5) {
-      for (const c of o.cities) {
+      // tope de figuritas por cuadro: de lejos son puntos y cientos de ellas cuestan varios ms;
+      // se reparten desde el centro de la pantalla, que es donde mira la cámara
+      let budget = zc >= 2.6 ? 900 : zc >= 2 ? 550 : 320;
+      const ccx = this.cam.x, ccy = this.cam.y;
+      const near = o.cities.length > 12 ? o.cities.slice().sort((a, b) => ((a.x * T - ccx) ** 2 + (a.y * T - ccy) ** 2) - ((b.x * T - ccx) ** 2 + (b.y * T - ccy) ** 2)) : o.cities;
+      for (const c of near) {
+        if (budget <= 0) break;
         if (!c.alive || c.level < 1) continue;
         const f = s.factions[c.faction];
         const cx = c.x * T + T / 2, cy = c.y * T + T / 2 + 2;
@@ -130,7 +161,8 @@ var PX = globalThis.PX || (globalThis.PX = {});
           const t = fields[q]; const fx = (t % W) * T + 2 + h01(t, 1) * 4, fy = ((t / W) | 0) * T + 4 + h01(t, 2) * 3;
           if (!vis(fx, fy, 10)) continue;
           const bob = ((tNow * 1.5 + h01(t, 3) * 6) | 0) % 2;
-          person(ctx, fx, fy, 0.75, f.era >= 7 ? '#4a5a6a' : '#8a6a3a', sk, bob, p => p(1.5, -3 + bob * 0.5, 1, 2.5, '#5a4a2a'));
+          budget--;
+          person(ctx, fx, fy, 0.75, f.era >= 7 ? '#4a5a6a' : '#8a6a3a', sk, bob, p => p(1.5, -3 + bob * 0.5, 1, 2.5, '#5a4a2a'), 'hoz');
         }
         // gente que va y viene entre la ciudad y sus alrededores
         const n = Math.min(6, 1 + c.level);
@@ -146,7 +178,8 @@ var PX = globalThis.PX || (globalThis.PX = {});
           if (!vis(px, py, 6)) continue;
           const step = ((tNow * 4 + q) | 0) % 2;
           const body = q % 4 === 0 ? cloth : ['#8a6a3a', '#6a7a4a', '#7a4a3a', '#5a5a7a'][q % 4];
-          person(ctx, px, py, 0.8, body, sk, step, q % 5 === 1 ? p => p(1.5, -4, 1.5, 1.5, '#c9a46a') : null);
+          budget--;
+          person(ctx, px, py, 0.8, body, sk, step, q % 5 === 1 ? p => p(1.5, -4, 1.5, 1.5, '#c9a46a') : null, q % 5 === 1 ? 'cesta' : '');
         }
       }
     }
@@ -160,7 +193,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
       const rel = s.religions[m.rel];
       if (isWater(x / T - 0.5, y / T - 0.5)) { const sp = PX.boatSprite && PX.boatSprite('fish', 0, rel.css, b.x < a.x); if (sp) o.drawSp(sp, x, y, 0.7); continue; }
       const step = ((tNow * 4 + m.a) | 0) % 2;
-      person(ctx, x, y, 0.8, '#4a3a2a', '#d6a57a', step, p => { p(1.8, -6, 0.5, 6, '#8a6a4a'); p(-1, -7, 3, 0.8, rel.css); });
+      person(ctx, x, y, 0.8, '#4a3a2a', '#d6a57a', step, p => { p(1.8, -6, 0.5, 6, '#8a6a4a'); p(-1, -7, 3, 0.8, rel.css); }, 'mis' + rel.css);
     }
     // ── peregrinos
     if (zc >= 1.3) {
@@ -172,7 +205,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
           const x = (pg.a.x + (pg.b.x - pg.a.x) * u) * T + T / 2, y = (pg.a.y + (pg.b.y - pg.a.y) * u) * T + T / 2 + 2;
           if (!vis(x, y, 8) || isWater(x / T - 0.5, y / T - 0.5)) continue;
           const step = ((tNow * 3 + q) | 0) % 2;
-          person(ctx, x, y, 0.8, '#d8cfb8', '#c99a6c', step, p => p(1.5, -6, 0.5, 6, '#8a6a4a'));
+          person(ctx, x, y, 0.8, '#d8cfb8', '#c99a6c', step, p => p(1.5, -6, 0.5, 6, '#8a6a4a'), 'pil');
         }
       }
     }
@@ -188,7 +221,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
       if (isWater(p.x, p.y)) {
         const sp = PX.boatSprite ? PX.boatSprite('b', PX.boatTier(f.era), f.css, p.dx < 0) : null;
         if (sp) o.drawSp(sp, x, y + Math.sin(tNow * 2.5 + ex.id) * 0.5, Math.max(1, 1.1 / zc * 1.2));
-      } else person(ctx, x, y, 1, '#3f7a3a', '#d6a57a', ((tNow * 4) | 0) % 2, pp => pp(-1, -7, 3, 1, '#c9a46a'));
+      } else person(ctx, x, y, 1, '#3f7a3a', '#d6a57a', ((tNow * 4) | 0) % 2, pp => pp(-1, -7, 3, 1, '#c9a46a'), 'exp');
       // estela punteada del viaje
       ctx.fillStyle = 'rgba(255,240,200,0.5)';
       for (let q = 1; q <= 6; q++) { const pq = PX.trackPos(ex.track, Math.max(0, u - q * 0.015)); ctx.fillRect(pq.x * T + T / 2, pq.y * T + T / 2, 0.8, 0.8); }
@@ -203,9 +236,10 @@ var PX = globalThis.PX || (globalThis.PX = {});
         if (!ru || !c || ru.died != null) continue;
         shown.push({ ch: ru, c, ruler: true, f });
       }
+      const away = new Set(); for (const e of s.expeditions || []) if (!e.done) away.add(e.ch);
       for (const id of s.figures || []) {
         const ch = s.chars[id]; if (!ch || ch.died != null || !ch.fig) continue;
-        if ((s.expeditions || []).some(e => e.ch === id && !e.done)) continue;
+        if (away.has(id)) continue;
         const c = s.cities[ch.city]; if (!c || !c.alive) continue;
         shown.push({ ch, c, f: s.factions[c.faction] });
       }
@@ -218,7 +252,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
         if (!vis(x, y, 12) || isWater(x / T - 0.5, y / T - 0.5)) continue;
         const step = ((tNow * 2 + it.ch.id) | 0) % 2;
         const sk = SKIN[it.ch.culture % SKIN.length];
-        if (it.ruler) person(ctx, x, y, 1.15, PX.rgbCss(PX.shade(it.f.color, 1.05)), sk, step, p => { p(-1, -7, 3, 1, '#f1c94b'); p(-0.5, -8, 0.6, 1, '#f1c94b'); p(1, -8, 0.6, 1, '#f1c94b'); p(-1, -3.5, 0.6, 3, '#8a1a1a'); });
+        if (it.ruler) person(ctx, x, y, 1.15, PX.rgbCss(PX.shade(it.f.color, 1.05)), sk, step, p => { p(-1, -7, 3, 1, '#f1c94b'); p(-0.5, -8, 0.6, 1, '#f1c94b'); p(1, -8, 0.6, 1, '#f1c94b'); p(-1, -3.5, 0.6, 3, '#8a1a1a'); }, 'rey');
         else {
           const [col, acc] = FIGC[it.ch.fig.k];
           person(ctx, x, y, 1.05, col, sk, step, p => {
@@ -229,7 +263,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
             else if (kd === 'mercader') p(1.8, -2.5, 1, 1, acc);
             else if (kd === 'reformador') p(1.6, -4, 1.2, 1.8, acc);
             else if (kd === 'explorador') p(-1.2, -6.5, 3.4, 0.8, acc);
-          });
+          }, 'fig' + it.ch.fig.k + acc);
         }
         this._figHits.push({ wx: x, wy: y - 3, id: it.ch.id, ruler: !!it.ruler, f: it.f });
       }
