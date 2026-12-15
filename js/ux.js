@@ -90,7 +90,7 @@
     const m = document.createElement('div'); m.id = 'welcome';
     m.innerHTML = `<div class="modal-box wl-box"><h1>BIENVENIDO</h1><p class="subtitle">Aquí no se gana ni se pierde: se mira cómo nace, crece y se derrumba un mundo.</p>
       <div class="wl-grid">
-        <div><b>👁 Mira</b><span>Elige una velocidad (1–5). A 20× pasan siglos en minutos. Espacio pausa.</span></div>
+        <div><b>👁 Mira</b><span>Elige cuánto tiempo pasa por segundo (1–7): una semana, un mes, un año, un lustro, una década o un siglo. Espacio pausa.</span></div>
         <div><b>📖 Lee</b><span>Haz clic en cualquier ciudad, reino o persona del mapa o de la crónica: cada ficha cuenta su historia.</span></div>
         <div><b>🎬 Director</b><span>Si está activo, la cámara vuela a los grandes momentos y pausa en los decisivos. <kbd>V</kbd> lo enciende y apaga.</span></div>
         <div><b>✦ Destino</b><span>Ganas puntos con los siglos. Gástalos desde las fichas: una buena cosecha, un genio, un semidiós…</span></div>

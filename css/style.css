@@ -349,6 +349,7 @@ kbd { background: var(--bg); border: 1px solid var(--line2); border-bottom-width
 .brand span { color: var(--dim); }
 #yearbox { background: none; border: none; border-left: 1px solid var(--line); border-right: 1px solid var(--line); box-shadow: none; padding: 0 10px; min-width: 160px; }
 #year { font-size: 11px; color: #fff; text-shadow: none; font-variant-numeric: tabular-nums; }
+#cal { color: var(--dim); font-size: 10px; white-space: nowrap; }
 #era { font-size: 15px; color: var(--dim); }
 #progress { height: 2px; border: none; background: var(--line); margin-top: 2px; }
 #progress-bar { background: var(--gold); }

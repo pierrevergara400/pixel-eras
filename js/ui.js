@@ -572,13 +572,29 @@ var PX = globalThis.PX || (globalThis.PX = {});
       if (fol.length && this.autoPause && this.onPause) this.onPause();
       const q = s.toastQ.splice(0).filter(e => !fol.includes(e));
       const show = fol.slice(-2).map(e => [e, true]).concat(speed > 20 ? [] : q.filter(e => e.imp >= 3).slice(-2).map(e => [e, false]));
-      for (const [e, isF] of show) {
-        const d = document.createElement('div');
-        d.className = 'toast t-' + e.type + (isF ? ' fol' : '');
-        d.innerHTML = `<span class="t-ico">${isF ? '★' : PX.TYPE_ICO[e.type] || '·'}</span><div class="t-body"><a class="ty" data-k="e" data-id="${e.id}">${e.y}</a>` + e.parts.map(p => this.ref(p)).join('') + '</div>';
-        box.appendChild(d);
-        setTimeout(() => { d.classList.add('out'); setTimeout(() => d.remove(), 400); }, isF ? 7000 : 4500);
+      // a escala de semanas o meses, el año ya simulado se cuenta poco a poco: cada aviso sale en «su» mes
+      if (speed > 0 && speed < 1) {
+        this.calTick(12, 1); // lo que quedara del año anterior sale ya
+        this.toastLater = show.map(([e, isF]) => [e, isF, this.monthOf(e)]).sort((x, y) => x[2] - y[2]);
+        return;
       }
+      for (const [e, isF] of show) this.showToast(e, isF);
+    }
+    // mes (0–11) en que «ocurre» una entrada de la crónica: fijo, no depende del azar de la simulación
+    monthOf(e) { return ((e.id * 2654435761) >>> 0) % 12; }
+    calTick(month, speed) {
+      const L = this.toastLater; if (!L || !L.length) return;
+      const lim = speed > 0 && speed < 1 ? month : 12;
+      while (L.length && L[0][2] <= lim) { const [e, isF, m] = L.shift(); this.showToast(e, isF, m); }
+    }
+    showToast(e, isF, m) {
+      const box = $('#toasts');
+      const d = document.createElement('div');
+      d.className = 'toast t-' + e.type + (isF ? ' fol' : '') + (e.emperor ? ' emp' : '');
+      const when = m != null && PX.MONTHS ? `${PX.MONTHS[m]}, ${e.y}` : e.y;
+      d.innerHTML = `<span class="t-ico">${isF ? '★' : PX.TYPE_ICO[e.type] || '·'}</span><div class="t-body"><a class="ty" data-k="e" data-id="${e.id}">${when}</a>` + e.parts.map(p => this.ref(p)).join('') + '</div>';
+      box.appendChild(d);
+      setTimeout(() => { d.classList.add('out'); setTimeout(() => d.remove(), 400); }, isF ? 7000 : 4500);
       while (box.children.length > 3) box.firstChild.remove();
     }
 

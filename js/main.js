@@ -7,6 +7,14 @@
   const rend = new PX.Renderer(cv);
   const ui = new PX.UI();
   const G = { sim: null, speed: 1, acc: 0, limit: 5000, scKey: 'isla', lastYearUI: -1 };
+  // escalas de tiempo: cuánto tiempo del mundo pasa en un segundo real (en años)
+  const SPEEDS = { pause: 0, week: 1 / 52, month: 1 / 12, year: 1, lustrum: 5, decade: 10, century: 100, max: 300 };
+  const SPEED_KEYS = ['week', 'month', 'year', 'lustrum', 'decade', 'century', 'max'];
+  const DEFAULT_SPEED = SPEEDS.month;
+  // el calendario del año: doce meses propios del mundo
+  const MONTHS = ['Hielo', 'Deshielo', 'Siembra', 'Flores', 'Pastos', 'Siega', 'Calor', 'Uvas', 'Vendimia', 'Nieblas', 'Lluvias', 'Lumbre'];
+  PX.MONTHS = MONTHS; PX.SPEEDS = SPEEDS;
+  G.month = () => Math.min(11, Math.floor(Math.max(0, G.acc) * 12));
   window.GAME = G; G.rend = rend; G.ui = ui;
 
   // ───────── modal de nuevo mundo
@@ -18,7 +26,7 @@
   $('#opt-seed').value = randSeed();
   $('#opt-dice').onclick = () => { $('#opt-seed').value = randSeed(); };
   $('#btn-new').onclick = () => { G.prevSpeed = G.speed; setSpeed(0); $('#opt-cancel').classList.remove('hidden'); $('#modal').classList.remove('hidden'); };
-  $('#opt-cancel').onclick = () => { $('#modal').classList.add('hidden'); setSpeed(G.prevSpeed || 1); };
+  $('#opt-cancel').onclick = () => { $('#modal').classList.add('hidden'); setSpeed(G.prevSpeed || DEFAULT_SPEED); };
   $('#opt-start').onclick = () => {
     const seedTxt = $('#opt-seed').value.trim() || randSeed();
     const seed = /^\d+$/.test(seedTxt) ? (+seedTxt >>> 0) : PX.hashStr(seedTxt);
@@ -33,7 +41,7 @@
     rend.attach(sim);
     rend.mode = document.querySelector('#modes [data-mode].on').dataset.mode;
     ui.attach(sim, rend);
-    setSpeed(1);
+    setSpeed(DEFAULT_SPEED);
   }
 
   // ───────── controles
@@ -49,12 +57,14 @@
   const _saveBlob = PX.saveBlob;
   PX.saveBlob = function (sim, meta) { if (sim === G.sim) G.finishYear(); return _saveBlob.call(this, sim, meta); };
   function setSpeed(v) {
+    if (typeof v === 'string') v = SPEEDS[v] != null ? SPEEDS[v] : +v || 0;
     if (v === 0) G.finishYear();
     if (v === 0 && G.speed > 0 && G.autosave) setTimeout(G.autosave, 300);
     G.speed = v;
-    document.querySelectorAll('#speed button').forEach(b => b.classList.toggle('on', +b.dataset.speed === v));
+    document.querySelectorAll('#speed button').forEach(b => b.classList.toggle('on', SPEEDS[b.dataset.speed] === v));
+    if (ui.calTick) ui.calTick(G.month(), v);
   }
-  document.querySelectorAll('#speed button').forEach(b => b.onclick = () => setSpeed(+b.dataset.speed));
+  document.querySelectorAll('#speed button').forEach(b => b.onclick = () => setSpeed(b.dataset.speed));
   G.setSpeed = setSpeed;
   function setMode(m) {
     rend.mode = m;
@@ -101,9 +111,8 @@
     if (kl === 'k') { ui.stepEvent(1); return; }
     if (kl === 'c') { ui.focusRef(ui.cur); return; }
     if (kl === 'p') { togglePanel(); return; }
-    const speeds = { '1': 1, '2': 5, '3': 20, '4': 80, '5': 300 };
-    if (e.code === 'Space') { e.preventDefault(); setSpeed(G.speed ? 0 : (G.lastSpeed || 1)); if (G.speed) return; }
-    if (speeds[e.key]) setSpeed(speeds[e.key]);
+    if (e.code === 'Space') { e.preventDefault(); setSpeed(G.speed ? 0 : (G.lastSpeed || DEFAULT_SPEED)); if (G.speed) return; }
+    if (/^[1-7]$/.test(e.key)) setSpeed(SPEED_KEYS[+e.key - 1]);
     const modes = { q: 'politico', o: 'titulos', w: 'terreno', e: 'religion', r: 'cultura', t: 'idioma', y: 'casas', u: 'comercio' };
     if (modes[e.key.toLowerCase()]) setMode(modes[e.key.toLowerCase()]);
     const pan = 60;
@@ -381,11 +390,21 @@
       ui.fast = G.speed >= 20;
       rend.holdOv = heavy && simMs > 4; // el recoloreado del mapa espera al próximo cuadro
       // a mitad de un año, el reloj de las animaciones se queda al final del anterior
+      // calendario dentro del año: a escala de semanas o meses se ve pasar el año
+      const slow = G.speed > 0 && G.speed < 1;
+      const wk = slow && !G.phase ? Math.min(51, Math.floor(G.acc * 52)) : -1;
+      const calKey = slow ? s.year * 100 + wk : -1;
+      if (calKey !== G.calKey) {
+        G.calKey = calKey;
+        const cal = $('#cal');
+        if (cal) cal.textContent = slow && wk >= 0 ? ` · ${MONTHS[Math.floor(wk * 12 / 52)]} · sem. ${wk + 1}` : '';
+      }
+      if (ui.calTick) ui.calTick(slow ? (G.phase ? 0 : G.month()) : 12, G.speed);
       rend.draw(G.phase ? s.year - 0.001 : s.year + (G.speed > 0 ? Math.min(G.acc, 0.999) : 0), G.animT || 0);
       if (s.year !== G.lastYearUI && (!(G.speed >= 20) || performance.now() - (G.lastBar || 0) > 200) && !(heavy && simMs > 4 && refreshDue)) {
         G.lastBar = performance.now();
         G.lastYearUI = s.year;
-        $('#year').textContent = 'Año ' + fmtNum(s.year);
+        $('#yr').textContent = 'Año ' + fmtNum(s.year);
         const era = PX.ERAS[s.leadingEra()].n;
         $('#era').textContent = era;
         $('#progress-bar').style.width = Math.min(100, s.year / G.limit * 100) + '%';
@@ -406,5 +425,5 @@
 
   // arranque: mundo de fondo detrás del modal
   start('isla', +$('#opt-seed').value, 'mediano', 5000);
-  setSpeed(0); G.lastSpeed = 1;
+  setSpeed(0); G.lastSpeed = DEFAULT_SPEED;
 })();

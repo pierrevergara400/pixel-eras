@@ -11,19 +11,22 @@
 <link rel="stylesheet" href="css/peoples.css">
 <link rel="stylesheet" href="css/doctrine.css">
 <link rel="stylesheet" href="css/knowledge.css">
+<link rel="stylesheet" href="css/lineage.css">
 </head>
 <body>
 <div id="app">
   <header id="topbar">
     <div class="brand">PIXEL<span>ERAS</span></div>
-    <div id="yearbox"><div id="year">Año 1</div><div id="era">—</div><div id="progress"><div id="progress-bar"></div></div></div>
+    <div id="yearbox"><div id="year"><span id="yr">Año 1</span><span id="cal"></span></div><div id="era">—</div><div id="progress"><div id="progress-bar"></div></div></div>
     <div class="group" id="speed">
-      <button data-speed="0" title="Pausa (Espacio)"><i class="ic ic-pause"></i></button>
-      <button data-speed="1" title="1 año por segundo (1)">1×</button>
-      <button data-speed="5" title="5 años por segundo (2)">5×</button>
-      <button data-speed="20" title="20 años por segundo (3)">20×</button>
-      <button data-speed="80" title="80 años por segundo (4)">80×</button>
-      <button data-speed="300" title="Máxima velocidad (5)">MAX</button>
+      <button data-speed="pause" title="Pausa (Espacio)"><i class="ic ic-pause"></i></button>
+      <button data-speed="week" title="1 semana por segundo · un año dura 52 s (1)">Sem</button>
+      <button data-speed="month" title="1 mes por segundo · un año dura 12 s (2)">Mes</button>
+      <button data-speed="year" title="1 año por segundo (3)">Año</button>
+      <button data-speed="lustrum" title="1 lustro (5 años) por segundo (4)">Lus</button>
+      <button data-speed="decade" title="1 década por segundo (5)">Déc</button>
+      <button data-speed="century" title="1 siglo por segundo (6)">Sig</button>
+      <button data-speed="max" title="Máxima velocidad (7)">MAX</button>
     </div>
     <div class="spacer"></div>
     <button id="btn-mine" class="mine hidden" data-x="mine" title="Tu pueblo (F)"></button>
@@ -73,7 +76,7 @@
 <div id="help" class="hidden"><div class="modal-box help-box">
   <h1>ATAJOS</h1>
   <div class="keys">
-    <div><kbd>Espacio</kbd> pausa / continuar</div><div><kbd>1</kbd>–<kbd>5</kbd> velocidad</div>
+    <div><kbd>Espacio</kbd> pausa / continuar</div><div><kbd>1</kbd>–<kbd>7</kbd> velocidad: semana, mes, año, lustro, década, siglo, máx. (por segundo)</div>
     <div><kbd>/</kbd> o <kbd>Ctrl+K</kbd> buscar</div><div><kbd>Esc</kbd> cerrar la ficha</div>
     <div><kbd>Mayús+1…4</kbd> Ahora · Crónica · Épocas · Atlas</div><div><kbd>Alt+←</kbd> <kbd>Alt+→</kbd> atrás / adelante</div>
     <div><kbd>F</kbd> ir a tu pueblo · <kbd>Mayús+F</kbd> seguir la ficha</div><div><kbd>J</kbd> <kbd>K</kbd> hito anterior / siguiente</div><div><kbd>C</kbd> centrar el mapa en la ficha</div>
@@ -120,7 +123,7 @@
       <button id="opt-cancel" class="hidden">Volver</button>
       <button id="opt-start" class="accent big">Comenzar la historia</button>
     </div>
-    <p class="help">Rueda: zoom · Arrastrar: mover · Clic: abrir ficha · Espacio: pausa · 1-5: velocidad · / buscar · ? todos los atajos</p>
+    <p class="help">Rueda: zoom · Arrastrar: mover · Clic: abrir ficha · Espacio: pausa · 1-7: velocidad (semana → siglo por segundo) · / buscar · ? todos los atajos</p>
   </div>
 </div>
 
@@ -176,6 +179,7 @@
 <script src="js/chronicler.js"></script>
 <script src="js/destiny.js"></script>
 <script src="js/demigods.js"></script>
+<script src="js/emperor.js"></script>
 <script src="js/memory.js"></script>
 <script src="js/ambitions.js"></script>
 <script src="js/merchants.js"></script>
@@ -186,6 +190,7 @@
 <script src="js/spheres.js"></script>
 <script src="js/knowledge.js"></script>
 <script src="js/laws.js"></script>
+<script src="js/lineage.js"></script>
 <script src="js/ux.js"></script>
 </body>
 </html>

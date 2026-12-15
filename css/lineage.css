@@ -1,0 +1,29 @@
+/* Fase 19 · árboles genealógicos */
+.lt-btn { margin: 6px 0 4px; }
+#lineage { position: fixed; inset: 0; background: #000b; display: flex; align-items: center; justify-content: center; z-index: 30; }
+#lineage .lt-box { background: var(--panel); border: 2px solid var(--line2); box-shadow: 8px 8px 0 #000a; width: min(1200px, 96vw); height: min(820px, 92vh); display: flex; flex-direction: column; }
+#lineage .lt-top { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+#lineage .lt-title { color: var(--gold); font-size: 20px; }
+#lineage .spacer { flex: 1; }
+#lineage .lt-view { flex: 1; position: relative; overflow: hidden; cursor: grab; background: radial-gradient(circle at 50% 40%, #1c1d21, #0e0f11); }
+#lineage .lt-view.drag { cursor: grabbing; }
+#lineage .lt-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#lineage .lt-lines { position: absolute; left: 0; top: 0; pointer-events: none; }
+#lineage .lt-lines path { fill: none; stroke: #6b6253; stroke-width: 2; }
+#lineage .lt-legend { padding: 6px 10px; border-top: 1px solid var(--line); }
+.lt-node { position: absolute; display: flex; align-items: center; gap: 6px; padding: 4px 6px; background: var(--panel2); border: 1px solid var(--line2); border-left: 4px solid var(--hc, #666); cursor: pointer; overflow: hidden; line-height: 1.05; user-select: none; }
+.lt-node:hover { border-color: var(--gold); border-left-color: var(--hc, #666); background: var(--raise, #2a2620); }
+.lt-node.f { border-radius: 10px 2px 2px 10px; }
+.lt-node .coat { width: 22px; height: 26px; image-rendering: pixelated; flex: none; }
+.lt-node .lt-txt { display: flex; flex-direction: column; min-width: 0; font-size: 16px; }
+.lt-node .lt-txt b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); font-weight: normal; }
+.lt-node .lt-txt span { color: var(--dim); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lt-node .lt-sp { color: #b89cd8 !important; }
+.lt-node.ruler .lt-txt b { color: var(--gold); }
+.lt-node.dead { opacity: 0.72; }
+.lt-node.bast .lt-txt b { font-style: italic; }
+.lt-node.focus { box-shadow: 0 0 0 2px var(--gold), 0 0 14px #f1c94b55; opacity: 1; }
+.lt-node.player { outline: 2px dashed #7fbf5a; outline-offset: 2px; }
+.lt-node .lt-open { position: absolute; right: 4px; top: 2px; font-size: 13px; color: var(--dim); text-decoration: underline; }
+.lt-node .lt-open:hover { color: var(--gold); }
+.lt-node .lt-more { position: absolute; right: 4px; bottom: 2px; font-size: 13px; color: var(--gold); }

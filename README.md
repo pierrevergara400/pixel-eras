@@ -19,7 +19,7 @@ carpeta y abre <http://localhost:8000>.)
 | Clic en territorio | Ver el reino (o la religión / cultura / idioma / casa según la capa) |
 | Clic en el año de una entrada | Ver el acontecimiento: por qué pasó, protagonistas, antecedentes y consecuencias |
 | `Espacio` | Pausa |
-| `1`–`5` | Velocidad: 1, 5, 20, 80 o máximo de años por segundo |
+| `1`–`7` | Velocidad: cuánto tiempo pasa en un segundo (semana, mes, año, lustro, década, siglo o máximo). A escala de semana o mes se ve el calendario del año y los avisos salen mes a mes |
 | `Q` `W` `E` `R` `T` `Y` `U` | Capas: político, terreno, religión, cultura, idioma, casas, comercio |
 | `/` o `Ctrl+K` | Buscar cualquier reino, personaje, casa, ciudad, cultura, religión o guerra |
 | `Mayús+1`…`5` | Pestañas: Mundo, Crónica, Historia, Atlas, Ficha |
@@ -50,6 +50,17 @@ dinastía**. La partida se detiene en los momentos clave para que decidas: os de
 trono, decides su papel en la corte (servir, conspirar por la corona o buscar fortuna lejos). Cuando
 muere tu personaje pasas a su sucesor; si la casa se extingue, puedes seguir con la que hereda el reino.
 La pestaña Mundo muestra tu dinastía, sus generaciones y tus últimas decisiones.
+
+**Árboles genealógicos.** En la ficha de cualquier personaje o casa, **🌳 Árbol genealógico** abre su árbol:
+antepasados, hermanos y descendientes de una persona, o la dinastía entera desde su fundador. Clic en alguien para
+centrar el árbol en esa persona, «ficha» para abrir su ficha; se arrastra y se acerca con la rueda.
+
+**El Emperador de la Humanidad.** Rarísimo: como mucho una vez por partida (y en la mayoría, nunca), aparece alguien
+que dice haber vivido desde el principio de los tiempos y quiere a toda la humanidad bajo un solo trono. Hay cuatro
+versiones: **la Gran Unificación** (conquista con sus Hijos hasta que el favorito le traiciona), **la Verdad Imperial**
+(une a la humanidad y prohíbe a los dioses… que acabarán adorándole), **el Emperador Caído** (el salvador que se vuelve
+tirano y contra el que se alza el mundo entero) y **el Vigilante Errante** (no reina: recorre los reinos, para guerras,
+enseña y se va prometiendo volver). También se puede invocar con la mano del destino.
 
 **Mapa del pasado.** Pulsa `H` (o «⌛ Ver el mapa del pasado» en Historia, o Mayús+clic en el gráfico)
 para recorrer las fronteras de cualquier época con un deslizador o reproducir la historia entera.
