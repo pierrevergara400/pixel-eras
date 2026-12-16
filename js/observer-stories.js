@@ -79,6 +79,22 @@
       consider(observed('Artefacto más antiguo conservado en el registro', s.year - a.y, 'años desde creación', 'a', a.id, a.y, s.year, 'Fecha de creación'));
       if (a.lost) consider(observed('Mayor desaparición aún abierta', s.year - a.lostY, 'años', 'a', a.id, a.lostY, s.year, 'Última pérdida registrada'));
     }
+    const custody = new Map();
+    for (const a of s.artifacts || []) if (!a.lost) custody.set(a.city, (custody.get(a.city) || 0) + 1);
+    for (const row of s.institutions?.rows || []) {
+      const o = row.source, start = o.y ?? o.y0, last = row.end ?? s.year;
+      if (start != null) {
+        consider(observed('Institución registrada más antigua', s.year - start, 'años desde fundación', 'z', row.id, start, s.year, 'La fecha procede del productor.'));
+        if (row.status === 'active') consider(observed('Institución activa más longeva', s.year - start, 'años', 'z', row.id, start, s.year, 'Antigüedad de una institución actualmente activa.'));
+      }
+      if (row.status !== 'active') continue;
+      consider(observed('Mayor continuidad institucional registrada', row.changes.length, 'cambios de soberanía', 'z', row.id, start, last, 'Conteo de cambios conservados, con un máximo de doce por ficha.'));
+      if (row.type === 'house') {
+        consider(observed('Casa mercantil con máxima riqueza observada', o.peak, 'monedas', 'z', row.id, start, last, 'Máximo histórico del productor.'));
+        consider(observed('Mayor presencia mercantil actual', new Set(o.branches.filter(id => s.cities[id]?.alive)).size, 'sedes', 'z', row.id, s.year, s.year, 'Sucursales en ciudades vigentes.'));
+      }
+      if (row.type === 'museum') consider(observed('Mayor colección museística documentada', custody.get(row.seat) || 0, 'piezas', 'z', row.id, s.year, s.year, 'Piezas no perdidas en la ciudad sede.'));
+    }
     for (const record of s.historyArchive?.records.values() || []) if (record.rule === 'artifactStep.hallazgo') {
       const year = record.conditions.find(c => c.name === 'año de la pérdida')?.value;
       const artifact = record.primary.find(r => r.k === 'a');

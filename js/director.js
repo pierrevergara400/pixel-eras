@@ -64,6 +64,10 @@
     for (const p of e.parts) {
       if (!p || typeof p !== 'object') continue;
       if (p.k === 'c' && s.cities[p.id]) return { c: s.cities[p.id], z: 3 };
+      if (p.k === 'z') {
+        const row = s.institutionOfId?.(p.id), position = s.cities[row?.seat] || row?.source;
+        if (Number.isFinite(position?.x) && Number.isFinite(position?.y)) return { c: position, z: 2.6 };
+      }
       if (p.k === 'w' && s.wars[p.id]) { const w = s.wars[p.id]; const c = s.cities[w.target] || s.cities[(s.factions[w.def[0]] || {}).capital]; if (c) return { c, z: 2.2 }; }
       if (p.k === 'r' && s.religions[p.id] && s.cities[s.religions[p.id].holy]) return { c: s.cities[s.religions[p.id].holy], z: 2.6 };
       if (p.k === 'f' && !f) f = s.factions[p.id];

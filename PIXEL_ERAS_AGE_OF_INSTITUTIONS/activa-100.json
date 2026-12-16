@@ -1,0 +1,421 @@
+{
+  "laboratory": "Pixel Eras",
+  "node": "v24.24.0",
+  "runs": [
+    {
+      "configuration": {
+        "seed": 42,
+        "scenario": "continente",
+        "size": "pequeno",
+        "years": 100,
+        "trial": "natural",
+        "save": true,
+        "history": true,
+        "episodes": false,
+        "dossier": false,
+        "strategy": "active",
+        "strategyBytes": false,
+        "collections": [],
+        "institutions": "active",
+        "institutionFamilies": [
+          "house",
+          "school",
+          "museum",
+          "organization"
+        ]
+      },
+      "version": {
+        "format": 2,
+        "rules": 4
+      },
+      "final": {
+        "year": 100,
+        "rng": -2077915736,
+        "digest": "24d55b83d521be57f87e1569fa3a1e6a86e6a2ecc9e163cb0983ec010e5a1410",
+        "population": 298.72334092838014,
+        "populationByState": [
+          {
+            "id": 0,
+            "name": "Tribu de Nichae",
+            "cities": 1,
+            "population": 61.49382740156639,
+            "era": 0,
+            "controlledTiles": 12
+          },
+          {
+            "id": 1,
+            "name": "Tribu de Khe",
+            "cities": 1,
+            "population": 62.565360565235025,
+            "era": 0,
+            "controlledTiles": 13
+          },
+          {
+            "id": 2,
+            "name": "Tribu de Phaimaa",
+            "cities": 1,
+            "population": 60.42007332542763,
+            "era": 0,
+            "controlledTiles": 13
+          },
+          {
+            "id": 3,
+            "name": "Tribu de Ruusul",
+            "cities": 1,
+            "population": 60.95158018295262,
+            "era": 0,
+            "controlledTiles": 13
+          },
+          {
+            "id": 4,
+            "name": "Tribu de Kaigrul",
+            "cities": 1,
+            "population": 53.29249945319847,
+            "era": 0,
+            "controlledTiles": 13
+          }
+        ],
+        "cities": [
+          5,
+          5
+        ],
+        "states": [
+          5,
+          5
+        ],
+        "stateDuration": {
+          "completed": 0,
+          "mean": null,
+          "max": 0
+        },
+        "concentrationCities": 0.2,
+        "concentrationTiles": 0.203125,
+        "concentrationPopulation": 0.20944249073672241,
+        "wars": [
+          0,
+          0
+        ],
+        "warDuration": {
+          "completed": 0,
+          "mean": null,
+          "max": 0
+        },
+        "cultures": [
+          5,
+          5
+        ],
+        "religions": [
+          5,
+          5
+        ],
+        "characters": [
+          135,
+          301
+        ],
+        "houses": 38,
+        "populationInTransit": 0,
+        "institutions": {
+          "merchantHouses": [
+            0,
+            0
+          ],
+          "schools": 0,
+          "banks": 0,
+          "museums": 0,
+          "urbanHistoricalRecords": 0
+        },
+        "era": [
+          0,
+          0
+        ],
+        "eventSerial": 86,
+        "chronicle": 86,
+        "eventAnchors": 22,
+        "mythic": {
+          "natural": [],
+          "directed": []
+        },
+        "state": "active",
+        "producerDigest": "a0796f3dfe1e8c539d1f53842c06f337da558ea43a9133909577ef22fb610b6c"
+      },
+      "checkpoints": [],
+      "elapsedMs": 197.192,
+      "phases": {
+        "territorio": {
+          "count": 99,
+          "totalMs": 13.272,
+          "p50Ms": 0.11,
+          "p95Ms": 0.331,
+          "maxMs": 0.431
+        },
+        "ciudades": {
+          "count": 99,
+          "totalMs": 4.848,
+          "p50Ms": 0.034,
+          "p95Ms": 0.103,
+          "maxMs": 0.567
+        },
+        "estados": {
+          "count": 99,
+          "totalMs": 13.711,
+          "p50Ms": 0.098,
+          "p95Ms": 0.232,
+          "maxMs": 2.071
+        },
+        "personajes": {
+          "count": 99,
+          "totalMs": 44.034,
+          "p50Ms": 0.365,
+          "p95Ms": 1.017,
+          "maxMs": 1.667
+        },
+        "vecinos": {
+          "count": 99,
+          "totalMs": 0.468,
+          "p50Ms": 0.001,
+          "p95Ms": 0.022,
+          "maxMs": 0.038
+        },
+        "estrategia": {
+          "count": 99,
+          "totalMs": 4.387,
+          "p50Ms": 0.024,
+          "p95Ms": 0.09,
+          "maxMs": 1.052
+        },
+        "diplomacia": {
+          "count": 99,
+          "totalMs": 0.507,
+          "p50Ms": 0.002,
+          "p95Ms": 0.008,
+          "maxMs": 0.226
+        },
+        "guerras": {
+          "count": 99,
+          "totalMs": 0.286,
+          "p50Ms": 0.001,
+          "p95Ms": 0.005,
+          "maxMs": 0.133
+        },
+        "ejercitos": {
+          "count": 99,
+          "totalMs": 1.152,
+          "p50Ms": 0.005,
+          "p95Ms": 0.017,
+          "maxMs": 0.552
+        },
+        "rutas": {
+          "count": 99,
+          "totalMs": 1.106,
+          "p50Ms": 0,
+          "p95Ms": 0.036,
+          "maxMs": 0.615
+        },
+        "comercio": {
+          "count": 99,
+          "totalMs": 2.453,
+          "p50Ms": 0.016,
+          "p95Ms": 0.052,
+          "maxMs": 0.404
+        },
+        "paisaje": {
+          "count": 99,
+          "totalMs": 6.263,
+          "p50Ms": 0.002,
+          "p95Ms": 0.244,
+          "maxMs": 1.461
+        },
+        "saga": {
+          "count": 99,
+          "totalMs": 87.245,
+          "p50Ms": 0.512,
+          "p95Ms": 2.572,
+          "maxMs": 16.616
+        },
+        "instituciones": {
+          "count": 99,
+          "totalMs": 0.393,
+          "p50Ms": 0.002,
+          "p95Ms": 0.009,
+          "maxMs": 0.087
+        },
+        "cierre": {
+          "count": 99,
+          "totalMs": 9.338,
+          "p50Ms": 0.014,
+          "p95Ms": 0.144,
+          "maxMs": 4.28
+        }
+      },
+      "heap": {
+        "endMiB": 21.101,
+        "sampledPeakMiB": 24.128
+      },
+      "rss": {
+        "endMiB": 106.961,
+        "sampledPeakMiB": 80.449,
+        "processPeakKiB": 109556
+      },
+      "history": {
+        "enabled": true,
+        "since": 1,
+        "records": 22,
+        "anchors": 22,
+        "edges": 0,
+        "valid": 0,
+        "absent": 0,
+        "retracted": 0,
+        "orderErrors": 0,
+        "maximumDepth": 0,
+        "withEffects": 0,
+        "entities": 37,
+        "legacies": 0,
+        "metadataBytes": 9769,
+        "summaries": 0,
+        "summarizedEvents": 0,
+        "coverage": {
+          "fundacion": {
+            "active": 5,
+            "structured": 0,
+            "summarized": 0
+          },
+          "cultura": {
+            "active": 8,
+            "structured": 0,
+            "summarized": 0
+          },
+          "dinastia": {
+            "active": 65,
+            "structured": 22,
+            "summarized": 0
+          },
+          "tecnologia": {
+            "active": 3,
+            "structured": 0,
+            "summarized": 0
+          },
+          "desastre": {
+            "active": 5,
+            "structured": 0,
+            "summarized": 0
+          }
+        },
+        "pathLengths": {
+          "0": 22
+        },
+        "query": {
+          "count": 22,
+          "lookupMs": 0.029,
+          "expandColdMs": 0.318,
+          "expandWarmMs": 0.048
+        },
+        "operations": {
+          "confirm": {
+            "count": 19,
+            "totalMs": 0.139,
+            "p50Ms": 0.004,
+            "p95Ms": 0.031,
+            "maxMs": 0.031
+          }
+        }
+      },
+      "strategy": {
+        "mode": "active",
+        "since": 1,
+        "states": 5,
+        "reviews": 117,
+        "candidates": 0,
+        "continuity": 0,
+        "durations": 0,
+        "closed": 0,
+        "changes": {},
+        "outcomes": {},
+        "influenced": {},
+        "decisions": {},
+        "rejected": {},
+        "families": {},
+        "eras": {},
+        "observed": {
+          "debt": 0,
+          "wars": 0
+        },
+        "plans": 0,
+        "meanDuration": null,
+        "suspended": 0,
+        "primary": {
+          "survival": 0,
+          "recovery": 0,
+          "trade": 0
+        },
+        "examples": [],
+        "highlights": {},
+        "meanDebtAtReview": 0,
+        "meanPartnerShare": null,
+        "profile": {
+          "flujos y deuda": {
+            "count": 100,
+            "totalMs": 0.506599999999537,
+            "maxMs": 0.14079999999995607
+          },
+          "contexto": {
+            "count": 118,
+            "totalMs": 1.1675999999990836,
+            "maxMs": 0.205600000000004
+          },
+          "candidatos y utilidad": {
+            "count": 118,
+            "totalMs": 0.3697999999999979,
+            "maxMs": 0.15320000000002665
+          },
+          "revisión": {
+            "count": 118,
+            "totalMs": 2.9991000000002828,
+            "maxMs": 0.7230000000000132
+          }
+        },
+        "evidence": {
+          "states": {},
+          "events": {}
+        }
+      },
+      "institutions": {
+        "mode": "active",
+        "groups": {},
+        "stats": {},
+        "examples": [],
+        "duplicateSources": 0,
+        "invalidReferences": 0
+      },
+      "anomalyCounts": {},
+      "anomalyExamples": {},
+      "populationChecks": {
+        "moves": 0,
+        "conurbations": 0,
+        "nomadPulses": 99
+      },
+      "errors": [],
+      "directedIntervention": null,
+      "persistence": {
+        "bytes": 198491,
+        "saveMs": 60.217,
+        "encodeMs": 32.365,
+        "gzipMs": 27.756,
+        "rulesVersion": 4,
+        "loadMs": 30.518,
+        "sameDigest": true,
+        "sameHistory": true,
+        "sameStrategy": true,
+        "sameInstitutionProducers": true,
+        "sameInstitutions": true,
+        "sameNextYear": true,
+        "sameNextInstitutionProducers": true,
+        "sameNextInstitutions": true
+      },
+      "omittedScripts": [
+        "js/main.js",
+        "js/director.js",
+        "js/ux.js"
+      ]
+    }
+  ]
+}

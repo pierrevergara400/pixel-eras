@@ -1071,6 +1071,12 @@ var PX = globalThis.PX || (globalThis.PX = {});
         }
       }
       if (!past && this.drawLifeLabels) this.drawLifeLabels(ctx, toS, zc);
+      if (!past && this.institutionPresence?.world === s) {
+        ctx.save();
+        ctx.setTransform(z, 0, 0, z, ox, oy);
+        this.drawInstitutionPresence?.(ctx, k / Math.max(1, zc));
+        ctx.restore();
+      }
       // casilla bajo el ratón
       if (this.hover) {
         const [sx, sy] = toS(this.hover.x * T, this.hover.y * T);

@@ -373,6 +373,7 @@
     o.lead = lead.id;
     const ART = { liga: 'la ', aduana: 'la ', tribunal: 'el ', lengua: 'la ', noal: 'el ' };
     this.log(2, 'diplomacia', [cap1(ART[k] || 'la ') + o.n + ': ', ...members.slice(0, 4).map((f, i) => [i ? (i === Math.min(4, members.length) - 1 ? ' y ' : ', ') : '', this.art(f), this.rf(f)]).flat(), members.length > 4 ? ` y otros ${members.length - 4} Estados` : '', ' firman su fundación en ', this.rc(seat), '.'], why);
+    this.institutionFound?.('organization', o, seat.id);
     return o;
   };
   P.leagueRally = function (w) {

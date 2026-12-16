@@ -13,6 +13,7 @@ const profile = fs.mkdtempSync(path.join(os.tmpdir(), "pixel-eras-browser-"));
 const useBaseline = process.argv.includes("--baseline");
 const screenshotPrefix = process.argv[3] && !process.argv[3].startsWith("--") ? process.argv[3] : null;
 const onlyStrategy = process.argv.includes("--strategy-screenshots");
+const onlyInstitutions = process.argv.includes("--institution-screenshots");
 
 function page() {
   return `<!doctype html><meta charset="utf-8"><style>html,body,iframe{width:100%;height:100%;margin:0;border:0;display:block;overflow:hidden}</style><iframe src="/index.html" onload="check(this.contentWindow)"></iframe>
@@ -31,7 +32,8 @@ async function check(w) {
   let historyTimings;
   let observerTimings;
   const screenshot = async name => {
-    if (!${Boolean(screenshotPrefix)} || ${onlyStrategy} && !["estrategia", "decision-estrategica"].includes(name)) return;
+    if (!${Boolean(screenshotPrefix)} || ${onlyStrategy} && !["estrategia", "decision-estrategica"].includes(name) ||
+        ${onlyInstitutions} && !name.startsWith("institucion-")) return;
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     const response = await fetch("/capture/" + name);
     if (!response.ok) throw new Error("Captura " + name + ": " + await response.text());
@@ -313,6 +315,46 @@ async function check(w) {
       const loaded = await px.loadBlob(await px.saveBlob(strategic, { observer: ui.observerPreferences() }));
       ok(loaded.rulesVersion === 3 && loaded.sim.strategyOf(nation.id).plans[0].id === plan.id && loaded.meta.observer.favorites.some(x => x.startsWith("n:")),
         "V2 conserva proyectos de reglas 3 y sus favoritos");
+      g.sim = before;
+      g.rend.attach(before);
+      ui.attach(before, g.rend);
+      g.recovery = checkpoint;
+    }
+    if (px.Institutions) {
+      const before = g.sim, checkpoint = g.recovery, ui = g.ui;
+      const sim = px.createSimulation("continente", 42, "pequeno");
+      sim.year = 220;
+      sim.setInstitutionMode("active");
+      g.sim = sim;
+      g.rend.attach(sim);
+      ui.attach(sim, g.rend);
+      const [seat, branch] = sim.cities, state = sim.factions[seat.faction];
+      sim.transferCity(branch, state, true);
+      sim.reconcileCityOwners();
+      state.era = 4; state.wars = 1; state.gold = 100; state.income = 12;
+      const house = sim.foundTradeHouse(seat);
+      house.wealth = 115;
+      house.peak = Math.max(house.peak, house.wealth);
+      house.branches.push(branch.id);
+      sim.houseLend(house);
+      const row = sim.institutionOf(house), ids = px.Observer.search(sim, { k: "z", q: house.name }).rows.map(item => item.id);
+      ok(ids.includes(row.id), "El Atlas encuentra el nombre de la casa y conserva su identidad");
+      ui.inspect({ k: "c", id: seat.id });
+      inspector.querySelector('[data-k="z"]').click();
+      doc.querySelector('#tab-inspector [data-act="follow"]').click();
+      ok(ui.cur.k === "z" && ui.isFollowed(ui.cur) && inspector.textContent.includes("FINANZAS Y DIRECCION"), "La ficha institucional muestra finanzas y puede seguirse");
+      inspector.querySelector('[data-institution-map]').click();
+      ok(g.rend.institutionPresence?.id === row.id, "La ficha muestra la sede y sucursales en el mapa bajo demanda");
+      inspector.scrollTop = 0;
+      await screenshot("institucion-ficha");
+      ok(row.events.length && sim.historyQuery(row.events[0]).entry.decision.institution.applied, "La decisión de crédito conserva evidencia causal");
+      ui.inspect({ k: "e", id: row.events[0] });
+      const institutionLink = inspector.querySelector('[data-k="z"]');
+      ok(institutionLink, "La crónica enlaza la institución que decidió");
+      await screenshot("institucion-cronica");
+      const loaded = await px.loadBlob(await px.saveBlob(sim, { observer: ui.observerPreferences() }));
+      ok(loaded.rulesVersion === 4 && loaded.sim.institutionOf(loaded.sim.houses2[0]).id === row.id && loaded.meta.observer.favorites.includes("z:" + row.id),
+        "El guardado V2 conserva las referencias canónicas y los favoritos institucionales");
       g.sim = before;
       g.rend.attach(before);
       ui.attach(before, g.rend);

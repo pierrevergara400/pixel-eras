@@ -122,6 +122,7 @@
     const wealth = (80 + city.pop / 30 + (city.routesN || city.routes || 0) * 25) * (1 + Math.max(0, era - 3) * 0.3);
     const h = { id: H.length, name, art, kind, y, founder: ch.id, head: ch.id, dyn: dyn.id, culture: cul.id, seat: city.id, branches: [city.id], wealth, peak: wealth, infl: 12, rep: 50, loans: [], ports: [], army: 0, alive: true, hist: [], heads: [{ id: ch.id, y0: y, y1: null }], banned: {}, indep: -1 };
     H.push(h);
+    this.institutionFound?.('house', h, city.id);
     ch.mh = h.id; ch.city = city.id;
     ch.deeds.push(`Fundó ${art === 'el' ? 'el' : 'la'} ${name} en ${city.name} (año ${y}).`);
     note(h, `Fundad${art === 'el' ? 'o' : 'a'} en ${city.name} por ${ch.name}`, y);
@@ -198,6 +199,7 @@
       const nid = h.branches.slice().sort((a, b) => this.cities[b].pop - this.cities[a].pop)[0];
       note(h, `Pierde su sede y se traslada a ${this.cities[nid].name}`, y);
       h.seat = nid; h.wealth *= 0.7; sc = this.cities[nid];
+      this.institutionSeatChanged?.(h, nid, 'pérdida de la sede');
     }
     if (sc.conquered != null && sc.conquered >= y - 5 && sc.conquered > (h.sackY || -999)) { h.sackY = sc.conquered; h.wealth *= 0.65; h.rep -= 8; note(h, `El saqueo de ${sc.name} se lleva buena parte de sus almacenes`, y); }
     this.houseHead(h);
@@ -345,8 +347,10 @@
     const f = pick[0];
     const amt = Math.round(clamp(f.income * (f.wars ? r.int(5, 10) : r.int(2, 5)), 20, h.wealth * 0.35));
     if (amt < 20 || h.wealth - amt < 50) return;
+    if (this.institutionCredit?.(h, f, amt, pick[2])) return;
     h.loans.push({ f: f.id, amt, y });
     h.wealth -= amt; f.gold += amt;
+    this.institutionCreditGranted?.(h, f, amt);
     note(h, `Presta ${fmt(amt)} monedas a ${f.name}`, y);
     h.loanLog = h.loanLog || {};
     const first = !h.loanLog[f.id], gp = this.factions.filter(x => x.alive && x.cities.length > f.cities.length).length < 3;
@@ -420,6 +424,7 @@
   };
 
   P.houseAbsorb = function (a, b, how) {
+    if (a === b || !a.alive || !b.alive) return;
     const y = this.year;
     a.wealth += Math.max(0, b.wealth) * 0.9;
     for (const id of b.branches) if (!has(a.branches, id)) a.branches.push(id);
@@ -429,6 +434,7 @@
     a.rep = Math.max(a.rep, b.rep * 0.8);
     a.peak = Math.max(a.peak, a.wealth);
     b.alive = false; b.endY = y; b.endHow = how === 'fusion' ? 'fusión' : 'absorbida'; b.into = a.id; b.loans = []; b.ports = [];
+    this.institutionHouseClosed?.(b);
     note(a, how === 'fusion' ? `Se fusiona con ${b.name}` : `Absorbe a ${b.name}`, y);
     note(b, how === 'fusion' ? `Se fusiona con ${a.name}` : `Es absorbid${b.art === 'el' ? 'o' : 'a'} por ${a.name}`, y);
     for (const ch of this.living) { const c = this.chars[ch]; if (c && c.mh === b.id && c.id !== b.head) c.mh = a.id; }
@@ -438,6 +444,7 @@
   P.closeHouse = function (h, how, loud) {
     const y = this.year;
     h.alive = false; h.endY = y; h.endHow = how; h.loans = []; h.ports = [];
+    this.institutionHouseClosed?.(h);
     note(h, `La casa ${how}`, y);
     if (h.peak >= 300 || loud) this.hlog(1, 'politica', [...this.ah2(h, true), ' ' + how + '.'].flat());
   };
@@ -452,6 +459,7 @@
     const N = hit.size;
     const biggest = h.peak >= 400 && H.every(o => o === h || o.peak <= h.peak);
     h.alive = false; h.endY = y; h.endHow = 'quiebra'; h.loans = []; h.ports = []; h.wealth = 0;
+    this.institutionHouseClosed?.(h);
     note(h, 'Quiebra', y);
     for (const fid of hit) {
       const f = this.factions[fid]; if (!f || !f.alive) continue;

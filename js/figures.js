@@ -168,7 +168,8 @@ var PX = globalThis.PX || (globalThis.PX = {});
         const [sa, sn] = f.era >= 6 ? ['la', `Universidad de ${c.name}`] : f.era >= 4 ? r.pick([['la', `Academia de ${c.name}`], ['el', `Liceo de ${c.name}`]]) : ['la', `Casa de los Sabios de ${c.name}`];
         c.school = { n: sn, a: sa, y, by: ch.id, f: f.id };
         ch.fame += 3;
-        this.log(3, 'tecnologia', [this.rp(ch), ` funda en `, this.rc(c), ` ${sa} ${sn}.`], `Acudían discípulos de todas partes. Mientras sus puertas sigan abiertas, ${f.name} aprenderá más deprisa que sus vecinos.`);
+        const event = this.log(3, 'tecnologia', [this.rp(ch), ` funda en `, this.rc(c), ` ${sa} ${sn}.`], `Acudían discípulos de todas partes. Mientras sus puertas sigan abiertas, ${f.name} aprenderá más deprisa que sus vecinos.`);
+        this.institutionFound?.('school', c.school, c.id, null, event);
         ch.deeds.push(`Fundó ${sa} ${sn} (año ${y}).`);
       } else this.log(ch.fame >= 6 ? 2 : 1, 'tecnologia', [this.rp(ch), ` escribe «${n}».`], ch.fig.works.length === 1 ? `${fem(ch, 'El', 'La')} ${ch.role.toLowerCase()} de ${c.name} se hizo famos${fem(ch, 'o', 'a')} con su primer libro.` : '');
       ch.deeds.push(`Escribió «${n}» (año ${y}).`);
@@ -205,7 +206,9 @@ var PX = globalThis.PX || (globalThis.PX = {});
       }
       if (ch.fig.works.length) return;
       work(name, 'casa', 3);
+      this.institutionUrbanReplaced?.('bank', c.bank, c.id);
       c.bank = { n: name, y, by: ch.id };
+      this.institutionFound?.('bank', c.bank, c.id);
       f.gold += 40 + f.era * 15;
       this.log(2, 'cultura', [this.rp(ch), ` funda en `, this.rc(c), ` la ${name}.`], f.era >= 7 ? `Sus chimeneas cambiaron el horizonte de ${c.name}: miles de campesinos llegaron buscando trabajo.` : `Prestaba a reyes y a obispos; ${f.era >= 6 ? 'se decía que ningún trono se sostenía sin sus pagarés' : 'sus barcos y caravanas llegaban a todas partes'}.`);
       ch.deeds.push(`Fundó la ${name} (año ${y}).`);
@@ -351,7 +354,8 @@ var PX = globalThis.PX || (globalThis.PX = {});
   P.transferCity = function (c, nf, soft) {
     const r = _tc.call(this, c, nf, soft);
     if (c.school && !soft && this.cultures[nf.culture] && nf.culture !== c.culture && this.rng.chance(0.5)) {
-      this.log(2, 'tecnologia', ['Los conquistadores de ', this.rf(nf), ` cierran ${c.school.a || 'la'} ${c.school.n}.`], `Había enseñado durante ${this.year - c.school.y} años. Sus libros se dispersaron por medio mundo.`);
+      const event = this.log(2, 'tecnologia', ['Los conquistadores de ', this.rf(nf), ` cierran ${c.school.a || 'la'} ${c.school.n}.`], `Había enseñado durante ${this.year - c.school.y} años. Sus libros se dispersaron por medio mundo.`);
+      this.institutionSchoolClosed?.(c.school, c, event);
       c.school = null;
     }
     return r;

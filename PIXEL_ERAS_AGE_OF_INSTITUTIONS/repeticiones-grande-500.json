@@ -1,0 +1,209 @@
+[
+  {
+    "mode": "off",
+    "elapsedMs": 2978.876,
+    "digest": "a21ad6235647e7972f72b47d1e1af2323906354fbe0044d63a19a5566b1bc0e3",
+    "producerDigest": "c0dda50499ef3663222043fa0a9927611f67c25ea47cffdb3ba94ae2914443a2",
+    "rss": {
+      "endMiB": 151.059,
+      "sampledPeakMiB": 119.578,
+      "processPeakKiB": 182488
+    },
+    "heap": {
+      "endMiB": 38.816,
+      "sampledPeakMiB": 38.813
+    },
+    "persistence": {
+      "bytes": 769352,
+      "saveMs": 433.166,
+      "encodeMs": 283.364,
+      "gzipMs": 149.614,
+      "rulesVersion": 3,
+      "loadMs": 252.733,
+      "sameDigest": true,
+      "sameHistory": true,
+      "sameStrategy": true,
+      "sameInstitutionProducers": true,
+      "sameInstitutions": true,
+      "sameNextYear": true,
+      "sameNextInstitutionProducers": true,
+      "sameNextInstitutions": true
+    }
+  },
+  {
+    "mode": "active",
+    "elapsedMs": 2369.271,
+    "digest": "a21ad6235647e7972f72b47d1e1af2323906354fbe0044d63a19a5566b1bc0e3",
+    "producerDigest": "c0dda50499ef3663222043fa0a9927611f67c25ea47cffdb3ba94ae2914443a2",
+    "rss": {
+      "endMiB": 159.656,
+      "sampledPeakMiB": 119.742,
+      "processPeakKiB": 185892
+    },
+    "heap": {
+      "endMiB": 38.939,
+      "sampledPeakMiB": 39.039
+    },
+    "persistence": {
+      "bytes": 769529,
+      "saveMs": 296.499,
+      "encodeMs": 192.305,
+      "gzipMs": 104.062,
+      "rulesVersion": 4,
+      "loadMs": 163.811,
+      "sameDigest": true,
+      "sameHistory": true,
+      "sameStrategy": true,
+      "sameInstitutionProducers": true,
+      "sameInstitutions": true,
+      "sameNextYear": true,
+      "sameNextInstitutionProducers": true,
+      "sameNextInstitutions": true
+    },
+    "phase": {
+      "count": 499,
+      "totalMs": 5.118,
+      "p50Ms": 0.005,
+      "p95Ms": 0.02,
+      "maxMs": 0.829
+    }
+  },
+  {
+    "mode": "active",
+    "elapsedMs": 1677.5,
+    "digest": "a21ad6235647e7972f72b47d1e1af2323906354fbe0044d63a19a5566b1bc0e3",
+    "producerDigest": "c0dda50499ef3663222043fa0a9927611f67c25ea47cffdb3ba94ae2914443a2",
+    "rss": {
+      "endMiB": 200.605,
+      "sampledPeakMiB": 121.41,
+      "processPeakKiB": 207772
+    },
+    "heap": {
+      "endMiB": 36.428,
+      "sampledPeakMiB": 47.516
+    },
+    "persistence": {
+      "bytes": 769529,
+      "saveMs": 240.863,
+      "encodeMs": 149.383,
+      "gzipMs": 91.342,
+      "rulesVersion": 4,
+      "loadMs": 145.306,
+      "sameDigest": true,
+      "sameHistory": true,
+      "sameStrategy": true,
+      "sameInstitutionProducers": true,
+      "sameInstitutions": true,
+      "sameNextYear": true,
+      "sameNextInstitutionProducers": true,
+      "sameNextInstitutions": true
+    },
+    "phase": {
+      "count": 499,
+      "totalMs": 3.18,
+      "p50Ms": 0.003,
+      "p95Ms": 0.015,
+      "maxMs": 0.433
+    }
+  },
+  {
+    "mode": "off",
+    "elapsedMs": 1603.345,
+    "digest": "a21ad6235647e7972f72b47d1e1af2323906354fbe0044d63a19a5566b1bc0e3",
+    "producerDigest": "c0dda50499ef3663222043fa0a9927611f67c25ea47cffdb3ba94ae2914443a2",
+    "rss": {
+      "endMiB": 180.992,
+      "sampledPeakMiB": 122.379,
+      "processPeakKiB": 189984
+    },
+    "heap": {
+      "endMiB": 39.057,
+      "sampledPeakMiB": 39.192
+    },
+    "persistence": {
+      "bytes": 769352,
+      "saveMs": 200.046,
+      "encodeMs": 119.628,
+      "gzipMs": 80.33,
+      "rulesVersion": 3,
+      "loadMs": 113.662,
+      "sameDigest": true,
+      "sameHistory": true,
+      "sameStrategy": true,
+      "sameInstitutionProducers": true,
+      "sameInstitutions": true,
+      "sameNextYear": true,
+      "sameNextInstitutionProducers": true,
+      "sameNextInstitutions": true
+    }
+  },
+  {
+    "mode": "off",
+    "elapsedMs": 1326.326,
+    "digest": "a21ad6235647e7972f72b47d1e1af2323906354fbe0044d63a19a5566b1bc0e3",
+    "producerDigest": "c0dda50499ef3663222043fa0a9927611f67c25ea47cffdb3ba94ae2914443a2",
+    "rss": {
+      "endMiB": 174.656,
+      "sampledPeakMiB": 118.094,
+      "processPeakKiB": 185576
+    },
+    "heap": {
+      "endMiB": 46.073,
+      "sampledPeakMiB": 46.072
+    },
+    "persistence": {
+      "bytes": 769352,
+      "saveMs": 223.669,
+      "encodeMs": 144.57,
+      "gzipMs": 78.997,
+      "rulesVersion": 3,
+      "loadMs": 117.426,
+      "sameDigest": true,
+      "sameHistory": true,
+      "sameStrategy": true,
+      "sameInstitutionProducers": true,
+      "sameInstitutions": true,
+      "sameNextYear": true,
+      "sameNextInstitutionProducers": true,
+      "sameNextInstitutions": true
+    }
+  },
+  {
+    "mode": "active",
+    "elapsedMs": 1407.79,
+    "digest": "a21ad6235647e7972f72b47d1e1af2323906354fbe0044d63a19a5566b1bc0e3",
+    "producerDigest": "c0dda50499ef3663222043fa0a9927611f67c25ea47cffdb3ba94ae2914443a2",
+    "rss": {
+      "endMiB": 145.34,
+      "sampledPeakMiB": 118.762,
+      "processPeakKiB": 161696
+    },
+    "heap": {
+      "endMiB": 38.13,
+      "sampledPeakMiB": 38.606
+    },
+    "persistence": {
+      "bytes": 769529,
+      "saveMs": 190.302,
+      "encodeMs": 117.154,
+      "gzipMs": 73.04,
+      "rulesVersion": 4,
+      "loadMs": 129.051,
+      "sameDigest": true,
+      "sameHistory": true,
+      "sameStrategy": true,
+      "sameInstitutionProducers": true,
+      "sameInstitutions": true,
+      "sameNextYear": true,
+      "sameNextInstitutionProducers": true,
+      "sameNextInstitutions": true
+    },
+    "phase": {
+      "count": 499,
+      "totalMs": 2.676,
+      "p50Ms": 0.003,
+      "p95Ms": 0.016,
+      "maxMs": 0.312
+    }
+  }
+]

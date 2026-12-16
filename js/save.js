@@ -8,9 +8,11 @@ var PX = globalThis.PX || (globalThis.PX = {});
   const VERSION = PX.SAVE_FORMAT = 2;
   PX.RULES_VERSION = 2;
   PX.STRATEGY_RULES_VERSION = 3;
-  PX.rulesFor = sim => sim.national?.activated ? PX.STRATEGY_RULES_VERSION : PX.RULES_VERSION;
+  PX.INSTITUTION_RULES_VERSION = 4;
+  PX.rulesFor = sim => sim.institutions?.activated ? PX.INSTITUTION_RULES_VERSION
+    : sim.national?.activated ? PX.STRATEGY_RULES_VERSION : PX.RULES_VERSION;
   // lo que se puede reconstruir no se guarda
-  const SKIP = new Set(['pather', 'pathCache', '_best', '_seen', '_cost', 'toastQ', 'grid', '_gcx', '_gcy', 'phaseStatus', 'yearFailure', 'phaseProfile', 'historyProfile', 'historyDisabled', 'strategyProfile']);
+  const SKIP = new Set(['pather', 'pathCache', '_best', '_seen', '_cost', 'toastQ', 'grid', '_gcx', '_gcy', 'phaseStatus', 'yearFailure', 'phaseProfile', 'historyProfile', 'historyDisabled', 'strategyProfile', 'institutionProfile']);
   const CLASSES = () => ({ Rand: PX.Rand });
   const TYPED = { Int32Array, Uint8Array, Float32Array, Int16Array, Uint16Array, Int8Array, Uint32Array, Float64Array, Uint8ClampedArray };
 

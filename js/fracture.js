@@ -323,6 +323,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
           if (!g.name) { g.name = this.uniqueName(() => 'Isla de ' + Lang.place(u.lang, r)); g.by = u.id; g.y0 = y; g.city = from.id; g.myth = this.geoMyth(g, u); }
           const m = { id: this.sites.length, k: 'monasterio', name: nm, x: g.x, y: g.y, isl: g.id, rel: rel.id, f: from.faction, y0: y, by: ab.id, from: from.id, alive: true, books: [], monks: r.int(8, 25), hist: [{ y, t: `Fundado por ${ab.name} y ${r.int(6, 12)} compañeros llegados de ${from.name}.` }] };
           this.sites.push(m);
+          this.institutionFound?.('monastery', m);
           ab.deeds.push(`Fundó el ${nm} en la remota ${g.name} (año ${y}).`);
           this.log(2, 'religion', [`${ab.female ? 'La monja' : 'El monje'} `, this.rp(ab), ' y sus compañeros de ', this.rr(rel), ' se retiran ', ...this.gp('a', g), ' y fundan el ', this.rs(m), '.'], r.pick(['Buscaban un lugar donde rezar lejos del ruido de las guerras.', 'Una visión le mostró una isla rodeada de niebla.', 'Querían copiar los libros sagrados en paz, lejos de los reyes.']));
         }

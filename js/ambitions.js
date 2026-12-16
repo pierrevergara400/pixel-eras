@@ -344,7 +344,8 @@
         c.school = { n: sn, a: sa, y, by: ch.id, f: f.id };
         ch.fame = (ch.fame || 0) + 2;
         ch.deeds.push(`Fundó ${sa} ${sn} (año ${y}).`);
-        this.log(2, 'tecnologia', [this.rp(ch), ' funda en ', this.rc(c), ` ${sa} ${sn}.`], `Era su viejo sueño: que el saber de ${f.name} no dependiera de la suerte de un solo maestro.`);
+        const event = this.log(2, 'tecnologia', [this.rp(ch), ' funda en ', this.rc(c), ` ${sa} ${sn}.`], `Era su viejo sueño: que el saber de ${f.name} no dependiera de la suerte de un solo maestro.`);
+        this.institutionFound?.('school', c.school, c.id, null, event);
         return true;
       }
       case 'reformar': {

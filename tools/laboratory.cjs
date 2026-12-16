@@ -2,6 +2,7 @@
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
+const { createHash } = require("node:crypto");
 const { parseArgs } = require("node:util");
 const { loadEngine, digest, diagnostics } = require("./engine.cjs");
 const history = require("./history-report.cjs");
@@ -17,13 +18,20 @@ const { values } = parseArgs({ options: {
   strategy: { type: "string", default: "off" },
   "strategy-stories": { type: "string" },
   "strategy-bytes": { type: "boolean" },
+  "collection-bytes": { type: "string" },
+  institutions: { type: "string", default: "off" },
+  "institution-families": { type: "string", default: "house" },
 } });
 const variants = new Set(["cruzada", "razon", "tirano", "errante"]);
 const demi = new Set(["guerra", "profeta", "mar", "libertador", "sabio"]);
 const measuredRssMiB = () => process.memoryUsage().rss / 1048576;
+const measuredHeapMiB = () => process.memoryUsage().heapUsed / 1048576;
 const sum = (items, map) => items.reduce((total, item) => total + map(item), 0);
 const countAlive = items => items.filter(item => item.alive).length;
 const rounded = n => Math.round(n * 1000) / 1000;
+const producerDigest = sim => createHash("sha256").update(JSON.stringify([
+  sim.houses2, sim.artifacts, sim.sites, sim.sph, sim.league, sim.historyArchive && [...sim.historyArchive.records],
+])).digest("hex");
 
 function metrics(sim, observations) {
   const cities = sim.cities.filter(c => c.alive);
@@ -146,6 +154,8 @@ async function run(config) {
   if (!Object.hasOwn(PX.SCENARIOS, config.scenario) || !Object.hasOwn(PX.SIZES, config.size)) throw new Error("Escenario o tamaño desconocido");
   const sim = engine.create({ ...config, noResources: config.trial === "no-resources" });
   sim.setStrategyMode(config.strategy);
+  sim.setInstitutionMode(config.institutions, config.institutionFamilies);
+  if (config.institutions !== "off") sim.institutionProfile = new Map();
   sim.strategyProfile = new Map();
   sim.historyDisabled = !config.history;
   sim.phaseProfile = new Map();
@@ -159,6 +169,7 @@ async function run(config) {
   const conservation = observePopulation(sim, record);
   const t = performance.now();
   let rssPeakSample = measuredRssMiB(), injected = config.trial === "no-resources" ? { year: 1, depositsCleared: true } : null;
+  let heapPeakSample = measuredHeapMiB();
   let failure;
   const checkpoints = [];
   try {
@@ -167,7 +178,10 @@ async function run(config) {
       sim.step();
       if (!injected && config.trial !== "natural" && sim.year >= 100) injected = intervene(sim, config.trial);
       verifyYear(sim, record);
-      if (sim.year % 25 === 0) rssPeakSample = Math.max(rssPeakSample, measuredRssMiB());
+      if (sim.year % 25 === 0) {
+        rssPeakSample = Math.max(rssPeakSample, measuredRssMiB());
+        heapPeakSample = Math.max(heapPeakSample, measuredHeapMiB());
+      }
       if ([100, 500, 1000, 2500, 5000, 7500].includes(sim.year) && sim.year < config.years) {
         const snap = metrics(sim, {});
         delete snap.populationByState;
@@ -176,7 +190,10 @@ async function run(config) {
     }
   } catch (error) { failure = diagnostics(sim, config, error); }
   const elapsedMs = rounded(performance.now() - t);
+  const heap = { endMiB: rounded(measuredHeapMiB()), sampledPeakMiB: rounded(heapPeakSample) };
   const final = metrics(sim, { failure });
+  final.producerDigest = producerDigest(sim);
+  const institutions = sim.institutionMetrics?.();
   const populationChecks = { ...conservation };
   const phases = phaseMetrics(sim.phaseProfile);
   const strategy = { ...sim.strategyMetrics(), profile: Object.fromEntries(sim.strategyProfile) };
@@ -208,6 +225,8 @@ async function run(config) {
       persistence.sameHistory = archiveState(sim) === archiveState(another);
       const strategicState = world => world.national && JSON.stringify({ ...world.national, states: [...world.national.states] });
       persistence.sameStrategy = strategicState(sim) === strategicState(another);
+      persistence.sameInstitutionProducers = producerDigest(another) === final.producerDigest;
+      persistence.sameInstitutions = JSON.stringify(sim.institutions) === JSON.stringify(another.institutions);
       if (config.strategyBytes && another.national) {
         // Copia aislada del mundo recargado. Medir el mismo grafo sin el registro lateral.
         const savedStrategy = another.national;
@@ -218,15 +237,29 @@ async function run(config) {
           persistence.strategyBytes = blob.size - stripped.size;
         } finally { another.national = savedStrategy; }
       }
+      if (config.collections.length) {
+        persistence.collections = {};
+        for (const key of config.collections) {
+          const value = another[key];
+          if (value == null) continue;
+          const sample = Object.assign(Object.create(Object.getPrototypeOf(another)), another);
+          delete sample[key];
+          const stripped = await PX.saveBlob(sample, { laboratory: true });
+          persistence.collections[key] = { entries: value.size ?? value.length ?? value.records?.size ?? null,
+            withoutBytes: stripped.size, marginalBytes: blob.size - stripped.size };
+        }
+      }
       if (!sim.pending) {
         sim.step(); another.step();
         persistence.sameNextYear = digest(another) === digest(sim);
+        persistence.sameNextInstitutionProducers = producerDigest(another) === producerDigest(sim);
+        persistence.sameNextInstitutions = JSON.stringify(sim.institutions) === JSON.stringify(another.institutions);
       }
     } catch (error) { persistence.error = error.stack; }
   }
   return { configuration: config, version: { format: PX.SAVE_FORMAT, rules: PX.rulesFor(sim) },
-    final, checkpoints, elapsedMs, phases, rss: { endMiB: rounded(measuredRssMiB()), sampledPeakMiB: rounded(rssPeakSample), processPeakKiB: process.resourceUsage().maxRSS },
-    history: historical, strategy, episodes, dossier, anomalyCounts, anomalyExamples, populationChecks, errors: engine.errors, failure, directedIntervention: injected, persistence, omittedScripts: engine.omittedScripts };
+    final, checkpoints, elapsedMs, phases, heap, rss: { endMiB: rounded(measuredRssMiB()), sampledPeakMiB: rounded(rssPeakSample), processPeakKiB: process.resourceUsage().maxRSS },
+    history: historical, strategy, institutions, episodes, dossier, anomalyCounts, anomalyExamples, populationChecks, errors: engine.errors, failure, directedIntervention: injected, persistence, omittedScripts: engine.omittedScripts };
 }
 
 function compare(run, prior) {
@@ -239,6 +272,7 @@ function compare(run, prior) {
       || (candidate.variant || candidate.intervention || "natural") !== run.configuration.trial)) return { available: false };
   const b = candidate.final;
   return { available: true, priorDigest: b.digest, sameDigest: b.digest === run.final.digest,
+    sameInstitutionProducers: b.producerDigest == null ? undefined : b.producerDigest === run.final.producerDigest,
     sameRng: b.rng === run.final.rng, sameEventSerial: b.eventSerial === run.final.eventSerial,
     population: run.final.population - b.population, activeCities: run.final.cities[0] - b.cities[0],
     activeStates: run.final.states[0] - b.states[0], wars: run.final.wars[1] - b.wars[1],
@@ -260,12 +294,17 @@ function csv(runs) {
 }
 
 (async () => {
-  if (values.help) return console.log("Pixel Eras Laboratory\nnode tools/laboratory.cjs --seed 42,43 --scenario continente --size pequeno --years 1000 --trial natural --strategy shadow --save --json resultados.json --csv metricas.csv --compare archivo.json --episodes historias.md --dossier mundo.md\nModos estratégicos: off, shadow, active. Usa --strategy-stories historias-estrategicas.md para exportar episodios y --save --strategy-bytes para aislar el tamaño del registro estratégico. Añade --history-off para medir sin archivo causal.");
+  if (values.help) return console.log("Pixel Eras Laboratory\nnode tools/laboratory.cjs --seed 42,43 --scenario continente --size pequeno --years 1000 --trial natural --strategy active --institutions shadow --institution-families house,school,museum,organization --save --json resultados.json --csv metricas.csv --compare archivo.json\nModos de estrategia e instituciones: off, shadow, active. Usa --save --collection-bytes national,historyArchive,institutions para medir su tamaño marginal. --strategy-stories historias.md exporta episodios estratégicos. --history-off mide la simulación sin archivo causal.");
   const seeds = values.seed.split(",").map(Number), years = Number(values.years), trial = values.trial;
   if (values.seed.split(",").some(value => value.trim() === "") || seeds.some(n => !Number.isInteger(n) || n < 0 || n > 0xffffffff)
       || !Number.isInteger(years) || years < 1 || years > 10000 || !["natural", "no-resources", "hegemonia"].includes(trial)
         && !variants.has(trial) && !(trial.startsWith("demi:") && demi.has(trial.slice(5)))) throw new Error("Semilla, horizonte o ensayo inválido");
   if (!["off", "shadow", "active"].includes(values.strategy)) throw new Error("Modo estratégico inválido");
+  const collections = values["collection-bytes"]?.split(",") || [];
+  const institutionFamilies = values["institution-families"].split(",");
+  if (collections.some(key => !["national", "historyArchive", "eventAnchors", "houses2", "institutions", "chars", "cities", "wars"].includes(key))) {
+    throw new Error("Colección no disponible para la medición marginal");
+  }
   const configured = [values.json, values.csv, values.episodes, values.dossier, values["strategy-stories"]].filter(Boolean);
   if (configured.some((file, i) => fs.existsSync(file) || configured.findIndex(other => path.resolve(other) === path.resolve(file)) !== i)
       || values.json && path.extname(values.json).toLowerCase() !== ".json"
@@ -276,7 +315,7 @@ function csv(runs) {
   for (const seed of seeds) {
     const result = await run({ seed, scenario: values.scenario, size: values.size, years, trial, save: values.save || false,
       history: !values["history-off"], episodes: !!values.episodes, dossier: !!values.dossier, strategy: values.strategy,
-      strategyBytes: !!values["strategy-bytes"] });
+      strategyBytes: !!values["strategy-bytes"], collections, institutions: values.institutions, institutionFamilies });
     if (reference) result.comparison = compare(result, reference);
     runs.push(result);
   }

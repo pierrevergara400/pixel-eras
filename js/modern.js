@@ -130,8 +130,9 @@ var PX = globalThis.PX || (globalThis.PX = {});
       const members = this.factions.filter(f => f.alive && f.era >= 6).map(f => f.id);
       if (this.league && this.league.y1 == null) { this.league.members = members; this.league.wars = (this.league.wars || 0) + 1; continue; }
       this.league = { n: nm.charAt(0).toUpperCase() + nm.slice(1), y0: y, y1: null, members, city: host ? host.id : -1, after: w.id };
-      this.log(3, 'diplomacia', ['De las cenizas de la ', this.rw(w), ` nace ${nm}: ${members.length} Estados prometen hablar antes de disparar.`],
+      const event = this.log(3, 'diplomacia', ['De las cenizas de la ', this.rw(w), ` nace ${nm}: ${members.length} Estados prometen hablar antes de disparar.`],
         `«Nunca más», juraron los que sobrevivieron a ${PX.fmtNum(w.wwDead)} muertos. Construyeron un gran salón donde los Estados del mundo se sentarían a discutir.`);
+      this.institutionFound?.('organization', this.league, host?.id ?? null, null, event);
     }
     // una guerra mundial también puede nacer de golpe entre las potencias enfrentadas
     const C = this.cold;

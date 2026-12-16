@@ -30,6 +30,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
       const record = { type, from: small.id, to: big.id, y, status: active ? 'trasladada' : 'histórica', institution: object };
       history.push(record);
       (small.urbanArchive || (small.urbanArchive = [])).push(record);
+      this.institutionUrbanMerged?.(type, object, small, big, active);
       delete small[type];
     }
     for (const artifact of this.artifacts || []) {
@@ -43,7 +44,10 @@ var PX = globalThis.PX || (globalThis.PX = {});
     for (const house of houses) {
       const hadPort = house.ports.includes(small.id);
       if (house.seat !== small.id && !house.branches.includes(small.id) && !hadPort) continue;
-      if (house.seat === small.id) house.seat = big.id;
+      if (house.seat === small.id) {
+        house.seat = big.id;
+        this.institutionSeatChanged?.(house, big.id, 'conurbación');
+      }
       house.branches = [...new Set(house.branches.map(id => id === small.id ? big.id : id))];
       if (hadPort) {
         house.ports = house.ports.filter(id => id !== small.id);
@@ -310,6 +314,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
         if (!seat) continue;
         const ord = { k: o.k, n: o.n, y, c: seat.id, by: saint ? saint.id : -1, rel: rel.id };
         (rel.orders || (rel.orders = [])).push(ord);
+        this.institutionFound?.('order', ord, seat.id);
         if (saint) { saint.fig.works.push({ y, n: `Funda la ${o.n}`, k: 'mision' }); saint.fame += 3; }
         this.log(2, 'religion', [saint ? this.rp(saint) : 'Unos devotos', ' funda' + (saint ? '' : 'n') + ' en ', this.rc(seat), ` la ${o.n} de `, this.relArt(rel), this.rr(rel), '.'], o.d);
       }

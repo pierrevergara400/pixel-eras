@@ -480,6 +480,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
         function comercio() { this.tradeStep(); },
         function paisaje() { return this.buildGen(); },
         function saga() { this.sagaStep(); this.reconcileCityOwners(); },
+        ...(this.institutions?.mode && this.institutions.mode !== 'off' ? [function instituciones() { this.institutionStep(); }] : []),
         function cierre() {
           this.updateTheocracies();
           this.randomEvents();

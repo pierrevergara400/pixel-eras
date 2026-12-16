@@ -53,6 +53,7 @@
       if (!c.museum && (own >= 2 || (c.level >= 4 && f.era >= 7)) && r.chance(0.12)) {
         const ru = this.chars[f.ruler];
         c.museum = { name: museumName(this, f, c), y, by: ru ? ru.id : -1, visitors: 0, era: f.era };
+        this.institutionFound?.('museum', c.museum, c.id);
         const ex = arts(this, c);
         this.log(2, 'cultura', ['Abre sus puertas el ', c.museum.name, ' en ', this.rc(c), ex.length ? [': en sus salas se exponen ', this.artArt(ex[0]), this.ra(ex[0]), ex.length > 1 ? ` y ${ex.length - 1} tesoro${ex.length > 2 ? 's' : ''} más` : ''] : '', '.'].flat(), f.era >= 7 ? 'Por primera vez, cualquiera podía entrar a ver los tesoros que antes solo veían los reyes.' : 'Una colección de rarezas, reliquias y curiosidades, abierta a los sabios y a los invitados del príncipe.');
         if (ru) ru.deeds.push(`Fundó el ${c.museum.name} (año ${y}).`);

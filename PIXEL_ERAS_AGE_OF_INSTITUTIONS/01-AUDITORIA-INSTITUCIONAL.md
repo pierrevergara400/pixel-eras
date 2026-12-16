@@ -1,0 +1,15 @@
+# Auditoría institucional
+
+| Familia y fuente | Autoridad, sede y patrimonio | Productores y continuidad |
+| --- | --- | --- |
+| Casa, compañía, gremio o banca mercantil · `houses2` | ID nativo, fundador y directores, domicilio, sucursales, derechos portuarios, liquidez y cartera. Estado anfitrión y propietario mercantil se distinguen. | Crédito, elecciones, rutas, expropiación, quiebra, fusión y fundación de un Estado. Un depósito o una sede pueden sobrevivir al cambio de Estado. |
+| Banco urbano y empresa nominal · `city.bank`, figuras | Registro urbano con fundador y fecha cuando constan. Tesoro en el Estado. | El productor mercantil crea el atributo y el ingreso habitual. La contabilidad de préstamos de casas pertenece a otro productor y exige su propia referencia. |
+| Escuela, universidad, academia · `city.school` | Institución de ciudad. `by` y `f` acreditan fundador y origen estatal. Obras y discípulos son del personaje. | Sabios y ambiciones fundan. Los conquistadores pueden clausurar. La escuela alimenta `ethosTech` y la selección de figuras. |
+| Museo · `city.museum` y `artifacts` | Institución urbana. El artefacto conserva titular, origen, lugar, pérdida e historial propios. | Exposición, restitución y robo usan el artefacto canónico. La conurbación traslada objetos y puede archivar una segunda sede. |
+| Monasterio · `sites` | ID nativo y coordenadas, abadía fundadora, fe, monjes agregados y libros. | Copia el conocimiento perdido y puede interactuar con colonos. Funciona al margen de que subsista el Estado de origen. |
+| Fe, concilio, orden y secta | La fe es una comunidad con doctrina y cismas. La orden tiene sede, fe, fecha y devotos. La secta conserva identidad y ciudades en `sects`. | Órdenes convierten o mitigan plagas. Conciliar, excomulgar y escindir pertenece a la fe y su doctrina. La secta conserva su interfaz anterior. |
+| Órdenes militares y Estados de orden | Forma de gobierno y poderes militares propios de productores existentes. | El Estado territorial y la orden de fe necesitan una relación explícita para atribuirles una sucesión de identidad. |
+| Organizaciones internacionales | `sph.orgs` y `league` guardan carta implícita en el tipo, miembros, vigencia y sede. El dinero pertenece a los Estados. | Arbitraje, aduana, ayuda y disolución usan las reglas y autoridades propias. |
+| Partidos, sindicatos y sociedades secretas | Leyes, estratos, ideologías y protestas miden intereses. El motor carece en esos casos de un presupuesto y miembros persistentes por organización. | Las revueltas, huelgas y conspiraciones siguen sus productores. Ninguna de estas señales pasa a contarse como organización nueva. |
+
+[Casas](../js/merchants.js) · [Figuras](../js/figures.js) · [Museos](../js/museums.js) · [Monasterios](../js/fracture.js) · [Órdenes](../js/society.js) · [Doctrina](../js/doctrine.js) · [Sectas](../js/intrigue.js) · [Leyes](../js/laws.js) · [Moneda](../js/coin.js) · [Diplomacia](../js/spheres.js) · [Conocimiento](../js/knowledge.js) · [Antecedentes](../SIMSIM_EVOLUTION/04-INSTITUCIONES.md).
