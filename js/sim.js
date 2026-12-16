@@ -16,10 +16,14 @@ var PX = globalThis.PX || (globalThis.PX = {});
 
   const has = (arr, k) => arr.indexOf(k) >= 0;
   const r0 = sim => sim.rng.chance(0.5);
+  PX.MIN_PARENT_AGE = 18;
+  const PARENT_KINDS = ['biologico', 'adoptivo', 'legitimado', 'mitico'];
 
   class Sim {
-    constructor(world, scKey, seed) {
+    constructor(world, scKey, seed, { minParentAge = PX.MIN_PARENT_AGE } = {}) {
       this.w = world; this.scKey = scKey; this.sc = PX.SCENARIOS[scKey];
+      if (!Number.isInteger(minParentAge) || minParentAge < 1) throw new Error('Edad mínima de progenitores inválida');
+      this.minParentAge = minParentAge;
       this.rng = new Rand((seed ^ 0x5bd1e995) >>> 0);
       this.year = 0;
       this.cities = []; this.factions = []; this.chars = []; this.houses = []; this.religions = []; this.cultures = [];
@@ -37,6 +41,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
       this.routes = []; this.voyages = []; this.pathCache = new Map(); this.nextEid = 1;
       this.pather = new PX.Pather(world);
       this.setup();
+      this.historyStart?.();
     }
 
     // ───────────────────────── referencias para la crónica
@@ -65,9 +70,53 @@ var PX = globalThis.PX || (globalThis.PX = {});
       const e = { id: this.nextEid++, y: this.year, imp, type, parts: flat.filter(x => x !== '') };
       if (why) e.why = why;
       this.chron.push(e);
-      if (this.chron.length > 20000) { const cut = this.chron.length - 15000; let k = 0; this.chron = this.chron.filter((x, i) => !(i < 12000 && x.imp < 3 && k++ < cut)); }
+      if (this.chron.length > 20000) {
+        const samples = this.historyProfile?.prune;
+        const started = samples ? performance.now() : 0;
+        const cut = this.chron.length - 15000;
+        let removed = 0;
+        this.chron = this.chron.filter((entry, i) => {
+          if (!(i < 12000 && entry.imp < 3 && removed++ < cut)) return true;
+          this.historySummarize?.(entry);
+          return false;
+        });
+        if (!this.phaseStatus) this.historyCommit?.();
+        if (samples) samples.push(performance.now() - started);
+      }
       if (imp >= 3) this.toastQ.push(e);
       return e;
+    }
+
+    getEvent(id) {
+      if (!Number.isInteger(id)) return undefined;
+      const anchor = this.eventAnchors?.get(id);
+      if (anchor) return anchor;
+      let left = 0, right = this.chron.length;
+      while (left < right) {
+        const mid = (left + right) >>> 1;
+        if (this.chron[mid].id < id) left = mid + 1;
+        else right = mid;
+      }
+      const event = this.chron[left];
+      return event?.id === id ? event : undefined;
+    }
+
+    pinEvent(id) {
+      const event = this.getEvent(id);
+      if (event) (this.eventAnchors || (this.eventAnchors = new Map())).set(id, event);
+      return event;
+    }
+
+    retractEventAt(index) {
+      const event = this.chron[index];
+      if (!event) return;
+      this.chron.splice(index, 1);
+      this.historyRetract?.(event);
+      const toast = this.toastQ.indexOf(event);
+      if (toast >= 0) this.toastQ.splice(toast, 1);
+      if (this.eventAnchors?.has(event.id)) {
+        this.eventAnchors.set(event.id, { id: event.id, y: event.y, type: event.type, retracted: true });
+      }
     }
 
     charName(ch) {
@@ -169,7 +218,27 @@ var PX = globalThis.PX || (globalThis.PX = {});
       return h;
     }
 
+    parentAgeMinimum() { return this.minParentAge ?? PX.MIN_PARENT_AGE; }
+
+    biologicalBirthWindow(father, mother) {
+      const min = this.parentAgeMinimum();
+      return {
+        first: Math.max(father ? father.born + min : -Infinity, mother ? mother.born + min : -Infinity),
+        last: Math.min(this.year, father?.died != null ? father.died + 1 : Infinity, mother?.died ?? Infinity),
+      };
+    }
+
     newChar(o) {
+      const kind = o.parentKind || 'biologico';
+      if (!PARENT_KINDS.includes(kind)) throw new Error('Tipo de filiación desconocido');
+      const { father, mother } = o;
+      if (father && (this.chars[father.id] !== father || father === mother) || mother && this.chars[mother.id] !== mother) {
+        throw new Error('Progenitores inexistentes o duplicados');
+      }
+      if (kind === 'biologico' && (father || mother)) {
+        const birth = this.biologicalBirthWindow(father, mother);
+        if (!Number.isInteger(o.born) || o.born < birth.first || o.born > birth.last) throw new Error('Nacimiento incompatible con la cronología de los progenitores');
+      }
       const r = this.rng; const L = o.culture.lang;
       const ch = {
         id: this.chars.length, name: o.female ? Lang.female(L, r) : Lang.male(L, r), female: !!o.female, born: o.born, died: null, cause: '',
@@ -178,6 +247,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
         spouse: -1, spouses: [], children: [], regnal: 0, epithet: '', rulerOf: -1, reignStart: null, reignEnd: null, govAt: null,
         role: o.role || '', conq: 0, deeds: [], city: o.city ? o.city.id : -1,
       };
+      if (kind !== 'biologico') ch.parentKind = kind;
       const tr = [];
       const tryAdd = k => { if (!k || has(tr, k)) return; const d = TR[k]; if (d.opp && has(tr, d.opp)) return; tr.push(k); };
       if (o.traits) o.traits.forEach(tryAdd);
@@ -201,7 +271,81 @@ var PX = globalThis.PX || (globalThis.PX = {});
       return ch;
     }
 
-    marry(a, b) { a.spouse = b.id; b.spouse = a.id; a.spouses.push(b.id); b.spouses.push(a.id); }
+    marry(a, b) {
+      if (!a || !b || a === b || this.chars[a.id] !== a || this.chars[b.id] !== b || a.died != null || b.died != null) return false;
+      for (const [person, next] of [[a, b], [b, a]]) {
+        const previous = this.chars[person.spouse];
+        if (previous && previous !== next && previous.spouse === person.id) previous.spouse = -1;
+        person.spouse = next.id;
+        if (!person.spouses.includes(next.id)) person.spouses.push(next.id);
+      }
+      return true;
+    }
+
+    familyIssues(ch) {
+      const issues = [], add = (code, ref) => issues.push({ code, id: ch.id, ref });
+      const father = this.chars[ch.father], mother = this.chars[ch.mother];
+      if (ch.father >= 0 && ch.father === ch.mother) add('duplicateParent', ch.father);
+      for (const id of [ch.father, ch.mother]) {
+        if (id < 0) continue;
+        const p = this.chars[id];
+        if (!p) add('missingParent', id);
+        else if (p === ch) add('selfParent', id);
+        else if (!p.children.includes(ch.id)) add('childBacklink', id);
+      }
+      if ((!ch.parentKind || ch.parentKind === 'biologico') && (father || mother)) {
+        const birth = this.biologicalBirthWindow(father, mother);
+        if (ch.born < birth.first || ch.born > birth.last) add('parentChronology');
+      }
+      if (ch.died != null && ch.died < ch.born) add('deathChronology');
+      for (const [field, reciprocal] of [['children', other => other.father === ch.id || other.mother === ch.id],
+        ['spouses', other => other.spouses.includes(ch.id)]]) {
+        const seen = new Set();
+        for (const id of ch[field]) {
+          const other = this.chars[id];
+          if (seen.has(id)) add('duplicateLink', id);
+          else if (!other || other === ch || !reciprocal(other)) add(field === 'children' ? 'invalidChild' : 'invalidSpouse', id);
+          seen.add(id);
+        }
+      }
+      if (ch.spouse >= 0 && (this.chars[ch.spouse]?.spouse !== ch.id || !ch.spouses.includes(ch.spouse))) add('currentSpouse', ch.spouse);
+      if (ch.house >= 0 && !this.houses[ch.house]) add('missingHouse', ch.house);
+      return issues;
+    }
+
+    familyCycles(roots = this.chars) {
+      const marks = new Map(), cycles = [];
+      for (const root of roots) {
+        if (marks.has(root.id)) continue;
+        const stack = [[root, false]];
+        while (stack.length) {
+          const [ch, closing] = stack.pop();
+          if (closing) { marks.set(ch.id, 2); continue; }
+          if (marks.get(ch.id) === 2) continue;
+          if (marks.get(ch.id) === 1) { cycles.push({ code: 'parentCycle', id: ch.id }); continue; }
+          marks.set(ch.id, 1);
+          stack.push([ch, true]);
+          for (const parent of [this.chars[ch.father], this.chars[ch.mother]]) if (parent) stack.push([parent, false]);
+        }
+      }
+      return cycles;
+    }
+
+    auditGenealogy() {
+      const issues = this.chars.flatMap(ch => this.familyIssues(ch)).concat(this.familyCycles());
+      for (const h of this.houses) {
+        if (h.founder >= 0 && !this.chars[h.founder]) issues.push({ code: 'missingFounder', house: h.id, ref: h.founder });
+        const seen = new Set();
+        for (const id of h.members) {
+          if (seen.has(id) || !this.chars[id]) issues.push({ code: 'invalidHouseMember', house: h.id, ref: id });
+          seen.add(id);
+        }
+      }
+      for (const f of this.factions) {
+        if (f.heir >= 0 && !this.chars[f.heir]) issues.push({ code: 'missingHeir', faction: f.id, ref: f.heir });
+      }
+      return issues;
+    }
 
     foundCity(x, y, f, pop, culture, religion, name, parent) {
       const w = this.w, i = y * w.W + x;
@@ -213,7 +357,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
         res: [], port: -1, routes: 0, legend: '',
       };
       c.port = c.coastal ? PX.portOf(w, x, y) : -1;
-      this.cities.push(c); this.markNear(c, 1); this.territoryDirty = true;
+      this.cities.push(c); this.markNear(c, 1); this.markCityOwnershipChanged();
       if (this.makeLegend) c.legend = this.makeLegend(c, f, parent);
       return c;
     }
@@ -253,7 +397,12 @@ var PX = globalThis.PX || (globalThis.PX = {});
         const noble = this.newHouse(f, culture, null, true);
         const sp = this.newChar({ f, house: noble, female: !female, born: 1 - r.int(20, 34), culture, court: f.id });
         this.marry(ruler, sp);
-        for (let k = r.int(0, 2); k > 0; k--) this.newChar({ f, house, female: r.chance(0.5), born: 1 - r.int(1, 12), culture, court: f.id, father: female ? sp : ruler, mother: female ? ruler : sp });
+        const father = female ? sp : ruler, mother = female ? ruler : sp;
+        const birth = this.biologicalBirthWindow(father, mother);
+        for (let k = r.int(0, 2); k > 0 && birth.first <= birth.last; k--) {
+          const daughter = r.chance(0.5), born = 1 - r.int(1, 12);
+          this.newChar({ f, house, female: daughter, born: clamp(born, birth.first, birth.last), culture, court: f.id, father, mother });
+        }
         house.founder = ruler.id;
         ruler.epithet = PX.EPITHETS.fundador[ruler.female ? 1 : 0];
         this.setRuler(f, ruler, true);
@@ -266,33 +415,79 @@ var PX = globalThis.PX || (globalThis.PX = {});
 
     // ───────────────────────── bucle anual
     step() {
-      // una fase puede devolver un generador (un cálculo largo que cede el turno): aquí se agota entero
-      for (const f of this.stepPhases()) { const it = f(); if (it && it.next) while (!it.next().done); }
+      const cursor = this.beginYear();
+      while (!this.advanceYear(cursor));
+    }
+
+    beginYear() {
+      if (this.yearFailure || this.phaseStatus) throw new Error('La simulación no puede iniciar otro año');
+      const list = this.stepPhases();
+      this.phaseStatus = { year: this.year + 1, phase: 'territorio', firstEvent: this.nextEid };
+      return { sim: this, list, i: 0, it: null, ms: 0 };
+    }
+
+    advanceYear(cursor) {
+      if (cursor.sim !== this || this.yearFailure || !this.phaseStatus) throw new Error('Cursor anual no disponible');
+      const phase = cursor.list[cursor.i];
+      const name = phase.name.replace(/^bound /, '') || `fase-${cursor.i + 1}`;
+      this.phaseStatus.phase = name;
+      const profile = this.phaseProfile;
+      const started = profile ? performance.now() : 0;
+      const index = cursor.i;
+      try {
+        if (cursor.it) {
+          if (!cursor.it.next().done) return false;
+          cursor.it = null;
+        } else {
+          const iterator = phase();
+          if (iterator?.next) { cursor.it = iterator; return false; }
+        }
+        cursor.i++;
+        if (cursor.i < cursor.list.length) return false;
+        this.historyCommit?.();
+        this.phaseStatus = null;
+        return true;
+      } catch (cause) {
+        this.yearFailure = { ...this.phaseStatus, rng: this.rng.s, seed: this.w.seed,
+          scenario: this.scKey, size: this.w.sizeKey, rules: PX.RULES_VERSION, message: cause.message || String(cause) };
+        throw new Error(`Año ${this.yearFailure.year}, fase ${this.yearFailure.phase}: ${this.yearFailure.message}`, { cause });
+      } finally {
+        if (profile) {
+          cursor.phaseMs = (cursor.phaseMs || 0) + performance.now() - started;
+          if (cursor.i !== index || this.yearFailure) {
+            const samples = profile.get(name) || [];
+            samples.push(cursor.phaseMs);
+            profile.set(name, samples);
+            cursor.phaseMs = 0;
+          }
+        }
+      }
     }
     // el año en fases, en el mismo orden de siempre: el juego puede repartirlas entre varios
     // cuadros de animación para que un año costoso no congele la pantalla (la historia es idéntica)
     stepPhases() {
       return [
-        () => { this.year++; this.updateTerritory(); },
-        () => { this.rebuildFactions(); this.updateCities(); this.buildGrid(); },
-        () => { this.updateFactions(); },
-        () => { this.updateCharacters(); this.updateReligion(); this.updateCulture(); },
-        () => { if (this.year % 5 === 0) this.updateNeighbors(); },
-        () => { this.updateDiplomacy(); },
-        () => { this.updateWars(); },
-        () => { this.updateArmies(); this.updateVoyages(); },
-        () => { if (this.year % 5 === 2) return this.tradeGen(); },
-        () => { this.tradeStep(); },
-        () => this.buildGen(),
-        () => { this.sagaStep(); },
-        () => {
+        function territorio() { this.year++; this.updateTerritory(); },
+        function ciudades() { this.rebuildFactions(); this.updateCities(); this.reconcileCityOwners(); this.buildGrid(); },
+        function estados() { this.updateFactions(); this.reconcileCityOwners(); },
+        function personajes() { this.updateCharacters(); this.reconcileCityOwners(); this.updateReligion(); this.updateCulture(); },
+        function vecinos() { if (this.year % 5 === 0) this.updateNeighbors(); },
+        function diplomacia() { this.updateDiplomacy(); this.reconcileCityOwners(); },
+        function guerras() { this.updateWars(); this.reconcileCityOwners(); },
+        function ejercitos() { this.updateArmies(); this.updateVoyages(); this.reconcileCityOwners(); },
+        function rutas() { if (this.year % 5 === 2) return this.tradeGen(); },
+        function comercio() { this.tradeStep(); },
+        function paisaje() { return this.buildGen(); },
+        function saga() { this.sagaStep(); this.reconcileCityOwners(); },
+        function cierre() {
           this.updateTheocracies();
           this.randomEvents();
+          this.reconcileCityOwners();
           if (this.year % 10 === 0) this.recordStats();
           this.fx = this.fx.filter(e => this.year - e.yr < 2);
           this.version++;
         },
-      ];
+      ].map(phase => phase.bind(this));
     }
 
     // ───────────────────────── territorio (Dijkstra por ciudad con coste de terreno)
@@ -341,16 +536,28 @@ var PX = globalThis.PX || (globalThis.PX = {});
       }
     }
 
-    rebuildFactions() {
+    markCityOwnershipChanged() {
+      this.territoryDirty = true;
+      this.cityOwnersDirty = true;
+    }
+
+    reconcileCityOwners(force = false) {
+      if (!force && !this.cityOwnersDirty) return;
       for (const f of this.factions) if (f.alive) { f.cities = []; f.pop = 0; }
       let n = 0;
       for (const c of this.cities) {
         if (!c.alive) continue;
         n++;
         const f = this.factions[c.faction];
+        if (!f?.alive) throw new Error(`Ciudad ${c.id} sin propietario activo (${c.faction})`);
         f.cities.push(c.id); f.pop += c.pop;
       }
       this.aliveCities = n;
+      this.cityOwnersDirty = false;
+    }
+
+    rebuildFactions() {
+      this.reconcileCityOwners(true);
       // recursos propios de cada reino (únicos)
       for (const f of this.factions) {
         if (!f.alive) continue;
@@ -451,7 +658,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
       const f = this.factions[c.faction];
       if (f.capital === c.id) f.capital = -1;
       if (c.level >= 1 || c.founded < this.year - 50) this.log(1, 'desastre', [this.rc(c), ' queda abandonada y sus ruinas se cubren de maleza.']);
-      this.territoryDirty = true;
+      this.markCityOwnershipChanged();
     }
 
     resIdx(k) { if (!this._resIdx) { this._resIdx = {}; PX.RES.forEach((r, i) => (this._resIdx[r.k] = i)); } return this._resIdx[k]; }
@@ -593,12 +800,13 @@ var PX = globalThis.PX || (globalThis.PX = {});
 
     transferCity(c, nf, soft) {
       const of = this.factions[c.faction];
+      if (!c.alive || !nf?.alive || nf === of) return;
       c.faction = nf.id;
       c.conquered = soft ? this.year - 25 : this.year;
       c.owners.push(nf.id);
       if (!soft) c.stability = Math.min(c.stability, 0.4);
       if (of.capital === c.id) of.capital = -1;
-      this.territoryDirty = true;
+      this.markCityOwnershipChanged();
     }
 
     // ───────────────────────── reinos
@@ -748,7 +956,10 @@ var PX = globalThis.PX || (globalThis.PX = {});
         else if (g === 'horda' && ruler) this.log(2, 'politica', ['Los clanes nómadas se unen bajo ', this.rp(ruler), ', que se proclama ', T, ': nace ', this.art(f), this.rf(f), '.']);
         else this.log(2, 'politica', [oldArtC, old, ' se organiza como ', this.rf(f), '.']);
       } else if (how === 'down') this.log(2, 'politica', ['Debilitado, ', oldArt, old, ' queda reducido a ', this.rf(f), '.'], `Tras perder territorio solo le quedan ${f.cities.length} ciudades.`);
-      else this.log(3, 'politica', [oldArtC, old, ' se convierte en ', this.art(f), this.rf(f), '.'], why);
+      else {
+        const event = this.log(3, 'politica', [oldArtC, old, ' se convierte en ', this.art(f), this.rf(f), '.'], why);
+        this.historyRegimeEvent?.(event, f, oldGov);
+      }
     }
 
     destroyFaction(f) {
@@ -783,7 +994,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
       leader.deeds.push(`Encabezó la rebelión de ${c.name} contra ${old.name} (año ${this.year}).`);
       this.setRuler(nf, leader, true);
       this.addFamily(nf, leader);
-      this.territoryDirty = true;
+      this.markCityOwnershipChanged();
       const why = [];
       if (c.culture !== old.culture) why.push(`sus habitantes eran ${this.cultures[c.culture].name} y no compartían la cultura de sus señores`);
       if (c.religion !== old.religion) why.push(`profesaban ${this.relArt(rel)}${rel.name}, distinta de la fe oficial`);
@@ -851,10 +1062,10 @@ var PX = globalThis.PX || (globalThis.PX = {});
           if (m.house === f.house && m.spouse < 0 && age >= 17 && age <= 50 && r.chance(0.18)) this.arrangeMarriage(m, f);
           if (m.house === f.house && m.spouse >= 0 && (m.id === f.ruler || m.id === f.heir || m.father === f.ruler || m.mother === f.ruler)) {
             const sp = this.chars[m.spouse];
-            if (sp.died != null) continue;
+            if (!sp || sp.died != null) continue;
             const wife = m.female ? m : sp, husband = m.female ? sp : m;
             const wa = y - wife.born;
-            if (wa < 16 || wa > 44) continue;
+            if (wa > 44 || y < this.biologicalBirthWindow(husband, wife).first) continue;
             const nk = m.children.length;
             let p = 0.26 * (nk < 3 ? 1 : nk < 6 ? 0.45 : 0.08);
             if (has(m.traits, 'fertil') || has(sp.traits, 'fertil')) p *= 1.5;
@@ -875,7 +1086,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
       if (ch.died != null) return;
       ch.died = this.year; ch.cause = cause;
       this.onDeath(ch);
-      if (ch.spouse >= 0) { const sp = this.chars[ch.spouse]; if (sp.spouse === ch.id) sp.spouse = -1; }
+      if (ch.spouse >= 0) { const sp = this.chars[ch.spouse]; if (sp?.spouse === ch.id) sp.spouse = -1; }
       ch.spouse = -1;
       const f = ch.rulerOf >= 0 ? this.factions[ch.rulerOf] : null;
       if (f && f.alive && f.ruler === ch.id) {
@@ -1044,9 +1255,13 @@ var PX = globalThis.PX || (globalThis.PX = {});
       }
       const sp = this.chars[ch.spouse];
       if (!sp) return;
+      const father = ch.female ? sp : ch, mother = ch.female ? ch : sp;
+      const birth = this.biologicalBirthWindow(father, mother);
+      if (birth.first > birth.last) return;
       const maxKids = Math.min(3, Math.floor((age - 18) / 4));
       for (let k = r.int(0, Math.max(0, maxKids)); k > 0; k--) {
-        this.newChar({ f, house: this.houses[ch.house], female: r.chance(0.5), born: this.year - r.int(0, Math.max(0, age - 19)), culture: cul, court: f.id, father: ch.female ? sp : ch, mother: ch.female ? ch : sp });
+        const female = r.chance(0.5), born = this.year - r.int(0, Math.max(0, age - 19));
+        this.newChar({ f, house: this.houses[ch.house], female, born: clamp(born, birth.first, birth.last), culture: cul, court: f.id, father, mother });
       }
     }
 
@@ -1067,7 +1282,8 @@ var PX = globalThis.PX || (globalThis.PX = {});
       ch.govAt = f.gov;
       if (!quiet) {
         const age = this.year - ch.born;
-        this.log(f.cities.length >= 6 || GOV[f.gov].rank >= 4 || age < 16 ? 2 : 1, 'dinastia', [this.rp(ch), age < 16 ? ` (de solo ${age} años)` : '', ` es ${this.isElective(f) ? 'elegid' : 'coronad'}${ch.female ? 'a' : 'o'} ${this.titleOf(ch)} de `, this.art(f), this.rf(f), '.']);
+        const event = this.log(f.cities.length >= 6 || GOV[f.gov].rank >= 4 || age < 16 ? 2 : 1, 'dinastia', [this.rp(ch), age < 16 ? ` (de solo ${age} años)` : '', ` es ${this.isElective(f) ? 'elegid' : 'coronad'}${ch.female ? 'a' : 'o'} ${this.titleOf(ch)} de `, this.art(f), this.rf(f), '.']);
+        this.historyCoronation?.(event, f, ch, prev);
       }
       if (this.year > 1) this.onCrown(f, ch);
     }
@@ -1113,7 +1329,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
       for (const c of take) { c.faction = nf.id; c.owners.push(nf.id); c.conquered = this.year - 30; }
       nf.capital = seat.id; nf.cities = take.map(c => c.id); nf.pop = take.reduce((s, c) => s + c.pop, 0);
       this.setRuler(nf, cl, true);
-      this.territoryDirty = true;
+      this.markCityOwnershipChanged();
       this.log(3, 'guerra', [this.rp(cl), ' no acepta la coronación de ', this.rp(heir), ' y se alza con ', String(take.length), ' ciudades: nace ', this.art(nf), this.rf(nf), '.']);
       f.lastCivil = this.year;
       this.startWar([f], [nf], 'civil', { cause: { k: 'civil', why: `A la muerte de su predecesor, ${cl.name} se consideraba con más derecho al trono que ${heir.name}${this.age(heir) < 16 ? ', un niño de ' + this.age(heir) + ' años' : ''}, y una parte de la nobleza le apoyó.` } });
@@ -1315,8 +1531,8 @@ var PX = globalThis.PX || (globalThis.PX = {});
           if (rl.st === 'paz') {
             if (y > rl.truce) {
               const pA = this.aggression(f, g, rl), pB = this.aggression(g, f, rl);
-              if (r.chance(pA)) this.declareWar(f, g);
-              else if (r.chance(pB)) this.declareWar(g, f);
+              if (r.chance(pA)) this.declareWar(f, g, { p: pA, op: rl.op, truce: rl.truce, attack: f.mil, defense: g.mil });
+              else if (r.chance(pB)) this.declareWar(g, f, { p: pB, op: rl.op, truce: rl.truce, attack: g.mil, defense: f.mil });
               else if (rl.op > 45 && r.chance(0.02)) this.makeAlliance(f, g);
             }
           } else if (rl.st === 'alianza' && rl.op < 5 && r.chance(0.1)) {
@@ -1363,9 +1579,9 @@ var PX = globalThis.PX || (globalThis.PX = {});
     }
 
     // ───────────────────────── guerra
-    declareWar(a, b) {
+    declareWar(a, b, observed) {
       const cb = this.casusBelli(a, b);
-      this.startWar([a], [b], cb.k === 'santa' || cb.k === 'cruzada' ? 'santa' : 'conquista', { target: cb.target, cause: cb });
+      this.startWar([a], [b], cb.k === 'santa' || cb.k === 'cruzada' ? 'santa' : 'conquista', { target: cb.target, cause: cb, observed });
     }
 
     startWar(att, def, type, extra) {
@@ -1406,6 +1622,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
       if (type === 'civil' || type === 'independencia') e = this.log(3, 'guerra', ['Estalla la ', this.rw(war), ': ', this.rf(A), ' contra ', this.rf(D), '.'], cause.why);
       else if (type === 'vasallo') e = this.log(3, 'guerra', ['Comienza la ', this.rw(war), allies, '.'], cause.why);
       else e = this.log(3, 'guerra', [this.rf(A), type === 'santa' ? ' proclama una guerra santa contra ' : ' declara la guerra a ', this.rf(D), ': comienza la ', this.rw(war), allies, '.'], cause.why);
+      this.historyWarOpen?.(e, war, extra, A, D);
       this.warEvent(war, e.parts);
       for (const j of war.joined) this.warEvent(war, [this.rf(this.factions[j.f]), j.side === 'att' ? ' se une al ataque' : ' acude en defensa de ' + (this.factions[j.side === 'att' ? A.id : D.id].name), j.why === 'vasallo' ? ' como vasallo.' : ', fiel a su alianza.']);
       return war;
@@ -1528,6 +1745,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
         const v = 8 + city.level * 4 + (city.id === df.capital ? 15 : 0);
         if (atk > def) {
           const wasCap = city.id === df.capital;
+          const priorQueue = this.ppl?.refs?.at(-1);
           city.pop *= 0.82;
           this.transferCity(city, f);
           war.captured++;
@@ -1539,6 +1757,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
           const h = this.houses[f.house]; if (h) h.prestige += 2;
           this.fx.push({ cx: city.x, cy: city.y, yr: this.year, t: 'win', c: f.id });
           const e = this.log(wasCap ? 3 : 2, 'guerra', [this.rf(f), a.sea ? ' desembarca y conquista ' : ' conquista ', this.rc(city), wasCap ? `, la capital de ${df.name}` : ` (${df.name})`, genOk ? [' bajo el mando de ', this.rp(gen)] : '', a.siegeYrs >= 2 ? ` tras ${a.siegeYrs} años de asedio` : '', '.']);
+          this.historyCapture?.(e, war, city, df.id, priorQueue, genOk ? gen.id : undefined);
           this.warEvent(war, e.parts);
           if (genOk && gen.id !== f.ruler && r.chance(0.03)) this.kill(gen, 'batalla');
         } else {
@@ -1597,6 +1816,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
       const e = this.log(3, 'guerra', ['Termina la ', this.rw(war), ` tras ${dur} año${dur === 1 ? '' : 's'} y ${war.captured === 0 ? 'ninguna ciudad tomada' : war.captured === 1 ? 'una ciudad tomada' : war.captured + ' ciudades tomadas'}. ${res}`]);
       this.warEvent(war, e.parts);
       this.onWarEnd(war);
+      this.historyPeaceEvent?.(e, war);
       for (const fid of war.att.concat(war.def)) { const ru = this.chars[this.factions[fid].ruler]; if (ru && ru.died == null) ru.deeds.push(`${(outcome === 'A') === has(war.att, fid) && outcome !== 'white' ? 'Venció en' : outcome === 'white' ? 'Firmó la paz de' : (ru.female ? 'Fue derrotada en' : 'Fue derrotado en')} la ${war.name} (año ${this.year}).`); }
     }
 
@@ -1719,4 +1939,19 @@ var PX = globalThis.PX || (globalThis.PX = {});
   }
 
   PX.Sim = Sim;
+  PX.createSimulation = (scenario, seed, size, options) => new Sim(PX.generateWorld(scenario, seed, size), scenario, seed, options);
+  const sagaHooks = new Set();
+  PX.sagaHookOrder = () => [...sagaHooks];
+  PX.extendSaga = function (id, after) {
+    if (!id || typeof after !== 'function' || sagaHooks.has(id) || typeof Sim.prototype.sagaStep !== 'function') {
+      throw new Error('Contrato de extensión anual inválido: ' + id);
+    }
+    const prior = Sim.prototype.sagaStep;
+    sagaHooks.add(id);
+    Sim.prototype.sagaStep = function (...args) {
+      const result = prior.apply(this, args);
+      after.apply(this, args);
+      return result;
+    };
+  };
 })();

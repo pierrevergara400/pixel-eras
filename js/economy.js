@@ -18,6 +18,11 @@
 
   // ───────── cosechas: un campo de clima que cambia cada lustro; las sequías vienen por regiones
   const CELL = 22;
+  P.addAshfall = function (x, y, radius, severity) {
+    const events = this.ashfall || (this.ashfall = []);
+    events.push({ x, y, radius, severity, start: this.year, until: this.year + 2 });
+  };
+
   P.harvestAt = function (x, y) {
     const per = Math.floor(this.year / 5), gx = x / CELL, gy = y / CELL, x0 = Math.floor(gx), y0 = Math.floor(gy), fx = gx - x0, fy = gy - y0;
     const v = (i, j) => hash2(i + per * 131, j + per * 71, 913 + (this.w.seed | 0));
@@ -25,11 +30,19 @@
     const n = a * (1 - fy) + b * fy;
     let h = n < 0.2 ? 0.55 + n * 1.2 : n > 0.8 ? 1.08 + (n - 0.8) * 0.5 : 1;
     if (this.climate && this.climate.y1 == null) h -= 0.04;
+    let ash = 0;
+    for (const event of this.ashfall || []) {
+      if (event.radius != null && Math.hypot(x - event.x, y - event.y) >= event.radius) continue;
+      const exposedYears = Math.max(0, Math.min(this.year + 1, event.until) - Math.max(this.year - 4, event.start));
+      ash += event.severity * exposedYears / 5;
+    }
+    h *= 1 - Math.min(0.35, ash);
     return h;
   };
 
   // ───────── el paso económico, cada cinco años
   P.econStep = function () {
+    if (this.ashfall) this.ashfall = this.ashfall.filter(event => event.until > this.year - 4);
     const s = this, W = s.w.W, own = s.cityOf, use = s.land ? s.land.use : null, Uu = PX.USE;
     const n = s.cities.length;
     const forest = new Float32Array(n), rock = new Float32Array(n), mines = new Float32Array(n), lux = new Float32Array(n);

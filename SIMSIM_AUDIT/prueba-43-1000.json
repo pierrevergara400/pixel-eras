@@ -1,0 +1,252 @@
+{
+  "seed": 43,
+  "scenario": "continente",
+  "size": "pequeno",
+  "requestedYear": 1000,
+  "variant": "",
+  "intervention": "",
+  "checkpoints": [
+    {
+      "year": 1,
+      "rng": -130478610,
+      "digest": "e2be8413a11f1035fc93ef3d330f8b56173ac027d4faa0aec436c456cbd2403a",
+      "population": 100,
+      "cities": [
+        5,
+        5
+      ],
+      "states": [
+        5,
+        5
+      ],
+      "governments": {
+        "tribu": 5
+      },
+      "characters": [
+        12,
+        12
+      ],
+      "houses": 10,
+      "religions": [
+        5,
+        5
+      ],
+      "cultures": [
+        5,
+        5
+      ],
+      "wars": [
+        0,
+        0
+      ],
+      "era": [
+        0,
+        0
+      ],
+      "chronicle": 19,
+      "eventSerial": 19,
+      "archive": {
+        "myths": 0,
+        "maps": 0,
+        "items": 0
+      },
+      "emperor": null,
+      "demigods": []
+    },
+    {
+      "year": 100,
+      "rng": 1703105892,
+      "digest": "f020c1f3fb2591cb572fe3cf315b30e175a293a5000f2c519e635e9f6e79cb6c",
+      "population": 295,
+      "cities": [
+        5,
+        5
+      ],
+      "states": [
+        5,
+        5
+      ],
+      "governments": {
+        "tribu": 5
+      },
+      "characters": [
+        136,
+        283
+      ],
+      "houses": 40,
+      "religions": [
+        5,
+        5
+      ],
+      "cultures": [
+        5,
+        5
+      ],
+      "wars": [
+        0,
+        0
+      ],
+      "era": [
+        0,
+        0
+      ],
+      "chronicle": 72,
+      "eventSerial": 72,
+      "archive": {
+        "myths": 0,
+        "maps": 4,
+        "items": 0
+      },
+      "emperor": null,
+      "demigods": []
+    },
+    {
+      "year": 500,
+      "rng": -186761301,
+      "digest": "a564f28f2acacac380408fe562535b7b9a9ac4e9031d4398bcf3a91050163ab9",
+      "population": 8064,
+      "cities": [
+        65,
+        65
+      ],
+      "states": [
+        7,
+        13
+      ],
+      "governments": {
+        "tribu": 1,
+        "jefatura": 4,
+        "confederacion": 2
+      },
+      "characters": [
+        103,
+        1467
+      ],
+      "houses": 147,
+      "religions": [
+        8,
+        8
+      ],
+      "cultures": [
+        5,
+        5
+      ],
+      "wars": [
+        0,
+        6
+      ],
+      "era": [
+        1,
+        1
+      ],
+      "chronicle": 692,
+      "eventSerial": 692,
+      "archive": {
+        "myths": 5,
+        "maps": 20,
+        "items": 4
+      },
+      "emperor": null,
+      "demigods": []
+    }
+  ],
+  "final": {
+    "year": 1000,
+    "rng": 2147099602,
+    "digest": "24d240f9dabaa6704a6c78e51441cf249a40d7eb7019c62f12f853056068b5a6",
+    "population": 58761,
+    "cities": [
+      185,
+      185
+    ],
+    "states": [
+      24,
+      89
+    ],
+    "governments": {
+      "principado": 3,
+      "reino": 2,
+      "imperio": 1,
+      "polis": 1,
+      "condado": 1,
+      "ducado": 15,
+      "tetrarquia": 1
+    },
+    "characters": [
+      354,
+      4478
+    ],
+    "houses": 434,
+    "religions": [
+      15,
+      29
+    ],
+    "cultures": [
+      7,
+      11
+    ],
+    "wars": [
+      3,
+      87
+    ],
+    "era": [
+      3,
+      3
+    ],
+    "chronicle": 3602,
+    "eventSerial": 3602,
+    "archive": {
+      "myths": 21,
+      "maps": 40,
+      "items": 34
+    },
+    "emperor": null,
+    "demigods": []
+  },
+  "maximum": {
+    "cities": 185,
+    "dominance": 0.4444444444444444,
+    "dominanceYear": 217
+  },
+  "counts": {
+    "cultura": 284,
+    "fundacion": 172,
+    "tecnologia": 89,
+    "dinastia": 1487,
+    "desastre": 49,
+    "politica": 370,
+    "diplomacia": 265,
+    "guerra": 752,
+    "religion": 134
+  },
+  "anomalies": {
+    "ownerListMissingCityYears": 499
+  },
+  "examples": {
+    "ownerListMissingCityYears": {
+      "year": 149,
+      "value": [
+        5,
+        4
+      ]
+    }
+  },
+  "elapsedMs": 22760,
+  "errors": [],
+  "persistence": {
+    "bytes": 936944,
+    "meta": {
+      "audit": true
+    },
+    "sameProjection": true,
+    "sameSharedEvent": true,
+    "nextYearMatches": true
+  },
+  "memoryMiB": 293,
+  "scriptsLoaded": 62,
+  "scriptsOmitted": [
+    "js/main.js",
+    "js/director.js",
+    "js/ux.js"
+  ]
+}

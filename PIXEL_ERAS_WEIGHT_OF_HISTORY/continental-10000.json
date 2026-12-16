@@ -1,0 +1,2491 @@
+{
+  "laboratory": "Pixel Eras",
+  "node": "v24.24.0",
+  "runs": [
+    {
+      "configuration": {
+        "seed": 42,
+        "scenario": "continente",
+        "size": "pequeno",
+        "years": 10000,
+        "trial": "natural",
+        "save": true,
+        "history": true,
+        "episodes": true
+      },
+      "version": {
+        "format": 2,
+        "rules": 2
+      },
+      "final": {
+        "year": 10000,
+        "rng": -457528421,
+        "digest": "931910db1b6f727e3ff1e7aa53ccb9578009b42b8e13b5e928cdac1acc28b51d",
+        "population": 1255085.6617060092,
+        "populationByState": [
+          {
+            "id": 456,
+            "name": "República Popular de Nichae",
+            "cities": 50,
+            "population": 772375.1545666581,
+            "era": 8,
+            "controlledTiles": 2560
+          },
+          {
+            "id": 675,
+            "name": "Federación de Fyag",
+            "cities": 18,
+            "population": 267600.19353391085,
+            "era": 8,
+            "controlledTiles": 821
+          },
+          {
+            "id": 690,
+            "name": "República de Trekhung",
+            "cities": 4,
+            "population": 30705.860630132964,
+            "era": 8,
+            "controlledTiles": 143
+          },
+          {
+            "id": 720,
+            "name": "República de Qul",
+            "cities": 12,
+            "population": 105017.60963127571,
+            "era": 8,
+            "controlledTiles": 470
+          },
+          {
+            "id": 724,
+            "name": "Reino de Duaigr",
+            "cities": 12,
+            "population": 79386.84334403135,
+            "era": 8,
+            "controlledTiles": 365
+          }
+        ],
+        "cities": [
+          96,
+          235
+        ],
+        "states": [
+          5,
+          735
+        ],
+        "concentrationCities": 0.5208333333333334,
+        "concentrationTiles": 0.5872906629961,
+        "concentrationPopulation": 0.6153963654694184,
+        "wars": [
+          0,
+          1165
+        ],
+        "warDuration": {
+          "completed": 1165,
+          "mean": 8.163090128755364,
+          "max": 43
+        },
+        "cultures": [
+          12,
+          338
+        ],
+        "religions": [
+          12,
+          703
+        ],
+        "characters": [
+          73,
+          32919
+        ],
+        "houses": 4141,
+        "populationInTransit": 0,
+        "institutions": {
+          "merchantHouses": [
+            6,
+            148
+          ],
+          "schools": 16,
+          "banks": 60,
+          "museums": 64,
+          "urbanHistoricalRecords": 80
+        },
+        "era": [
+          8,
+          8
+        ],
+        "eventSerial": 64460,
+        "chronicle": 17007,
+        "eventAnchors": 8579,
+        "mythic": {
+          "natural": [
+            {
+              "id": 13166,
+              "year": 2925,
+              "origin": "azar",
+              "variant": "sabio",
+              "phase": "predica",
+              "outcome": "sabio",
+              "died": 2937
+            },
+            {
+              "id": 13909,
+              "year": 3183,
+              "origin": "azar",
+              "variant": "guerra",
+              "phase": "reina",
+              "outcome": "batalla",
+              "died": 3192
+            }
+          ],
+          "directed": []
+        },
+        "state": "active"
+      },
+      "checkpoints": [
+        {
+          "year": 100,
+          "rng": -2077915736,
+          "digest": "24d55b83d521be57f87e1569fa3a1e6a86e6a2ecc9e163cb0983ec010e5a1410",
+          "population": 298.72334092838014,
+          "cities": [
+            5,
+            5
+          ],
+          "states": [
+            5,
+            5
+          ],
+          "concentrationCities": 0.2,
+          "concentrationTiles": 0.203125,
+          "concentrationPopulation": 0.20944249073672241,
+          "wars": [
+            0,
+            0
+          ],
+          "warDuration": {
+            "completed": 0,
+            "mean": null,
+            "max": 0
+          },
+          "cultures": [
+            5,
+            5
+          ],
+          "religions": [
+            5,
+            5
+          ],
+          "characters": [
+            135,
+            301
+          ],
+          "houses": 38,
+          "populationInTransit": 0,
+          "institutions": {
+            "merchantHouses": [
+              0,
+              0
+            ],
+            "schools": 0,
+            "banks": 0,
+            "museums": 0,
+            "urbanHistoricalRecords": 0
+          },
+          "era": [
+            0,
+            0
+          ],
+          "eventSerial": 86,
+          "chronicle": 86,
+          "eventAnchors": 22,
+          "mythic": {
+            "natural": [],
+            "directed": []
+          },
+          "state": "active"
+        },
+        {
+          "year": 500,
+          "rng": 98722009,
+          "digest": "9814db57d4519bf2ce598c5af748c433eb80e6cf672a28b6a0699e610040af7a",
+          "population": 7618.7707969569465,
+          "cities": [
+            49,
+            49
+          ],
+          "states": [
+            6,
+            15
+          ],
+          "concentrationCities": 0.3877551020408163,
+          "concentrationTiles": 0.39902676399026765,
+          "concentrationPopulation": 0.40753999400170865,
+          "wars": [
+            1,
+            9
+          ],
+          "warDuration": {
+            "completed": 8,
+            "mean": 11,
+            "max": 23
+          },
+          "cultures": [
+            5,
+            5
+          ],
+          "religions": [
+            6,
+            6
+          ],
+          "characters": [
+            154,
+            1512
+          ],
+          "houses": 153,
+          "populationInTransit": 0,
+          "institutions": {
+            "merchantHouses": [
+              3,
+              4
+            ],
+            "schools": 0,
+            "banks": 0,
+            "museums": 0,
+            "urbanHistoricalRecords": 0
+          },
+          "era": [
+            1,
+            1
+          ],
+          "eventSerial": 822,
+          "chronicle": 822,
+          "eventAnchors": 210,
+          "mythic": {
+            "natural": [],
+            "directed": []
+          },
+          "state": "active"
+        },
+        {
+          "year": 1000,
+          "rng": 307149855,
+          "digest": "d55c04655839346aa4a3c4ef6d80fc97398050a984f26de11b9905a57a1dc822",
+          "population": 64650.906622793955,
+          "cities": [
+            175,
+            175
+          ],
+          "states": [
+            15,
+            59
+          ],
+          "concentrationCities": 0.29714285714285715,
+          "concentrationTiles": 0.2689165186500888,
+          "concentrationPopulation": 0.25794715148457825,
+          "wars": [
+            1,
+            61
+          ],
+          "warDuration": {
+            "completed": 60,
+            "mean": 9.483333333333333,
+            "max": 27
+          },
+          "cultures": [
+            6,
+            10
+          ],
+          "religions": [
+            12,
+            27
+          ],
+          "characters": [
+            321,
+            3755
+          ],
+          "houses": 363,
+          "populationInTransit": 20.69289077848754,
+          "institutions": {
+            "merchantHouses": [
+              1,
+              5
+            ],
+            "schools": 1,
+            "banks": 3,
+            "museums": 0,
+            "urbanHistoricalRecords": 0
+          },
+          "era": [
+            3,
+            3
+          ],
+          "eventSerial": 2855,
+          "chronicle": 2855,
+          "eventAnchors": 723,
+          "mythic": {
+            "natural": [],
+            "directed": []
+          },
+          "state": "active"
+        },
+        {
+          "year": 2500,
+          "rng": 1712314279,
+          "digest": "99d1483a6b5821a88f3a39519008fce03c401545090253f8ffacebdc74c8f92d",
+          "population": 210022.2490925399,
+          "cities": [
+            217,
+            217
+          ],
+          "states": [
+            8,
+            230
+          ],
+          "concentrationCities": 0.5944700460829493,
+          "concentrationTiles": 0.5831745167438062,
+          "concentrationPopulation": 0.5964693336802086,
+          "wars": [
+            1,
+            340
+          ],
+          "warDuration": {
+            "completed": 339,
+            "mean": 8.56637168141593,
+            "max": 43
+          },
+          "cultures": [
+            28,
+            82
+          ],
+          "religions": [
+            16,
+            139
+          ],
+          "characters": [
+            106,
+            12197
+          ],
+          "houses": 1161,
+          "populationInTransit": 0,
+          "institutions": {
+            "merchantHouses": [
+              4,
+              21
+            ],
+            "schools": 7,
+            "banks": 25,
+            "museums": 1,
+            "urbanHistoricalRecords": 0
+          },
+          "era": [
+            6,
+            6
+          ],
+          "eventSerial": 14303,
+          "chronicle": 14238,
+          "eventAnchors": 3050,
+          "mythic": {
+            "natural": [],
+            "directed": []
+          },
+          "state": "active"
+        },
+        {
+          "year": 5000,
+          "rng": 690805804,
+          "digest": "f04cc3e948b8f389fd108e8508a9d09762b37066ac887fca07191de1bd671aa2",
+          "population": 1374385.8104451636,
+          "cities": [
+            126,
+            235
+          ],
+          "states": [
+            10,
+            462
+          ],
+          "concentrationCities": 0.3888888888888889,
+          "concentrationTiles": 0.4576413706117301,
+          "concentrationPopulation": 0.5179229901372391,
+          "wars": [
+            0,
+            713
+          ],
+          "warDuration": {
+            "completed": 713,
+            "mean": 8.416549789621318,
+            "max": 43
+          },
+          "cultures": [
+            29,
+            173
+          ],
+          "religions": [
+            14,
+            302
+          ],
+          "characters": [
+            123,
+            21078
+          ],
+          "houses": 2404,
+          "populationInTransit": 0,
+          "institutions": {
+            "merchantHouses": [
+              8,
+              52
+            ],
+            "schools": 12,
+            "banks": 37,
+            "museums": 48,
+            "urbanHistoricalRecords": 56
+          },
+          "era": [
+            8,
+            8
+          ],
+          "eventSerial": 35541,
+          "chronicle": 19452,
+          "eventAnchors": 5644,
+          "mythic": {
+            "natural": [
+              {
+                "id": 13166,
+                "year": 2925,
+                "origin": "azar",
+                "variant": "sabio",
+                "phase": "predica",
+                "outcome": "sabio",
+                "died": 2937
+              },
+              {
+                "id": 13909,
+                "year": 3183,
+                "origin": "azar",
+                "variant": "guerra",
+                "phase": "reina",
+                "outcome": "batalla",
+                "died": 3192
+              }
+            ],
+            "directed": []
+          },
+          "state": "active"
+        },
+        {
+          "year": 7500,
+          "rng": -403684654,
+          "digest": "1d696b27da31cdc69bff25f21b18d770d52c87d7f666578fc1eb549256799ca5",
+          "population": 1515450.1436986912,
+          "cities": [
+            105,
+            235
+          ],
+          "states": [
+            1,
+            589
+          ],
+          "concentrationCities": 1,
+          "concentrationTiles": 1,
+          "concentrationPopulation": 1,
+          "wars": [
+            0,
+            928
+          ],
+          "warDuration": {
+            "completed": 928,
+            "mean": 8.15948275862069,
+            "max": 43
+          },
+          "cultures": [
+            23,
+            264
+          ],
+          "religions": [
+            12,
+            486
+          ],
+          "characters": [
+            45,
+            26005
+          ],
+          "houses": 3080,
+          "populationInTransit": 0,
+          "institutions": {
+            "merchantHouses": [
+              5,
+              93
+            ],
+            "schools": 15,
+            "banks": 51,
+            "museums": 50,
+            "urbanHistoricalRecords": 72
+          },
+          "era": [
+            8,
+            8
+          ],
+          "eventSerial": 48800,
+          "chronicle": 16882,
+          "eventAnchors": 7123,
+          "mythic": {
+            "natural": [
+              {
+                "id": 13166,
+                "year": 2925,
+                "origin": "azar",
+                "variant": "sabio",
+                "phase": "predica",
+                "outcome": "sabio",
+                "died": 2937
+              },
+              {
+                "id": 13909,
+                "year": 3183,
+                "origin": "azar",
+                "variant": "guerra",
+                "phase": "reina",
+                "outcome": "batalla",
+                "died": 3192
+              }
+            ],
+            "directed": []
+          },
+          "state": "active"
+        }
+      ],
+      "elapsedMs": 336180.29,
+      "phases": {
+        "territorio": {
+          "count": 9999,
+          "totalMs": 83399.767,
+          "p50Ms": 8.21,
+          "p95Ms": 13.879,
+          "maxMs": 68.662
+        },
+        "ciudades": {
+          "count": 9999,
+          "totalMs": 17639.565,
+          "p50Ms": 1.671,
+          "p95Ms": 3.074,
+          "maxMs": 19.611
+        },
+        "estados": {
+          "count": 9999,
+          "totalMs": 16830.169,
+          "p50Ms": 1.536,
+          "p95Ms": 2.929,
+          "maxMs": 17.154
+        },
+        "personajes": {
+          "count": 9999,
+          "totalMs": 21380.674,
+          "p50Ms": 1.975,
+          "p95Ms": 3.841,
+          "maxMs": 102.092
+        },
+        "vecinos": {
+          "count": 9999,
+          "totalMs": 4853.56,
+          "p50Ms": 0.001,
+          "p95Ms": 3.502,
+          "maxMs": 9.867
+        },
+        "diplomacia": {
+          "count": 9999,
+          "totalMs": 3346.838,
+          "p50Ms": 0.249,
+          "p95Ms": 0.925,
+          "maxMs": 5.631
+        },
+        "guerras": {
+          "count": 9999,
+          "totalMs": 10385.452,
+          "p50Ms": 0.142,
+          "p95Ms": 5.534,
+          "maxMs": 32.061
+        },
+        "ejercitos": {
+          "count": 9999,
+          "totalMs": 2846.251,
+          "p50Ms": 0.033,
+          "p95Ms": 1.025,
+          "maxMs": 13.286
+        },
+        "rutas": {
+          "count": 9999,
+          "totalMs": 19200.709,
+          "p50Ms": 0.001,
+          "p95Ms": 12.744,
+          "maxMs": 104.795
+        },
+        "comercio": {
+          "count": 9999,
+          "totalMs": 4659.591,
+          "p50Ms": 0.451,
+          "p95Ms": 0.833,
+          "maxMs": 8.561
+        },
+        "paisaje": {
+          "count": 9999,
+          "totalMs": 25127.907,
+          "p50Ms": 0.004,
+          "p95Ms": 14.132,
+          "maxMs": 48.073
+        },
+        "saga": {
+          "count": 9999,
+          "totalMs": 120621.828,
+          "p50Ms": 5.664,
+          "p95Ms": 48.103,
+          "maxMs": 187.321
+        },
+        "cierre": {
+          "count": 9999,
+          "totalMs": 1402.482,
+          "p50Ms": 0.116,
+          "p95Ms": 0.28,
+          "maxMs": 7.93
+        }
+      },
+      "rss": {
+        "endMiB": 788.563,
+        "sampledPeakMiB": 507.008,
+        "processPeakKiB": 939408
+      },
+      "history": {
+        "enabled": true,
+        "since": 9,
+        "records": 8231,
+        "anchors": 8579,
+        "edges": 4873,
+        "valid": 4873,
+        "absent": 0,
+        "retracted": 0,
+        "orderErrors": 0,
+        "maximumDepth": 2,
+        "withEffects": 1673,
+        "entities": 7200,
+        "legacies": 146,
+        "metadataBytes": 3920576,
+        "summaries": 689,
+        "summarizedEvents": 45009,
+        "coverage": {
+          "dinastia": {
+            "active": 2134,
+            "structured": 1565,
+            "summarized": 9034
+          },
+          "politica": {
+            "active": 4215,
+            "structured": 4,
+            "summarized": 7918
+          },
+          "desastre": {
+            "active": 330,
+            "structured": 0,
+            "summarized": 747
+          },
+          "tecnologia": {
+            "active": 407,
+            "structured": 0,
+            "summarized": 1107
+          },
+          "guerra": {
+            "active": 4922,
+            "structured": 6217,
+            "summarized": 11197
+          },
+          "religion": {
+            "active": 2653,
+            "structured": 16,
+            "summarized": 7179
+          },
+          "cultura": {
+            "active": 1232,
+            "structured": 290,
+            "summarized": 3775
+          },
+          "diplomacia": {
+            "active": 881,
+            "structured": 0,
+            "summarized": 2589
+          },
+          "fundacion": {
+            "active": 233,
+            "structured": 139,
+            "summarized": 1463
+          }
+        },
+        "pathLengths": {
+          "0": 3468,
+          "1": 4506,
+          "2": 257
+        },
+        "query": {
+          "count": 400,
+          "lookupMs": 0.286,
+          "expandColdMs": 4.551,
+          "expandWarmMs": 0.589
+        }
+      },
+      "episodes": [
+        {
+          "initial": 31408,
+          "chronology": [
+            {
+              "id": 31390,
+              "year": 4603,
+              "text": "Boda real: la heredera Koeris, de la Monarquía de Aichai, se casa con Rey Vouhon, de la Monarquía de Toatul.",
+              "rule": "royalMatchStep",
+              "actors": [
+                {
+                  "k": "p",
+                  "id": 19245
+                },
+                {
+                  "k": "p",
+                  "id": 19229
+                }
+              ],
+              "secondary": [],
+              "affected": [
+                {
+                  "k": "p",
+                  "id": 19245
+                },
+                {
+                  "k": "f",
+                  "id": 367
+                },
+                {
+                  "k": "p",
+                  "id": 19229
+                },
+                {
+                  "k": "f",
+                  "id": 394
+                }
+              ],
+              "conditions": [],
+              "factors": [],
+              "effects": [],
+              "versions": []
+            },
+            {
+              "id": 31408,
+              "year": 4604,
+              "text": "Unión de las coronas: Koeris reúne bajo su cetro Monarquía de Aichai y Monarquía de Toatul. Nace la Monarquía de Aichai-Toatul.",
+              "rule": "uniteCrowns",
+              "actors": [
+                {
+                  "k": "f",
+                  "id": 367
+                },
+                {
+                  "k": "f",
+                  "id": 394
+                },
+                {
+                  "k": "p",
+                  "id": 19245
+                }
+              ],
+              "secondary": [],
+              "affected": [
+                {
+                  "k": "p",
+                  "id": 19245
+                },
+                {
+                  "k": "f",
+                  "id": 367
+                },
+                {
+                  "k": "f",
+                  "id": 394
+                },
+                {
+                  "k": "f",
+                  "id": 367
+                }
+              ],
+              "conditions": [
+                {
+                  "name": "vía de unión",
+                  "value": "boda"
+                }
+              ],
+              "factors": [],
+              "effects": [
+                {
+                  "name": "soberanía",
+                  "ref": {
+                    "k": "c",
+                    "id": 23
+                  },
+                  "from": 394,
+                  "to": 367
+                },
+                {
+                  "name": "soberanía",
+                  "ref": {
+                    "k": "c",
+                    "id": 57
+                  },
+                  "from": 394,
+                  "to": 367
+                },
+                {
+                  "name": "soberanía",
+                  "ref": {
+                    "k": "c",
+                    "id": 61
+                  },
+                  "from": 394,
+                  "to": 367
+                },
+                {
+                  "name": "soberanía",
+                  "ref": {
+                    "k": "c",
+                    "id": 72
+                  },
+                  "from": 394,
+                  "to": 367
+                },
+                {
+                  "name": "soberanía",
+                  "ref": {
+                    "k": "c",
+                    "id": 115
+                  },
+                  "from": 394,
+                  "to": 367
+                },
+                {
+                  "name": "soberanía",
+                  "ref": {
+                    "k": "c",
+                    "id": 125
+                  },
+                  "from": 394,
+                  "to": 367
+                },
+                {
+                  "name": "soberanía",
+                  "ref": {
+                    "k": "c",
+                    "id": 145
+                  },
+                  "from": 394,
+                  "to": 367
+                },
+                {
+                  "name": "soberanía",
+                  "ref": {
+                    "k": "c",
+                    "id": 159
+                  },
+                  "from": 394,
+                  "to": 367
+                },
+                {
+                  "name": "soberanía",
+                  "ref": {
+                    "k": "c",
+                    "id": 162
+                  },
+                  "from": 394,
+                  "to": 367
+                },
+                {
+                  "name": "soberanía",
+                  "ref": {
+                    "k": "c",
+                    "id": 166
+                  },
+                  "from": 394,
+                  "to": 367
+                },
+                {
+                  "name": "soberanía",
+                  "ref": {
+                    "k": "c",
+                    "id": 219
+                  },
+                  "from": 394,
+                  "to": 367
+                },
+                {
+                  "name": "soberanía",
+                  "ref": {
+                    "k": "c",
+                    "id": 224
+                  },
+                  "from": 394,
+                  "to": 367
+                },
+                {
+                  "name": "soberanía",
+                  "ref": {
+                    "k": "c",
+                    "id": 227
+                  },
+                  "from": 394,
+                  "to": 367
+                }
+              ],
+              "versions": []
+            }
+          ],
+          "links": [
+            {
+              "from": 31390,
+              "to": 31408,
+              "status": "registrado"
+            }
+          ],
+          "gaps": [
+            {
+              "id": 31390,
+              "reason": "Sin antecedente directo confirmado"
+            }
+          ]
+        },
+        {
+          "initial": 3255,
+          "chronology": [
+            {
+              "id": 3195,
+              "year": 1039,
+              "text": "Reino de Khe declara la guerra a Reino de Traidar: comienza la Guerra de Dyyphea (6 reinos implicados).",
+              "rule": "startWar",
+              "actors": [
+                {
+                  "k": "f",
+                  "id": 1
+                },
+                {
+                  "k": "f",
+                  "id": 38
+                }
+              ],
+              "secondary": [
+                {
+                  "k": "p",
+                  "id": 3702
+                },
+                {
+                  "k": "p",
+                  "id": 3497
+                },
+                {
+                  "k": "f",
+                  "id": 41
+                },
+                {
+                  "k": "f",
+                  "id": 44
+                },
+                {
+                  "k": "f",
+                  "id": 45
+                },
+                {
+                  "k": "f",
+                  "id": 63
+                }
+              ],
+              "affected": [
+                {
+                  "k": "f",
+                  "id": 1
+                },
+                {
+                  "k": "f",
+                  "id": 38
+                },
+                {
+                  "k": "w",
+                  "id": 67
+                }
+              ],
+              "conditions": [
+                {
+                  "name": "tregua hasta",
+                  "value": 1017
+                }
+              ],
+              "factors": [
+                {
+                  "name": "probabilidad aplicada",
+                  "value": 0.012851238215808396
+                },
+                {
+                  "name": "opinión bilateral",
+                  "value": -11.756683608866483
+                },
+                {
+                  "name": "fuerza atacante",
+                  "value": 4763.230329762493
+                },
+                {
+                  "name": "fuerza defensora base",
+                  "value": 1630.3354547680785
+                }
+              ],
+              "effects": [
+                {
+                  "name": "guerra iniciada",
+                  "ref": {
+                    "k": "w",
+                    "id": 67
+                  }
+                }
+              ],
+              "versions": []
+            },
+            {
+              "id": 3219,
+              "year": 1042,
+              "text": "Reino de Khe conquista Phiaga (Reino de Traidar).",
+              "rule": "updateArmies.captura",
+              "actors": [],
+              "secondary": [],
+              "affected": [
+                {
+                  "k": "c",
+                  "id": 12
+                },
+                {
+                  "k": "w",
+                  "id": 67
+                }
+              ],
+              "conditions": [],
+              "factors": [],
+              "effects": [
+                {
+                  "name": "soberanía",
+                  "ref": {
+                    "k": "c",
+                    "id": 12
+                  },
+                  "from": 38,
+                  "to": 1
+                }
+              ],
+              "versions": []
+            },
+            {
+              "id": 3220,
+              "year": 1042,
+              "text": "Horda de Khebze conquista Ysem (Reino de Traidar) bajo el mando de Thaathuuk.",
+              "rule": "updateArmies.captura",
+              "actors": [],
+              "secondary": [
+                {
+                  "k": "p",
+                  "id": 3859
+                }
+              ],
+              "affected": [
+                {
+                  "k": "c",
+                  "id": 66
+                },
+                {
+                  "k": "w",
+                  "id": 67
+                }
+              ],
+              "conditions": [],
+              "factors": [],
+              "effects": [
+                {
+                  "name": "soberanía",
+                  "ref": {
+                    "k": "c",
+                    "id": 66
+                  },
+                  "from": 38,
+                  "to": 45
+                }
+              ],
+              "versions": []
+            },
+            {
+              "id": 3230,
+              "year": 1043,
+              "text": "Reino de Khe conquista Dyyphea, la capital de Ducado de Traidar.",
+              "rule": "updateArmies.captura",
+              "actors": [],
+              "secondary": [],
+              "affected": [
+                {
+                  "k": "c",
+                  "id": 9
+                },
+                {
+                  "k": "w",
+                  "id": 67
+                }
+              ],
+              "conditions": [],
+              "factors": [],
+              "effects": [
+                {
+                  "name": "soberanía",
+                  "ref": {
+                    "k": "c",
+                    "id": 9
+                  },
+                  "from": 38,
+                  "to": 1
+                }
+              ],
+              "versions": []
+            },
+            {
+              "id": 3231,
+              "year": 1043,
+              "text": "Ducado de Kiokhung conquista Ymsaipolis (Ducado de Traidar) bajo el mando de Iolim.",
+              "rule": "updateArmies.captura",
+              "actors": [],
+              "secondary": [
+                {
+                  "k": "p",
+                  "id": 4060
+                }
+              ],
+              "affected": [
+                {
+                  "k": "c",
+                  "id": 94
+                },
+                {
+                  "k": "w",
+                  "id": 67
+                }
+              ],
+              "conditions": [],
+              "factors": [],
+              "effects": [
+                {
+                  "name": "soberanía",
+                  "ref": {
+                    "k": "c",
+                    "id": 94
+                  },
+                  "from": 38,
+                  "to": 44
+                }
+              ],
+              "versions": []
+            },
+            {
+              "id": 3245,
+              "year": 1045,
+              "text": "Horda de Khebze conquista Phia, la capital de Ducado de Traidar bajo el mando de Thaathuuk.",
+              "rule": "updateArmies.captura",
+              "actors": [],
+              "secondary": [
+                {
+                  "k": "p",
+                  "id": 3859
+                }
+              ],
+              "affected": [
+                {
+                  "k": "c",
+                  "id": 82
+                },
+                {
+                  "k": "w",
+                  "id": 67
+                }
+              ],
+              "conditions": [],
+              "factors": [],
+              "effects": [
+                {
+                  "name": "soberanía",
+                  "ref": {
+                    "k": "c",
+                    "id": 82
+                  },
+                  "from": 38,
+                  "to": 45
+                }
+              ],
+              "versions": []
+            },
+            {
+              "id": 3254,
+              "year": 1046,
+              "text": "Reino de Khe conquista Ykh, la capital de Ducado de Traidar bajo el mando de Kaa.",
+              "rule": "updateArmies.captura",
+              "actors": [],
+              "secondary": [
+                {
+                  "k": "p",
+                  "id": 4065
+                }
+              ],
+              "affected": [
+                {
+                  "k": "c",
+                  "id": 89
+                },
+                {
+                  "k": "w",
+                  "id": 67
+                }
+              ],
+              "conditions": [],
+              "factors": [],
+              "effects": [
+                {
+                  "name": "soberanía",
+                  "ref": {
+                    "k": "c",
+                    "id": 89
+                  },
+                  "from": 38,
+                  "to": 1
+                }
+              ],
+              "versions": []
+            },
+            {
+              "id": 3255,
+              "year": 1046,
+              "text": "509 los Atr huyen de la guerra en Phiaga y buscan refugio en Mae.",
+              "rule": "refugeeStep",
+              "actors": [
+                {
+                  "k": "u",
+                  "id": 2
+                }
+              ],
+              "secondary": [],
+              "affected": [
+                {
+                  "k": "c",
+                  "id": 12
+                },
+                {
+                  "k": "c",
+                  "id": 124
+                },
+                {
+                  "k": "c",
+                  "id": 66
+                },
+                {
+                  "k": "c",
+                  "id": 124
+                },
+                {
+                  "k": "c",
+                  "id": 9
+                },
+                {
+                  "k": "c",
+                  "id": 124
+                },
+                {
+                  "k": "c",
+                  "id": 94
+                },
+                {
+                  "k": "c",
+                  "id": 124
+                },
+                {
+                  "k": "c",
+                  "id": 82
+                },
+                {
+                  "k": "c",
+                  "id": 124
+                },
+                {
+                  "k": "c",
+                  "id": 89
+                },
+                {
+                  "k": "c",
+                  "id": 124
+                }
+              ],
+              "conditions": [],
+              "factors": [],
+              "effects": [
+                {
+                  "name": "población reasentada",
+                  "value": 85.52614342672805,
+                  "from": 12,
+                  "to": 124,
+                  "cause": 3219
+                },
+                {
+                  "name": "población reasentada",
+                  "value": 33.01352877087487,
+                  "from": 66,
+                  "to": 124,
+                  "cause": 3220
+                },
+                {
+                  "name": "población reasentada",
+                  "value": 122.11636157405752,
+                  "from": 9,
+                  "to": 124,
+                  "cause": 3230
+                },
+                {
+                  "name": "población reasentada",
+                  "value": 92.91047563834532,
+                  "from": 94,
+                  "to": 124,
+                  "cause": 3231
+                },
+                {
+                  "name": "población reasentada",
+                  "value": 108.78322901927588,
+                  "from": 82,
+                  "to": 124,
+                  "cause": 3245
+                },
+                {
+                  "name": "población reasentada",
+                  "value": 66.34495909892595,
+                  "from": 89,
+                  "to": 124,
+                  "cause": 3254
+                }
+              ],
+              "versions": []
+            }
+          ],
+          "links": [
+            {
+              "from": 3219,
+              "to": 3255,
+              "status": "registrado"
+            },
+            {
+              "from": 3220,
+              "to": 3255,
+              "status": "registrado"
+            },
+            {
+              "from": 3230,
+              "to": 3255,
+              "status": "registrado"
+            },
+            {
+              "from": 3231,
+              "to": 3255,
+              "status": "registrado"
+            },
+            {
+              "from": 3245,
+              "to": 3255,
+              "status": "registrado"
+            },
+            {
+              "from": 3254,
+              "to": 3255,
+              "status": "registrado"
+            },
+            {
+              "from": 3195,
+              "to": 3219,
+              "status": "registrado"
+            },
+            {
+              "from": 3195,
+              "to": 3220,
+              "status": "registrado"
+            },
+            {
+              "from": 3195,
+              "to": 3230,
+              "status": "registrado"
+            },
+            {
+              "from": 3195,
+              "to": 3231,
+              "status": "registrado"
+            },
+            {
+              "from": 3195,
+              "to": 3245,
+              "status": "registrado"
+            },
+            {
+              "from": 3195,
+              "to": 3254,
+              "status": "registrado"
+            }
+          ],
+          "gaps": [
+            {
+              "id": 3195,
+              "reason": "Sin antecedente directo confirmado"
+            }
+          ]
+        },
+        {
+          "initial": 14249,
+          "chronology": [
+            {
+              "id": 12552,
+              "year": 2214,
+              "text": "Veillombe, la espada de Mojine desaparece en el saqueo de Moohum. Nadie sabe dónde está.",
+              "rule": "loseArtifact",
+              "actors": [
+                {
+                  "k": "a",
+                  "id": 73
+                }
+              ],
+              "secondary": [],
+              "affected": [
+                {
+                  "k": "a",
+                  "id": 73
+                },
+                {
+                  "k": "c",
+                  "id": 75
+                }
+              ],
+              "conditions": [],
+              "factors": [],
+              "effects": [
+                {
+                  "name": "pérdida de custodia",
+                  "ref": {
+                    "k": "a",
+                    "id": 73
+                  },
+                  "from": 75,
+                  "previousCustodian": 201,
+                  "value": "saqueo"
+                }
+              ],
+              "versions": []
+            },
+            {
+              "id": 14249,
+              "year": 2489,
+              "text": "La arqueóloga Iole desentierra Veillombe, la espada de Mojine cerca de Moohum, perdido desde el año 2214.",
+              "rule": "artifactStep.hallazgo",
+              "actors": [
+                {
+                  "k": "p",
+                  "id": 12164
+                },
+                {
+                  "k": "a",
+                  "id": 73
+                }
+              ],
+              "secondary": [
+                {
+                  "k": "p",
+                  "id": 7655
+                }
+              ],
+              "affected": [
+                {
+                  "k": "p",
+                  "id": 12164
+                },
+                {
+                  "k": "a",
+                  "id": 73
+                },
+                {
+                  "k": "c",
+                  "id": 75
+                }
+              ],
+              "conditions": [
+                {
+                  "name": "año de la pérdida",
+                  "value": 2214
+                }
+              ],
+              "factors": [],
+              "effects": [
+                {
+                  "name": "custodia recuperada",
+                  "ref": {
+                    "k": "a",
+                    "id": 73
+                  },
+                  "to": 1,
+                  "custodian": 1
+                }
+              ],
+              "versions": []
+            }
+          ],
+          "links": [
+            {
+              "from": 12552,
+              "to": 14249,
+              "status": "registrado"
+            }
+          ],
+          "gaps": [
+            {
+              "id": 12552,
+              "reason": "Sin antecedente directo confirmado"
+            }
+          ]
+        },
+        {
+          "initial": 17907,
+          "chronology": [
+            {
+              "id": 17907,
+              "year": 3117,
+              "text": "Phaimaa y Dyyphea crecen hasta tocarse: forman una sola gran ciudad, y Dyyphea pasa a ser uno de sus barrios.",
+              "rule": "conurbStep",
+              "actors": [
+                {
+                  "k": "c",
+                  "id": 9
+                },
+                {
+                  "k": "c",
+                  "id": 2
+                }
+              ],
+              "secondary": [],
+              "affected": [
+                {
+                  "k": "c",
+                  "id": 2
+                },
+                {
+                  "k": "c",
+                  "id": 9
+                }
+              ],
+              "conditions": [
+                {
+                  "name": "distancia",
+                  "value": 5
+                },
+                {
+                  "name": "modalidad",
+                  "value": "gemelas"
+                }
+              ],
+              "factors": [],
+              "effects": [
+                {
+                  "name": "población incorporada",
+                  "from": 9,
+                  "to": 2,
+                  "value": 8631.824617909822
+                },
+                {
+                  "name": "institución urbana",
+                  "value": "museum",
+                  "status": "histórica",
+                  "from": 9,
+                  "to": 2
+                },
+                {
+                  "name": "patrimonio trasladado",
+                  "ref": {
+                    "k": "a",
+                    "id": 92
+                  },
+                  "from": 9,
+                  "to": 2
+                }
+              ],
+              "versions": []
+            }
+          ],
+          "links": [],
+          "gaps": [
+            {
+              "id": 17907,
+              "reason": "Sin antecedente directo confirmado"
+            }
+          ]
+        },
+        {
+          "initial": 583,
+          "chronology": [
+            {
+              "id": 540,
+              "year": 364,
+              "text": "Jefatura de Nichae declara la guerra a Tribu de Aichai: comienza la Guerra de Sucesión de Aichai.",
+              "rule": "startWar",
+              "actors": [
+                {
+                  "k": "f",
+                  "id": 0
+                },
+                {
+                  "k": "f",
+                  "id": 5
+                }
+              ],
+              "secondary": [
+                {
+                  "k": "p",
+                  "id": 937
+                },
+                {
+                  "k": "p",
+                  "id": 1070
+                }
+              ],
+              "affected": [
+                {
+                  "k": "f",
+                  "id": 0
+                },
+                {
+                  "k": "f",
+                  "id": 5
+                },
+                {
+                  "k": "w",
+                  "id": 3
+                }
+              ],
+              "conditions": [],
+              "factors": [],
+              "effects": [
+                {
+                  "name": "guerra iniciada",
+                  "ref": {
+                    "k": "w",
+                    "id": 3
+                  }
+                }
+              ],
+              "versions": []
+            },
+            {
+              "id": 562,
+              "year": 368,
+              "text": "Jefatura de Nichae conquista Ruagr (Tribu de Aichai) bajo el mando de Irea.",
+              "rule": "updateArmies.captura",
+              "actors": [],
+              "secondary": [
+                {
+                  "k": "p",
+                  "id": 937
+                }
+              ],
+              "affected": [
+                {
+                  "k": "c",
+                  "id": 34
+                },
+                {
+                  "k": "w",
+                  "id": 3
+                }
+              ],
+              "conditions": [],
+              "factors": [],
+              "effects": [
+                {
+                  "name": "soberanía",
+                  "ref": {
+                    "k": "c",
+                    "id": 34
+                  },
+                  "from": 5,
+                  "to": 0
+                }
+              ],
+              "versions": []
+            },
+            {
+              "id": 574,
+              "year": 371,
+              "text": "Jefatura de Nichae conquista Aichai, la capital de Tribu de Aichai bajo el mando de Phi.",
+              "rule": "updateArmies.captura",
+              "actors": [],
+              "secondary": [
+                {
+                  "k": "p",
+                  "id": 1098
+                }
+              ],
+              "affected": [
+                {
+                  "k": "c",
+                  "id": 6
+                },
+                {
+                  "k": "w",
+                  "id": 3
+                }
+              ],
+              "conditions": [],
+              "factors": [],
+              "effects": [
+                {
+                  "name": "soberanía",
+                  "ref": {
+                    "k": "c",
+                    "id": 6
+                  },
+                  "from": 5,
+                  "to": 0
+                }
+              ],
+              "versions": []
+            },
+            {
+              "id": 577,
+              "year": 374,
+              "text": "Jefatura de Nichae conquista Dunaa (Tribu de Aichai) bajo el mando de Irea.",
+              "rule": "updateArmies.captura",
+              "actors": [],
+              "secondary": [
+                {
+                  "k": "p",
+                  "id": 937
+                }
+              ],
+              "affected": [
+                {
+                  "k": "c",
+                  "id": 18
+                },
+                {
+                  "k": "w",
+                  "id": 3
+                }
+              ],
+              "conditions": [],
+              "factors": [],
+              "effects": [
+                {
+                  "name": "soberanía",
+                  "ref": {
+                    "k": "c",
+                    "id": 18
+                  },
+                  "from": 5,
+                  "to": 0
+                }
+              ],
+              "versions": []
+            },
+            {
+              "id": 581,
+              "year": 379,
+              "text": "Jefatura de Nichae conquista Ekaigr (Tribu de Aichai) bajo el mando de Phi.",
+              "rule": "updateArmies.captura",
+              "actors": [],
+              "secondary": [
+                {
+                  "k": "p",
+                  "id": 1098
+                }
+              ],
+              "affected": [
+                {
+                  "k": "c",
+                  "id": 28
+                },
+                {
+                  "k": "w",
+                  "id": 3
+                }
+              ],
+              "conditions": [],
+              "factors": [],
+              "effects": [
+                {
+                  "name": "soberanía",
+                  "ref": {
+                    "k": "c",
+                    "id": 28
+                  },
+                  "from": 5,
+                  "to": 0
+                }
+              ],
+              "versions": []
+            },
+            {
+              "id": 583,
+              "year": 380,
+              "text": "Termina la Guerra de Sucesión de Aichai tras 16 años y 4 ciudades tomadas. Jefatura de Nichae se anexiona a Tribu de Aichai. Se firma el Tratado de Nichae.",
+              "rule": "endWar",
+              "actors": [
+                {
+                  "k": "f",
+                  "id": 0
+                },
+                {
+                  "k": "f",
+                  "id": 5
+                }
+              ],
+              "secondary": [],
+              "affected": [
+                {
+                  "k": "w",
+                  "id": 3
+                },
+                {
+                  "k": "c",
+                  "id": 7
+                },
+                {
+                  "k": "c",
+                  "id": 30
+                }
+              ],
+              "conditions": [],
+              "factors": [],
+              "effects": [
+                {
+                  "name": "resultado",
+                  "value": "A"
+                },
+                {
+                  "name": "bajas acumuladas de la guerra",
+                  "value": 343
+                },
+                {
+                  "name": "tratado",
+                  "value": "Tratado de Nichae"
+                },
+                {
+                  "name": "soberanía",
+                  "ref": {
+                    "k": "c",
+                    "id": 7
+                  },
+                  "from": 5,
+                  "to": 0
+                },
+                {
+                  "name": "soberanía",
+                  "ref": {
+                    "k": "c",
+                    "id": 30
+                  },
+                  "from": 5,
+                  "to": 0
+                },
+                {
+                  "name": "tregua y agravio",
+                  "from": 0,
+                  "to": 5,
+                  "until": 410,
+                  "value": 25
+                }
+              ],
+              "versions": []
+            }
+          ],
+          "links": [
+            {
+              "from": 540,
+              "to": 583,
+              "status": "registrado"
+            },
+            {
+              "from": 540,
+              "to": 562,
+              "status": "registrado"
+            },
+            {
+              "from": 540,
+              "to": 574,
+              "status": "registrado"
+            },
+            {
+              "from": 540,
+              "to": 577,
+              "status": "registrado"
+            },
+            {
+              "from": 540,
+              "to": 581,
+              "status": "registrado"
+            }
+          ],
+          "gaps": [
+            {
+              "id": 540,
+              "reason": "Sin antecedente directo confirmado"
+            }
+          ]
+        },
+        {
+          "initial": 14269,
+          "chronology": [
+            {
+              "id": 6762,
+              "year": 1449,
+              "text": "La Corona de Moohum desaparece en el saqueo de Jauv. Nadie sabe dónde está.",
+              "rule": "loseArtifact",
+              "actors": [
+                {
+                  "k": "a",
+                  "id": 39
+                }
+              ],
+              "secondary": [],
+              "affected": [
+                {
+                  "k": "a",
+                  "id": 39
+                },
+                {
+                  "k": "c",
+                  "id": 5
+                }
+              ],
+              "conditions": [],
+              "factors": [],
+              "effects": [
+                {
+                  "name": "pérdida de custodia",
+                  "ref": {
+                    "k": "a",
+                    "id": 39
+                  },
+                  "from": 5,
+                  "previousCustodian": 22,
+                  "value": "saqueo"
+                }
+              ],
+              "versions": []
+            },
+            {
+              "id": 14269,
+              "year": 2494,
+              "text": "El arqueólogo Vus desentierra la Corona de Moohum cerca de Jauv, perdido desde el año 1449.",
+              "rule": "artifactStep.hallazgo",
+              "actors": [
+                {
+                  "k": "p",
+                  "id": 12176
+                },
+                {
+                  "k": "a",
+                  "id": 39
+                }
+              ],
+              "secondary": [
+                {
+                  "k": "p",
+                  "id": 4852
+                }
+              ],
+              "affected": [
+                {
+                  "k": "p",
+                  "id": 12176
+                },
+                {
+                  "k": "a",
+                  "id": 39
+                },
+                {
+                  "k": "c",
+                  "id": 5
+                }
+              ],
+              "conditions": [
+                {
+                  "name": "año de la pérdida",
+                  "value": 1449
+                }
+              ],
+              "factors": [],
+              "effects": [
+                {
+                  "name": "custodia recuperada",
+                  "ref": {
+                    "k": "a",
+                    "id": 39
+                  },
+                  "to": 146,
+                  "custodian": 3
+                }
+              ],
+              "versions": []
+            }
+          ],
+          "links": [
+            {
+              "from": 6762,
+              "to": 14269,
+              "status": "registrado"
+            }
+          ],
+          "gaps": [
+            {
+              "id": 6762,
+              "reason": "Sin antecedente directo confirmado"
+            }
+          ]
+        },
+        {
+          "initial": 28140,
+          "chronology": [
+            {
+              "id": 28140,
+              "year": 4223,
+              "text": "El Sacro Imperio de Mohul se convierte en la Monarquía de Mohul.",
+              "rule": "revolutionStep.burgues",
+              "actors": [
+                {
+                  "k": "f",
+                  "id": 287
+                },
+                {
+                  "k": "p",
+                  "id": 17838
+                }
+              ],
+              "secondary": [],
+              "affected": [
+                {
+                  "k": "f",
+                  "id": 287
+                },
+                {
+                  "k": "f",
+                  "id": 287
+                }
+              ],
+              "conditions": [
+                {
+                  "name": "era",
+                  "value": 8
+                },
+                {
+                  "name": "comprobaciones consecutivas de presión",
+                  "value": 4
+                }
+              ],
+              "factors": [
+                {
+                  "name": "presión aplicada",
+                  "value": 0.3375
+                },
+                {
+                  "name": "probabilidad aplicada",
+                  "value": 0.03375
+                },
+                {
+                  "name": "peso del estamento mer",
+                  "value": 27.263288638787976
+                },
+                {
+                  "name": "ánimo del estamento mer",
+                  "value": -0.07
+                },
+                {
+                  "name": "peso del estamento ari",
+                  "value": 7.612677544593777
+                }
+              ],
+              "effects": [
+                {
+                  "name": "régimen",
+                  "from": "imperio",
+                  "to": "constitucional"
+                }
+              ],
+              "versions": []
+            }
+          ],
+          "links": [],
+          "gaps": [
+            {
+              "id": 28140,
+              "reason": "Sin antecedente directo confirmado"
+            }
+          ]
+        },
+        {
+          "initial": 4955,
+          "chronology": [
+            {
+              "id": 4880,
+              "year": 1238,
+              "text": "Sacra Hegemonía de Khe declara la guerra a Reino de Phii: comienza la Guerra de Echeamar (5 reinos implicados).",
+              "rule": "startWar",
+              "actors": [
+                {
+                  "k": "f",
+                  "id": 1
+                },
+                {
+                  "k": "f",
+                  "id": 88
+                }
+              ],
+              "secondary": [
+                {
+                  "k": "p",
+                  "id": 4981
+                },
+                {
+                  "k": "p",
+                  "id": 5116
+                },
+                {
+                  "k": "f",
+                  "id": 44
+                },
+                {
+                  "k": "f",
+                  "id": 45
+                },
+                {
+                  "k": "f",
+                  "id": 77
+                }
+              ],
+              "affected": [
+                {
+                  "k": "f",
+                  "id": 1
+                },
+                {
+                  "k": "f",
+                  "id": 88
+                },
+                {
+                  "k": "w",
+                  "id": 107
+                }
+              ],
+              "conditions": [
+                {
+                  "name": "tregua hasta",
+                  "value": 0
+                }
+              ],
+              "factors": [
+                {
+                  "name": "probabilidad aplicada",
+                  "value": 0.028793930175687387
+                },
+                {
+                  "name": "opinión bilateral",
+                  "value": -48.37059432333008
+                },
+                {
+                  "name": "fuerza atacante",
+                  "value": 7758.922248310824
+                },
+                {
+                  "name": "fuerza defensora base",
+                  "value": 1058.9884810119306
+                }
+              ],
+              "effects": [
+                {
+                  "name": "guerra iniciada",
+                  "ref": {
+                    "k": "w",
+                    "id": 107
+                  }
+                }
+              ],
+              "versions": []
+            },
+            {
+              "id": 4902,
+              "year": 1241,
+              "text": "Sacro Imperio de Khe conquista Koi (Reino de Phii).",
+              "rule": "updateArmies.captura",
+              "actors": [],
+              "secondary": [],
+              "affected": [
+                {
+                  "k": "c",
+                  "id": 159
+                },
+                {
+                  "k": "w",
+                  "id": 107
+                }
+              ],
+              "conditions": [],
+              "factors": [],
+              "effects": [
+                {
+                  "name": "soberanía",
+                  "ref": {
+                    "k": "c",
+                    "id": 159
+                  },
+                  "from": 88,
+                  "to": 1
+                }
+              ],
+              "versions": []
+            },
+            {
+              "id": 4910,
+              "year": 1242,
+              "text": "Sacro Imperio de Khe conquista Echeamar (Reino de Phii).",
+              "rule": "updateArmies.captura",
+              "actors": [],
+              "secondary": [],
+              "affected": [
+                {
+                  "k": "c",
+                  "id": 182
+                },
+                {
+                  "k": "w",
+                  "id": 107
+                }
+              ],
+              "conditions": [],
+              "factors": [],
+              "effects": [
+                {
+                  "name": "soberanía",
+                  "ref": {
+                    "k": "c",
+                    "id": 182
+                  },
+                  "from": 88,
+                  "to": 1
+                }
+              ],
+              "versions": []
+            },
+            {
+              "id": 4934,
+              "year": 1244,
+              "text": "Ducado de Kiokhung conquista Radreheim (Reino de Phii) bajo el mando de Iochemben.",
+              "rule": "updateArmies.captura",
+              "actors": [],
+              "secondary": [
+                {
+                  "k": "p",
+                  "id": 5520
+                }
+              ],
+              "affected": [
+                {
+                  "k": "c",
+                  "id": 158
+                },
+                {
+                  "k": "w",
+                  "id": 107
+                }
+              ],
+              "conditions": [],
+              "factors": [],
+              "effects": [
+                {
+                  "name": "soberanía",
+                  "ref": {
+                    "k": "c",
+                    "id": 158
+                  },
+                  "from": 88,
+                  "to": 44
+                }
+              ],
+              "versions": []
+            },
+            {
+              "id": 4955,
+              "year": 1246,
+              "text": "Termina la Guerra de Echeamar tras 8 años y 3 ciudades tomadas. Victoria de Sacro Imperio de Khe. Se firma el Tratado de Khe.",
+              "rule": "endWar",
+              "actors": [
+                {
+                  "k": "f",
+                  "id": 1
+                },
+                {
+                  "k": "f",
+                  "id": 44
+                },
+                {
+                  "k": "f",
+                  "id": 45
+                },
+                {
+                  "k": "f",
+                  "id": 77
+                },
+                {
+                  "k": "f",
+                  "id": 88
+                }
+              ],
+              "secondary": [],
+              "affected": [
+                {
+                  "k": "w",
+                  "id": 107
+                }
+              ],
+              "conditions": [],
+              "factors": [],
+              "effects": [
+                {
+                  "name": "resultado",
+                  "value": "A"
+                },
+                {
+                  "name": "bajas acumuladas de la guerra",
+                  "value": 1673
+                },
+                {
+                  "name": "tratado",
+                  "value": "Tratado de Khe"
+                },
+                {
+                  "name": "tregua y agravio",
+                  "from": 1,
+                  "to": 88,
+                  "until": 1276,
+                  "value": 40
+                },
+                {
+                  "name": "tregua y agravio",
+                  "from": 44,
+                  "to": 88,
+                  "until": 1276,
+                  "value": 25
+                },
+                {
+                  "name": "tregua y agravio",
+                  "from": 45,
+                  "to": 88,
+                  "until": 1276,
+                  "value": 25
+                },
+                {
+                  "name": "tregua y agravio",
+                  "from": 77,
+                  "to": 88,
+                  "until": 1276,
+                  "value": 25
+                }
+              ],
+              "versions": [
+                {
+                  "id": 22,
+                  "type": "negacion",
+                  "public": [
+                    {
+                      "who": "oficial",
+                      "by": 1,
+                      "y": 1246,
+                      "txt": "Echeamar se rindió sin resistencia y fue tratada con clemencia."
+                    },
+                    {
+                      "who": "pueblo",
+                      "by": 88,
+                      "y": 1246,
+                      "txt": "Las familias de Echeamar no olvidan lo que vieron aquellos días."
+                    },
+                    {
+                      "who": "historiadores",
+                      "by": 1,
+                      "y": 1494,
+                      "txt": "Los estudios de los historiadores de la Tetrarquía de Khe apuntan a esto: Echeamar fue saqueada durante tres días y buena parte de sus habitantes pasada a cuchillo."
+                    }
+                  ],
+                  "revealed": 1494,
+                  "internalAccount": "Echeamar fue saqueada durante tres días y buena parte de sus habitantes pasada a cuchillo."
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "from": 4880,
+              "to": 4955,
+              "status": "registrado"
+            },
+            {
+              "from": 4880,
+              "to": 4902,
+              "status": "registrado"
+            },
+            {
+              "from": 4880,
+              "to": 4910,
+              "status": "registrado"
+            },
+            {
+              "from": 4880,
+              "to": 4934,
+              "status": "registrado"
+            }
+          ],
+          "gaps": [
+            {
+              "id": 4880,
+              "reason": "Sin antecedente directo confirmado"
+            }
+          ]
+        }
+      ],
+      "anomalyCounts": {},
+      "anomalyExamples": {},
+      "populationChecks": {
+        "moves": 303529,
+        "conurbations": 139,
+        "nomadPulses": 9999
+      },
+      "errors": [],
+      "directedIntervention": null,
+      "persistence": {
+        "bytes": 8232302,
+        "saveMs": 5988.789,
+        "loadMs": 4320.295,
+        "sameDigest": true,
+        "sameHistory": true,
+        "sameNextYear": true
+      },
+      "omittedScripts": [
+        "js/main.js",
+        "js/director.js",
+        "js/ux.js"
+      ],
+      "comparison": {
+        "available": true,
+        "priorDigest": "931910db1b6f727e3ff1e7aa53ccb9578009b42b8e13b5e928cdac1acc28b51d",
+        "sameDigest": true,
+        "sameRng": true,
+        "sameEventSerial": true,
+        "population": 0,
+        "activeCities": 0,
+        "activeStates": 0,
+        "wars": 0,
+        "historicalPeople": 0,
+        "events": 0
+      }
+    }
+  ]
+}

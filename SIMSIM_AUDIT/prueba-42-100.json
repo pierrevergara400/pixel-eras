@@ -1,0 +1,136 @@
+{
+  "seed": 42,
+  "scenario": "continente",
+  "size": "pequeno",
+  "requestedYear": 100,
+  "variant": "",
+  "intervention": "",
+  "checkpoints": [
+    {
+      "year": 1,
+      "rng": 1501687313,
+      "digest": "9b8f3638c8c1f712ce5712961262378e0ea801754d26d680b3e4993ad6365490",
+      "population": 100,
+      "cities": [
+        5,
+        5
+      ],
+      "states": [
+        5,
+        5
+      ],
+      "governments": {
+        "tribu": 5
+      },
+      "characters": [
+        16,
+        16
+      ],
+      "houses": 10,
+      "religions": [
+        5,
+        5
+      ],
+      "cultures": [
+        5,
+        5
+      ],
+      "wars": [
+        0,
+        0
+      ],
+      "era": [
+        0,
+        0
+      ],
+      "chronicle": 13,
+      "eventSerial": 13,
+      "archive": {
+        "myths": 0,
+        "maps": 0,
+        "items": 0
+      },
+      "emperor": null,
+      "demigods": []
+    }
+  ],
+  "final": {
+    "year": 100,
+    "rng": 636418353,
+    "digest": "d87b895122587aa0c1933955a17a5b6867c837650613fc635608e2d8ed8c20aa",
+    "population": 291,
+    "cities": [
+      5,
+      5
+    ],
+    "states": [
+      5,
+      5
+    ],
+    "governments": {
+      "tribu": 5
+    },
+    "characters": [
+      104,
+      253
+    ],
+    "houses": 28,
+    "religions": [
+      5,
+      5
+    ],
+    "cultures": [
+      5,
+      5
+    ],
+    "wars": [
+      0,
+      0
+    ],
+    "era": [
+      0,
+      0
+    ],
+    "chronicle": 82,
+    "eventSerial": 82,
+    "archive": {
+      "myths": 0,
+      "maps": 4,
+      "items": 0
+    },
+    "emperor": null,
+    "demigods": []
+  },
+  "maximum": {
+    "cities": 5,
+    "dominance": 0.2,
+    "dominanceYear": 1
+  },
+  "counts": {
+    "cultura": 8,
+    "fundacion": 5,
+    "dinastia": 65,
+    "tecnologia": 2,
+    "desastre": 2
+  },
+  "anomalies": {},
+  "examples": {},
+  "elapsedMs": 477,
+  "errors": [],
+  "persistence": {
+    "bytes": 194537,
+    "meta": {
+      "audit": true
+    },
+    "sameProjection": true,
+    "sameSharedEvent": true,
+    "nextYearMatches": true
+  },
+  "memoryMiB": 93,
+  "scriptsLoaded": 62,
+  "scriptsOmitted": [
+    "js/main.js",
+    "js/director.js",
+    "js/ux.js"
+  ]
+}

@@ -1,0 +1,260 @@
+#!/usr/bin/env node
+"use strict";
+const fs = require("node:fs");
+const path = require("node:path");
+const { parseArgs } = require("node:util");
+const { loadEngine, digest, diagnostics } = require("./engine.cjs");
+const history = require("./history-report.cjs");
+
+const { values } = parseArgs({ options: {
+  seed: { type: "string", default: "42" }, scenario: { type: "string", default: "continente" },
+  size: { type: "string", default: "pequeno" }, years: { type: "string", default: "100" },
+  trial: { type: "string", default: "natural" }, json: { type: "string" }, csv: { type: "string" },
+  compare: { type: "string" }, save: { type: "boolean" }, help: { type: "boolean" },
+  "history-off": { type: "boolean" }, episodes: { type: "string" },
+} });
+const variants = new Set(["cruzada", "razon", "tirano", "errante"]);
+const demi = new Set(["guerra", "profeta", "mar", "libertador", "sabio"]);
+const measuredRssMiB = () => process.memoryUsage().rss / 1048576;
+const sum = (items, map) => items.reduce((total, item) => total + map(item), 0);
+const countAlive = items => items.filter(item => item.alive).length;
+const rounded = n => Math.round(n * 1000) / 1000;
+
+function metrics(sim, observations) {
+  const cities = sim.cities.filter(c => c.alive);
+  const people = sim.worldPop();
+  const states = sim.factions.filter(f => f.alive).map(f => ({
+    id: f.id, name: f.name, cities: f.cities.length,
+    population: sum(f.cities, id => sim.cities[id].pop), era: f.era,
+  }));
+  const tiles = new Map();
+  for (const id of sim.cityOf) {
+    const city = sim.cities[id];
+    if (city?.alive) tiles.set(city.faction, (tiles.get(city.faction) || 0) + 1);
+  }
+  for (const state of states) state.controlledTiles = tiles.get(state.id) || 0;
+  const ended = sim.wars.filter(w => !w.active && w.end != null);
+  const imperial = sim.empChar();
+  const figures = (sim.demigods || []).map(id => {
+    const ch = sim.chars[id], d = ch.demigod;
+    return { id, year: d.y, origin: d.by, variant: d.arq, phase: d.phase, outcome: d.gone || ch.cause || null, died: ch.died };
+  });
+  if (imperial) {
+    const e = imperial.emperor;
+    figures.unshift({ id: imperial.id, year: e.y, origin: e.by, variant: e.v, phase: e.phase, outcome: e.ended || null, died: imperial.died });
+  }
+  return {
+    year: sim.year, rng: sim.rng.s, digest: digest(sim), population: people, populationByState: states,
+    cities: [cities.length, sim.cities.length], states: [states.length, sim.factions.length],
+    concentrationCities: Math.max(0, ...states.map(f => f.cities)) / (cities.length || 1),
+    concentrationTiles: Math.max(0, ...tiles.values()) / (sum([...tiles.values()], n => n) || 1),
+    concentrationPopulation: Math.max(0, ...states.map(f => f.population)) / (people || 1),
+    wars: [sim.wars.filter(w => w.active).length, sim.wars.length], warDuration: {
+      completed: ended.length, mean: ended.length ? sum(ended, w => w.end - w.start) / ended.length : null,
+      max: Math.max(0, ...ended.map(w => w.end - w.start)),
+    },
+    cultures: [countAlive(sim.cultures), sim.cultures.length], religions: [countAlive(sim.religions), sim.religions.length],
+    characters: [sim.living.length, sim.chars.length], houses: sim.houses.length,
+    populationInTransit: sum((sim.ppl?.nomads || []).filter(n => n.alive), n => n.pop),
+    institutions: {
+      merchantHouses: [countAlive(sim.houses2 || []), (sim.houses2 || []).length],
+      schools: cities.filter(c => c.school).length, banks: cities.filter(c => c.bank).length, museums: cities.filter(c => c.museum).length,
+      urbanHistoricalRecords: sum(sim.cities, c => (c.urbanArchive || []).length),
+    },
+    era: [sim.leadingEra(), sim.maxEra], eventSerial: sim.nextEid - 1, chronicle: sim.chron.length, eventAnchors: sim.eventAnchors?.size || 0,
+    mythic: { natural: figures.filter(f => f.origin === "azar"), directed: figures.filter(f => f.origin !== "azar") },
+    state: observations.failure ? "failed" : sim.pending ? "decision-pending" : cities.length ? "active" : "empty",
+  };
+}
+
+function verifyYear(sim, out) {
+  const owners = new Set();
+  for (const f of sim.factions) if (f.alive) for (const id of f.cities) {
+    if (owners.has(id) || !sim.cities[id]?.alive || sim.cities[id].faction !== f.id) out("cityOwner", { id, owner: f.id });
+    owners.add(id);
+  }
+  for (const c of sim.cities) if (c.alive) {
+    if (!owners.has(c.id) || !sim.factions[c.faction]?.alive) out("cityOwner", { id: c.id, owner: c.faction });
+    if (!Number.isFinite(c.pop) || c.pop < 0) out("population", c.id);
+    if (c.mix?.length && (c.mix.some(group => !Number.isFinite(group.p) || group.p < 0)
+        || Math.abs(sum(c.mix, group => group.p) - 1) > 1e-6)) out("cohort", c.id);
+  }
+}
+
+function observePopulation(sim, record) {
+  const totals = { moves: 0, conurbations: 0, nomadPulses: 0 };
+  const totalResidents = world => world.worldPop() + sum((world.ppl?.nomads || []).filter(n => n.alive), n => n.pop);
+  const nomads = sim.nomadStep;
+  sim.nomadStep = function () {
+    const before = totalResidents(this);
+    nomads.call(this);
+    const after = totalResidents(this);
+    totals.nomadPulses++;
+    if (Math.abs(after - before) > Math.max(1e-7, Math.abs(before) * 1e-10)) record("populationConservation", { method: "nomadStep", before, after });
+  };
+  for (const [method, metric] of [["movePeople", "moves"], ["mergeCity", "conurbations"]]) {
+    const previous = sim[method];
+    sim[method] = function (from, to, ...rest) {
+      if (!from || !to || from === to) return previous.call(this, from, to, ...rest);
+      const before = from.pop + to.pop;
+      const result = previous.call(this, from, to, ...rest);
+      if (result) {
+        totals[metric]++;
+        const after = from.pop + to.pop;
+        if (Math.abs(after - before) > Math.max(1e-7, Math.abs(before) * 1e-10)) {
+          record("populationConservation", { method, cities: [from.id, to.id], before, after });
+        }
+      }
+      return result;
+    };
+  }
+  return totals;
+}
+
+function intervene(sim, trial) {
+  if (trial === "hegemonia") {
+    const active = sim.cities.filter(c => c.alive), home = sim.factions[active[0]?.faction];
+    if (!home || active.length < 4) return null;
+    for (const c of active.slice(0, Math.ceil(active.length * 0.8))) if (c.faction !== home.id) sim.transferCity(c, home, true);
+    sim.reconcileCityOwners();
+    return { year: sim.year, faction: home.id };
+  }
+  const c = sim.cities.find(city => city.alive && city.level >= 1);
+  if (!c) return null;
+  const ch = variants.has(trial) ? sim.spawnEmperor(c, "laboratorio", trial) : sim.spawnDemigod(c, "laboratorio", trial.slice(5));
+  return ch ? { year: sim.year, character: ch.id } : null;
+}
+
+function phaseMetrics(profile) {
+  return Object.fromEntries([...profile].map(([name, samples]) => {
+    const sorted = samples.slice().sort((a, b) => a - b);
+    const percentile = p => rounded(sorted[Math.min(sorted.length - 1, Math.ceil(sorted.length * p) - 1)]);
+    return [name, { count: samples.length, totalMs: rounded(sum(samples, n => n)), p50Ms: percentile(0.5), p95Ms: percentile(0.95), maxMs: percentile(1) }];
+  }));
+}
+
+async function run(config) {
+  const engine = loadEngine(), { PX } = engine;
+  if (!Object.hasOwn(PX.SCENARIOS, config.scenario) || !Object.hasOwn(PX.SIZES, config.size)) throw new Error("Escenario o tamaño desconocido");
+  const sim = engine.create({ ...config, noResources: config.trial === "no-resources" });
+  sim.historyDisabled = !config.history;
+  sim.phaseProfile = new Map();
+  sim.historyProfile = { prune: [], confirm: [] };
+  const anomalyCounts = {}, anomalyExamples = {};
+  const record = (key, value) => {
+    anomalyCounts[key] = (anomalyCounts[key] || 0) + 1;
+    const examples = anomalyExamples[key] || (anomalyExamples[key] = []);
+    if (examples.length < 4) examples.push({ year: sim.year, value });
+  };
+  const conservation = observePopulation(sim, record);
+  const t = performance.now();
+  let rssPeakSample = measuredRssMiB(), injected = config.trial === "no-resources" ? { year: 1, depositsCleared: true } : null;
+  let failure;
+  const checkpoints = [];
+  try {
+    verifyYear(sim, record);
+    while (sim.year < config.years && !sim.pending) {
+      sim.step();
+      if (!injected && config.trial !== "natural" && sim.year >= 100) injected = intervene(sim, config.trial);
+      verifyYear(sim, record);
+      if (sim.year % 25 === 0) rssPeakSample = Math.max(rssPeakSample, measuredRssMiB());
+      if ([100, 500, 1000, 2500, 5000, 7500].includes(sim.year) && sim.year < config.years) {
+        const snap = metrics(sim, {});
+        delete snap.populationByState;
+        checkpoints.push(snap);
+      }
+    }
+  } catch (error) { failure = diagnostics(sim, config, error); }
+  const elapsedMs = rounded(performance.now() - t);
+  const final = metrics(sim, { failure });
+  const populationChecks = { ...conservation };
+  const phases = phaseMetrics(sim.phaseProfile);
+  const historical = history.inspect(sim);
+  historical.operations = phaseMetrics(Object.entries(sim.historyProfile).filter(([, samples]) => samples.length));
+  const episodes = config.episodes ? history.select(sim, 8) : undefined;
+  for (const issue of sim.auditGenealogy()) record("genealogy:" + issue.code, issue);
+  const persistence = {};
+  if (config.save && !failure) {
+    try {
+      const end = performance.now();
+      const profile = {};
+      const blob = await PX.saveBlob(sim, { laboratory: true }, profile);
+      persistence.bytes = blob.size;
+      persistence.saveMs = rounded(performance.now() - end);
+      persistence.encodeMs = rounded(profile.encodeMs);
+      persistence.gzipMs = rounded(profile.gzipMs);
+      const load = performance.now();
+      const { sim: another } = await PX.loadBlob(blob);
+      another.historyDisabled = sim.historyDisabled;
+      persistence.loadMs = rounded(performance.now() - load);
+      persistence.sameDigest = digest(another) === final.digest;
+      const archiveState = world => JSON.stringify(world.historyArchive && {
+        since: world.historyArchive.since, records: [...world.historyArchive.records], summaries: [...world.historyArchive.summaries],
+      });
+      persistence.sameHistory = archiveState(sim) === archiveState(another);
+      if (!sim.pending) {
+        sim.step(); another.step();
+        persistence.sameNextYear = digest(another) === digest(sim);
+      }
+    } catch (error) { persistence.error = error.stack; }
+  }
+  return { configuration: config, version: { format: PX.SAVE_FORMAT, rules: PX.RULES_VERSION },
+    final, checkpoints, elapsedMs, phases, rss: { endMiB: rounded(measuredRssMiB()), sampledPeakMiB: rounded(rssPeakSample), processPeakKiB: process.resourceUsage().maxRSS },
+    history: historical, episodes, anomalyCounts, anomalyExamples, populationChecks, errors: engine.errors, failure, directedIntervention: injected, persistence, omittedScripts: engine.omittedScripts };
+}
+
+function compare(run, prior) {
+  const candidate = Array.isArray(prior.runs) ? prior.runs.find(r => r.configuration.seed === run.configuration.seed
+    && r.configuration.scenario === run.configuration.scenario && r.configuration.size === run.configuration.size
+    && r.configuration.trial === run.configuration.trial && r.final.year === run.final.year) : prior;
+  if (!candidate?.final) return { available: false };
+  if (!candidate.configuration && (candidate.seed !== run.configuration.seed || candidate.scenario !== run.configuration.scenario
+      || candidate.size !== run.configuration.size || candidate.final.year !== run.final.year
+      || (candidate.variant || candidate.intervention || "natural") !== run.configuration.trial)) return { available: false };
+  const b = candidate.final;
+  return { available: true, priorDigest: b.digest, sameDigest: b.digest === run.final.digest,
+    sameRng: b.rng === run.final.rng, sameEventSerial: b.eventSerial === run.final.eventSerial,
+    population: run.final.population - b.population, activeCities: run.final.cities[0] - b.cities[0],
+    activeStates: run.final.states[0] - b.states[0], wars: run.final.wars[1] - b.wars[1],
+    historicalPeople: run.final.characters[1] - b.characters[1], events: run.final.eventSerial - b.eventSerial };
+}
+
+function csv(runs) {
+  const columns = ["seed", "scenario", "size", "trial", "year", "population", "activeCities", "historicalCities", "activeStates", "historicalStates", "concentrationCities", "concentrationTiles", "concentrationPopulation", "wars", "meanWarDuration", "cultures", "religions", "living", "historicalPeople", "houses", "era", "events", "chronicle", "naturalMyths", "directedMyths", "elapsedMs", "saveBytes", "rssMiB", "anomalies", "mode", "history", "records", "edges", "anchors", "missing", "retracted", "depth", "phase", "phaseCount", "phaseTotalMs", "phaseP95Ms"];
+  return [columns, ...runs.flatMap(r => {
+    const f = r.final, c = r.configuration;
+    const row = [c.seed, c.scenario, c.size, c.trial, f.year, f.population, ...f.cities, ...f.states, f.concentrationCities, f.concentrationTiles, f.concentrationPopulation, f.wars[1],
+      f.warDuration.mean, f.cultures[0], f.religions[0], ...f.characters, f.houses, f.era[0], f.eventSerial, f.chronicle, f.mythic.natural.length, f.mythic.directed.length,
+      r.elapsedMs, r.persistence.bytes, r.rss.endMiB, sum(Object.values(r.anomalyCounts), n => n), f.state,
+      r.history.enabled, r.history.records, r.history.edges, r.history.anchors, r.history.absent, r.history.retracted, r.history.maximumDepth];
+    return [[...row], ...Object.entries(r.phases).map(([name, p]) => [...row, name, p.count, p.totalMs, p.p95Ms])];
+  })].map(row => columns.map((_, i) => row[i] ?? "").join(",")).join("\n") + "\n";
+}
+
+(async () => {
+  if (values.help) return console.log("Pixel Eras Laboratory\nnode tools/laboratory.cjs --seed 42,43 --scenario continente --size pequeno --years 1000 --trial natural --save --json resultados.json --csv metricas.csv --compare archivo.json --episodes historias.md\nAñade --history-off para medir una ejecución equivalente sin archivo causal.");
+  const seeds = values.seed.split(",").map(Number), years = Number(values.years), trial = values.trial;
+  if (values.seed.split(",").some(value => value.trim() === "") || seeds.some(n => !Number.isInteger(n) || n < 0 || n > 0xffffffff)
+      || !Number.isInteger(years) || years < 1 || years > 10000 || !["natural", "no-resources", "hegemonia"].includes(trial)
+        && !variants.has(trial) && !(trial.startsWith("demi:") && demi.has(trial.slice(5)))) throw new Error("Semilla, horizonte o ensayo inválido");
+  const configured = [values.json, values.csv, values.episodes].filter(Boolean);
+  if (configured.some((file, i) => fs.existsSync(file) || configured.findIndex(other => path.resolve(other) === path.resolve(file)) !== i)
+      || values.json && path.extname(values.json).toLowerCase() !== ".json"
+      || values.csv && path.extname(values.csv).toLowerCase() !== ".csv"
+      || values.episodes && path.extname(values.episodes).toLowerCase() !== ".md") throw new Error("Elige rutas nuevas con extensión .json, .csv o .md");
+  const reference = values.compare ? JSON.parse(fs.readFileSync(values.compare, "utf8").replace(/^\uFEFF/, "")) : null;
+  const runs = [];
+  for (const seed of seeds) {
+    const result = await run({ seed, scenario: values.scenario, size: values.size, years, trial, save: values.save || false,
+      history: !values["history-off"], episodes: !!values.episodes });
+    if (reference) result.comparison = compare(result, reference);
+    runs.push(result);
+  }
+  const report = { laboratory: "Pixel Eras", node: process.version, runs };
+  const json = JSON.stringify(report, null, 2) + "\n";
+  if (values.json) fs.writeFileSync(values.json, json, { flag: "wx" }); else process.stdout.write(json);
+  if (values.csv) fs.writeFileSync(values.csv, csv(runs), { flag: "wx" });
+  if (values.episodes) fs.writeFileSync(values.episodes, history.markdown(runs), { flag: "wx" });
+  if (runs.some(r => r.failure || r.errors.length || r.persistence.error || r.persistence.sameDigest === false || r.persistence.sameNextYear === false
+      || r.persistence.sameHistory === false || r.history.orderErrors)) process.exitCode = 1;
+})().catch(error => { console.error(error.stack || error); process.exitCode = 1; });

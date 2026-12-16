@@ -212,7 +212,7 @@
         if (back) {
           for (let i = this.chron.length - 1; i >= 0; i--) {
             const e = this.chron[i]; if (e.id < n0) break;
-            if (e.imp <= 1 && e.parts.some(p => p && p.k === 'c' && back.has(p.id)) && e.parts.some(p => typeof p === 'string' && p.indexOf('adopta la cultura') >= 0)) this.chron.splice(i, 1);
+            if (e.imp <= 1 && e.parts.some(p => p && p.k === 'c' && back.has(p.id)) && e.parts.some(p => typeof p === 'string' && p.indexOf('adopta la cultura') >= 0)) this.retractEventAt(i);
           }
         }
       }

@@ -160,6 +160,8 @@ var PX = globalThis.PX || (globalThis.PX = {});
       const el = $('#tab-inspector');
       if (!this.cur || !this.sim) return this.renderEmpty();
       const st = el.scrollTop;
+      const current = this.cur.k + '/' + this.cur.id;
+      const open = el.dataset.current === current ? new Set([...el.querySelectorAll('details[data-history-detail][open]')].map(d => d.dataset.historyDetail)) : new Set();
       const back = this.navBar();
       let h = '';
       const { k, id } = this.cur;
@@ -179,6 +181,8 @@ var PX = globalThis.PX || (globalThis.PX = {});
       // la fuente pixel de los títulos no tiene tildes
       el.innerHTML = back + h.replace(/<h3>([^<]*)<\/h3>/g, (m, t) => '<h3>' + t.normalize('NFD').replace(/[\u0300-\u036f]/g, '') + '</h3>');
       this.sectionize(el);
+      el.dataset.current = current;
+      for (const detail of el.querySelectorAll('details[data-history-detail]')) detail.open = open.has(detail.dataset.historyDetail);
       el.scrollTop = st;
     }
     kv(rows) { return '<div class="kv">' + rows.filter(Boolean).map(([a, b]) => `<div>${a}</div><div>${b}</div>`).join('') + '</div>'; }
@@ -275,15 +279,17 @@ var PX = globalThis.PX || (globalThis.PX = {});
 
     pCity(c) {
       const s = this.sim; const f = s.factions[c.faction];
-      let h = `<div class="insp-head"><img class="flag" src="${PX.flagURL(f)}"><div><h2>${f.capital === c.id ? '★ ' : ''}${esc(c.name)}</h2>${c.alive && s.cityEpithet && s.cityEpithet(c) ? `<div class="epi">${esc(s.cityEpithet(c))}</div>` : ''}<div class="sub">${c.alive ? PX.LEVEL_NAME[c.level] : 'Ruinas'} · ${esc(PX.BIOMES[s.w.biome[c.i]].n)}${c.coastal ? ' · costera' : ''}</div></div></div>`;
+      const urbanStatus = c.alive ? PX.LEVEL_NAME[c.level] : c.merged != null ? 'Barrio incorporado' : 'Ruinas';
+      let h = `<div class="insp-head"><img class="flag" src="${PX.flagURL(f)}"><div><h2>${f.capital === c.id ? '★ ' : ''}${esc(c.name)}</h2>${c.alive && s.cityEpithet && s.cityEpithet(c) ? `<div class="epi">${esc(s.cityEpithet(c))}</div>` : ''}<div class="sub">${urbanStatus} · ${esc(PX.BIOMES[s.w.biome[c.i]].n)}${c.coastal ? ' · costera' : ''}</div></div></div>`;
       h += this.kv([
         ['Reino', this.lf(f)],
         this.placeHTML && this.placeHTML(c.x, c.y) && ['Lugar', this.placeHTML(c.x, c.y)],
-        ['Población', c.alive ? fmtNum(c.pop) + ` <span class="muted">/ ${fmtNum(c.cap)} máx.</span>` : `abandonada en ${fmtYear(c.destroyed)}`],
+        ['Población', c.alive ? fmtNum(c.pop) + ` <span class="muted">/ ${fmtNum(c.cap)} máx.</span>` : `${c.merged != null ? 'incorporada' : 'abandonada'} en ${fmtYear(c.destroyed)}`],
         ['Máximo', fmtNum(c.peak)],
         ['Cultura', this.lu(s.cultures[c.culture])],
         ['Religión', this.lr(s.religions[c.religion])],
         ['Fundada', fmtYear(c.founded) + (c.parent >= 0 ? ` por colonos de ${this.lc(s.cities[c.parent])}` : '')],
+        c.merged != null && s.cities[c.merged] && ['Ciudad sucesora', this.lc(s.cities[c.merged])],
         ['Territorio', `${c.tiles} casillas`],
         c.alive && c.urban && ['Paisaje', `${c.urban.length} barrios · ${c.fields.length} campos${c.mines.length ? ' · ' + c.mines.length + ' minas' : ''}${c.walls ? ' · amurallada' : ''}`],
         c.coastal && ['Puerto', c.port >= 0 ? 'sí' : 'no'],
@@ -293,6 +299,9 @@ var PX = globalThis.PX || (globalThis.PX = {});
       if (c.alive) h += `<div class="sub" style="margin-top:6px">Estabilidad ${Math.round(c.stability * 100)}%</div><div class="bar"><i style="width:${c.stability * 100}%;background:${c.stability < 0.35 ? 'var(--red)' : c.stability < 0.6 ? 'var(--gold)' : 'var(--green)'}"></i></div>`;
       if (c.legend) h += `<div class="legend-box">${esc(c.legend)}</div>`;
       if (this.cityExtra) h += this.cityExtra(c);
+      const urbanHistory = c.alive ? c.urbanHeritage : c.urbanArchive;
+      if (urbanHistory?.length) h += '<h3>PATRIMONIO DE LA CONURBACIÓN</h3>' + urbanHistory.map(entry =>
+        `<div class="row"><span class="grow">${esc(entry.institution.n || entry.institution.name || entry.type)} · ${esc(entry.status)} · ${this.lc(s.cities[c.alive ? entry.from : entry.to])}</span><span class="num">${fmtYear(entry.y)}</span></div>`).join('');
       if (c.res.length) h += '<h3>RECURSOS</h3>' + this.resChips([...new Set(c.res)]);
       const rts = s.routes.filter(rt => rt.a === c.id || rt.b === c.id);
       if (rts.length) h += '<h3>RUTAS COMERCIALES</h3>' + rts.map(rt => { const o = s.cities[rt.a === c.id ? rt.b : rt.a]; return `<div class="row"><span class="grow">${rt.sea ? '⚓' : '🐪'} ${this.lc(o)} <span class="muted">(${esc(s.factions[o.faction].name)})</span></span><span class="num">${rt.blocked ? 'bloqueada' : 'activa'}</span></div>`; }).join('');
@@ -313,8 +322,14 @@ var PX = globalThis.PX || (globalThis.PX = {});
       const title = ch.rulerOf >= 0 ? s.titleOf(ch) + (ch.reignEnd == null && ch.died == null ? '' : ' (antes)') : ch.role;
       let h = `<div class="insp-head char-head">${this.pp(ch, 'xl')}<div><h2>${esc(s.charName(ch))}</h2><div class="sub">${esc(title || (ch.female ? 'Noble' : 'Noble'))}${house ? ' · Casa ' + esc(house.name) : ''}</div>${house ? `<img class="coat" src="${PX.coatURL(house.coat)}" style="margin-top:4px">` : ''}</div></div>`;
       const fa = s.chars[ch.father], mo = s.chars[ch.mother];
-      const sp = ch.spouses.map(id => s.chars[id]);
-      const kids = ch.children.map(id => s.chars[id]);
+      const sp = [...new Set(ch.spouses)].map(id => s.chars[id]).filter(Boolean);
+      const kids = [...new Set(ch.children)].map(id => s.chars[id]).filter(Boolean);
+      const relation = { biologico: 'biológica', adoptivo: 'adoptiva', legitimado: 'por legitimación', mitico: 'por atribución mítica' }[ch.parentKind || 'biologico'];
+      const familyIssues = s.familyIssues(ch).concat(s.familyCycles([ch]));
+      const familyLabels = { duplicateParent: 'Progenitor duplicado', missingParent: 'Progenitor sin registro', selfParent: 'Autorreferencia parental',
+        childBacklink: 'Falta el enlace recíproco del hijo', parentChronology: 'Cronología parental incompatible', deathChronology: 'Muerte anterior al nacimiento',
+        duplicateLink: 'Vínculo duplicado', invalidChild: 'Hijo sin vínculo válido', invalidSpouse: 'Cónyuge sin vínculo válido',
+        currentSpouse: 'Matrimonio vigente no recíproco', missingHouse: 'Casa sin registro', parentCycle: 'Ciclo de ascendencia' };
       const deathTxt = { natural: 'causas naturales', batalla: 'en batalla', asesinato: 'asesinato', ejecutado: 'ejecución', plaga: 'la plaga', duelo: 'en duelo', partida: 'partió para no volver' }[ch.cause] || ch.cause;
       h += this.kv([
         ['Edad', ch.died != null ? `${age} años (murió en el ${fmtYear(ch.died)} · ${deathTxt})` : `${age} años`],
@@ -325,7 +340,8 @@ var PX = globalThis.PX || (globalThis.PX = {});
         ch.rulerOf >= 0 && ['Reinado', `${ch.reignStart} – ${ch.reignEnd != null ? ch.reignEnd : 'presente'} en ${this.lf(s.factions[ch.rulerOf])}`],
         ['Cultura', this.lu(s.cultures[ch.culture])],
         ch.city >= 0 && ['Ciudad natal', this.lc(s.cities[ch.city])],
-        (fa || mo) && ['Padres', [fa, mo].filter(Boolean).map(p => this.lp(p)).join(' y ')],
+        (fa || mo) && ['Filiación ' + (relation || ''), [fa, mo].filter(Boolean).map(p => this.lp(p)).join(' y ')],
+        familyIssues.length && ['Anomalías genealógicas', [...new Set(familyIssues.map(e => familyLabels[e.code]))].join(' · ')],
         sp.length && ['Cónyuge', sp.map(p => this.lp(p)).join(', ')],
       ]);
       if (this.charExtra) h += this.charExtra(ch);
@@ -484,10 +500,11 @@ var PX = globalThis.PX || (globalThis.PX = {});
 
     pEvent(id) {
       const s = this.sim;
-      const e = s.chron.find(x => x.id === id);
-      if (!e) return '<p class="muted">Este acontecimiento se ha perdido en la noche de los tiempos.</p>';
+      const e = s.getEvent(id);
+      if (!e) return '<p class="muted">El registro de este acontecimiento no se conserva en la partida.</p>';
+      if (e.retracted) return `<p class="muted">La crónica retiró esta entrada del año ${fmtYear(e.y)}.</p>`;
       let h = `<div class="sub">${fmtYear(e.y)} · ${TYPES[e.type] || ''}</div><div class="event-main">${e.parts.map(p => this.ref(p)).join('')}</div>`;
-      if (e.why) h += `<div class="why"><b>Por qué.</b> ${esc(e.why)}</div>`;
+      if (e.why) h += `<div class="why"><b>Relato de la crónica.</b> ${esc(e.why)}</div>`;
       const refs = e.parts.filter(p => typeof p === 'object');
       const seen = new Set();
       let ctx = '';
@@ -501,10 +518,14 @@ var PX = globalThis.PX || (globalThis.PX = {});
       }
       if (ctx) h += '<h3>PROTAGONISTAS</h3>' + ctx;
       const rel = x => x !== e && x.parts.some(p => typeof p === 'object' && refs.some(q => q.k === p.k && q.id === p.id));
-      const before = []; for (let i = s.chron.length - 1; i >= 0 && before.length < 6; i--) { const x = s.chron[i]; if (x.y < e.y - 60) break; if (x.y <= e.y && x.id < e.id && rel(x)) before.push(x); }
-      if (before.length) h += '<h3>ANTECEDENTES</h3>' + before.map(x => this.entryHTML(x)).join('');
-      const after = []; for (let i = 0; i < s.chron.length && after.length < 6; i++) { const x = s.chron[i]; if (x.id > e.id && x.y <= e.y + 40 && rel(x)) after.push(x); }
-      if (after.length) h += '<h3>CONSECUENCIAS</h3>' + after.map(x => this.entryHTML(x)).join('');
+      let left = 0, right = s.chron.length;
+      while (left < right) { const mid = (left + right) >>> 1; if (s.chron[mid].id < id) left = mid + 1; else right = mid; }
+      const before = [];
+      for (let i = left - 1; i >= 0 && before.length < 6; i--) { const x = s.chron[i]; if (x.y < e.y - 60) break; if (rel(x)) before.push(x); }
+      if (before.length) h += '<h3>CONTEXTO PRÓXIMO</h3>' + before.map(x => this.entryHTML(x)).join('');
+      const after = [];
+      for (let i = left; i < s.chron.length && after.length < 6; i++) { const x = s.chron[i]; if (x.y > e.y + 40) break; if (x.id > e.id && rel(x)) after.push(x); }
+      if (after.length) h += '<h3>ASOCIACIONES POSTERIORES</h3>' + after.map(x => this.entryHTML(x)).join('');
       return h;
     }
 
@@ -539,6 +560,12 @@ var PX = globalThis.PX || (globalThis.PX = {});
       el.querySelector('#chron-imp').onchange = e => { this.minImp = +e.target.value; this.chronKey = ''; this.renderChronicle(); };
       el.querySelector('#chron-q').oninput = e => { this.chronQ = e.target.value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); this.chronKey = ''; this.renderChronicle(); };
       el.querySelector('#chron-fol').onchange = e => { this.chronFol = e.target.checked; this.chronKey = ''; this.renderChronicle(); };
+      el.insertAdjacentHTML('beforeend', '<form class="cf-row" aria-label="Archivo histórico"><label>Archivo histórico <input name="event" type="number" min="1" step="1" required placeholder="ID del acontecimiento"></label><button type="submit">Abrir ficha</button></form>');
+      el.querySelector('form').onsubmit = e => {
+        e.preventDefault();
+        const id = e.currentTarget.elements.event.valueAsNumber;
+        if (Number.isSafeInteger(id) && id > 0) this.inspect({ k: 'e', id });
+      };
     }
     entryText(e) { return e._t || (e._t = e.parts.map(p => typeof p === 'string' ? p : p.n).join('').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')); }
     renderChronicle() {

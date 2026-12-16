@@ -132,7 +132,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
     this.setRuler(nf, priest, true);
     priest.deeds.push(`Fundó la teocracia de ${city.name} (año ${this.year}).`);
     rel.seat = nf.id; rel.lastTheo = this.year;
-    this.territoryDirty = true;
+    this.markCityOwnershipChanged();
     this.log(3, 'religion', [this.rp(priest), ' proclama en ', this.rc(city), ' un Estado sagrado gobernado por los sacerdotes: nace ', this.art(nf), this.rf(nf), ', independiente de ', this.rf(old), '.'],
       why || `Los fieles de ${rel.name} veían en su líder espiritual una autoridad mayor que la de cualquier rey.`);
     if (old.religion !== rel.id && old.mil > nf.mil * 1.5 && r.chance(0.6)) this.startWar([old], [nf], 'independencia', { cause: { k: 'independencia', why: `${old.name} no toleraba que los sacerdotes de ${rel.name} gobernaran sus tierras.` } });

@@ -35,12 +35,13 @@
   };
 
   function start(scKey, seed, size, limit) {
-    const world = PX.generateWorld(scKey, seed, size);
-    const sim = new PX.Sim(world, scKey, seed);
-    G.sim = sim; G.limit = limit; G.acc = 0; G.lastYearUI = -1;
+    const sim = PX.createSimulation(scKey, seed, size);
+    G.sim = sim; G.limit = limit; G.acc = 0; G.lastYearUI = -1; G.lastAuto = sim.year;
+    G.phase = null; G.recovery = null;
     rend.attach(sim);
     rend.mode = document.querySelector('#modes [data-mode].on').dataset.mode;
     ui.attach(sim, rend);
+    void PX.saveBlob(sim, metaOf()).catch(error => console.error('Punto de recuperación inicial:', error));
     setSpeed(DEFAULT_SPEED);
   }
 
@@ -48,17 +49,43 @@
   // termina de golpe el año que se estaba simulando por fases (al pausar o guardar, la partida queda entera)
   G.finishYear = function () {
     const P = G.phase; if (!P) return;
+    if (P.sim !== G.sim) { G.phase = null; return; }
+    try { while (!P.sim.advanceYear(P)); }
+    catch (error) { haltSimulation(error); return; }
     G.phase = null;
-    if (P.sim !== G.sim) return;
-    if (P.it) while (!P.it.next().done);
-    while (P.i < P.list.length) { const it = P.list[P.i++](); if (it && it.next) while (!it.next().done); }
     G.acc = Math.max(0, G.acc - 1);
   };
   const _saveBlob = PX.saveBlob;
-  PX.saveBlob = function (sim, meta) { if (sim === G.sim) G.finishYear(); return _saveBlob.call(this, sim, meta); };
+  PX.saveBlob = async function (sim, meta) {
+    if (sim === G.sim) G.finishYear();
+    const year = sim.year;
+    const blob = await _saveBlob.call(this, sim, meta);
+    if (sim === G.sim && (!G.recovery || year >= G.recovery.year)) G.recovery = { blob, year };
+    return blob;
+  };
+  function haltSimulation(error) {
+    G.phase = null; G.speed = 0; G.acc = 0; G.resume = 0;
+    console.error('Pixel Eras: simulación detenida', G.sim.yearFailure, error);
+    const bar = $('#statusbar');
+    const recover = document.createElement('button');
+    recover.textContent = 'Recuperar última partida válida';
+    recover.onclick = async () => {
+      try {
+        if (G.recovery) await loadFrom(G.recovery.blob);
+        else openSaves();
+      } catch (failure) {
+        console.error('No se pudo recuperar la partida', failure);
+        openSaves();
+        svMsg('No se pudo recuperar: ' + failure.message);
+      }
+    };
+    bar.replaceChildren(recover, ' · Simulación detenida · ' + error.message);
+    document.querySelectorAll('#speed button').forEach(b => b.classList.toggle('on', SPEEDS[b.dataset.speed] === 0));
+  }
   function setSpeed(v) {
     if (typeof v === 'string') v = SPEEDS[v] != null ? SPEEDS[v] : +v || 0;
     if (v === 0) G.finishYear();
+    if (G.sim?.yearFailure) return;
     if (v === 0 && G.speed > 0 && G.autosave) setTimeout(G.autosave, 300);
     G.speed = v;
     document.querySelectorAll('#speed button').forEach(b => b.classList.toggle('on', SPEEDS[b.dataset.speed] === v));
@@ -256,8 +283,11 @@
     return { name: name || (top ? top.baseName : 'Mundo') + ' · año ' + s.year, year: s.year, era: PX.ERAS[s.leadingEra()].n, age: age ? age.n : '', scKey: s.scKey, limit: G.limit, date: Date.now(), cam: Object.assign({}, rend.cam), mode: rend.mode };
   };
   async function saveTo(slot, name) {
+    const sim = G.sim;
+    G.finishYear();
     const meta = metaOf(name);
-    const blob = await PX.saveBlob(G.sim, meta);
+    const blob = await PX.saveBlob(sim, meta);
+    if (G.sim !== sim) return blob;
     await PX.saves.put(slot, { meta, blob });
     G.lastAuto = G.sim.year;
     return blob;
@@ -279,6 +309,7 @@
   async function loadFrom(blob) {
     const { sim, meta } = await PX.loadBlob(blob);
     G.sim = sim; G.limit = meta.limit || 5000; G.acc = 0; G.lastYearUI = -1; G.lastAuto = sim.year;
+    G.phase = null; G.recovery = { blob, year: sim.year };
     rend.attach(sim);
     if (meta.mode) setMode(meta.mode);
     if (meta.cam) Object.assign(rend.cam, meta.cam);
@@ -301,7 +332,9 @@
   $('#sv-down').onclick = async () => {
     svMsg('Preparando el archivo…');
     const meta = metaOf($('#sv-name').value.trim());
-    const blob = await PX.saveBlob(G.sim, meta);
+    let blob;
+    try { blob = await PX.saveBlob(G.sim, meta); }
+    catch (error) { svMsg('No se pudo exportar: ' + error.message); return; }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
     a.download = meta.name.replace(/[^\w\-áéíóúñÁÉÍÓÚÑ ]+/g, '').replace(/\s+/g, '_') + '.pxe';
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
@@ -315,7 +348,7 @@
   };
   // guardado automático: al pausar (si pasaron 100 años) y al terminar; en pausa nadie nota el segundo que tarda
   G.autosave = async () => {
-    if (!G.sim || G.sim.year - (G.lastAuto || 0) < 100 || G.saving) return;
+    if (!G.sim || G.sim.yearFailure || G.sim.year - (G.lastAuto || 0) < 100 || G.saving) return;
     G.saving = true;
     try { await saveTo('auto'); } catch (e) { /* sin espacio: se ignora */ }
     G.saving = false;
@@ -329,9 +362,12 @@
   let last = performance.now();
   // un fallo de la interfaz nunca debe detener la simulación: se avisa y se sigue
   function frame(now) {
-    try { frameBody(now); } catch (e) {
-      console.error(e);
-      if (!G.errShown || performance.now() - G.errShown > 10000) { G.errShown = performance.now(); const sb = $('#statusbar'); if (sb) sb.insertAdjacentHTML('afterbegin', '<b style="color:#e0483a">Error de la interfaz (la partida sigue) · </b>'); }
+    try { if (!G.sim?.yearFailure) frameBody(now); } catch (e) {
+      if (G.sim?.yearFailure) haltSimulation(e);
+      else {
+        console.error(e);
+        if (!G.errShown || performance.now() - G.errShown > 10000) { G.errShown = performance.now(); const sb = $('#statusbar'); if (sb) sb.insertAdjacentHTML('afterbegin', '<b style="color:#e0483a">Error de la interfaz (la partida sigue) · </b>'); }
+      }
     }
     requestAnimationFrame(frame);
   }
@@ -360,13 +396,12 @@
           if (!G.phase) {
             if (G.acc < 1 || s.year >= G.limit) break;
             if (s.pending) { G.acc = 0; setSpeed(0); ui.showDecision(); break; }
-            G.phase = { sim: s, list: s.stepPhases(), i: 0, ms: 0 };
+            G.phase = s.beginYear();
           }
           const P = G.phase;
-          while ((P.it || P.i < P.list.length) && performance.now() - t0 < budget) {
+          while (P.i < P.list.length && performance.now() - t0 < budget) {
             const ts = performance.now();
-            if (P.it) { if (P.it.next().done) P.it = null; } // fase larga que cede el turno a trozos
-            else { const it = P.list[P.i++](); if (it && it.next) P.it = it; }
+            s.advanceYear(P);
             P.ms += performance.now() - ts;
           }
           if (P.it || P.i < P.list.length) break; // el año sigue en el próximo cuadro
@@ -421,9 +456,10 @@
       }
     }
   }
-  requestAnimationFrame(frame);
-
-  // arranque: mundo de fondo detrás del modal
-  start('isla', +$('#opt-seed').value, 'mediano', 5000);
-  setSpeed(0); G.lastSpeed = DEFAULT_SPEED;
+  // Las extensiones se instalan en orden de script antes de fundar el mundo.
+  document.addEventListener('DOMContentLoaded', () => {
+    start('isla', +$('#opt-seed').value, 'mediano', 5000);
+    setSpeed(0); G.lastSpeed = DEFAULT_SPEED;
+    requestAnimationFrame(frame);
+  }, { once: true });
 })();

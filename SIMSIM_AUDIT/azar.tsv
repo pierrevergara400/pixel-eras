@@ -1,0 +1,895 @@
+archivo	línea	contexto local	operación	expresión
+js/core.js	13	hash2	hash2	function hash2(x, y, s) {
+js/core.js	22	next	next	next() {
+js/core.js	28	int	int,next	int(a, b) { return a + Math.floor(this.next() * (b - a + 1)); }
+js/core.js	29	range	range,next	range(a, b) { return a + this.next() * (b - a); }
+js/core.js	30	chance	chance,next	chance(p) { return this.next() < p; }
+js/core.js	31	pick	next	pick(a) { return a[Math.floor(this.next() * a.length)]; }
+js/core.js	32	weighted	weighted	weighted(arr, wf) {
+js/core.js	36	weighted	next	let r = this.next() * tot;
+js/core.js	41	shuffle	next	for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(this.next() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+js/core.js	52	makeNoise	next	const g = new Float32Array(256); for (let i = 0; i < 256; i++) g[i] = r.next();
+js/lang.js	15	createLang	int	const C = r.shuffle(CONS.slice()).slice(0, r.int(7, 12));
+js/lang.js	16	createLang	int	let V = r.shuffle(VOW.slice()).slice(0, r.int(3, 6));
+js/lang.js	19	createLang	int	const P = r.shuffle(PATS.slice()).slice(0, r.int(2, 3));
+js/lang.js	44	rawWord	int	let w = ''; const n = r.int(min, max);
+js/lang.js	59	place	chance	if (r.chance(0.55)) w = withEnd(w, L.pe, r);
+js/lang.js	64	male	chance	if (r.chance(0.6)) w = withEnd(w, L.me, r);
+js/lang.js	69	female	chance	if (r.chance(0.75)) w = withEnd(w, L.fe, r);
+js/lang.js	74	mutate	int	for (let k = 0, n = r.int(2, 3); k < n; k++) M.C[r.int(0, M.C.length - 1)] = r.pick(CONS);
+js/lang.js	75	mutate	int	M.V[r.int(0, M.V.length - 1)] = r.pick(VOW);
+js/lang.js	77	mutate	chance,int	if (r.chance(0.4)) M.P[r.int(0, M.P.length - 1)] = r.pick(PATS);
+js/lang.js	79	mutate	int	M.pe[r.int(0, M.pe.length - 1)] = r.pick(PEND);
+js/lang.js	80	mutate	int	M.me[r.int(0, M.me.length - 1)] = r.pick(MEND);
+js/lang.js	81	mutate	int	M.fe[r.int(0, M.fe.length - 1)] = r.pick(FEND);
+js/world.js	70	gen	chance,range	side: r.chance(0.5) ? 1 : -1, iy: r.range(-0.15, 0.15),
+js/world.js	71	gen	range	c1x: -0.52 + r.range(-0.05, 0.05), c1y: r.range(-0.15, 0.15), c2x: 0.52 + r.range(-0.05, 0.05), c2y: r.range(-0.15, 0.15),
+js/world.js	73	gen	range	P.ix = -P.side * r.range(0.05, 0.22);
+js/world.js	74	gen	range	const ox = r.range(0, 100), oy = r.range(0, 100);
+js/world.js	104	gen	range	const eqOff = r.range(-0.3, 0.3);
+js/world.js	178	gen	int	const i = r.int(0, N - 1);
+js/world.js	196	gen	next	const ej = elev[j] + (r.next() - 0.5) * 0.004;
+js/world.js	214	gen	chance	if (!ok && path.length > 12 && r.chance(0.5)) {
+js/world.js	260	gen	hash2	if (PX.hash2(x, y, seed & 0xffff) > (b === B.SHALLOW ? 0.02 : 0.045)) continue;
+js/world.js	263	gen	hash2	const pick = opts[Math.floor(n3.noise(x * 0.07 + 13, y * 0.07 + 17) * 997 + PX.hash2(x >> 4, y >> 4, 9) * opts.length) % opts.length];
+js/world.js	298	gen	next	cands.push({ i, x, y, lm: land[i], s: site[i] + r.next() * 2 });
+js/sim.js	18		chance	const r0 = sim => sim.rng.chance(0.5);
+js/sim.js	32	constructor	next	this.hueBase = this.rng.next() * 360; this.hueI = 0;
+js/sim.js	96	nextColor	next	return hsl2rgb(h, 0.5 + this.rng.next() * 0.3, 0.45 + this.rng.next() * 0.14);
+js/sim.js	111	newCulture	chance	let law = parent && r.chance(0.7) ? parent.law : r.pick(['primo_m', 'primo_m', 'primo_abs', 'antiguedad', 'electiva']);
+js/sim.js	114	newCulture	next	const col = hsl2rgb(r.next() * 360, 0.4 + r.next() * 0.35, 0.42 + r.next() * 0.18);
+js/sim.js	115	newCulture	chance,weighted	let style = parent && r.chance(0.85) ? parent.style : r.weighted(['clasico', 'oriental', 'estepario', 'nordico', 'solar'], k => ({ clasico: 5, oriental: 2, estepario: 1, nordico: 1.5, solar: 1.2 })[k]);
+js/sim.js	116	newCulture	chance	if (has(trad, 'nomadas') && r.chance(0.5)) style = 'estepario';
+js/sim.js	132	newReligion	int	const pat = r.int(0, 7);
+js/sim.js	142	newReligion	next	const col = hsl2rgb(r.next() * 360, 0.55 + r.next() * 0.25, 0.5 + r.next() * 0.12);
+js/sim.js	152	newFaction	int	id: this.factions.length, baseName: o.baseName || '?', name: '', gov: 'tribu', color: col, css: rgbCss(col), flag: this.rng.int(1, 1e9),
+js/sim.js	166	newHouse	int	const h = { id: this.houses.length, name: this.uniqueName(() => Lang.word(culture.lang, r, 2, 3)), faction: f ? f.id : -1, culture: culture.id, founder: founder ? founder.id : -1, founded: this.year, prestige: 0, coat: r.int(1, 1e9), members: [], rulers: 0, noble: !!noble, realms: [] };
+js/sim.js	184	newChar	chance	if (o.father) for (const k of o.father.traits) if (r.chance(0.3)) tryAdd(k);
+js/sim.js	185	newChar	chance	if (o.mother) for (const k of o.mother.traits) if (r.chance(0.3)) tryAdd(k);
+js/sim.js	186	newChar	int	const n = r.int(1, 3);
+js/sim.js	188	newChar	chance	while (tr.length < n && g++ < 30) { const k = r.pick(TRAIT_KEYS); if (TR[k].rare && !r.chance(0.2)) continue; tryAdd(k); }
+js/sim.js	191	newChar	int	let v = r.int(2, 10);
+js/sim.js	192	newChar	int	if (o.father && o.mother) v = Math.round((v + (o.father[s] + o.mother[s]) / 2) / 2 + r.int(-2, 2));
+js/sim.js	194	newChar	int	if (o.boost === s) v += r.int(4, 8);
+js/sim.js	251	setup	chance	const female = r.chance(this.femaleChance(culture));
+js/sim.js	252	setup	int	const ruler = this.newChar({ f, house, female, born: 1 - r.int(24, 38), culture, court: f.id });
+js/sim.js	254	setup	int	const sp = this.newChar({ f, house: noble, female: !female, born: 1 - r.int(20, 34), culture, court: f.id });
+js/sim.js	256	setup	int,chance	for (let k = r.int(0, 2); k > 0; k--) this.newChar({ f, house, female: r.chance(0.5), born: 1 - r.int(1, 12), culture, court: f.id, father: female ? sp : ruler, mother: female ? ruler : sp });
+js/sim.js	270	step	next	for (const f of this.stepPhases()) { const it = f(); if (it && it.next) while (!it.next().done); }
+js/sim.js	421	updateCities	next	c.pop *= 1 + (r.next() - 0.5) * 0.01;
+js/sim.js	424	updateCities	range	const loss = c.pop * r.range(0.05, 0.11) * (this.plague ? this.plague.sev || 1 : 1) * (1 - (f.invMed || 0));
+js/sim.js	427	updateCities	chance	if (r.chance(0.45 * (this.plague ? this.plague.sev || 1 : 1))) {
+js/sim.js	429	updateCities	chance,int	for (const o of nb) if (o.plague === 0 && o.immune < this.year && r.chance(0.35)) o.plague = r.int(2, 5);
+js/sim.js	503	tryColonize	chance	if (!r.chance(nomad ? 0.35 : 0.22)) return;
+js/sim.js	511	tryColonize	next	const ang = r.next() * Math.PI * 2, d = 3 + r.next() * (R - 3);
+js/sim.js	524	tryColonize	next	const s = w.site[i] - dd * 0.25 + r.next() * 2 + (sea && own < 0 ? 2 : 0);
+js/sim.js	558	settle	chance	if (v.sea && r.chance(0.3)) this.log(1, 'desastre', ['La expedición de colonos de ', this.rc(c), ' no encuentra dónde asentarse y regresa diezmada.']);
+js/sim.js	561	settle	chance	if (v.sea && r.chance(0.04 / (1 + v.era))) {
+js/sim.js	574	settle	chance	if (r.chance(pSplit)) {
+js/sim.js	579	settle	chance,int	const leader = this.newChar({ f: nf, house, female: r.chance(this.femaleChance(cul)), born: this.year - r.int(22, 40), culture: cul, court: nf.id, traits: ['ambicioso'] });
+js/sim.js	678	updateFactions	chance	if (c.stability < 0.25 && c.id !== f.capital && f.cities.length > 1 && this.year - (c.lastRevolt || -999) > 100 && r.chance((0.25 - c.stability) * 0.012)) this.revolt(c);
+js/sim.js	696	updateGov	chance	if (f.gov === 'confederacion' && f.cities.length >= 7 && f.era >= 2 && this.rng.chance(0.012)) return this.crownConfederation(f);
+js/sim.js	697	updateGov	chance	if ((f.gov === 'republica' || f.gov === 'mercante') && f.cities.length >= 15 && f.era >= 3 && this.rng.chance(f.wars ? 0.004 : 0.0015)) return this.crownConfederation(f);
+js/sim.js	776	revolt	chance,int	const leader = this.newChar({ f: nf, house, female: r.chance(this.femaleChance(cul)), born: this.year - r.int(25, 45), culture: cul, court: nf.id, traits: [r.pick(['ambicioso', 'carismatico', 'valiente'])] });
+js/sim.js	804	vassalStep	chance	if (rl.op < -15 && f.mil > o.mil * 0.5 && r.chance(0.03)) {
+js/sim.js	808	vassalStep	chance	} else if (f.culture === o.culture && rl.op > 40 && r.chance(0.006)) {
+js/sim.js	825	updateCharacters	chance	if (r.chance(p)) { dying.push(ch); ch.dying = true; }
+js/sim.js	851	updateCharacters	chance	if (m.house === f.house && m.spouse < 0 && age >= 17 && age <= 50 && r.chance(0.18)) this.arrangeMarriage(m, f);
+js/sim.js	862	updateCharacters	chance	if (r.chance(p)) {
+js/sim.js	864	updateCharacters	chance	this.newChar({ f, house: this.houses[m.house], female: r.chance(0.5), born: y, culture: cul, court: f.id, father: husband, mother: wife });
+js/sim.js	903	giveEpithet	chance	else if (r.chance(0.55)) { const t = ch.traits.filter(t => E[t]); if (t.length) k = r.pick(t); }
+js/sim.js	904	giveEpithet	chance	else if (ch.conq >= 2 && r.chance(0.5)) k = 'grande';
+js/sim.js	912	arrangeMarriage	chance	if (r.chance(0.35)) {
+js/sim.js	932	arrangeMarriage	chance	if (rl.st === 'paz' && rl.op > 40 && r.chance(0.3)) this.makeAlliance(f, nf);
+js/sim.js	937	arrangeMarriage	chance	if (f.nobles.length && r.chance(0.8)) house = this.houses[r.pick(f.nobles)];
+js/sim.js	939	arrangeMarriage	int	const sp = this.newChar({ f, house, female: wantFemale, born: y - clamp(age + r.int(-6, 4), 16, 60), culture: this.cultures[f.culture], court: f.id });
+js/sim.js	986	succession	chance	if (f.era >= 2 && f.gov !== 'imperio' && f.cities.length <= 10 && !rel.folk && has(rel.tenets, 'sacerdocio') && (!dead || has(dead.traits, 'piadoso') || has(dead.traits, 'zelote')) && r.chance(0.15)) {
+js/sim.js	993	succession	chance	if (f.era >= 4 && f.cities.length >= 3 && (has(this.cultures[f.culture].traditions, 'consejo') || r.chance(0.3))) {
+js/sim.js	995	succession	chance	const merc = (f.income > 20 && r.chance(0.4)) || (has(this.cultures[f.culture].traditions, 'mercaderes') && r.chance(0.6));
+js/sim.js	1002	succession	chance	if (f.nobles.length && r.chance(0.7)) house = this.houses[r.pick(f.nobles)];
+js/sim.js	1005	succession	chance,int	const nu = this.newChar({ f, house, female: r.chance(this.femaleChance(this.cultures[f.culture])), born: this.year - r.int(22, 50), culture: this.cultures[f.culture], court: f.id, traits: [r.pick(['ambicioso', 'carismatico', 'estratega', 'cruel'])] });
+js/sim.js	1028	succession	chance	if (r.chance(p * 0.6)) this.civilWar(f, heir, cl);
+js/sim.js	1041	addFamily	chance	let house = f.nobles.length && r.chance(0.6) ? this.houses[r.pick(f.nobles)] : this.newHouse(f, cul, null, true);
+js/sim.js	1042	addFamily	int	const sp = this.newChar({ f, house, female: !ch.female, born: this.year - clamp(age + r.int(-8, 3), 17, 60), culture: cul, court: f.id });
+js/sim.js	1048	addFamily	int	for (let k = r.int(0, Math.max(0, maxKids)); k > 0; k--) {
+js/sim.js	1049	addFamily	chance,int	this.newChar({ f, house: this.houses[ch.house], female: r.chance(0.5), born: this.year - r.int(0, Math.max(0, age - 19)), culture: cul, court: f.id, father: ch.female ? sp : ch, mother: ch.female ? ch : sp });
+js/sim.js	1083	electLeader	chance,int	const ch = this.newChar({ f, female: r.chance(has(cul.traditions, 'matriarcado') ? 0.6 : 0.12), born: this.year - r.int(45, 70), culture: cul, court: f.id, traits: [r.pick(['piadoso', 'piadoso', 'zelote', 'sabio', 'ambicioso'])], boost: 'lea' });
+js/sim.js	1092	electLeader	chance	if (f.nobles.length && r.chance(0.75)) house = this.houses[r.pick(f.nobles)];
+js/sim.js	1094	electLeader	chance,int	const ch = this.newChar({ f, house, female: r.chance(f.era >= 7 ? 0.35 : 0.15), born: this.year - r.int(35, 65), culture: cul, court: f.id, traits: f.gov === 'mercante' ? ['codicioso'] : [] });
+js/sim.js	1097	electLeader	int	f.termEnd = f.gov === 'republica' ? this.year + r.int(4, 10) : 1e9;
+js/sim.js	1128	updateReligion	chance	if (!c.alive || !r.chance(0.04)) continue;
+js/sim.js	1144	updateReligion	weighted	const pick = r.weighted(keys, k => opts.get(k));
+js/sim.js	1145	updateReligion	chance	if (pick != null && pick !== c.religion && r.chance(0.5)) {
+js/sim.js	1157	updateReligion	chance	if (best !== f.religion && bv / tot > 0.6 && r.chance(0.35)) {
+js/sim.js	1162	updateReligion	chance	if (f.era >= 1 && aliveRel < 14 && r.chance(0.0011 * f.era * Math.min(3, f.cities.length / 3))) { this.foundReligion(f, null); aliveRel++; }
+js/sim.js	1166	updateReligion	chance	if (!rel.folk && rel.cities >= 10 && aliveRel < 16 && r.chance(0.0007)) {
+js/sim.js	1179	foundReligion	weighted	if (!city) { const cities = f.cities.map(id => this.cities[id]); city = r.weighted(cities, c => c.pop); }
+js/sim.js	1182	foundReligion	chance,int	const prophet = this.newChar({ f, female: r.chance(0.3), born: this.year - r.int(25, 45), culture: cul, role: parent ? 'Reformador' : 'Profeta', traits: [r.chance(0.3) ? 'zelote' : 'piadoso', 'carismatico'], boost: 'lea', city });
+js/sim.js	1187	foundReligion	chance	const adopt = city.faction === f.id && r.chance(0.3 + (ruler && has(ruler.traits, 'piadoso') ? 0.3 : 0));
+js/sim.js	1189	foundReligion	chance	if (city.faction === f.id && city.id !== f.capital && f.era >= 2 && !adopt && r.chance(0.04)) {
+js/sim.js	1208	updateCulture	chance	if (r.chance(p)) {
+js/sim.js	1212	updateCulture	chance	} else if (y - c.cultureSince > 300 && r.chance(0.0004)) {
+js/sim.js	1215	updateCulture	chance	if (dcap > 12 || r.chance(0.2)) {
+js/sim.js	1314	updateDiplomacy	range	rl.op = clamp(rl.op + (t - rl.op) * 0.06 + r.range(-2.5, 2.5), -100, 100);
+js/sim.js	1318	updateDiplomacy	chance	if (r.chance(pA)) this.declareWar(f, g);
+js/sim.js	1319	updateDiplomacy	chance	else if (r.chance(pB)) this.declareWar(g, f);
+js/sim.js	1320	updateDiplomacy	chance	else if (rl.op > 45 && r.chance(0.02)) this.makeAlliance(f, g);
+js/sim.js	1322	updateDiplomacy	chance	} else if (rl.st === 'alianza' && rl.op < 5 && r.chance(0.1)) {
+js/sim.js	1396	startWar	chance	if (rd && rd.st === 'alianza' && !(ra2 && ra2.st === 'alianza') && r.chance(0.75)) side = 'def';
+js/sim.js	1397	startWar	chance	else if (ra2 && ra2.st === 'alianza' && !(rd && rd.st === 'alianza') && r.chance(0.45)) side = 'att';
+js/sim.js	1441	updateWars	chance	if (active < maxA && r.chance(0.6)) this.launchArmy(f, war, side === 'att' ? war.def : war.att);
+js/sim.js	1451	updateWars	chance	if (r.chance(p)) this.endWar(war, war.score > 25 ? 'A' : war.score < -25 ? 'D' : 'white');
+js/sim.js	1476	launchArmy	next	const s = d + r.next() * 4 - (t.id === e.capital ? 3 : 0);
+js/sim.js	1489	launchArmy	chance	if (ruler && this.age(ruler) >= 18 && this.age(ruler) <= 55 && ruler.mar >= 9 && r.chance(0.35)) general = ruler.id;
+js/sim.js	1493	launchArmy	chance	if (gens.length && r.chance(0.7)) general = r.pick(gens);
+js/sim.js	1494	launchArmy	chance	else if (r.chance(0.5)) {
+js/sim.js	1497	launchArmy	chance,int	const g = this.newChar({ f, house, female: r.chance(0.08), born: this.year - r.int(25, 45), culture: cul, role: 'General', boost: 'mar', city: bo, traits: r.chance(0.3) ? ['estratega'] : [] });
+js/sim.js	1521	updateArmies	range	const atk = a.str * (1 + (genOk ? gen.mar : 5) / 25) * r.range(0.7, 1.3);
+js/sim.js	1523	updateArmies	range	const losses = Math.round((city.pop * 0.06 + Math.sqrt(a.str) * 12) * r.range(0.6, 1.2)); // muertos a escala de la población, no de la fuerza
+js/sim.js	1543	updateArmies	chance	if (genOk && gen.id !== f.ruler && r.chance(0.03)) this.kill(gen, 'batalla');
+js/sim.js	1552	updateArmies	chance	if (genOk && r.chance(0.08)) {
+js/sim.js	1581	endWar	chance	if (ru && ru.died == null && r.chance(0.6)) this.kill(ru, 'ejecutado');
+js/sim.js	1584	endWar	chance	if (D.culture === A.culture || r.chance(0.5)) {
+js/sim.js	1606	randomEvents	chance	if (!this.plague && this.maxEra >= 2 && r.chance(this.maxEra >= 8 ? 0.001 : this.maxEra >= 7 ? 0.0016 : 0.0025)) this.startPlague();
+js/sim.js	1612	randomEvents	chance	if (f.golden === 0 && ruler && ruler.ste + ruler.lea > 18 && f.era >= 1 && r.chance(0.003 * (1 + Math.min(1.5, f.income / 25)))) {
+js/sim.js	1613	randomEvents	int	f.golden = r.int(20, 40);
+js/sim.js	1622	randomEvents	chance	if (r.chance(p)) this.buildWonder(f, cap, ruler);
+js/sim.js	1624	randomEvents	chance	if (f.era >= 1 && r.chance(0.0005)) { // las hambrunas con causa las lleva la economía (economy.js); esta es la rara plaga de langosta o helada
+js/sim.js	1625	randomEvents	range	for (const id of f.cities) this.cities[id].pop *= r.range(0.8, 0.92);
+js/sim.js	1629	randomEvents	chance	if (f.era >= 2 && f.pop > 1000 && r.chance(0.003)) this.greatPerson(f);
+js/sim.js	1630	randomEvents	chance	if (f.era >= 6 && !GOV[f.gov].elective && GOV[f.gov].rank >= 2 && f.cities.length >= 3 && r.chance(0.0025)) {
+js/sim.js	1632	randomEvents	chance	if (st < 0.55 || r.chance(0.25)) this.revolution(f);
+js/sim.js	1638	randomEvents	chance	if (r.chance(p)) {
+js/sim.js	1644	randomEvents	chance	if (r.chance(0.003)) {
+js/sim.js	1649	randomEvents	range	c.pop *= r.range(0.75, 0.9);
+js/sim.js	1658	revolution	chance	f.gov = f.income > 25 && this.rng.chance(0.25) ? 'mercante' : 'republica'; this.renameFaction(f); f.govHist.push({ y: this.year, g: f.gov });
+js/sim.js	1662	revolution	chance	if (ruler && ruler.died == null && f.ruler === ruler.id && this.rng.chance(0.4)) this.kill(ruler, 'ejecutado'); // kill() convoca elecciones
+js/sim.js	1670	startPlague	weighted	const c = r.weighted(cs, c => c.pop);
+js/sim.js	1671	startPlague	int	c.plague = r.int(3, 6);
+js/sim.js	1683	buildWonder	chance	const base = sw && sw[st] && r.chance(0.5) ? r.pick(sw[st]) : r.pick(PX.WONDERS[st]);
+js/sim.js	1697	greatPerson	weighted	const c = r.weighted(cities.filter(c => c && c.alive), c => c.pop);
+js/sim.js	1699	greatPerson	chance,int	const ch = this.newChar({ f, female: r.chance(0.25), born: this.year - r.int(25, 50), culture: this.cultures[c.culture], role: '', boost: g.s, city: c });
+js/politics.js	12	updateTrade	next	P.updateTrade = function () { const it = this.tradeGen(); while (!it.next().done); };
+js/politics.js	138	foundTheocracy	chance	if (old.religion !== rel.id && old.mil > nf.mil * 1.5 && r.chance(0.6)) this.startWar([old], [nf], 'independencia', { cause: { k: 'independencia', why: `${old.name} no toleraba que los sacerdotes de ${rel.name} gobernaran sus tierras.` } });
+js/politics.js	155	updateTheocracies	chance	if (!r.chance(p)) continue;
+js/politics.js	158	updateTheocracies	chance,int	const priest = this.newChar({ f, female: r.chance(0.15), born: y - r.int(40, 65), culture: cul, role: 'Sacerdote', traits: ['piadoso', r.pick(['carismatico', 'zelote', 'sabio'])], boost: 'lea', city: c });
+js/politics.js	173	updateTheocracies	chance	if (r.chance(0.012)) {
+js/politics.js	175	updateTheocracies	weighted	const f = r.weighted(cands, f => { const ru = this.chars[f.ruler]; return 1 + (has(ru.traits, 'piadoso') ? 4 : 0) + Math.max(0, this.getRel(f.id, T.id).op) / 20; });
+js/politics.js	186	updateTheocracies	chance	if (r.chance(0.008)) {
+js/politics.js	209	updateTheocracies	chance	if (T.cities.length >= 5 && r.chance(0.004)) {
+js/politics.js	212	updateTheocracies	chance,int	const gen = this.newChar({ f: T, house, female: r.chance(0.1), born: y - r.int(30, 50), culture: cul, court: T.id, role: 'General', traits: ['ambicioso', r.pick(['cinico', 'estratega', 'valiente'])], boost: 'mar' });
+js/politics.js	226	updateTheocracies	chance	if (T.era >= 2 && r.chance(0.0015) && !this.wars.some(w => w.active && w.cause === 'cruzada')) {
+js/politics.js	233	updateTheocracies	weighted	if (infidels.size) target = this.factions[r.weighted([...infidels.keys()], k => infidels.get(k) * Math.sqrt(this.factions[k].cities.length))];
+js/politics.js	236	updateTheocracies	chance	const joiners = faithful.filter(f => f.excom <= y && f.overlord < 0 && this.getRel(f.id, T.id).op > 10 && f.id !== target.id && r.chance(0.65))
+js/politics.js	257	updateTheocracies	chance	if (!r.chance(0.006 + (has(this.cultures[f.culture].traditions, 'mercaderes') ? 0.012 : 0))) continue;
+js/politics.js	268	updateTheocracies	chance	if (!bros.length || !r.chance(0.05)) continue;
+js/build.js	14		hash2	const hash = (a, b) => PX.hash2(a, b, 777);
+js/build.js	67	updateLand	next	P.updateLand = function () { const it = this.landGen(); while (!it.next().done); };
+js/build.js	84	landGen	chance	if (c.fallow && c.fallow.length && this.rng.chance(0.15)) {
+js/build.js	142	landGen	chance	if (c.fallow.length && this.rng.chance(0.3)) { const t = c.fallow.shift(); if (L.use[t] === U.FALLOW && L.owner[t] === c.id) this.setUse(t, U.WILD, -1); }
+js/build.js	256	buildStep	next	P.buildStep = function () { const it = this.buildGen(); while (!it.next().done); };
+js/lore.js	70	casusBelli	weighted	return r.weighted(C, c => c.w);
+js/lore.js	87	makeLegend	chance	const omen = r.pick(sea || (c.coastal && r.chance(0.3)) ? SEA_OMENS : OMENS);
+js/lore.js	90	makeLegend	chance	if (r.chance(0.6)) t += ` Su nombre significa «${r.pick(MEAN)}» en la antigua lengua ${cul.name}.`;
+js/saga.js	147	updateInventions	chance	if (src >= 0) { if (r.chance(0.05)) this.learn(f, d, src); continue; }
+js/saga.js	150	updateInventions	chance	if (r.chance(p)) this.invent(f, d, why);
+js/saga.js	165	invent	weighted	let city = r.weighted(cities, c => c.pop * (d.k === 'vela' || d.k === 'canoa' || d.k === 'carabela' || d.k === 'cartografia' || d.k === 'brujula' ? (c.coastal ? 3 : 0.05) : 1));
+js/saga.js	173	invent	chance	const female = r.chance(f.era >= 7 ? 0.35 : 0.2);
+js/saga.js	176	invent	chance	const inv = ruler && ruler.died == null && (has(ruler.traits, 'sabio') || has(ruler.traits, 'genio')) && r.chance(0.25) ? ruler
+js/saga.js	177	invent	int	: this.newChar({ f, female, born: this.year - r.int(25, 55), culture: cul, role: d.role[female ? 1 : 0], traits: [r.pick(['sabio', 'diligente', 'genio', 'sabio'])], boost: 'lea', city });
+js/saga.js	190	invent	int	this.sagaQ.push({ y: this.year + r.int(8, 35), k: d.cons, f: f.id, c: city.id, by: inv.id, ev: e.id });
+js/saga.js	217	consequence	chance	if (rel && !rel.folk && alive < 18 && r.chance(0.65)) {
+js/saga.js	286	legendStep	chance	if (f.era >= 2 && reign >= 8 && !f.code && (T('justo') || T('diligente') || ch.ste >= 14) && r.chance(0.05) && this.giveLegend(ch, 'legislador')) {
+js/saga.js	293	legendStep	chance	if (f.era >= 2 && f.gold > 250 && (T('sabio') || T('constructor') || T('carismatico') || T('genio') || ch.lea >= 15) && r.chance(0.015) && this.giveLegend(ch, 'mecenas')) {
+js/saga.js	294	legendStep	int	if (!f.golden) { f.golden = r.int(25, 40); f.goldenStart = this.year; f.goldenRuler = ch.id; }
+js/saga.js	296	legendStep	weighted	const c = r.weighted(cities, c => c.pop);
+js/saga.js	303	legendStep	chance	if (reign >= 5 && (T('cruel') || T('paranoico')) && r.chance(0.02)) {
+js/saga.js	304	legendStep	int	const victims = this.courtOf(f).filter(o => o.id !== ch.id && o.id !== f.heir && this.age(o) >= 16 && o.house >= 0 && o.house !== ch.house).slice(0, r.int(1, 3));
+js/saga.js	315	legendStep	chance	if (reign >= 10 && (T('piadoso') || T('zelote')) && r.chance(0.03) && this.giveLegend(ch, 'santo')) {
+js/saga.js	318	legendStep	chance	for (const nid of f.neighbors) { const n = this.factions[nid]; if (!n.alive) continue; for (const id of n.cities) { const c = this.cities[id]; if (c.religion !== rel.id && conv < 3 && r.chance(0.3)) { c.religion = rel.id; conv++; } } }
+js/saga.js	319	legendStep	chance	for (const c of cities) if (c.religion !== rel.id && conv < 6 && r.chance(0.4)) { c.religion = rel.id; conv++; }
+js/saga.js	326	legendStep	chance	if (st < 0.6 && r.chance(0.06) && this.giveLegend(ch, 'reformador')) {
+js/saga.js	358	plotStep	chance	if (cand.length && r.chance(0.04)) { plotter = r.pick(cand); motive = `La ${'Casa ' + this.houses[enemy].name} no había olvidado su enemistad con la Casa ${this.houses[ru.house].name} (${feud.why.charAt(0).toLowerCase() + feud.why.slice(1)}).`; }
+js/saga.js	366	plotStep	chance	if (amb.length && r.chance(p)) {
+js/saga.js	375	plotStep	chance	if (r.chance(clamp(disc, 0.15, 0.9))) {
+js/saga.js	383	plotStep	chance	if (!plotter.epithet && r.chance(0.5)) plotter.epithet = g ? 'la Regicida' : 'el Regicida';
+js/saga.js	396	feudStep	chance	if (this.year - fd.y > 80 && r.chance(0.01)) {
+js/saga.js	433	onCrown	chance	if (this.age(ch) >= 8 && r.chance(has(this.religions[f.religion].tenets, 'misticismo') ? 0.14 : 0.06)) {
+js/saga.js	471	queueSaga	chance	if (!r.chance(has(cul.traditions, 'poesia') ? 0.9 : 0.45)) return;
+js/saga.js	473	queueSaga	int	this.sagaQ.push({ y: this.year + r.int(15, 70), k: 'cantar', f: f.id, c: f.capital, by: ch.id });
+js/saga.js	511	epochStep	chance	if (lux.length && this.rng.chance(0.4)) n = `El Siglo ${/^(Oro|Vino|Incienso)$/.test(PX.RES[lux[0]].n) ? 'del' : 'de la'} ${PX.RES[lux[0]].n}`;
+js/saga.js	558	pantheon	chance	const main = { n: rel.deity, female: R.chance(0.4), dom: has(rel.tenets, 'culto_solar') ? DOMAINS[9] : has(rel.tenets, 'madre_tierra') ? DOMAINS[3] : R.pick(DOMAINS), main: true };
+js/saga.js	562	pantheon	int	const n = R.int(3, 5); const used = new Set([main.dom[0]]);
+js/saga.js	564	pantheon	chance	const female = R.chance(0.5);
+js/saga.js	583	mythOf	chance	const coastal = oc ? oc.coastal : R.chance(0.5);
+js/ethos.js	84	shapeCulture	chance	const trad = parent ? r.shuffle(parent.traditions.slice()).slice(0, r.chance(0.5) ? 1 : 2) : [];
+js/ethos.js	87	shapeCulture	chance,weighted	const k = r.chance(0.75) ? r.weighted(Object.keys(E.trad), k => E.trad[k]) : r.pick(keys);
+js/ethos.js	94	shapeCulture	chance	if (parent && sameHome && r.chance(0.65)) u.style = parent.style;
+js/ethos.js	99	shapeCulture	weighted	u.style = r.weighted(Object.keys(wts), k => wts[k]);
+js/ethos.js	104	shapeCulture	range	let v = parent && parent.ethos ? parent.ethos[a] * 0.7 + r.range(-0.3, 0.3) : r.range(-0.55, 0.55);
+js/ethos.js	113	shapeCulture	chance	else if (!parent || u.law === 'primo_f' || u.law === 'electiva' || r.chance(0.4)) u.law = e.orden > 0.25 ? r.pick(['primo_m', 'primo_m', 'antiguedad']) : e.orden < -0.25 ? r.pick(['primo_abs', 'electiva', 'primo_abs']) : r.pick(['primo_m', 'primo_abs', 'antiguedad']);
+js/ethos.js	315	ideologyStep	chance	if (r.chance(0.02 * this.ideoFit(f, k) * Math.min(2, 0.5 + f.cities.length / 10))) { this.bearIdeology(f, k); break; }
+js/ethos.js	327	ideologyStep	chance,weighted	if (r.chance(0.07)) { const k = r.weighted(opts, k => Math.pow(score(k), 2)); this.adoptIdeology(f, k); }
+js/ethos.js	331	ideologyStep	chance	if (best !== f.ideo && bv > score(f.ideo) * 1.2 && this.year - f.ideoY > 40 && r.chance(0.06)) this.adoptIdeology(f, best, f.ideo);
+js/ethos.js	341	bearIdeology	int	const city = cs[r.int(0, Math.min(2, cs.length - 1))];
+js/ethos.js	342	bearIdeology	chance	const female = r.chance(f.era >= 7 ? 0.35 : 0.2);
+js/ethos.js	343	bearIdeology	int	const th = this.newChar({ f, female, born: this.year - r.int(30, 55), culture: cul, court: f.id, traits: ['sabio'], boost: 'lea' });
+js/ethos.js	372	ideoPressure	chance	if (I.wants && canRev && f.gov !== 'horda' && f.gov !== 'tribu' && f.gov !== 'teocracia' && this.avgStab(f) < 0.66 && r.chance(f.ideo === 'socialismo' ? 0.05 : 0.03)) {
+js/ethos.js	384	ideoPressure	chance	if ((f.ideo === 'absolutismo' || f.ideo === 'nacionalismo' || f.ideo === 'tradicionalismo') && (f.gov === 'republica' || f.gov === 'popular') && ru && ru.house >= 0 && r.chance(0.03)) {
+js/ethos.js	391	ideoPressure	chance	if (!r.chance(p)) return;
+js/living.js	161	prodigyStep	chance	} else if (r.chance(1 / 90)) this.comet_(facs);
+js/living.js	163	prodigyStep	chance	if (r.chance(1 / 70)) {
+js/living.js	166	prodigyStep	chance	if (war && f.era <= 5 && r.chance(0.35)) {
+js/living.js	172	prodigyStep	chance	if (r.chance(1 / 60)) {
+js/living.js	177	prodigyStep	chance	if (r.chance(1 / 260)) {
+js/living.js	184	prodigyStep	chance	if (nearC && r.chance(0.25) && nearC.level <= 3 && nearC.id !== this.factions[nearC.faction].capital) {
+js/living.js	192	prodigyStep	chance	if (r.chance(1 / 55)) {
+js/living.js	201	prodigyStep	chance	if (r.chance(1 / 70)) {
+js/living.js	206	prodigyStep	chance,int	const lostW = c.wonders.length && r.chance(0.15) ? c.wonders.splice(r.int(0, c.wonders.length - 1), 1)[0] : null;
+js/living.js	216	comet_	chance,int	const ch = this.newChar({ f: sage, female: r.chance(0.3), born: this.year - r.int(30, 60), culture: cul, court: sage.id, traits: ['sabio'], boost: 'lea' });
+js/living.js	218	comet_	int	const period = r.int(68, 82);
+js/living.js	237	quake	range	const sev = r.range(0.05, 0.2);
+js/living.js	239	quake	chance,int	const lostW = c.wonders.length && r.chance(0.3) ? c.wonders.splice(r.int(0, c.wonders.length - 1), 1)[0] : null;
+js/living.js	255	artifactStep	chance	if (!r.chance(0.06)) continue;
+js/living.js	271	artifactStep	chance	if (!rel.alive || rel.folk || rel._book || rel.founder < 0 || this.year - rel.founded < 20 || !r.chance(0.05)) continue;
+js/living.js	287	artifactStep	chance	if (!f.alive || f.golden <= 0 || f.gold < 200 || !r.chance(0.01)) continue;
+js/living.js	300	artifactStep	chance	if (f.era < 6 || !r.chance(0.02)) continue;
+js/living.js	301	artifactStep	chance,int	const ar = this.newChar({ f, female: r.chance(0.35), born: y - r.int(30, 55), culture: this.cultures[f.culture], court: f.id, traits: ['diligente'], boost: 'lea' });
+js/living.js	321	artifactStep	chance	if (r.chance(0.25)) { this.loseArtifact(a, c, 'saqueo'); continue; }
+js/living.js	380	setRuler	chance	if (ch.motto || !this.rng.chance(0.35)) return;
+js/living.js	388	onDeath	chance	if (!notable || !this.rng.chance(0.4)) return;
+js/living.js	389	onDeath	chance	const k = LAST[ch.cause] && this.rng.chance(0.7) ? ch.cause : ch.traits.find(t => LAST[t]) || 'any';
+js/living.js	409	peopleStep	chance	if (r.chance(1 / 30)) {
+js/living.js	414	peopleStep	weighted	const h = r.weighted(opts, h => h.w(this));
+js/living.js	416	peopleStep	chance,int	const ch = this.newChar({ female: r.chance(0.35), born: y - r.int(18, 35), culture: u, city: c, traits: [r.pick(['valiente', 'valiente', 'carismatico', 'robusto'])], boost: 'mar' });
+js/living.js	426	peopleStep	chance	if (y % 3 === 0 && r.chance(0.08)) {
+js/living.js	433	peopleStep	int	const lover = this.newChar({ female: !ch.female, born: y - r.int(17, 30), culture: u, traits: [r.pick(['carismatico', 'humilde', 'valiente'])] });
+js/living.js	436	peopleStep	chance	if (r.chance(0.5)) {
+js/living.js	451	peopleStep	chance	if (fd.end || !r.chance(0.02)) continue;
+js/living.js	455	peopleStep	int	const win = a.mar + r.int(0, 8) >= b.mar + r.int(0, 8) ? a : b, lose = win === a ? b : a;
+js/fracture.js	26	canPartition	chance	return this.rng.chance(p) ? kids : null;
+js/fracture.js	80	partition	int	for (const a of pt.realms) for (const b of pt.realms) if (a < b) { const rl = this.getRel(a, b); rl.op = r.int(-25, 15); rl.grief += 10; }
+js/fracture.js	122	partitionStep	chance	if (a.claim !== pt.id || a.wars || !r.chance(0.012)) continue;
+js/fracture.js	154	breakupStep	chance	if (!r.chance(clamp(p * 0.55, 0, 0.18))) continue;
+js/fracture.js	171	secede	chance	const elect = f.era >= 5 && (colony || r.chance(0.4));
+js/fracture.js	173	secede	chance,int	const leader = this.newChar({ f: nf, house, female: r.chance(this.femaleChance(cul)), born: this.year - r.int(30, 55), culture: cul, court: nf.id, city: seed, traits: [r.pick(['ambicioso', 'carismatico', 'estratega', 'justo'])], boost: 'ste' });
+js/fracture.js	196	secede	chance	if ((f.mil || 0) > (nf.mil || 0) * 0.7 && this.rng.chance(colony ? 0.55 : 0.7)) this.startWar([f], [nf], 'independencia');
+js/fracture.js	212	langStep	chance	if (fs.size >= 1) for (const fid of fs) { const f = this.factions[fid]; if (f.closed > y && y - f.closedY > 80 && r.chance(0.08)) { const mine = g.filter(c => c.faction === fid); if (mine.length < g.length) this.newTongue(u, mine, 'aislamiento'); } }
+js/fracture.js	222	langStep	chance	if (r.chance(contact ? 0.01 : 0.035)) { this.newTongue(u, g, 'mar'); break; }
+js/fracture.js	232	newTongue	range	if (nu.ethos && u.ethos) for (const k in nu.ethos) nu.ethos[k] = clamp(nu.ethos[k] + r.range(-0.25, 0.25), -1, 1);
+js/fracture.js	276	isolationStep	chance	const forcer = this.factions.find(o => o.alive && o.id !== f.id && o.era >= f.era + 2 && o.era >= 6 && f.neighbors && (f.neighbors.indexOf(o.id) >= 0 || r.chance(0.1)));
+js/fracture.js	277	isolationStep	chance	if (forcer && r.chance(0.15)) {
+js/fracture.js	293	isolationStep	chance	if (!r.chance(p)) continue;
+js/fracture.js	294	isolationStep	int	f.closed = y + r.int(120, 350); f.closedY = y; f.reopened = 0;
+js/fracture.js	309	monasteryStep	chance	if (r.chance(1 / 70) && this.geo) {
+js/fracture.js	320	monasteryStep	chance,int	const ab = this.newChar({ f: this.factions[from.faction], female: r.chance(0.3), born: y - r.int(30, 55), culture: u, city: from, traits: ['piadoso', r.pick(['sabio', 'humilde', 'diligente'])], boost: 'lea' });
+js/fracture.js	324	monasteryStep	int	const m = { id: this.sites.length, k: 'monasterio', name: nm, x: g.x, y: g.y, isl: g.id, rel: rel.id, f: from.faction, y0: y, by: ab.id, from: from.id, alive: true, books: [], monks: r.int(8, 25), hist: [{ y, t: `Fundado por ${ab.name} y ${r.int(6, 12)} compañeros llegados de ${from.name}.` }] };
+js/fracture.js	333	monasteryStep	int	m.monks = clamp(m.monks + r.int(-1, 1), 3, 60);
+js/fracture.js	335	monasteryStep	chance	if (r.chance(0.002) && m.books.length < 6) {
+js/fracture.js	340	monasteryStep	chance	if (m.books.length && r.chance(0.01)) {
+js/fracture.js	346	monasteryStep	chance	if (r.chance(0.0025)) {
+js/polities.js	64	langStep	chance	for (const u of this.cultures) if (u.alive && u.dialect && y - u.founded >= 130 && u.cities > 0 && r.chance(0.13)) this.promoteDialect(u);
+js/polities.js	79	langStep	chance	if (r.chance(contact ? 0.015 : 0.045)) { this.newTongue(u, g, 'mar', age); done = true; break; }
+js/polities.js	87	langStep	chance	if (f.closed > y && y - f.closedY > 60 && g.length < u.cities && r.chance(0.12)) { this.newTongue(u, g, 'aislamiento', y - f.closedY); done = true; break; }
+js/polities.js	101	langStep	chance	if (r.chance(0.07)) { this.newTongue(u, g, 'frontera', age, this.factions[fid]); delete sep[fid]; done = true; break; }
+js/polities.js	106	langStep	chance	if (u.cities >= 9 && r.chance(0.03)) {
+js/polities.js	125	newTongue	chance	nu.lex = {}; for (const k of LEX) nu.lex[k] = r.chance(dial ? 0.08 : 0.2) ? Lang.word(nu.lang, r, 1, 2).toLowerCase() : Lang.shift(plex[k], u.lang, nu.lang);
+js/polities.js	127	newTongue	range	if (nu.ethos && u.ethos) for (const k in nu.ethos) nu.ethos[k] = clamp(nu.ethos[k] + r.range(-0.25, 0.25), -1, 1);
+js/polities.js	205	electLeader	chance	if (!GOV[f.gov].celibate) { if (f.nobles.length && r.chance(0.6)) house = this.houses[r.pick(f.nobles)]; if (!house) house = this.newHouse(f, cul, null, true); }
+js/polities.js	206	electLeader	chance	const fem = r.chance(f.gov === 'orden' ? 0.05 : f.era >= 7 ? 0.35 : 0.15);
+js/polities.js	207	electLeader	int,chance	const ch = this.newChar({ f, house, female: fem, born: this.year - r.int(f.gov === 'pirata' ? 25 : 35, f.gov === 'pirata' ? 45 : 62), culture: cul, court: f.id, traits: E[2].length && r.chance(0.7) ? [r.pick(E[2])] : [], boost: E[3] });
+js/polities.js	212	electLeader	int	f.termEnd = T ? this.year + r.int(T[0], T[1]) : 1e9;
+js/polities.js	234	spawnState	chance,int	const ch = o.leader || this.newChar({ f: nf, house, female: r.chance(this.femaleChance(cul) * 0.7), born: this.year - r.int(28, 50), culture: cul, court: nf.id, city: seat, traits: o.traits ? [r.pick(o.traits)] : [], boost: o.boost || 'mar' });
+js/polities.js	260	govStep	chance	if (r.chance(p)) { if (ru && ru.died == null) ru.deeds.push(`Fue expulsad${ru.female ? 'a' : 'o'} por sus propios ciudadanos (año ${y}).`); this.changeGov(f, 'polis', 'event', `Los ciudadanos de ${f.baseName} se reunieron en la plaza y votaron expulsar a ${fmtR()}: desde entonces la ciudad elige a sus magistrados.`); f.house = -1; this.electLeader(f); continue; }
+js/polities.js	263	govStep	chance	if ((f.gov === 'polis' || (f.gov === 'republica' && n <= 3)) && f.era <= 5 && (st < 0.8 || f.wars) && r.chance(0.035)) {
+js/polities.js	265	govStep	chance,int	const ty = this.newChar({ f, house, female: r.chance(0.1), born: y - r.int(30, 48), culture: cul, court: f.id, traits: [r.pick(['ambicioso', 'carismatico', 'cruel'])], boost: 'mar' });
+js/polities.js	273	govStep	chance	if (f.gov === 'mercante' && n >= 5 && f.era >= 3 && f.era <= 6 && f.cities.filter(id => coastal(this, this.cities[id])).length >= 4 && r.chance(0.03)) {
+js/polities.js	281	govStep	chance	if (rl.st !== 'guerra' && rl.op > 25 && r.chance(0.06)) {
+js/polities.js	292	govStep	chance	if ((f.gov === 'imperio' || f.gov === 'teocracia') && n >= 8 && f.era >= 2 && f.era <= 5 && !rel.folk && rel.holy >= 0 && this.cities[rel.holy] && this.cities[rel.holy].faction === f.id && (f.gov === 'teocracia' || (ru && (has(ru.traits, 'piadoso') || has(ru.traits, 'zelote')) ) || has(rel.tenets, 'guerra_santa')) && r.chance(0.05)) {
+js/polities.js	299	govStep	chance	if ((f.gov === 'reino' || f.gov === 'imperio') && f.era >= 4 && f.era <= 5 && n >= 4 && (st < 0.6 || (f.wars && st < 0.85)) && r.chance(f.wars ? 0.012 : 0.004)) {
+js/polities.js	301	govStep	chance,int	const lp = this.newChar({ f, house, female: r.chance(0.06), born: y - r.int(35, 55), culture: cul, court: f.id, traits: [r.pick(['estratega', 'piadoso', 'ambicioso', 'justo'])], boost: 'mar' });
+js/polities.js	305	govStep	chance	if (ru && ru.died == null) { ru.deeds.push(`Fue derrocad${ru.female ? 'a' : 'o'} por el ejército del Parlamento (año ${y}).`); f.ruler = -1; ru.reignEnd = y; if (r.chance(0.5)) this.kill(ru, 'ejecutado'); }
+js/polities.js	311	govStep	chance	if ((f.gov === 'reino' || f.gov === 'imperio') && f.era >= 5 && (f.ideo === 'liberalismo' || (f.ideo && f.era >= 7)) && r.chance(0.05)) {
+js/polities.js	315	govStep	chance	if (f.gov === 'republica' && n >= 16 && f.era >= 5 && new Set(f.cities.map(id => this.cities[id].culture)).size >= 3 && r.chance(0.025)) {
+js/polities.js	319	govStep	chance	if ((f.gov === 'republica' || f.gov === 'popular' || f.gov === 'federacion' || f.gov === 'constitucional') && f.era >= 5 && (st < 0.6 || (f.wars && st < 0.85)) && r.chance(f.wars ? 0.014 : 0.006)) {
+js/polities.js	321	govStep	int	f.juntaEnd = y + r.int(12, 40);
+js/polities.js	330	govStep	chance	if ((f.gov === 'republica' || f.gov === 'constitucional' || f.gov === 'reino') && f.era >= 6 && f.ideo === 'nacionalismo' && st < 0.92 && r.chance(0.02)) {
+js/polities.js	332	govStep	chance,int	const d = this.newChar({ f, house, female: r.chance(0.08), born: y - r.int(35, 50), culture: cul, court: f.id, traits: [r.pick(['carismatico', 'cruel', 'ambicioso', 'paranoico'])], boost: 'dip' });
+js/polities.js	339	govStep	chance	if (!G.elective && G.rank >= 3 && f.era >= 3 && f.era <= 5 && n >= 8 && r.chance(0.035)) {
+js/polities.js	353	govStep	chance	if (f.era >= 3 && f.era <= 5 && n >= 4 && st < 0.6 && r.chance(0.02)) {
+js/polities.js	360	govStep	chance	if (r.chance(0.6)) this.startWar([f], [pf], 'independencia');
+js/polities.js	376	orderStep	chance	if (!w.active || w.type !== 'santa' || y - w.start < 2 || !r.chance(0.04)) continue;
+js/polities.js	400	succession	chance	if (f.gov === 'tirania' && r.chance(0.5)) {
+js/polities.js	406	succession	chance	if (heirs.length && r.chance(0.55)) {
+js/polities.js	414	succession	chance	if (f.gov === 'regimen' && r.chance(0.6)) {
+js/polities.js	431	succession	chance	if (gained >= 6 && f.cities.length >= 10 && r.chance(Math.min(0.92, 0.5 + gained / 60))) {
+js/polities.js	436	succession	chance,int	const g = this.newChar({ f, house, female: r.chance(0.06), born: y - r.int(30, 50), culture: cul, court: f.id, role: 'General', traits: [r.pick(['ambicioso', 'estratega', 'cruel', 'valiente'])], boost: 'mar' });
+js/polities.js	471	conquerorStep	chance	if (!r.chance(p)) continue;
+js/polities.js	494	coupStep	chance	if (!g || !r.chance(0.03)) continue;
+js/polities.js	500	coupStep	chance	const killed = r.chance(0.5); f.ruler = -1; ru.reignEnd = y; if (killed) this.kill(ru, 'asesinato');
+js/polities.js	503	coupStep	chance	const becomes = r.chance(0.55);
+js/roleplay.js	88	playerStep	chance	if (pl.grudge && rules && y - pl.grudge.y < 25 && r.chance(0.05)) {
+js/roleplay.js	106	playerStep	chance	if (r.chance(0.35 + ally[1].op / 200)) { w.def.push(o.id); w.joined.push({ f: o.id, side: 'def', why: 'alianza' }); for (const a of w.att) { const rl = this.getRel(a, o.id); rl.st = 'guerra'; rl.war = w.id; } this.makeAlliance(f, o); this.log(2, 'guerra', [this.rf(o), ' responde a la llamada de ', this.rp(hd), ' y entra en la ', this.rw(w), '.']); return `${o.name} acude en tu ayuda.`; }
+js/roleplay.js	142	playerStep	int	const sp = this.newChar({ female: !heir.female, born: y - this.age(heir) + r.int(-3, 3), culture: u, court: f.id, traits: [r.pick(['carismatico', 'compasivo', 'humilde'])] });
+js/roleplay.js	151	playerStep	chance	if (y >= pl.next.plot && r.chance(1 / 40)) {
+js/roleplay.js	159	playerStep	chance	{ t: 'Perdonarle', hint: 'La clemencia gana corazones… o no.', run: () => { pl.grudge = r.chance(0.5) ? { ch: pc.id, y } : null; for (const id of f.cities) this.cities[id].stability = Math.min(1, this.cities[id].stability + 0.04); hd.deeds.push(`Perdonó a ${pc.name}, que había conspirado contra su vida (año ${y}).`); this.log(1, 'dinastia', [this.rp(hd), ' perdona a ', this.rp(pc), ', que había conspirado contra su vida.']); return 'Tu clemencia se comenta en todo el reino.'; } },
+js/roleplay.js	171	playerStep	chance	{ t: 'Exigir tributo', hint: f.pop > o.pop * 2 ? 'Probablemente cederán.' : 'Podrían negarse.', run: () => { const rl = this.getRel(f.id, o.id); if (f.pop > o.pop * 2 || r.chance(0.3)) { const g = Math.round(o.gold * 0.3); o.gold -= g; f.gold += g; rl.op -= 15; this.log(2, 'diplomacia', [this.rf(o), ` paga a `, this.rp(hd), ` un tributo de ${g} monedas de oro.`]); return `${o.name} paga ${g} monedas.`; } rl.op -= 25; rl.grief += 10; this.log(1, 'diplomacia', [this.rf(o), ' rechaza con desprecio el tributo que exige ', this.rp(hd), '.']); return `${o.name} se niega con desprecio.`; } },
+js/roleplay.js	178	playerStep	int	pl.next.decree = y + r.int(24, 36);
+js/roleplay.js	199	courtierStep	int	pl.next.decree = y + r.int(25, 40);
+js/roleplay.js	205	courtierStep	chance	if (r.chance(0.3 + (hd.ste + hd.dip) / 100)) { this.log(3, 'dinastia', [this.rp(hd), ' encabeza una conjura y derroca a ', this.rp(ru), ' en ', this.rf(f), '.'], 'Los nobles estaban hartos del soberano.'); this.kill(ru, 'asesinato'); this.setRuler(f, hd); f.house = h.id; if (!has(h.realms, f.id)) h.realms.push(f.id); h.rulers++; return '¡La corona es tuya!'; }
+js/roleplay.js	207	courtierStep	chance	{ t: 'Buscar fortuna lejos', hint: 'Un viaje lleno de peligros', run: () => { if (r.chance(0.6)) { h.prestige += 15; hd.deeds.push(`Volvió rico y famoso de un largo viaje (año ${y}).`); this.log(1, 'cultura', [this.rp(hd), ' regresa de un largo viaje cargado de riquezas.']); return 'Vuelves cargado de riquezas.'; } this.kill(hd, 'natural'); this.log(1, 'cultura', [this.rp(hd), ' muere en un viaje a tierras lejanas.']); return 'No regresas jamás.'; } },
+js/titles.js	210	grantRealm	int	const rl = this.getRel(f.id, nf.id); rl.op = subj ? this.rng.int(5, 30) : this.rng.int(-20, 15); rl.st = 'paz';
+js/titles.js	236	titleSplit	chance	if (ks.length && r.chance(p)) {
+js/titles.js	257	titleSplit	chance	if (ds.length >= 2 && RK[f.gov] >= 3 && r.chance(p * 0.45)) {
+js/titles.js	323	declareWar	chance	if (cl && this.rng.chance(0.55)) {
+js/titles.js	358	subjectStep	chance	if (f.era >= 5 || !ru || ru.house < 0 || r.chance(0.4)) { this.changeGov(f, f.era >= 7 ? 'federacion' : 'republica', 'event', why + ' Se proclamó una república.'); this.electLeader(f); }
+js/titles.js	373	subjectStep	chance	if (f.era >= 6 && (GOV[f.gov].elective || GOV[o.gov].elective) && r.chance(0.25)) {
+js/titles.js	387	subjectStep	chance	if (r.chance((f.era >= 7 ? 0.03 : 0.008) + (rl.op < 0 ? 0.02 : 0) + (o.mil < f.mil * 2 ? 0.03 : 0))) {
+js/titles.js	401	subjectStep	chance	if (rl.st === 'guerra' || A.mil < b.mil * 5 || !r.chance(rl.op > 15 ? 0.03 : 0.012)) continue;
+js/tongues.js	46	updateCulture	chance	if (!p || !r.chance(p)) continue;
+js/tongues.js	67	updateCulture	chance	if (cand.length && r.chance(0.35)) {
+js/tongues.js	77	mixTongue	chance	nu.lang = Lang.mutate(r.chance(0.5) ? a.lang : b.lang, r);
+js/tongues.js	80	mixTongue	chance	nu.lex = {}; for (const k of PX.LEX) nu.lex[k] = r.chance(0.5) ? la[k] : lb[k];
+js/cycles.js	32	imperialStep	chance	if (!r.chance(p)) continue;
+js/cycles.js	44	imperialStep	chance	if (RK(O.gov) >= 4 && !O.wars && r.chance(0.35)) {
+js/cycles.js	50	imperialStep	chance	if (rl.st === 'guerra' || rl.op < -25 || !r.chance(0.025)) continue;
+js/cycles.js	60	imperialStep	chance	if (n > limit && avgStab(this, O) < 0.62 && r.chance(0.2)) {
+js/cycles.js	72	imperialStep	int	const rl = this.getRel(O.id, nf.id); rl.op = r.int(15, 40); rl.st = 'paz';
+js/cycles.js	162	breakHegemony	int	const rl = this.getRel(f.id, nf.id); rl.op = r.int(-30, 0); rl.grief += 10;
+js/cycles.js	186	govStep	chance	if ((g === 'republica' || g === 'mercante' || g === 'federacion' || g === 'liga' || g === 'popular') && n >= 8 && f.era >= 3 && ((f.wars && st < 0.8) || st < 0.6) && r.chance(f.wars ? 0.012 : 0.007)) {
+js/cycles.js	188	govStep	chance,int	const c = this.newChar({ f, house, female: r.chance(0.06), born: y - r.int(35, 50), culture: cul, court: f.id, traits: [r.pick(['ambicioso', 'estratega', 'carismatico', 'valiente'])], boost: 'mar' });
+js/cycles.js	198	govStep	chance	if (g === 'liga' && f.era >= 6 && r.chance(0.06)) {
+js/cycles.js	203	govStep	chance	if (g === 'virreinato' && f.era >= 6 && f.overlord >= 0 && r.chance(0.05)) {
+js/cycles.js	212	govStep	chance	if (g === 'orden' && f.era >= 5 && ru && r.chance(0.03)) {
+js/cycles.js	219	govStep	chance	if ((g === 'republica' || g === 'federacion' || g === 'constitucional') && f.era >= 7 && (st < 0.62 || (f.wars && st < 0.78)) && r.chance(0.008)) {
+js/cycles.js	226	govStep	chance	if ((g === 'federacion' || (g === 'republica' && share > 0.25)) && f.era >= 6 && (st < 0.82 || share > 0.25) && n >= 8 && r.chance(share > 0.25 ? 0.06 + share * 0.2 : n >= 20 ? 0.05 : 0.03)) {
+js/cycles.js	236	govStep	chance	if (g === 'federacion' && n < 6 && r.chance(0.15)) {
+js/cycles.js	241	govStep	chance	if (f.era >= 3 && f.era <= 6 && n >= 3 && g !== 'pirata' && r.chance(0.02)) {
+js/cycles.js	248	govStep	chance	if (r.chance(0.5)) this.startWar([f], [pf], 'independencia');
+js/cycles.js	253	govStep	chance	if (has(cul.traditions, 'nomadas') && f.era <= 3 && n >= 2 && n < 16 && monarchy(f) && g !== 'horda' && RK(g) <= 3 && r.chance(0.12)) {
+js/figures.js	42	figWork0	int	return r.pick([`Tratado sobre ${t}`, `Sobre ${t}`, `Diálogos acerca de ${t}`, `${ROMAN[r.int(3, 9)]} libros sobre ${t}`, `Las tablas de ${c.name}`, `El libro de ${w()}`]);
+js/figures.js	48	figWork0	chance	if (/gestas/.test(role)) return `El cantar de ${hero.length && r.chance(0.6) ? r.pick(hero).name : ru ? ru.name : w()}`;
+js/figures.js	54	figWork0	int	if (/compos/.test(role)) return r.pick([`Sinfonía n.º ${r.int(1, 9)} «${w()}»`, `Réquiem por ${ru ? ru.name : w()}`, `La ópera «${w()}»`, `Las estaciones de ${c.name}`]);
+js/figures.js	76	figKind	weighted	return ks.length ? r.weighted(ks, k => W[k]) : null;
+js/figures.js	82	newFigure	chance	const female = r.chance(k === 'santo' ? 0.4 : f.era >= 7 ? 0.45 : k === 'artista' ? 0.3 : 0.18);
+js/figures.js	83	newFigure	int	const ch = this.newChar({ female, born: y - r.int(20, 32), culture: u, city: c, traits: [r.pick(tr)], boost: k === 'explorador' ? 'mar' : k === 'mercader' ? 'ste' : k === 'santo' ? 'lea' : 'lea' });
+js/figures.js	104	figureStep	chance	if (!r.chance(p)) continue;
+js/figures.js	106	figureStep	weighted	const c = r.weighted(cs, c => c.pop * (c.id === f.capital ? 1.5 : 1) * (c.school ? 2 : 1));
+js/figures.js	112	figureStep	chance	if (k === 'sabio' && c.school && r.chance(0.6)) { const m = this.chars[c.school.by]; if (m) master = m; }
+js/figures.js	132	figureStep	chance	if (!r.chance(busy ? 0.09 : 0.16)) continue;
+js/figures.js	166	figAct	chance	const school = !c.school && c.level >= 3 && ch.fig.works.length >= 2 && r.chance(0.22) && !f.cities.some(id => this.cities[id].school && y - this.cities[id].school.y < 80);
+js/figures.js	179	figAct	chance	const master = r.chance(0.35 + ch.fig.works.length * 0.1);
+js/figures.js	187	figAct	int	f.golden = r.int(25, 40); f.goldenStart = y; f.lastGoldenArt = y;
+js/figures.js	202	figAct	chance	if (ch.fig.works.length && r.chance(0.6)) {
+js/figures.js	219	figAct	chance	if (near.length && r.chance(0.5)) {
+js/figures.js	252	figAct	chance	if (tyrant && r.chance(0.3)) {
+js/figures.js	254	figAct	chance	const exe = r.chance(0.3);
+js/figures.js	278	launchExpedition	int	const route = r.shuffle(pts).slice(0, r.int(2, 4)).sort((a, b) => Math.atan2(a.y - c.y, a.x - c.x) - Math.atan2(b.y - c.y, b.x - c.x));
+js/figures.js	285	launchExpedition	chance	const lost = r.chance(0.18);
+js/figures.js	287	launchExpedition	int	if (lost) { const g = route[r.int(0, route.length - 1)]; ex.last = this.gp('', g); }
+js/figures.js	290	launchExpedition	int	this.log(2, 'cultura', [this.rp(ch), ' parte de ', this.rc(c), ' rumbo a lo desconocido, al frente de una expedición de ', this.rf(f), '.'], `Llevaba ${f.era >= 5 ? 'tres naves' : 'una nave'}, ${r.int(20, 120)} hombres y un cartógrafo. ${f.era >= 5 ? 'Los banqueros pagaron la mitad a cambio de las especias que trajera.' : 'Nadie sabía qué había más allá.'}`);
+js/figures.js	353	transferCity	chance	if (c.school && !soft && this.cultures[nf.culture] && nf.culture !== c.culture && this.rng.chance(0.5)) {
+js/society.js	50	conurbStep	chance	if (!r.chance(twin ? 0.25 : 0.12)) continue;
+js/society.js	138	classStep	chance	if (c.unrest < 0.5 || !r.chance((c.unrest - 0.45) * 0.18)) continue;
+js/society.js	151	classRevolt	chance	const win = r.chance(0.35 + (ru ? -ru.mar / 80 : 0.1) + (f.wars ? 0.15 : 0));
+js/society.js	221	faithStep	chance	if (rel.cities >= 10 && age >= 150 && y - (rel.lastCouncil || rel.founded) >= 250 && (rel.councils || []).length < 9 && r.chance(0.015)) {
+js/society.js	229	faithStep	chance	const schism = rel.cities >= 14 && r.chance(0.35);
+js/society.js	237	faithStep	chance	if (age >= 60 && (rel.orders || []).length < 3 && rel.cities >= 4 && r.chance(0.004)) {
+js/society.js	254	faithStep	chance	if ((o.k === 'predicadores' || o.k === 'misioneros') && r.chance(o.k === 'misioneros' ? 0.05 : 0.04)) {
+js/society.js	270	faithStep	chance	if (!minor.length || !r.chance(0.08)) continue;
+js/society.js	273	faithStep	chance	const expel = r.chance(0.4);
+js/portrait.js	28	draw	int	const skinI = Math.min(SKIN.length - 1, Math.max(0, cr.int(0, 7) + r.int(-1, 1)));
+js/portrait.js	31	draw	int	let hair = HAIR[Math.max(0, Math.min(7, cr.int(0, 5) + r.int(-1, 2)))];
+js/portrait.js	32	draw	chance	if (age >= 62) hair = '#d8d8d8'; else if (age >= 48) hair = r.chance(0.5) ? '#8e8a86' : hair;
+js/portrait.js	49	draw	chance	const long = ch.female ? r.chance(0.8) : r.chance(0.2);
+js/portrait.js	50	draw	chance	const bald = !ch.female && age > 45 && r.chance(0.35);
+js/portrait.js	55	draw	chance,int	if (r.chance(0.4) && !bald) px(fx + 1, fy + 2, hair, r.int(2, 5), 1); // flequillo
+js/portrait.js	71	draw	chance	if (!ch.female && age >= 20 && r.chance(style === 'nordico' ? 0.85 : style === 'oriental' ? 0.7 : 0.5)) {
+js/portrait.js	72	draw	int	const bl = r.int(2, age > 50 ? 5 : 3);
+js/portrait.js	103	draw	chance	} else if (ch.female && r.chance(0.4)) { px(fx - 1, top, '#f1c94b', fw + 2, 1); } // diadema
+js/portrait.js	141	draw2	chance	const general = /general|almirante|caudillo|guerrer/.test(role) || (ruler && (gov === 'junta' || gov === 'orden')) || (ruler && ch.mar >= 13 && r.chance(0.3));
+js/portrait.js	156	draw2	int	const skinI = Math.min(SKIN.length - 1, Math.max(0, cr.int(0, 7) + r.int(-1, 1)));
+js/portrait.js	159	draw2	int	let hairC = HAIR[Math.max(0, Math.min(7, cr.int(0, 5) + r.int(-1, 2)))];
+js/portrait.js	160	draw2	chance	if (age >= 64) hairC = '#dcdcdc'; else if (age >= 50) hairC = r.chance(0.55) ? '#9a9692' : hairC;
+js/portrait.js	162	draw2	chance	const eyeC = r.pick(cr.chance(0.6) ? ['#2a1c10', '#3a2414', '#2a1c10'] : ['#3a5a2a', '#2a4a7a', '#4a3020', '#5a6a7a']);
+js/portrait.js	176	draw2	chance	const bald = !ch.female && age > 44 && r.chance(0.35);
+js/portrait.js	186	draw2	chance	else if (era >= 8 && !general) robeRGB = r.chance(0.5) ? [44, 48, 58] : PX.shade(fc, 0.45);
+js/portrait.js	216	draw2	chance	if (ch.female && r.chance(0.6)) { px(cx - 3, bodyTop, '#f4f2ee', 6, 3); px(cx - 4, bodyTop + 2, gold, 8, 1); px(cx - 1, bodyTop + 3, '#e8e8f0', 2, 2); } // collar de perlas
+js/portrait.js	240	draw2	chance	for (let x = cx - 12; x < cx + 12; x++) { px(x, bodyTop, x % 2 ? '#a6835e' : '#8a6a46', 1, 2); if (r.chance(0.3)) px(x, bodyTop + 2, '#6e5236'); }
+js/portrait.js	242	draw2	chance	if (r.chance(0.6)) { px(cx - 1, bodyTop + 3, '#e8dcc0', 2, 3); } // colgante de hueso
+js/portrait.js	263	draw2	chance	if (ch.female || r.chance(0.08)) { px(cx - HW - 1, ey + 4, gold); px(cx + HW, ey + 4, gold); } // pendientes
+js/portrait.js	280	draw2	chance	if (r.chance(0.3) && !ch.female) px(cx - 1, ey + 4, skinD);
+js/portrait.js	290	draw2	chance	if ((general || ch.mar >= 13) && r.chance(0.45)) for (let k = 0; k < 5; k++) px(cx + 3 + (k >> 1), ey - 1 + k, '#a0524a');
+js/portrait.js	297	draw2	chance	if (r.chance(bChance)) {
+js/portrait.js	323	draw2	chance,int	else if (r.chance(0.5)) px(cx - HW + 1, fy + 3, hair, r.int(3, 7), 1); // flequillo
+js/portrait.js	368	draw2	chance	} else if (era >= 7 && !ch.female && r.chance(0.2)) { // sombrero de copa / bombín
+js/portrait.js	370	draw2	chance	} else if (ch.female && ch.house >= 0 && r.chance(0.45)) { px(cx - HW, top + 1, gold, HW * 2, 1); px(cx - 1, top, '#c0392b', 2, 1); px(cx - 1, top - 1, gold, 2, 1); }
+js/landdraw.js	80	field	hash2	const h = hash2(x, y, 401), h2 = hash2(x, y, 402);
+js/landdraw.js	88	field	hash2	let col = crops[(hash2(x, y, 410 + part) * crops.length) | 0];
+js/landdraw.js	89	field	hash2	if (fallow) col = hash2(x, y, 420 + part) < 0.5 ? '#9a9a58' : '#8a9a50';
+js/landdraw.js	95	field	hash2	if ((ex === 0 || ex === 7) && (ey === 0 || ey === 7) && hash2(X + ex, Y + ey, 430) < 0.7) continue;
+js/landdraw.js	99	field	hash2	if (fallow && hash2(X + ex, Y + ey, 431) < 0.25) cc = '#5a8a3a';
+js/landdraw.js	106	field	hash2	for (let k = 0; k < 8; k++) if (hash2(X + k, Y, 440) < 0.8) this.px(X + k, Y + 7, '#4a7a32');
+js/landdraw.js	112	cleared	hash2	const hh = hash2(X + i, Y + j, 450);
+js/landdraw.js	117	cleared	hash2	const sx = X + 1 + ((hash2(x, y, 460 + k) * 6) | 0), sy = Y + 1 + ((hash2(x, y, 470 + k) * 6) | 0);
+js/landdraw.js	163	urban	hash2	this.px(X + i, Y + j, hash2(X + i, Y + j, 500) < 0.15 ? tone(ground, 0.9) : ground);
+js/landdraw.js	170	urban	hash2	const hh = hash2(x * 4 + q, y, 510);
+js/landdraw.js	173	urban	hash2	this.building(X + sx, Y + sy, st, set, hash2(x * 4 + q, y, 520), hash2(x * 4 + q, y, 530), cs);
+js/landdraw.js	229	ruin	hash2	const rx = X + ((hash2(x, y, 600 + k) * 7) | 0), ry = Y + 1 + ((hash2(x, y, 610 + k) * 6) | 0);
+js/landdraw.js	230	ruin	hash2	const hh = 1 + ((hash2(x, y, 620 + k) * 3) | 0);
+js/landdraw.js	233	ruin	hash2	if (hash2(x, y, 630) < 0.5) this.rect(X + 2, Y + 6, 3, 1, '#a8a294');
+js/landdraw.js	259	road	hash2	const ctr = (xx, yy) => { const l = R(xx, yy), j = l >= 3 ? 0 : 1; return [xx * T + 3 + (j ? Math.floor(hash2(xx, yy, 811) * 3) - 1 : 0), yy * T + 3 + (j ? Math.floor(hash2(xx, yy, 812) * 3) - 1 : 0)]; };
+js/render.js	69	buildTerrain	hash2	const h = hash2(X + px, Y + py, 3);
+js/render.js	72	buildTerrain	hash2	const jx = Math.floor(x + (px + 0.5) / T + (hash2(X + px, Y + py, 21) - 0.5) * 0.95);
+js/render.js	73	buildTerrain	hash2	const jy = Math.floor(y + (py + 0.5) / T + (hash2(X + px, Y + py, 22) - 0.5) * 0.95);
+js/render.js	77	buildTerrain	hash2	const hh = hash2(x, y, 11), h2 = hash2(x, y, 12), h3 = hash2(x, y, 13);
+js/render.js	83	buildTerrain	hash2	if (!water(bAt(x - 1, y)) && hash2(X, Y + k, 5) < 0.8) setp(X, Y + k, fo);
+js/render.js	84	buildTerrain	hash2	if (!water(bAt(x + 1, y)) && hash2(X + 7, Y + k, 5) < 0.8) setp(X + 7, Y + k, fo);
+js/render.js	85	buildTerrain	hash2	if (!water(bAt(x, y - 1)) && hash2(X + k, Y, 5) < 0.8) setp(X + k, Y, fo);
+js/render.js	86	buildTerrain	hash2	if (!water(bAt(x, y + 1)) && hash2(X + k, Y + 7, 5) < 0.8) setp(X + k, Y + 7, fo);
+js/render.js	97	buildTerrain	hash2	for (let k = 0; k < 3; k++) { const tx = X + ((hash2(x, y, 20 + k) * 7) | 0), ty = Y + ((hash2(x, y, 30 + k) * 7) | 0); setp(tx, ty, p.d, f); setp(tx, ty - 1, p.c, f); }
+js/render.js	112	buildTerrain	hash2	else for (let k = 0; k < 3; k++) setp(X + ((hash2(x, y, 40 + k) * 8) | 0), Y + ((hash2(x, y, 50 + k) * 8) | 0), p.t2, f);
+js/render.js	121	buildTerrain	hash2	for (let k = 0; k < 2; k++) { const tx = X + 1 + ((hash2(x, y, 60 + k) * 4) | 0), ty = Y + 1 + ((hash2(x, y, 70 + k) * 5) | 0); setp(tx, ty, p.w); setp(tx + 1, ty, p.w); setp(tx + 2, ty, p.w); setp(tx + 1, ty + 1, p.w); }
+js/render.js	145	buildTerrain	hash2	if (k > 0 && k < half && hash2(cx + k, top + j, 7) < 0.18) c = mp.d;
+js/render.js	146	buildTerrain	hash2	if (k < 0 && k > -half && hash2(cx + k, top + j, 8) < 0.14) c = mp.a;
+js/render.js	147	buildTerrain	hash2	if (j < snowR - (Math.abs(k) > 1 && hash2(cx + k, top, 9) < 0.5 ? 1 : 0)) c = k <= 0 ? mp.s : H('#b8c6d4');
+js/render.js	155	buildTerrain	hash2	if (inner && hash2(x, y, 14) < 0.4) { for (let k = 0; k < 4; k++) { const tx = X + ((hash2(x, y, 110 + k) * 7) | 0), ty = Y + ((hash2(x, y, 120 + k) * 7) | 0); setp(tx, ty, mp.d, f); setp(tx + 1, ty, mp.b, f); } break; }
+js/render.js	164	buildTerrain	hash2	for (let k = 0; k < 3; k++) setp(X + ((hash2(x, y, 80 + k) * 8) | 0), Y + ((hash2(x, y, 90 + k) * 8) | 0), k ? p.c : H('#c7d3c9'));
+js/render.js	207	buildTerrain	hash2	const wig = Math.round((hash2(px >> 1, py >> 1, 99) - 0.5) * 1.6);
+js/render.js	243	makeCitySprite	chance	const tent = () => ({ w: 5, h: 4, d: (x, y) => { const c = r.chance(0.5) ? C.tent : [C.tent[1], C.tent[2], C.tent[2]]; P(x + 2, y, c[0]); R(x + 1, y + 1, 2, 1, c[0]); P(x + 3, y + 1, c[1]); R(x, y + 2, 2, 2, c[0]); R(x + 3, y + 2, 2, 2, c[1]); R(x + 2, y + 2, 1, 2, '#2a1a0e'); } });
+js/render.js	246	makeCitySprite	chance	const house = (wall, roof, w) => () => ({ w: w || 5, h: 5, d: (x, y) => { const ww = w || 5; R(x + 1, y, ww - 2, 1, roof[0]); P(x + 1, y, LIGHT[roof[0]] || roof[0]); R(x, y + 1, ww, 1, roof[0]); P(x, y + 1, LIGHT[roof[0]] || roof[0]); R(x + ww - 2, y + 1, 2, 1, roof[1]); R(x, y + 2, ww, 3, wall[0]); R(x + ww - 1, y + 2, 1, 3, wall[1]); R(x, y + 2, ww, 1, wall[1]); P(x + 1, y + 3, '#3a2c20'); P(x + 1, y + 4, '#3a2c20'); P(x + ww - 2, y + 3, r.chance(0.5) ? C.win : '#3a2c20'); if (ww >= 6 && r.chance(0.5)) { P(x + ww - 2, y - 1, '#5a4a3a'); } } });
+js/render.js	247	makeCitySprite	chance	const shrub = () => ({ w: 2, h: 3, d: (x, y) => { R(x, y, 2, 2, r.chance(0.5) ? '#4f8a3a' : '#3f7a34'); P(x, y, '#6aa84a'); P(x + 1, y + 2, '#5a3a20'); } });
+js/render.js	251	makeCitySprite	chance	const sky = (hgt) => () => ({ w: 4, h: hgt, d: (x, y) => { R(x, y, 4, hgt, C.glass[1]); R(x + 3, y, 1, hgt, C.glass[2]); for (let j = 1; j < hgt - 1; j += 2) { P(x + 1, y + j, r.chance(0.6) ? C.win : C.glass[0]); P(x + 2, y + j, r.chance(0.4) ? C.win : C.glass[0]); } } });
+js/render.js	261	makeCitySprite	int	const w = big ? 5 : 4, gl = GL[r.int(0, GL.length - 1)], crown = r.int(0, 3);
+js/render.js	265	makeCitySprite	chance	for (let j = 1; j < hgt - 1; j += 2) for (let i = 1; i < w - 1; i++) P(x + i, top + j, r.chance(0.45) ? C.win : gl[0]);
+js/render.js	276	makeCitySprite	chance	for (let j = 1; j < 5; j += 2) for (let i = 0; i < 4; i += 2) P(x + i + 1, y + j, r.chance(0.5) ? C.win : '#4a5868');
+js/render.js	291	makeCitySprite	chance	const DOME = r.chance(0.5) ? ['#3f9ab8', '#2a6e88'] : ['#e0b040', '#a8802a'];
+js/render.js	292	makeCitySprite	chance	const yurt = () => ({ w: 5, h: 4, d: (x, y) => { R(x + 1, y, 3, 1, '#f2ead8'); R(x, y + 1, 5, 1, '#e6dac0'); R(x, y + 2, 5, 1, r.chance(0.5) ? '#b84a3a' : '#3a6aa8'); R(x, y + 3, 5, 1, '#d2c4a2'); R(x + 3, y + 1, 2, 3, '#c9b994'); P(x + 2, y + 3, '#2a1a0e'); P(x + 2, y, '#7a6a50'); } });
+js/render.js	294	makeCitySprite	chance	const mud = () => ({ w: 4, h: 4, d: (x, y) => { R(x, y, 4, 1, '#f4ecda'); R(x, y + 1, 4, 3, '#e4d6b6'); R(x + 3, y + 1, 1, 3, '#c6b48e'); P(x + 1, y + 2, '#4a3624'); P(x + 1, y + 3, '#4a3624'); if (r.chance(0.3)) { P(x + 1, y - 1, DOME[0]); R(x, y, 3, 1, DOME[0]); } } });
+js/render.js	296	makeCitySprite	chance	const nordH = () => ({ w: 5, h: 6, d: (x, y) => { const rf = ['#6a4630', '#45301f']; P(x + 2, y, rf[0]); R(x + 1, y + 1, 3, 1, rf[0]); R(x, y + 2, 5, 1, rf[0]); R(x + 3, y + 1, 1, 2, rf[1]); R(x + 4, y + 2, 1, 1, rf[1]); R(x, y + 3, 5, 3, '#9a6a44'); R(x + 4, y + 3, 1, 3, '#7a5236'); P(x + 2, y + 5, '#2a1a0e'); P(x + 1, y + 4, r.chance(0.5) ? C.win : '#3a2a1a'); } });
+js/render.js	328	makeCitySprite	int	const x = r.int(0, Math.max(0, S - it.w)), y = r.int(0, Math.max(0, S - it.h));
+js/render.js	337	makeCitySprite	chance	for (let y = 0; y < S + 4; y++) for (let x = 0; x < S + 2; x++) { const d = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2; if (d < 1 && (d < 0.75 || r.chance(0.5))) g.fillRect(x, y, 1, 1); }
+js/render.js	341	makeCitySprite	int	const it = shrub(); const x = r.int(0, S - 2), y = r.int(0, S - 3);
+js/render.js	387	coatURL	int	const div = r.int(0, 7);
+js/render.js	427	flagURL	int	const kind = r.int(0, 5);
+js/render.js	428	flagURL	chance	g.fillStyle = r.chance(0.5) ? light : dark;
+js/render.js	435	flagURL	chance	g.fillStyle = kind === 0 || kind === 5 ? light : (r.chance(0.5) ? light : dark);
+js/annals.js	25	centurySnap	int	const pickV = (r, a) => a[r.int(0, a.length - 1)];
+js/decline.js	67	decayStep	chance	if (f.decay >= 0.72 && n >= 10 && since > 700 && r.chance(0.035 + (since > 1500 ? 0.2 : 0) + (f.wars ? 0.03 : 0))) this.collapse(f);
+js/decline.js	150	collapse	range	c.pop = Math.max(40, Math.round(c.pop * r.range(0.55, 0.78)));
+js/decline.js	158	collapse	int	g.darkUntil = y + r.int(150, 250);
+js/modern.js	29	coldStep	chance	if (!pair || !r.chance(0.2)) return;
+js/modern.js	31	coldStep	int	const c = { id: (this.colds || (this.colds = [])).length, a: a.id, b: b.id, y0: y, y1: null, n: `la Guerra Fría entre ${a.baseName} y ${b.baseName}`, ma: [], mb: [], proxies: 0, len: r.int(55, 110) };
+js/modern.js	42	coldStep	chance	if (r.chance(0.35)) {
+js/modern.js	47	coldStep	chance	const [A, D] = r.chance(0.5) ? [x, z] : [z, x];
+js/modern.js	85	startWar	chance	if (L && L.y1 == null && (type === 'conquista' || type === 'reclamacion') && !(extra && extra.world) && L.members.indexOf(A.id) >= 0 && L.members.indexOf(D.id) >= 0 && this.rng.chance(0.4)) {
+js/modern.js	90	startWar	chance	if (type === 'conquista' && !(extra && extra.world) && D.parent >= 0 && D.founded > 1 && this.year - D.founded < 25 && A.id !== D.parent && this.rng.chance(0.65)) return null;
+js/modern.js	135	worldWarStep	chance	if (!r.chance(C && C.y1 == null ? 0.0012 : 0.0025)) return;
+js/modern.js	161	decolonStep	chance	if (!r.chance(0.015 + push * 0.05 + (f.decay || 0) * 0.03)) continue;
+js/modern.js	180	crisisStep	chance	if (le >= 7 && r.chance(0.004)) {
+js/modern.js	183	crisisStep	int	this.crisis = { k: 'economica', n: `la Gran Depresión de ${y}`, y0: y, y1: y + r.int(8, 16), c: c ? c.id : -1 };
+js/modern.js	195	climateStep	chance	if (y - e8 < 150 || !r.chance(0.08)) return;
+js/modern.js	203	climateStep	chance	if (y - Cl.y0 >= 100 && (n && tec / n > 0.3 || y - Cl.y0 >= 220) && r.chance(0.15)) {
+js/modern.js	228	changeGov	int	if (share(g) >= 0.4) { const alt = ALT[g].filter(k => PX.GOV[k] && share(k) < 0.3); if (alt.length) g = alt[this.rng.int(0, alt.length - 1)]; }
+js/economy.js	23	harvestAt	hash2	const v = (i, j) => hash2(i + per * 131, j + per * 71, 913 + (this.w.seed | 0));
+js/economy.js	162	boomStep	chance	if (this.year - (E.lastBoomY || -99) < 12 || !this.rng.chance(0.3)) continue; // un auge cada tanto, no una plaga de auges
+js/enclaves.js	69	enclaveStep	chance	if (!r.chance(E.whole ? 0.3 : 0.4)) continue;
+js/enclaves.js	78	enclaveStep	chance	if (Hf.gold >= price * 1.2 && (!rel || rel.op > -40) && r.chance(0.6)) {
+js/enclaves.js	82	enclaveStep	chance	} else if (Hf.mil > Rf.mil * 0.9 && Hf.cities.length >= 3 && r.chance(0.5)) {
+js/enclaves.js	84	enclaveStep	chance	} else if (r.chance(0.3)) {
+js/enclaves.js	91	enclaveStep	chance	if (kin && (!rel || rel.op > -20) && r.chance(0.5)) {
+js/enclaves.js	94	enclaveStep	chance	} else if (Hf.mil > Rf.mil * 1.3 && r.chance(0.6)) {
+js/enclaves.js	160	riverRoutes	chance	if (ca.faction === cb.faction && this.rng.chance(0.85)) continue;
+js/crowns.js	36	royalMatchStep	chance	if (f.religion !== g.religion && r.chance(0.6)) continue;
+js/crowns.js	40	royalMatchStep	chance	if (!pair || !r.chance(0.1)) continue;
+js/crowns.js	50	royalMatchStep	chance	if (rel.st === 'paz' && r.chance(0.5)) this.makeAlliance(f, g);
+js/crowns.js	118	succession	chance	if (k1 && this.rng.chance(0.75)) {
+js/crowns.js	132	succession	chance	common.how = 'herencia'; common.pred = dead.id; common.house = f.house >= 0 && this.rng.chance(0.3) ? f.house : common.house;
+js/crowns.js	147	succession	chance	if (best && this.rng.chance(0.65)) {
+js/crowns.js	174	unionBreakStep	chance	if (!r.chance(p)) continue;
+js/cartography.js	74	prepare	hash2	cand.sort((a, b) => b.d - a.d || hash2(a.x, a.y, 5) - hash2(b.x, b.y, 5));
+js/cartography.js	79	prepare	hash2	r.carto.mons.push({ x: c.x, y: c.y, k: kinds[(c.x * 7 + c.y * 3) % kinds.length], flip: (c.x + c.y) % 2 === 0, ph: hash2(c.x, c.y, 9) * 6.28 });
+js/cartography.js	97	prepare	hash2	for (let i = 0; i < W * H; i++) if (water(i % W, (i / W) | 0) && hash2(i % W, (i / W) | 0, 77) < 0.16) r.carto.glints.push(i);
+js/cartography.js	100	prepare	hash2	for (let k = 0; k < n; k++) { const x = G[k] % W, y = (G[k] / W) | 0; r.carto.gx[k] = x; r.carto.gy[k] = y; r.carto.gph[k] = hash2(x, y, 31) * 6.283; r.carto.gsp[k] = 0.7 + hash2(x, y, 32) * 0.8; r.carto.gdx[k] = hash2(x, y, 33) * 8; r.carto.goy[k] = (hash2(x, y, 34) * 7) | 0; }
+js/court.js	17	pickRegent	chance	if (free(mo) && r.chance(0.8)) return [mo, 'madre'];
+js/court.js	18	pickRegent	chance	if (free(fa) && r.chance(0.8)) return [fa, 'padre'];
+js/court.js	22	pickRegent	chance	if (uncles.length && r.chance(0.7)) return [uncles.sort((a, b) => a.born - b.born)[0], king.female ? (uncles[0].female ? 'tía' : 'tío') : (uncles[0].female ? 'tía' : 'tío')];
+js/court.js	26	pickRegent	chance,int	const ch = this.newChar({ f, house, female: r.chance(0.25), born: y - r.int(35, 60), culture: cul, court: f.id, traits: [r.pick(['ambicioso', 'justo', 'diplomatico', 'cruel', 'diligente'])], boost: 'ste' });
+js/court.js	70	regencyStep	chance	if (r.chance(Math.max(0, amb))) {
+js/court.js	71	regencyStep	chance	if (r.chance(0.5) || f.cities.length < 4) {
+js/court.js	72	regencyStep	chance	const murder = r.chance(0.45);
+js/court.js	85	regencyStep	chance	if (r.chance(0.4)) this.addFriend(rg, king, R.kind === 'noble' ? 'su antiguo regente y consejero' : 'quien le enseñó a gobernar');
+js/court.js	113	bondStep	chance	if (!w.active || y - w.start < 5 || !r.chance(0.3)) continue;
+js/court.js	120	bondStep	chance	if (r.chance(0.035)) for (const gid of f.neighbors) {
+js/court.js	127	bondStep	chance	if (!this.isElective(f) && r.chance(0.2)) {
+js/court.js	134	bondStep	chance	if (r.chance(0.08) && this.figures) {
+js/court.js	140	bondStep	chance	if (this.figures && r.chance(0.5)) {
+js/court.js	144	bondStep	chance	if (a.fig.k !== b.fig.k || !r.chance(0.08)) continue;
+js/court.js	159	bondStep	chance	if (ruler && r.chance(0.05)) {
+js/court.js	161	bondStep	chance	if (r.chance(0.4)) {
+js/court.js	182	kill	chance	const o = this.chars[x.id]; if (!alive(o) || !(big(ch) || big(o)) || !this.rng.chance(0.6)) continue;
+js/court.js	188	kill	chance	const o = this.chars[x.id]; if (!alive(o) || !(big(ch) && big(o)) || !this.rng.chance(0.5)) continue;
+js/court.js	214	bastardStep	chance	if (!f.alive || this.isElective(f) || !r.chance(0.02)) continue;
+js/court.js	217	bastardStep	int	const mom = this.newChar({ female: true, born: y - r.int(17, 30), culture: cul, traits: [r.pick(['carismatico', 'humilde', 'diplomatico'])] });
+js/court.js	219	bastardStep	chance	const kid = this.newChar({ f, female: r.chance(0.35), born: y, culture: cul, court: f.id, father: ru, mother: mom });
+js/court.js	250	pretenderStep	chance	if (!r.chance(0.02 + weak * 0.12)) continue;
+js/court.js	276	endWar	chance	if (alive(old) && this.rng.chance(0.5)) this.kill(old, 'ejecutado');
+js/warfare.js	53	sendRelief	chance	if (ru && this.age(ru) >= 18 && this.age(ru) <= 60 && ru.mar >= 8 && r.chance(0.4)) general = ru.id;
+js/warfare.js	63	fieldBattle	range	let pa = attack(this, a) * r.range(0.75, 1.3), pb = attack(this, b) * r.range(0.75, 1.3);
+js/warfare.js	69	fieldBattle	range	const dead = Math.round((popW(fa) + popW(fb)) * r.range(0.004, 0.011) * (1 + fa.era * 0.06));
+js/warfare.js	85	fieldBattle	range	W.str *= r.range(0.6, 0.85); L.dead = true;
+js/warfare.js	96	fieldBattle	chance	if (r.chance(big ? 0.35 : 0.2)) {
+js/warfare.js	163	updateArmies	chance	if (r.chance(0.75)) this.sendRelief(df, city, a, war);
+js/warfare.js	167	updateArmies	range	a.siege.prog += clamp(ratio, 0.1, 3) * r.range(0.12, 0.4) + yrs * 0.03;
+js/warfare.js	172	updateArmies	chance	else if (yrs >= 4 && ratio < 0.7 && r.chance(0.3)) {
+js/warfare.js	203	endWar	int	const c = cs[this.rng.int(0, cs.length - 1)];
+js/warfare.js	205	endWar	chance	war.peace = (this.rng.chance(0.5) ? 'Paz de ' : 'Tratado de ') + c.name;
+js/govs.js	37	oddGovStep	chance	else if ((g === 'tribu' || g === 'jefatura') && e <= 1 && n <= 3 && ru && this.age(ru) >= 60 && r.chance(0.02)) set('ancianos', `${ru.name} era ya muy viejo y no tenía un heredero claro. Los jefes de los clanes decidieron que en adelante gobernarían los ancianos, juntos.`, true);
+js/govs.js	38	oddGovStep	chance	else if (g === 'reino' && e >= 2 && e <= 4 && n >= 3 && n <= 12 && f.nobles.length >= 2 && r.chance(0.004)) {
+js/govs.js	42	oddGovStep	chance	else if ((g === 'reino' || g === 'imperio') && e >= 4 && e <= 6 && f.nobles.length >= 4 && ru && (ru.how === 'eleccion' || this.age(ru) < 16 || (f.decay || 0) > 0.3) && r.chance(0.012)) set('electiva', 'La dinastía se había debilitado y los grandes nobles aprovecharon: desde ahora, el rey lo elegirían ellos, en una dieta, y tendría que jurar sus privilegios.', true);
+js/govs.js	43	oddGovStep	chance	else if ((g === 'reino' || g === 'imperio') && e >= 4 && e <= 6 && ru && (this.age(ru) < 18 || ru.lea + ru.mar < 10) && gens.some(c => c.conq >= 2) && r.chance(0.02)) {
+js/govs.js	50	oddGovStep	chance	else if ((g === 'califato' || g === 'reino' || g === 'imperio') && e >= 4 && e <= 6 && gens.length >= 2 && (f.decay || 0) > 0.25 && r.chance(0.01)) set('mameluco', 'Los soldados esclavos que formaban la guardia del sultán se hartaron de obedecer a sus amos: mataron al heredero y eligieron a uno de los suyos.', true);
+js/govs.js	51	oddGovStep	chance	else if ((g === 'principado' || g === 'condado' || g === 'ducado' || g === 'polis') && n <= 3 && e >= 4 && e <= 6 && this.religions[f.religion] && !this.religions[f.religion].folk && r.chance(0.006)) set('episcopal', `El último señor murió sin herederos y dejó sus tierras a la Iglesia. Desde entonces, el obispo de ${f.baseName} es también su príncipe.`, true);
+js/govs.js	52	oddGovStep	chance	else if ((g === 'virreinato' || g === 'mercante' || g === 'liga') && e >= 6 && e <= 7 && (f.income || 0) > 15 && r.chance(0.02)) set('compania', 'Los comerciantes compraron el derecho a gobernar: una compañía con acciones, flota y ejército propio administra estas tierras y reparte dividendos.', true);
+js/govs.js	53	oddGovStep	chance,int	else if ((g === 'republica' || g === 'popular' || g === 'polis') && e >= 7 && n <= 2 && r.chance(0.02)) { f.comunaEnd = y + r.int(2, 12); set('comuna', 'Los obreros y la guardia nacional tomaron el ayuntamiento. Izaron la bandera roja y declararon que la ciudad se gobernaría a sí misma.', true); }
+js/govs.js	54	oddGovStep	chance	else if ((g === 'republica' || g === 'federacion') && e >= 8 && f.tp > 0 && r.chance(0.004)) set('tecnocracia', 'Tras una crisis que los políticos no supieron resolver, un consejo de científicos tomó el mando, con el apoyo de la población.', true);
+js/govs.js	55	oddGovStep	chance	else if (e >= 7 && y - f.founded <= 5 && (g === 'republica' || g === 'popular') && n <= 4 && r.chance(0.12)) set('libre', 'En medio del caos, los campesinos y los obreros no quisieron un nuevo gobierno: quemaron los registros de la propiedad y se organizaron en comunas libres.', true);
+js/govs.js	56	oddGovStep	chance	else if (g === 'republica' && e >= 3 && e <= 5 && n >= 8 && (f.wars || (f.decay || 0) > 0.2) && gens.length >= 2 && r.chance(0.015)) {
+js/govs.js	57	oddGovStep	int	f.triumvirs = gens.slice(0, 2).map(c => c.id); f.triEnd = y + r.int(6, 20);
+js/govs.js	60	oddGovStep	chance	else if ((g === 'imperio' || g === 'hegemonia') && e >= 3 && e <= 5 && n >= 28 && r.chance(0.02)) set('tetrarquia', `Con ${n} ciudades, ningún emperador podía gobernarlo todo desde ${this.cities[f.capital].name}. ${ru ? ru.name : 'El emperador'} dividió el imperio en cuatro regiones, cada una con su propio soberano.`);
+js/govs.js	69	oddExit	chance	case 'diarquia': if (e >= 5 || r.chance(0.02)) { const co = this.chars[f.coKing]; if (alive(co)) co.deeds.push(`Fue el último rey de la doble monarquía (año ${y}).`); f.coKing = -1; return go('reino', 'Una de las dos casas se extinguió, y la otra no quiso compartir más el trono.'); } this.newCoKing(f); break;
+js/govs.js	70	oddExit	chance	case 'electiva': if (e >= 7) return go('constitucional', 'La dieta de los nobles se convirtió en un parlamento, y el rey electo en un monarca constitucional.') && this.oddMonarch(f); if ((f.decay || 0) > 0.6 && r.chance(0.05)) { const ru = this.chars[f.ruler]; const gens = (f.generals || []).map(id => this.chars[id]).filter(c => alive(c) && c.id !== f.ruler); if (ru && gens.length && n >= 5) { this.log(3, 'politica', ['Los nobles de ', this.art(f), this.rf(f), ' no se ponen de acuerdo en la dieta: hay dos reyes electos y estalla la guerra.']); this.civilWar(f, ru, gens[0]); return true; } } break;
+js/govs.js	71	oddExit	chance	case 'shogunato': if (e >= 7 && r.chance(0.3)) { const fig = this.chars[f.figurehead]; f.figurehead = -1; return go(r.chance(0.5) ? 'imperio' : 'constitucional', `La restauración: el emperador recuperó el poder que los caudillos le habían quitado durante siglos${fig ? '' : ', y abrió el país al mundo'}.`) && this.oddMonarch(f); } break;
+js/govs.js	72	oddExit	chance	case 'mameluco': if (e >= 7) return go(r.chance(0.5) ? 'regimen' : 'republica', 'Los viejos regimientos de esclavos fueron disueltos. Lo que quedó del sultanato se convirtió en un Estado moderno.', true); break;
+js/govs.js	74	oddExit	chance	case 'compania': if (e >= 8 || n >= 14 || r.chance(0.02)) return go(r.chance(0.5) ? 'virreinato' : 'republica', 'La compañía quebró, o la nacionalizaron: el Estado se hizo cargo de sus tierras y de sus deudas.', true); break;
+js/govs.js	76	oddExit	chance	case 'tecnocracia': if (r.chance(0.04)) return go('republica', 'El consejo científico convocó elecciones y perdió.', true); break;
+js/govs.js	77	oddExit	chance	case 'libre': if (r.chance(0.2)) return go(r.chance(0.5) ? 'republica' : 'regimen', 'Las comunas libres no sobrevivieron a la guerra: unos milicianos se convirtieron en ejército, y el ejército en gobierno.', true); break;
+js/govs.js	100	newCoKing	chance,int	const ch = this.newChar({ f, house, female: r.chance(0.1), born: this.year - r.int(25, 50), culture: cul, court: f.id, boost: 'mar' });
+js/govs.js	110	succession	chance	if (tet && f.alive && this.rng.chance(0.5)) {
+js/govs.js	133	makePuppet	chance,int	const ch = this.newChar({ f: D, female: r.chance(0.25), born: this.year - r.int(35, 60), culture: cul, court: D.id, traits: [r.pick(['ambicioso', 'codicioso', 'cobarde', 'diplomatico'])], boost: 'dip' });
+js/govs.js	146	endWar	chance	if (outcome === 'A' && A && D && A.alive && D.alive && war.type !== 'civil' && war.type !== 'independencia' && war.type !== 'vasallo' && A.era >= 7 && A.overlord < 0 && D.cities.length <= Math.max(10, A.cities.length / 3) && D.subj !== 'titere' && this.rng.chance(D.overlord === A.id ? 1 : 0.4)) {
+js/govs.js	160	vassalStep	chance	if (r.chance(p)) {
+js/govs.js	176	libertyStep	chance	if (f.culture !== o.culture && rl.op < 0 && f.mil > o.mil * 0.25 && r.chance(0.04 + (o.wars ? 0.04 : 0))) {
+js/intrigue.js	18	spymaster	chance,int	sp = this.newChar({ f, female: r.chance(f.era >= 7 ? 0.3 : 0.15), born: this.year - r.int(30, 50), culture: cul, court: f.id, traits: [r.pick(['cinico', 'paranoico', 'ambicioso', 'diplomatico'])], boost: 'ste' });
+js/intrigue.js	35	spyStep	chance	if (!r.chance(atWar ? 0.3 : 0.08)) continue;
+js/intrigue.js	37	spyStep	int	const skill = sp.ste + sp.dip / 2 + r.int(0, 10), guard = (ts ? ts.ste + (has(ts.traits, 'paranoico') ? 4 : 0) : 4) + r.int(0, 10);
+js/intrigue.js	44	spyStep	weighted	const op = r.weighted(ops, o => o[1])[0];
+js/intrigue.js	54	spySuccess	int	const sec = SECRETS[Math.min(SECRETS.length - 1, Math.max(0, f.era - 1 + r.int(-1, 1)))];
+js/intrigue.js	65	spySuccess	chance	const revolt = c.stability < 0.12 && T.cities.length >= 4 && r.chance(0.35);
+js/intrigue.js	73	spySuccess	chance	if (r.chance(0.5) && this.makePuppet) this.makePuppet(T, f, `El nuevo gobierno debía su poder a ${f.name}, y lo sabía.`);
+js/intrigue.js	74	spySuccess	chance	else { this.changeGov(T, r.chance(0.6) ? 'junta' : 'regimen', 'event', 'Los generales suspendieron la constitución "de forma provisional".'); this.electLeader(T); }
+js/intrigue.js	88	spyCaught	chance	if (burned && r.chance(0.5)) {
+js/intrigue.js	91	spyCaught	chance	} else if (op === 'asesinato' || op === 'golpe' || r.chance(0.3)) {
+js/intrigue.js	94	spyCaught	chance	if (op === 'asesinato' && !T.wars && rl.st !== 'guerra' && T.mil > f.mil * 0.6 && r.chance(0.5)) this.startWar([T], [f], 'conquista', { cause: { k: 'venganza', why: `${f.name} había intentado asesinar a su soberano.` } });
+js/intrigue.js	104	newSect	weighted	k = k || r.weighted(Object.keys(KINDS).filter(x => KINDS[x].w > 0 && (x !== 'secreta' || f.era >= 5) && (x !== 'ascetas' || f.era >= 2)), x => KINDS[x].w * (x === 'ascetas' && this.plague ? 4 : 1));
+js/intrigue.js	105	newSect	chance,int	const ch = founder || this.newChar({ f, female: r.chance(0.3), born: this.year - r.int(25, 45), culture: cul, city: c, traits: [r.pick(['piadoso', 'carismatico', 'zelote', 'loco'])], boost: 'lea' });
+js/intrigue.js	109	newSect	int	const sect = { id: (this.sects || (this.sects = [])).length, name, k, rel: rel ? rel.id : -1, founder: ch.id, y: this.year, cities: [c.id], peak: 1, alive: true, doom: k === 'milenaristas' ? this.year + r.int(6, 30) : null };
+js/intrigue.js	127	sectStep	chance	if (!rel.alive || rel.folk || rel.cities < 6 || !r.chance(0.035)) continue;
+js/intrigue.js	129	sectStep	weighted	const c = r.weighted(cs, c => c.pop * (1.2 - c.stability)); if (c) this.newSect(rel, c);
+js/intrigue.js	136	sectStep	chance	if (r.chance(S.k === 'hereje' || S.k === 'culto' ? 0.35 : 0.2)) {
+js/intrigue.js	148	sectStep	chance	if (r.chance(0.5)) { S.alive = false; S.end = y; this.log(1, 'religion', ['Llega el año anunciado por ', this.rs(S), ' y el mundo no se acaba. La secta se disuelve entre burlas.']); }
+js/intrigue.js	149	sectStep	int	else { for (const id of S.cities) { const c = this.cities[id]; c.stability = Math.max(0, c.stability - 0.4); } S.doom = y + r.int(10, 40); this.log(2, 'religion', ['El mundo no se acaba en la fecha anunciada, pero ', this.rs(S), ' no se rinden: «Nos equivocamos en las cuentas». La nueva fecha es el año ', String(S.doom), '.'], 'Algunos fieles quemaron los graneros de los que no creían.'); }
+js/intrigue.js	152	sectStep	chance	if (zeal && f.religion === S.rel && r.chance(0.12)) {
+js/intrigue.js	156	sectStep	chance	this.log(2, 'religion', [this.rp(ru), ' persigue a ', this.rs(S), ': hogueras en ', this.rc(c), '.'], alive(founder) && r.chance(0.5) ? `${founder.name} murió en la hoguera sin retractarse.` : 'Los supervivientes huyeron a las montañas.');
+js/intrigue.js	157	sectStep	chance	if (alive(founder) && r.chance(0.5)) this.kill(founder, 'ejecutado');
+js/intrigue.js	159	sectStep	chance	} else if (S.cities.length >= 5 && r.chance(0.15)) {
+js/intrigue.js	164	sectStep	chance	if (nr && nr.parent != null) { for (const id of S.cities) { const k = this.cities[id]; if (k.religion === S.rel && r.chance(0.7)) k.religion = nr.id; } S.became = nr.id; }
+js/intrigue.js	166	sectStep	chance	} else if (S.k === 'secreta' && f.era >= 6 && S.cities.length >= 3 && ru && r.chance(0.02)) {
+js/intrigue.js	168	sectStep	chance	if (r.chance(0.5)) { this.log(3, 'politica', [this.rs(S), ' sale de las sombras: sus miembros, infiltrados en el ejército y en la corte, derriban a ', this.rp(ru), '.'], 'Llevaban generaciones esperando ese día.'); if (f.cities.length >= 4 && !GOV[f.gov].elective) { this.changeGov(f, 'republica', 'event', 'La sociedad secreta proclamó la república.'); this.electLeader(f); } else this.kill(ru, 'asesinato'); }
+js/intrigue.js	172	sectStep	chance	if (!alive(founder) && S.k !== 'culto' && r.chance(0.04)) { S.alive = false; S.end = y; }
+js/museums.js	34	museumStep	chance	const kind = { artista: 'obra', sabio: 'instrumento', explorador: 'mapa' }[ch.fig.k]; if (!kind || !r.chance(0.25)) continue;
+js/museums.js	43	museumStep	chance	for (const f of this.factions) if (f.alive && f.code && typeof f.code === 'object' && f.code.n && !f.code.art && f.era <= 4 && r.chance(0.06)) {
+js/museums.js	53	museumStep	chance	if (!c.museum && (own >= 2 || (c.level >= 4 && f.era >= 7)) && r.chance(0.12)) {
+js/museums.js	66	museumStep	chance	if (ex.length >= 2 && this.factions[c.faction].era >= 7 && r.chance(0.004)) {
+js/museums.js	70	museumStep	chance,int	const th = this.newChar({ female: r.chance(0.3), born: y - r.int(25, 45), culture: cul, city: c, traits: [r.pick(['ambicioso', 'codicioso', 'carismatico'])], boost: 'ste' });
+js/museums.js	79	museumStep	chance	for (const a of A) if (a.stolen && a.lost && y - a.stolen.y <= 40 && r.chance(0.08)) {
+js/museums.js	91	museumStep	chance	if (!home || !home.alive || !hold || !hold.alive || home.era < 7 || hold.era < 7 || !r.chance(0.04)) continue;
+js/museums.js	94	museumStep	chance	const give = rl.op > 30 || (PX.GOV[hold.gov].elective && r.chance(0.35));
+js/museums.js	109	museumStep	next	const lent = A.filter(a => !a.lost && a.rel == null).sort(() => r.next() - 0.5).slice(0, 3);
+js/main.js	53	start	next	if (P.it) while (!P.it.next().done);
+js/main.js	54	start	next	while (P.i < P.list.length) { const it = P.list[P.i++](); if (it && it.next) while (!it.next().done); }
+js/main.js	368	frameBody	next	if (P.it) { if (P.it.next().done) P.it = null; } // fase larga que cede el turno a trozos
+js/destiny.js	46	do	chance	const kid = s.newChar({ f, house: s.houses[ch.house], female: s.rng.chance(0.5), born: s.year, culture: s.cultures[f.culture], court: f.id, father: ch.female ? (alive(sp) ? sp : null) : ch, mother: ch.female ? ch : (alive(sp) ? sp : null) });
+js/demigods.js	68	pickArq	weighted	return r.weighted(Object.keys(AR), k => ({ guerra: 3, profeta: 3, sabio: f && f.era >= 2 ? 1.5 : 0.3, mar: coastal(this, c) ? 4 : 0, libertador: opp ? 2.5 : 0.2 })[k]);
+js/demigods.js	77	spawnDemigod	chance	const rel0 = this.religions[c.religion], back = rel0 && rel0.awaits != null && this.chars[rel0.awaits] && !alive(this.chars[rel0.awaits]) && r.chance(by === 'azar' ? 0.7 : 0.4) ? this.chars[rel0.awaits] : null;
+js/demigods.js	78	spawnDemigod	chance	const fem = back ? back.female : r.chance(0.3);
+js/demigods.js	80	spawnDemigod	int	const ch = this.newChar({ f, female: fem, born: this.year - r.int(18, 26), culture: cul, city: c, traits: arq === 'guerra' ? ['valiente', 'estratega'] : arq === 'sabio' ? ['genio', 'sabio'] : arq === 'profeta' ? ['carismatico', 'piadoso'] : ['carismatico', 'valiente'], boost });
+js/demigods.js	85	spawnDemigod	int	ch.demigod = { y: this.year, city: c.id, followers: r.int(40, 200), phase: 'fieles', rise: this.year + r.int(3, 8), by: by || 'azar', arq, feats: [], nextFeat: this.year + r.int(2, 6), dl: this.year + r.int(50, 80) };
+js/demigods.js	115	demiRise	chance	c.religion = rel.id; for (const o of this.citiesNear(c, 8)) if (r.chance(0.5)) o.religion = rel.id;
+js/demigods.js	162	demiInitGoal	int	if (D.arq === 'guerra') D.goalN = (f ? f.cities.length : 1) + r.int(8, 15);
+js/demigods.js	163	demiInitGoal	int	else if (D.arq === 'profeta') D.goalN = r.int(30, 55);
+js/demigods.js	164	demiInitGoal	int	else if (D.arq === 'mar') { let n = 0; if (f) for (const id of f.cities) if (coastal(this, this.cities[id])) n++; D.goalN = n + r.int(6, 12); }
+js/demigods.js	182	demigodStep	range	D.followers = Math.round(Math.min(5e6, D.followers * r.range(1.05, 1.18)));
+js/demigods.js	185	demigodStep	int	D.nextFeat = y + r.int(7, 15);
+js/demigods.js	200	demigodStep	chance	if (f) { D.peak = Math.max(D.peak || 0, f.cities.length); if (D.peak >= 4 && f.cities.length < D.peak * 0.4 && f.wars && r.chance(0.25)) { this.kill(ch, 'batalla'); continue; } }
+js/demigods.js	207	demigodStep	int	for (let n = r.int(1, 2); n > 0 && faith.length; n--) {
+js/demigods.js	209	demigodStep	chance	if (near.length) { const k = r.pick(near); if (r.chance(k.culture === c.culture ? 0.7 : 0.4)) k.religion = D.rel; }
+js/demigods.js	213	demigodStep	chance	if (r.chance(0.05)) { host.religion = D.rel; this.log(3, 'religion', [this.rp(ru), ', soberan' + (ru.female ? 'a' : 'o') + ' de ', this.art(host), this.rf(host), ', se arrodilla ante ', this.rp(ch), ' y abraza ', this.rr(this.religions[D.rel]), '.'], 'Desde ese día la fe del profeta fue la fe del reino.').great = true; }
+js/demigods.js	214	demigodStep	chance	else if ((has(ru.traits, 'zelote') || has(ru.traits, 'cruel') || has(ru.traits, 'paranoico')) && r.chance(0.12)) {
+js/demigods.js	223	demigodStep	chance	if (host.ruler !== ch.id && ru && r.chance(0.02) && host.cities.length <= 10) {
+js/demigods.js	232	demigodStep	chance	if (D.arq === 'guerra' && !atWar && r.chance(0.4)) {
+js/demigods.js	235	demigodStep	chance	} else if (D.arq === 'mar' && !atWar && r.chance(0.3)) {
+js/demigods.js	242	demigodStep	chance	if (!atWar && r.chance(0.3)) this.demiWar(ch, f, O, 'independencia', r.pick(['«Ningún pueblo nació para servir a otro.»', '«Romped las cadenas: yo iré delante.»']));
+js/demigods.js	247	demigodStep	chance	if (k.stability < 0.25 && r.chance(0.35) && Math.hypot(k.x - c.x, k.y - c.y) < 30) {
+js/demigods.js	254	demigodStep	chance	if (D.rel != null && r.chance(0.3)) for (const id2 of f.cities) { const k = this.cities[id2]; if (k && r.chance(0.3)) k.religion = D.rel; }
+js/demigods.js	260	demigodStep	chance	if (A && B && A !== B && has(A.neighbors, B.id) && !this.wars.some(w => w.active && (has(w.att, A.id) && has(w.def, B.id) || has(w.att, B.id) && has(w.def, A.id))) && r.chance(0.15)) {
+js/demigods.js	268	demigodStep	chance	if (!rel.alive || rel.awaits == null || rel.returned != null || y - (rel.awaitY || 0) > 350 || (rel.fakes || 0) >= 3 || !r.chance(0.01)) continue;
+js/demigods.js	273	demigodStep	int	const fake = this.newChar({ f, female: god.female, born: y - r.int(25, 40), culture: this.cultures[c.culture], city: c, traits: [r.pick(['carismatico', 'loco', 'ambicioso'])], boost: 'lea' });
+js/demigods.js	276	demigodStep	chance	if (r.chance(0.55)) { this.log(2, 'religion', ['En ', this.rc(c), ', ', this.rp(fake), ' dice ser ', this.rp(god), ', que ha vuelto. Le siguen miles… hasta que lo prenden.'], 'Murió jurando que resucitaría. No resucitó.'); this.kill(fake, 'ejecutado'); }
+js/demigods.js	281	demigodStep	chance	if (this.maxEra >= 1 && this.maxEra <= 7 && living < 2 && r.chance(1 / 1300)) {
+js/demigods.js	283	demigodStep	weighted	const c = r.weighted(cs, c => (1.3 - c.stability) * (onIsle(this, c) ? 3 : 1) * (this.religions[c.religion] && this.religions[c.religion].awaits != null ? 3 : 1));
+js/demigods.js	344	diadochi	chance	if (r.chance(0.65)) {
+js/demigods.js	345	diadochi	chance	const a = r.pick(born), b = r.chance(0.5) ? f : r.pick(born.filter(x => x !== a).concat([f]));
+js/demigods.js	353	kill	chance	if (ch && ch.demigod && ch.died == null && !this._divineDeath && (cause === 'natural' || cause === 'plaga' || ((cause === 'asesinato' || cause === 'ejecutado') && this.rng.chance(0.75)))) {
+js/demigods.js	472	do	chance	do(s, c) { c.pop *= 0.68; c.stability = Math.max(0, c.stability - 0.3); if (c.level > 0 && s.rng.chance(0.4)) c.level--; return [['Un terremoto destruye media ', s.rc(c), '.'], 'Los supervivientes acamparon durante meses entre las ruinas.', 2]; } },
+js/emperor.js	87	pickEmpVariant	weighted	return r.weighted(Object.keys(V), k => ({ cruzada: 3 + nW * 0.3, razon: this.maxEra >= 3 ? 1.5 + nRel * 0.15 : 0.4, tirano: 2.2, errante: 1.6 + (nW > 4 ? 1 : 0) })[k]);
+js/emperor.js	94	spawnEmperor	chance	const fem = r.chance(0.2);
+js/emperor.js	95	spawnEmperor	int	const ch = this.newChar({ f, female: fem, born: this.year - r.int(32, 40), culture: cul, city: c, traits: v === 'tirano' ? ['carismatico', 'ambicioso', 'genio'] : v === 'errante' ? ['sabio', 'compasivo', 'genio'] : v === 'razon' ? ['genio', 'cinico', 'carismatico'] : ['carismatico', 'estratega', 'valiente'], boost: 'lea' });
+js/emperor.js	101	spawnEmperor	int	ch.emperor = { v, y: this.year, by: by || 'azar', city: c.id, phase: v === 'errante' ? 'vaga' : 'llegada', rise: this.year + r.int(2, 5), feats: [], nextFeat: this.year + r.int(2, 5), sons: [], visits: [], peak: 0, legend };
+js/emperor.js	126	empRise	int	E.dl = y + (E.v === 'cruzada' ? r.int(45, 70) : E.v === 'razon' ? r.int(60, 95) : r.int(70, 100));
+js/emperor.js	127	empRise	int	if (E.v === 'tirano') E.turn = y + r.int(20, 35);
+js/emperor.js	133	empSons	int	const r = this.rng, E = ch.emperor, n = r.int(4, 8), eps = r.shuffle(SONS.slice());
+js/emperor.js	136	empSons	chance	const fem = r.chance(0.25), home = r.pick(alive0), cul = this.cultures[home.culture];
+js/emperor.js	137	empSons	int	const s = this.newChar({ f, house: this.houses[ch.house], female: fem, born: this.year - r.int(18, 26), culture: cul, city: home, court: f.id, father: ch.female ? null : ch, mother: ch.female ? ch : null, traits: ['valiente', 'estratega'], boost: 'mar' });
+js/emperor.js	156	empExpand	chance	if (cap && r.chance(0.35 * power)) {
+js/emperor.js	168	empExpand	chance	if (f.wars === 0 && r.chance(0.45 * power)) {
+js/emperor.js	190	empVisit	chance	} else if (!first && ru && (has(ru.traits, 'cruel') || has(ru.traits, 'loco') || has(ru.traits, 'codicioso')) && r.chance(0.7)) {
+js/emperor.js	218	empEnd	chance	c.religion = rel.id; for (const o of this.citiesNear(c, 8)) if (r.chance(0.4)) o.religion = rel.id;
+js/emperor.js	235	empEnd	chance	for (const id of f.cities) { const k = this.cities[id]; if (k && r.chance(0.8)) k.religion = rel.id; }
+js/emperor.js	256	empEnd	chance	for (const k of land) if (k.alive && r.chance(0.6)) k.religion = rel.id;
+js/emperor.js	296	empBetrayal	chance	const turn = sons.filter(s => s !== tr && r.chance(0.5));
+js/emperor.js	302	empBetrayal	int	const w = this.wars[this.wars.length - 1]; E.war = w ? w.id : null; E.warEnd = this.year + r.int(5, 12);
+js/emperor.js	311	empBetrayalEnd	chance	const win = !f || !f.alive ? 'A' : !tf || !tf.alive ? 'D' : r.chance(0.7 * Math.min(1.4, (f.cities.length + 1) / (tf.cities.length + 1))) ? 'D' : 'A';
+js/emperor.js	317	empBetrayalEnd	chance	for (const id of E.turned || []) { const s = this.chars[id]; if (alive(s) && r.chance(0.5)) { s.deeds.push(`Fue ejecutad${g(s, 'o', 'a')} por traición (año ${this.year}).`); this.kill(s, 'ejecutado'); } }
+js/emperor.js	334	emperorStep	hash2	if (this.maxEra >= 2 && y > 300 && PX.hash2(y & 0xffff, (this.nextEid || 0) & 0xffff, 0x1e3) < 1 / 10000) {
+js/emperor.js	336	emperorStep	hash2	if (cs.length) { const c = cs[Math.floor(PX.hash2(y & 0xffff, cs.length, 0x2a7) * cs.length) % cs.length]; this.spawnEmperor(c, 'azar'); }
+js/emperor.js	345	emperorStep	chance	const f = this.factions[E.f]; if (f && f.alive && r.chance(0.2)) { const rel = f.religion; for (const id of f.cities) { const k = this.cities[id]; if (k && r.chance(0.1)) k.religion = rel; } }
+js/emperor.js	354	emperorStep	int	E.nextFeat = y + r.int(6, 13);
+js/emperor.js	362	emperorStep	int	E.next = y + r.int(7, 14);
+js/emperor.js	363	emperorStep	int	if (!E.dl) E.dl = E.y + r.int(90, 150);
+js/emperor.js	367	emperorStep	weighted	const o = r.weighted(cand, o => 1 + warsOf(this, o).length * 4 + o.cities.length * 0.3);
+js/emperor.js	382	emperorStep	int	if (!E.betrayed && (sh >= 0.35 || y >= E.dl - r.int(0, 10)) && y - E.riseY >= 15) { this.empBetrayal(ch, f); return; }
+js/emperor.js	387	emperorStep	chance	if (y >= E.dl || (sh >= 0.45 && r.chance(0.1))) { this.empEnd(ch, 'asesinato'); return; }
+js/emperor.js	389	emperorStep	chance	if (r.chance(0.35)) {
+js/emperor.js	394	emperorStep	chance	if (k.stability < 0.15 && k.id !== f.capital && r.chance(0.3)) {
+js/emperor.js	398	emperorStep	chance	} else if (r.chance(0.25)) this.log(2, 'religion', ['Por orden de ', this.rp(ch), ', se cierran los templos de ', this.rc(k), ' y sus sacerdotes se convierten en maestros.'], r.pick(['Algunos siguieron rezando a escondidas, en los sótanos.', 'Los templos se convirtieron en escuelas y bibliotecas.', 'Las campanas se fundieron para hacer arados.']));
+js/emperor.js	411	emperorStep	int	E.coal = y + r.int(6, 14); E.fallDl = y + r.int(25, 45);
+js/emperor.js	420	emperorStep	chance	if (r.chance(0.3)) {
+js/emperor.js	424	emperorStep	chance	for (const id of f.cities) { const k = this.cities[id]; if (k && r.chance(0.3)) k.stability = Math.max(0, k.stability - 0.08); }
+js/emperor.js	425	emperorStep	chance	if (r.chance(0.15)) { const k = this.cities[r.pick(f.cities)]; if (k && k.alive && k.id !== f.capital) { k.pop *= 0.6; this.log(2, 'guerra', ['Las tropas de ', this.rp(ch), ' arrasan ', this.rc(k), ' por negarse a pagar.'], 'Dejaron en pie el templo. Para que rezaran.'); } }
+js/emperor.js	436	emperorStep	chance	if (y >= E.fallDl || (E.coalWar >= 0 && this.wars[E.coalWar] && !this.wars[E.coalWar].active) || (E.peak >= 6 && f.cities.length < E.peak * 0.45)) { this.empEnd(ch, r.chance(0.5) ? 'asesinato' : 'batalla'); return; }
+js/emperor.js	437	emperorStep	chance	if (E.coalWar >= 0 && r.chance(0.05)) { this.empEnd(ch, 'batalla'); return; }
+js/emperor.js	449	kill	chance	if ((cause === 'asesinato' || cause === 'ejecutado') && this.rng.chance(0.85)) { this.log(2, 'politica', ['Intentan asesinar a ', this.rp(ch), '. Los asesinos aparecen al día siguiente en la plaza, de rodillas, pidiendo perdón.']); return; }
+js/memory.js	141	casusBelli	chance	if (a.heirOf && b.heirOf && a.heirOf.m === b.heirOf.m && r.chance(0.6)) {
+js/memory.js	149	casusBelli	chance	if (c && c.alive && c.faction === b.id && r.chance(0.2 + 0.4 * m.int / 100)) return { k: 'irredenta', w: 5, target: c, why: `${c.name}, tierra de los antepasados de los ${this.cultures[a.culture].name}, seguía en manos de ${b.name}. «La tierra de nuestros padres» fue el grito de guerra de ${a.name}.` };
+js/memory.js	150	casusBelli	chance	} else if (m.k === 'humillacion' && m.tgt === b.id && r.chance(0.15 + 0.45 * m.int / 100)) {
+js/memory.js	208	updateCulture	chance	if (v < 20 || !this.rng.chance(Math.min(0.85, v * 0.0085))) continue;
+js/memory.js	510	memoryStep	chance	if (fn && s.rng.chance(0.12)) {
+js/memory.js	533	memoryStep	chance	if (!s.rng.chance(0.3 * m.int / 100)) continue;
+js/memory.js	536	memoryStep	weighted	const f = s.rng.weighted(cands, c => c.cities.length);
+js/memory.js	562	memoryStep	chance	if (rivals.length && s.rng.chance(0.35)) {
+js/memory.js	585	memoryStep	chance	if (a.mil < b.mil * 0.7 || !s.rng.chance(0.03)) continue;
+js/memory.js	600	memoryStep	chance	if (!r.chance(0.05 * m.int / 100)) continue;
+js/memory.js	630	memoryStep	chance	if (!m || !f || !s.rng.chance(0.15)) continue;
+js/memory.js	649	memoryStep	chance	const h = X.hyb[key]; if (h.n < 10 || !s.rng.chance(0.25)) continue;
+js/memory.js	685	memoryStep	chance	if (!g || !s.rng.chance(0.5)) continue;
+js/ambitions.js	196	assignAmbitions	weighted	const c = this.rng.weighted(L, c => c.w);
+js/ambitions.js	318	actAmbition	chance	if (!ruler || !r.chance(0.1 + p.amb / 500)) return false;
+js/ambitions.js	323	actAmbition	chance	if (!ruler || !r.chance(0.07 + p.amb / 700)) return false;
+js/ambitions.js	331	actAmbition	chance	if (!ruler || !cp || !cp.alive || cp.wonders.length >= 4 || !r.chance(0.3)) return false;
+js/ambitions.js	340	actAmbition	chance	if (!ruler || !r.chance(0.15)) return false;
+js/ambitions.js	351	actAmbition	chance	if (!ruler || a.tried || p.fan < 55 || !r.chance(0.07)) return false;
+js/ambitions.js	360	actAmbition	chance	if (!this.foundTradeHouse || a.tried && y - a.tried < 10 || !r.chance(0.3)) return false;
+js/ambitions.js	368	actAmbition	chance	if (!ruler || !r.chance(0.08)) return false;
+js/ambitions.js	375	actAmbition	chance	if (!ruler || !alive(T) || !this.isRulerCh(T) || !r.chance(0.08)) return false;
+js/ambitions.js	383	actAmbition	chance	if (TF && TF.id !== f.id && TF.alive && r.chance(0.12)) return warOn(this, ch, f, TF, 'venganza', `${ch.name} no había olvidado la muerte de ${a.who || 'los suyos'}, y quería la cabeza de ${T.name}.`);
+js/ambitions.js	384	actAmbition	chance	if (TF && TF.id === f.id && T.id !== ch.id && r.chance(0.15)) {
+js/ambitions.js	393	actAmbition	chance	if (TF && TF.ruler === T.id && ch.court === TF.id && this.age(ch) >= 18 && r.chance(0.05)) {
+js/ambitions.js	394	actAmbition	chance	if (r.chance(0.4)) {
+js/ambitions.js	419	generalCoup	chance	if (!(dyn || (p.amb >= 75 && p.lea <= 40)) || p.lea > 55 || !r.chance(0.05)) return false;
+js/ambitions.js	420	generalCoup	chance	if (r.chance(0.5 - (ch.mar - ru.mar) * 0.02)) {
+js/ambitions.js	432	generalCoup	chance	const killed = r.chance(0.5); f.ruler = -1; ru.reignEnd = y; if (killed) this.kill(ru, 'asesinato');
+js/ambitions.js	531	kill	chance	if (parent && age <= 40 && r.chance(0.7)) this.psyEvent(k, 'luto', `la muerte de ${gen(ch, 'su hijo', 'su hija')} ${ch.name}`);
+js/ambitions.js	532	kill	chance	else if (!parent && !child && r.chance(0.5)) this.psyEvent(k, 'luto', `la muerte de ${gen(ch, 'su esposo', 'su esposa')} ${ch.name}`);
+js/ambitions.js	533	kill	chance	if ((cause === 'asesinato' || cause === 'ejecutado') && killer && killer.id !== k.id && this.age(k) >= 16 && r.chance(0.55)) this.addAmbition(k, 'venganza', killer.id, { who: ch.name });
+js/ambitions.js	555	endWar	chance	if (W && W.alive && ru.psy && ru.psy.amb >= 55 && r.chance(0.3)) this.addAmbition(ru, 'conquistar', W.id);
+js/merchants.js	97	foundTradeHouse	weighted	kind = r.weighted(w, x => x[1])[0];
+js/merchants.js	100	foundTradeHouse	chance	if (!ch && r.chance(0.5)) ch = (this.figures || []).map(id => this.chars[id]).find(c => alive(c) && c.fig && c.fig.k === 'mercader' && c.city === city.id && c.mh == null && this.age(c) >= 22 && this.age(c) <= 66) || null;
+js/merchants.js	106	foundTradeHouse	chance	const female = r.chance(era >= 7 ? 0.35 : 0.15);
+js/merchants.js	107	foundTradeHouse	int	ch = this.newChar({ female, born: y - r.int(26, 52), culture: cul, city, house: dyn, traits: [r.pick(['codicioso', 'diplomatico', 'ambicioso'])], boost: 'ste', role: roleFor(era, female, kind) });
+js/merchants.js	117	foundTradeHouse	weighted	const g = pool.length ? r.weighted(pool, k => PX.RES[k].lux) : null;
+js/merchants.js	159	houseFoundStep	chance	if (!r.chance(Math.min(0.2, p))) continue;
+js/merchants.js	176	houseHead	chance	const cul = this.cultures[h.culture], c = this.cities[h.seat], female = r.chance(0.2);
+js/merchants.js	177	houseHead	int	nx = this.newChar({ female, born: y - r.int(24, 52), culture: cul, city: c, house: dyn, traits: [r.pick(['codicioso', 'diplomatico', 'ambicioso', 'justo'])], boost: 'ste', role: '' });
+js/merchants.js	228	houseTick	chance	if (f.gold > l.amt * 2.5 + f.income * 8 && y - l.y >= 20 && r.chance(0.5)) { f.gold -= l.amt; h.wealth += l.amt; rm(l); }
+js/merchants.js	258	houseStage	chance	if (h.branches.length < maxB && r.chance(0.55)) this.houseBranch(h, adj);
+js/merchants.js	260	houseStage	chance	if (W >= 100 && r.chance(h.kind === 'banca' ? 0.8 : h.kind === 'compania' ? 0.45 : 0.2)) this.houseLend(h);
+js/merchants.js	262	houseStage	chance	if (W >= 220 && h.ports.length < 3 && r.chance(h.kind === 'banca' ? 0.12 : 0.3)) this.housePort(h);
+js/merchants.js	264	houseStage	chance	if (W >= 380 && h.ports.length >= 1 && h.army < 8 && r.chance(h.kind === 'compania' || h.kind === 'liga' ? 0.4 : 0.12)) {
+js/merchants.js	273	houseStage	chance	if (weak && r.chance(0.07)) { if (this.houseAutonomy(h)) return; }
+js/merchants.js	283	houseStage	chance	if (r.chance(p)) { this.houseExpropriate(h, f, ru, greed, force); if (!h.alive) return; }
+js/merchants.js	294	houseStage	chance	if (lo < hi * 0.3 && r.chance(0.03)) { this.houseAbsorb(a, b, 'absorbe'); break; }
+js/merchants.js	295	houseStage	chance	if (lo >= hi * 0.6 && (h.kind === o.kind || (h.kind !== 'gremio' && o.kind !== 'gremio')) && r.chance(0.015)) { this.houseAbsorb(a, b, 'fusion'); break; }
+js/merchants.js	301	houseStage	chance	if (h.wealth + out < h.peak * 0.2 && r.chance(0.05)) { this.closeHouse(h, 'se disuelve poco a poco, sin herederos a la altura', false); return; }
+js/merchants.js	302	houseStage	chance	if (y - h.y > 90 && h.rep < 25 && r.chance(0.02)) { this.closeHouse(h, 'se extingue tras años de mala fama', false); return; }
+js/merchants.js	303	houseStage	chance	if (r.chance(0.006)) { h.wealth *= 0.75; note(h, 'Un heredero derrochador dilapida parte de la fortuna', y); }
+js/merchants.js	317	houseBranch	weighted	const c = r.weighted(arr, c => c.pop * (sf && c.faction !== sf.id ? 1.2 : 1));
+js/merchants.js	344	houseLend	weighted	const pick = r.weighted(cands, x => x[1]); if (!pick) return;
+js/merchants.js	346	houseLend	int	const amt = Math.round(clamp(f.income * (f.wars ? r.int(5, 10) : r.int(2, 5)), 20, h.wealth * 0.35));
+js/merchants.js	363	housePort	weighted	const c = r.weighted(cands, c => c.pop);
+js/merchants.js	402	houseAutonomy	chance	if (oldF.mil > nf.mil * 1.5 && r.chance(0.55)) this.startWar([oldF], [nf], 'independencia', { cause: { k: 'independencia', why: `${oldF.name} no aceptaba que una casa de comercio le arrebatara ${c.name}.` } });
+js/merchants.js	415	houseExpropriate	chance	const killed = head && alive(head) && head.rulerOf < 0 && r.chance(0.3);
+js/merchants.js	477	sovDefault	chance	if (h.army >= 2 && port && r.chance(0.7)) {
+js/merchants.js	482	sovDefault	chance	} else if (h.infl >= 45 && r.chance(0.5)) {
+js/merchants.js	526	houseSponsor	chance	if (!r.chance(h.infl / 1000)) return;
+js/merchants.js	543	startWar	chance	if (hm && this.cities[hm.seat] && this.cities[hm.seat].faction === D.id && this.rng.chance(0.75)) {
+js/merchants.js	724	revolutionStep	chance	if (!r.chance(press[k] * P2[k])) continue;
+js/merchants.js	738	revolutionStep	chance	if (r.chance(p)) {
+js/merchants.js	762	revMilitary	chance	const killed = r.chance(0.4);
+js/merchants.js	772	revMilitary	int	f.juntaEnd = y + r.int(12, 40);
+js/merchants.js	782	revMilitary	chance	const house = hs.length && s.rng.chance(0.8) ? s.houses[s.rng.pick(hs)] : s.newHouse(f, cul, null, true);
+js/merchants.js	783	revMilitary	chance,int	const ch = s.newChar(Object.assign({ f, house, female: s.rng.chance(0.1), born: s.year - s.rng.int(25, 50), culture: cul, court: f.id, boost: 'dip' }, o || {}));
+js/merchants.js	791	revPalace	chance	let nr = heir && alive(heir) && heir.id !== ru.id && this.age(heir) >= 16 && r.chance(0.6) ? heir : null;
+js/merchants.js	794	revPalace	chance	const killed = r.chance(0.35);
+js/merchants.js	811	revReligious	chance	if (f.cities.length <= 5 && f.era <= 6 && !(GOV[f.gov] || {}).elective && r.chance(0.12)) {
+js/merchants.js	821	revReligious	chance	depose(this, f, ru, r.chance(0.25) ? 'kill' : null);
+js/merchants.js	834	revBourgeois	chance	const republic = r.chance(0.5) && f.cities.length <= 16;
+js/merchants.js	859	revPopular	chance,int	const ch = this.newChar({ f, house, female: r.chance(0.15), born: y - r.int(28, 48), culture: cul, court: f.id, traits: [r.pick(['carismatico', 'valiente', 'justo'])], boost: 'lea' });
+js/merchants.js	862	revPopular	chance	depose(this, f, ru, r.chance(0.5) ? 'exec' : null);
+js/legends.js	41		chance	const r = s.rng, fem = r.chance(0.4);
+js/legends.js	42		int	const ch = s.newChar({ f, female: fem, born: s.year - r.int(30, 55), culture: s.cultures[f.culture], court: f.id, traits: traits || ['sabio'], boost: 'lea' });
+js/legends.js	55	det	chance	if (!s.rng.chance(0.4)) return;
+js/legends.js	156	det	chance	if (!s.rng.chance(0.4)) return;
+js/legends.js	197	run	chance	const port = f.cities.map(id => s.cities[id]).find(c => c.coastal), r = s.rng, fem = r.chance(0.25);
+js/legends.js	198	run	int	const ch = s.newChar({ f, female: fem, born: s.year - r.int(32, 50), culture: s.cultures[f.culture], city: port, court: f.id, traits: ['valiente', 'sabio'], boost: 'mar' });
+js/legends.js	214	run	chance	c.pop *= 0.55; c.stability = Math.max(0, c.stability - 0.25); if (c.level > 0 && s.rng.chance(0.5)) c.level--;
+js/legends.js	221	run	chance	c.pop *= 0.1; c.level = Math.max(0, c.level - 2); c.stability = 0.1; c.crater = s.year; if (c.wonders && s.rng.chance(0.5)) c.wonders = [];
+js/legends.js	256	run	chance	if (rel && !rel.folk && cap && s.newSect && r.chance(0.5)) s.newSect(rel, cap, 'milenaristas');
+js/legends.js	347	rareStep	chance	if (!r.chance(TI[d.tier].p * (d.s || 1) * Math.pow(0.5, Math.floor(((this.rareN || {})[d.k] || 0) / 3)))) continue;
+js/legends.js	370	mythBlame	chance	if (rl.st === 'guerra' || !foe.alive || f.overlord === foe.id || foe.overlord === f.id || f.cities.length < 3 || !this.rng.chance(0.2)) return;
+js/legends.js	371	mythBlame	chance	if (war && this.rng.chance(0.5)) this.startWar([f], [foe], 'conquista', { cause: { k: 'mito', why } });
+js/legends.js	379	mythDeath	chance	if (!p || !r.chance(p) || (f.cities.length < 2 && (f.peakCities || 0) < 3) || this.mythsFor('p', ch.id).length) return;
+js/legends.js	385	mythDeath	chance	if (cause === 'asesinato') real = succ && r.chance(0.6) ? `${N} fue envenenad${g(ch, 'o', 'a')} por orden de su propio sucesor, ${succ.name}, que no quiso esperar a heredar.` : `${N} murió a manos de un noble de su corte, que temía perder sus privilegios; ningún enemigo extranjero tuvo parte.`;
+js/legends.js	390	mythDeath	chance	const blame = foe && cause !== 'naufragio' && r.chance(0.7);
+js/legends.js	393	mythDeath	chance	if (rel && !rel.folk && r.chance(0.45)) { const back = has(ch.traits, 'piadoso') || r.chance(0.5); vs.push({ who: 'fe', by: rel.id, y, returns: back, saint: !back, txt: back ? `${N} no murió: ascendió al cielo y volverá en la hora de mayor necesidad.` : `${N} es ${g(ch, 'un mártir', 'una mártir')} de la fe, y su sangre limpió los pecados del reino.` }); }
+js/legends.js	394	mythDeath	chance	if (r.chance(0.7)) vs.push({ who: 'pueblo', by: f.id, y, txt: succ && r.chance(0.5) ? `En las tabernas se dice que lo mandó matar ${succ.name}.` : (ch.spouses || []).length ? `Dicen que ${g(ch, 'su esposa', 'su esposo')} tuvo algo que ver.` : 'Dicen que hay cosas que el palacio no cuenta.' });
+js/legends.js	405	mythDeath	chance	if (fv.saint && this.newSect && r.chance(0.5)) { this.newSect(rel, cap, 'culto', ch); m.cons.push(`Nace una veneración en torno a ${N}.`); }
+js/legends.js	409	mythDeath	chance	if (r.chance(0.4)) this.log(2, 'religion', ['En ', this.rc(cap), ' crece el movimiento de quienes aguardan el regreso de ', this.rp(ch), '.'], 'Cada año se deja un asiento vacío en su mesa.');
+js/legends.js	420	startWar	chance	if (war && type === 'conquista' && this.rng.chance(0.05) && att[0] && def[0] && !(extra && extra.cause)) {
+js/legends.js	435	endWar	chance	if ((outcome === 'A' || outcome === 'D') && war.captured >= 3 && this.rng.chance(0.1)) {
+js/legends.js	454	destroyFaction	chance	if (((f.peakCities || 0) >= 10 || ((f.peakCities || 0) >= 8 && f.era >= 3)) && r.chance(0.4) && f.merged == null) {
+js/legends.js	458	destroyFaction	chance	if (rel && !rel.folk && r.chance(0.7)) vs.push({ who: 'fe', by: rel.id, y, txt: 'Fue el castigo de los dioses por la soberbia de sus reyes.' });
+js/legends.js	474	demiLeave	chance	if (r.chance(0.7)) {
+js/legends.js	480	demiLeave	chance	real: r.chance(0.6) ? `${ch.name} murió de fiebre una noche; sus discípulos ocultaron el cadáver y difundieron la historia de la ascensión.` : `${ch.name} se marchó de verdad, hacia un lugar que ningún mapa recoge, y no volverá.` });
+js/legends.js	495	kill	chance	else if (cause === 'naufragio' && ch.fig && (ch.fame || 0) >= 3 && this.rng.chance(0.45) && !this.mythsFor('p', ch.id).length) {
+js/legends.js	522	mythForge	chance	if (this.getRel(f.id, tg.id).st !== 'guerra' && r.chance(0.35)) this.startWar([f], [tg], 'conquista', { name: `Guerra de la ${doc}`, target: k, cause: { k: 'falso', why: `${UP(EL(this, f))} esgrimía la «${doc}» para reclamar ${k.name}.` } });
+js/legends.js	530	mythFound	chance	if (r.chance(0.4)) vs.push({ who: 'pueblo', by: f.id, y, txt: `Los abuelos cuentan que ${g(fo, 'el primero', 'la primera')} de sus reyes era ${g(fo, 'un simple pastor con suerte', 'una simple pastora con suerte')}.` });
+js/legends.js	539	mythStep	chance	if (m.revealed != null || y - m.y < 150 || m.versions.some(v => v.who === 'historiadores') || !r.chance(0.07)) continue;
+js/legends.js	560	ghostStep	chance	if (y - (this._ghostY || -999) < 300 || !this.rareOk('legendario') || !(this.myths || []).length || !r.chance(0.04)) return;
+js/legends.js	571	ghostStep	weighted	const { m, ch, c } = r.weighted(c0, o => o.w);
+js/legends.js	585	ghostStep	chance	if (r.chance(0.2) && ru && alive(ru) && ru.reignStart != null && y - ru.reignStart <= 15 && gens.length && f.cities.length >= 4) this.civilWar(f, ru, gens[0]); // solo si el soberano es de coronación reciente: los rebeldes lo discuten
+js/legends.js	586	ghostStep	chance	else { const rel = this.religions[f.religion], cap = capOf(this, f); if (r.chance(0.2) && rel && !rel.folk && cap && this.newSect) this.newSect(rel, cap, 'hereje'); }
+js/legends.js	589	ghostStep	chance	if (r.chance(0.25)) { const t = 'Esta ciudad cambiará de manos antes de que pasen cuarenta años.'; (this.ghostProphs || (this.ghostProphs = [])).push({ y, c: c.id, f: c.faction, t, done: false }); m.cons.push(`Antes de desvanecerse, el espectro anunció: «${t}»`); }
+js/legends.js	600	sagaStep	chance	if (y > 120) { run(() => { if (r.chance(1 / 260)) this.mythForge(X()); }); run(() => { if (r.chance(1 / 160)) this.mythFound(X()); }); }
+js/coin.js	105	coinMetal	chance	if (e <= 5) return hs('oro') && r.chance(0.5) ? 'oro' : 'plata';
+js/coin.js	106	coinMetal	chance	if (e === 6) return this.housesIn && this.housesIn(f).length >= 2 && r.chance(0.35) ? 'papel' : hs('oro') && r.chance(0.4) ? 'oro' : 'plata';
+js/coin.js	107	coinMetal	chance	if (e === 7) return r.chance(0.55) ? 'papel' : 'oro';
+js/coin.js	115	coinName	chance	if (r.chance(0.3)) { const lw = w.toLowerCase(); return { art: /a$/.test(lw) ? 'la ' : 'el ', name: lw }; }
+js/coin.js	192	ecoOne	range	if ((f.wars || 0) > 0) f.pubDebt = Math.min(inc * 30, (f.pubDebt || 0) + inc * r.range(0.4, 1.2) * Math.min(2, f.wars) * (e >= 5 ? 1 : 0.5));
+js/coin.js	202	ecoOne	chance	if (E.debtR >= 11 && e >= 3 && y - (f.sovDefault || -999) > 40 && (f.gold < inc * 2 || E.infl > 40 || (f.wars || 0) > 0) && r.chance(0.35)) this.sovBankrupt(f);
+js/coin.js	219	coinEvents	chance	if (own && want !== c.metal && r.chance(0.4)) { this.coinReform(f, 'metal', want); return; }
+js/coin.js	220	coinEvents	chance	if (f.era >= 7 && c.metal === 'oro' && r.chance(0.05) && own) { this.coinReform(f, 'metal', 'papel'); return; }
+js/coin.js	223	coinEvents	chance	if ((f.wars || 0) > 0 && f.gold < inc * 5 && r.chance(0.2 + Math.min(0.2, c.debase / 250))) {
+js/coin.js	224	coinEvents	int	const was = c.debase; c.debase = Math.min(100, c.debase + r.int(5, 12));
+js/coin.js	232	coinEvents	chance	if (E.infl >= 80 && c.debase >= 60 && (c.hyper == null || y - c.hyper > 150) && f.era >= 3 && f.cities.length >= 4 && r.chance(0.15)) {
+js/coin.js	242	coinEvents	chance	if ((c.debase >= 45 && (f.wars || 0) === 0 && r.chance(0.4)) || c.debase >= 75 || (c.hyper != null && y - c.hyper >= 6 && y - c.hyper < 20 && !c.hyperRef)) this.coinReform(f, 'crisis');
+js/coin.js	249	coinReform	chance	const fresh = c.hyper != null || r.chance(0.5);
+js/coin.js	292	unionStep	chance	if (!r.chance(0.05 + (same ? 0.07 : 0) + (a.gov === 'confederacion' || b.gov === 'confederacion' ? 0.05 : 0))) continue;
+js/coin.js	350	sovBankrupt	int	if (f.coin && f.coin.union == null) f.coin.debase = Math.min(100, f.coin.debase + r.int(8, 15));
+js/coin.js	359	sovBankrupt	chance	if (g.era >= 4 && g.cities.length > f.cities.length * 1.5 && g.mil > f.mil * 1.5 && !g.wars && !f.wars && r.chance(0.06) && this.startWar) {
+js/coin.js	375	loanStep	chance	if (!r.chance(0.35)) continue;
+js/coin.js	378	loanStep	weighted	const g = r.weighted(ok, q => q.gold * (b.partners && b.partners.has && b.partners.has(q.id) ? 2 : 1)); if (!g) continue;
+js/coin.js	379	loanStep	int	const amt = Math.round(clamp((b.income || 10) * r.int(2, 5), 20, g.gold * 0.3));
+js/coin.js	395	loanPay	chance	if (y - l.y > 25 && b.gold > l.amt * 1.5 && r.chance(0.25)) { b.gold -= l.amt; g.gold += l.amt; continue; }
+js/coin.js	409	loanPay	chance	if (y - oldest >= 15 && g.cities.length >= b.cities.length * 2 && b.cities.length <= 6 && b.overlord < 0 && g.overlord < 0 && rl.st !== 'guerra' && r.chance(0.05)) {
+js/coin.js	440	tradeWarStep	chance	if (a.era >= 5 && (rl.op < -35 || bloc || opp) && r.chance(bloc ? 0.1 : 0.04)) k = 'sancion';
+js/coin.js	441	tradeWarStep	chance	else if ((rl.trade || 0) >= 2 && (b.income || 0) > (a.income || 0) * 1.2 && has(['merc', 'plan', 'feud'], a.sys) && r.chance(0.05)) k = 'arancel';
+js/coin.js	443	tradeWarStep	int	const t = { k, a: a.id, b: id, y, until: y + r.int(15, 40) };
+js/coin.js	482	bubbleStep	chance	if (!c.length || !r.chance(0.05)) return;
+js/coin.js	488	bubbleStep	int	this.coinBub = { f: f.id, y0: y, y1: y + r.int(10, 18), good: d.g[0].replace('{W}', w), fever: d.g[1].replace('{W}', w), lvl: 0 };
+js/coin.js	503	finStep	chance	if (!st || !r.chance(0.12)) return;
+js/coin.js	540	sysStep	chance	if (r.chance(p)) this.abolishSlavery(f, false);
+js/coin.js	545	sysStep	chance	if (e >= 7 && cur === 'cap' && crisis && r.chance(0.3)) tgt = f.ideo === 'socialismo' ? 'plan' : 'mixta';
+js/coin.js	546	sysStep	chance	if (e >= 8 && cur === 'plan' && E && E.prod < 32 && E.infl > 25 && r.chance(0.25)) tgt = 'mixta';
+js/coin.js	551	sysStep	chance	if (!r.chance(0.22 + (th ? 0.35 : 0) + (crisis ? 0.3 : 0) + (forced ? 0.5 : 0))) return;
+js/coin.js	580	abolStep	chance	if (done.length < 4 || done.length / fs.length < 0.7 || !this.rng.chance(0.25) || !rok(this, 'legendario')) return;
+js/coin.js	593	ecoEffects	chance	if (E.tax > 72 && (E.infl > 25 || E.ineq > 55) && r.chance(0.07)) {
+js/peoples.js	165	persecutionStep	chance	if (!zeal || this.rng.chance(0.6)) continue;
+js/peoples.js	187	diasporaStep	int	const ro = rs[r.int(0, rs.length - 1)]; if (!ro) continue;
+js/peoples.js	251	exileStep	chance	if (!r.chance(chance)) continue;
+js/peoples.js	278	nationStep	chance	if (st > 0.55 || !r.chance(0.12) || !gap(this, 'nat', 70)) continue;
+js/peoples.js	283	nationStep	chance	if (r.chance(0.5) && this.secede) { try { this.secede(f, seed, grp.slice(0, 4)); } catch (e) { console.error(e); } }
+js/peoples.js	306	nomadStep	chance	if (own && weak && r.chance(0.7) && own.cities.length > 1) {
+js/peoples.js	340	nomadStep	chance	if (!cand.length || !r.chance(0.5)) return;
+js/peoples.js	341	nomadStep	weighted	const pk = r.weighted(cand, q => q.w), f = pk.f, src = pk.cs.reduce((a, b) => (b.pop > a.pop ? b : a));
+js/peoples.js	345	nomadStep	weighted	const tc = r.weighted(tg, c => (c.food || 1) * (this.factions[c.faction].cities.length <= 6 ? 3 : 1));
+js/peoples.js	348	nomadStep	int	take = Math.max(take, 150 + r.int(0, 400)); // los clanes de la estepa se suman a la marcha
+js/peoples.js	351	nomadStep	int	const n = { id: x.nomads.length, cul: f.culture, rel: f.religion, pop: take, sx: src.x, sy: src.y, x: src.x, y: src.y, tx: this.cities[tc.id].x, ty: this.cities[tc.id].y, tc: tc.id, y0: y, eta: y + r.int(60, 200), alive: true, why };
+js/peoples.js	366	ethnoStep	chance	if (cs.length < 3 || !r.chance(0.3)) continue;
+js/doctrine.js	46	docOf	int	for (const k of DK) d[k] = 50 + R.int(-10, 10);
+js/doctrine.js	128	docSplit	int	const n = r.int(1, 3), keys = r.shuffle(DK.slice());
+js/doctrine.js	129	docSplit	chance,int	for (let i = 0; i < n; i++) { const k = keys[i]; const dir = pd[k] >= 65 ? -1 : pd[k] <= 35 ? 1 : r.chance(0.5) ? 1 : -1; shift(d, k, dir * r.int(25, 45)); ch.push(k); }
+js/doctrine.js	209	faithOf	int	let pi = 35 + R.int(0, 40);
+js/doctrine.js	225	rulerFaithStep	chance	if (pop.rel !== f.religion && pop.p >= 0.55 && fa.pi < 55 && fa.rel === f.religion && r.chance(0.25)) fa.rel = pop.rel;
+js/doctrine.js	230	rulerFaithStep	chance	if (!r.chance(p)) continue;
+js/doctrine.js	254	saintStep	chance	if (!r.chance(0.04)) continue;
+js/doctrine.js	272	onDeath	chance	if (d.poder >= 60 && (has(rel.tenets, 'politeismo') || has(rel.tenets, 'ancestros') || has(rel.tenets, 'culto_solar') || rel.folk || d.poder >= 72) && reign >= 15 && this.rng.chance(0.35) && (rel.deified || []).length < 4 && rareOk(this, 'raro')) {
+js/doctrine.js	276	onDeath	chance	} else if (d.clero >= 45 && d.muertos >= 45 && (has(ch.traits, 'piadoso') || has(ch.traits, 'justo')) && this.rng.chance(0.25)) {
+js/doctrine.js	319	transferCity	chance	const dst = trophy && this.rng.chance(0.5) ? this.cities[nf.capital] : safe;
+js/doctrine.js	338	reformStep	chance	if (d.clero < 52 || !r.chance(0.05)) continue;
+js/doctrine.js	343	reformStep	weighted	const c = r.weighted(far, q => q.pop);
+js/doctrine.js	345	reformStep	int	this._docForce = { clero: -r.int(30, 45), imag: -r.int(10, 30), saber: r.int(8, 20), com: r.int(0, 15) };
+js/doctrine.js	351	reformStep	chance	for (const o of this.citiesNear(c, 12)) if (o.alive && o.religion === rel.id && r.chance(0.45)) o.religion = nu.id;
+js/doctrine.js	383	pilgrimStep	chance	if (holy && holy.alive && (rel.followers || 0) > 3000 && r.chance(0.12) && gap(this, 'jubileo', 90)) {
+js/doctrine.js	401	iconoStep	chance	if (!want || !r.chance(0.08)) continue;
+js/doctrine.js	421	unionStep2	chance	if (!host || !r.chance(0.1)) continue;
+js/doctrine.js	451	syncStep	chance	if (y - S[key].y < 150 || !r.chance(0.15) || !gap(this, 'sync', 200)) continue;
+js/doctrine.js	460	syncStep	chance	if (o === c || (o.religion === maj || o.religion === folk) && r.chance(0.6)) {
+js/doctrine.js	481	secularStep	chance	if (!r.chance(p)) continue;
+js/doctrine.js	491	reviveStep	chance	if (this.maxEra < 6 || y % 25 !== 17 || !r.chance(0.12)) return;
+js/doctrine.js	497	reviveStep	weighted	const c = r.weighted(cs, q => q.pop);
+js/doctrine.js	502	reviveStep	chance,int	const who = this.newChar ? this.newChar({ f, female: r.chance(0.45), born: y - r.int(30, 50), culture: this.cultures[c.culture], city: c, role: 'Erudito', traits: ['carismatico'], boost: 'lea' }) : null;
+js/doctrine.js	509	miracleStep	chance	if (y % 5 !== 2 || !r.chance(0.15)) return;
+js/doctrine.js	517	miracleStep	int	this._docForce = { mist: r.int(25, 40), clero: -r.int(20, 35) };
+js/spheres.js	113	startWar	chance	if (this.rng.chance(0.3)) { o.saved = (o.saved || 0) + 1; if (o.saved % 3 === 1 && gap(this, 'trib', 30)) this.log(2, 'diplomacia', [cap1(oa(o)) + o.n, ' arbitra entre ', this.art(A), this.rf(A), ' y ', this.art(D), this.rf(D), ': su sentencia evita la guerra.'], 'Los jueces tardaron dos años en fallar. Para entonces, a nadie le quedaban ganas de luchar.'); return null; }
+js/spheres.js	132	intervene	chance	if (pg && pg.alive && pg.id !== gov.id && pg.id !== reb.id && this.rng.chance(0.35)) sides.push([pg, gov]);
+js/spheres.js	133	intervene	chance	if (rival && this.rng.chance(0.2)) sides.push([rival, reb]);
+js/spheres.js	148	proxyStep	chance	const pw = this.powers(); if (pw.length < 2 || !this.rng.chance(0.2)) return;
+js/spheres.js	171	crisisStep2	next	const roll = r.next();
+js/spheres.js	187	crisisStep2	chance	if (y % 5 !== 4 || x.crises.some(c => c.end == null) || !r.chance(0.2)) return;
+js/spheres.js	199	crisisStep2	weighted	const k = r.weighted(cand, q => q.w);
+js/spheres.js	201	crisisStep2	int	const c = { a: k.a.id, b: k.b.id, over: k.o.id, y, due: y + r.int(1, 3), n: city ? city.name : k.o.name, end: null };
+js/spheres.js	221	raceStep	chance	if (y - q.y >= 40 && rl.op > -25 && r.chance(0.15)) {
+js/spheres.js	223	raceStep	chance	const c = capOf(this, r.chance(0.5) ? a : b);
+js/spheres.js	229	raceStep	chance	if (y % 10 !== 7 || x.races.some(q => q.end == null) || this.maxEra < 4 || !r.chance(0.25)) return;
+js/spheres.js	234	raceStep	chance	const k = Math.min(a.era, b.era) >= 7 && r.chance(0.5) ? 'tec' : 'arm';
+js/spheres.js	262	congress	chance	const seat = (neutral && r.chance(0.6) ? capOf(this, neutral) : capOf(this, W)) || capOf(this, all[0]);
+js/spheres.js	268	congress	chance	if (L && L.alive && L.cities.length >= 6 && r.chance(0.5)) {
+js/spheres.js	278	congress	chance	if (ex && !acts.length && r.chance(0.5)) {
+js/spheres.js	328	orderStep	chance	if (y - O.y0 > 250 && this.rng.chance(0.08)) { O.y1 = y; O.faded = true; this.log(1, 'diplomacia', ['El ', O.n, ` se desvanece tras ${y - O.y0} años: ya nadie recuerda las reglas que lo fundaron.`]); }
+js/spheres.js	333	partitionStep	chance	if (y % 10 !== 1 || this.maxEra < 3 || !r.chance(0.3)) return;
+js/spheres.js	394	orgStep	chance	if (pw.length && era >= 2 && r.chance(0.12) && gap(this, 'liga', 80)) {
+js/spheres.js	403	orgStep	chance	if (era >= 5 && r.chance(0.12) && gap(this, 'aduana', 90)) {
+js/spheres.js	411	orgStep	chance	if (era >= 6 && !x.orgs.some(o => o.y1 == null && o.k === 'tribunal') && r.chance(0.1) && gap(this, 'tribunal', 150)) {
+js/spheres.js	416	orgStep	chance	if (era >= 6 && r.chance(0.1) && gap(this, 'lengua', 120)) {
+js/spheres.js	431	orgStep	chance	if (C && C.y1 == null && !x.orgs.some(o => o.y1 == null && o.k === 'noal') && r.chance(0.2)) {
+js/knowledge.js	99	worldEraStep	chance	if (!ties.length || !this.rng.chance(0.08)) continue;
+js/knowledge.js	118	loseStep	chance	if (!r.chance(dark ? 0.25 : 0.06)) continue;
+js/knowledge.js	193	knownStep	chance	const o = this.factions[id]; if (!o || !o.alive || !o.known || !r.chance(0.3)) continue;
+js/knowledge.js	194	knownStep	chance	for (const k in o.known) if (K[k] == null && r.chance(0.25)) { K[k] = y; added++; }
+js/knowledge.js	226	contactCheck	chance	const r2 = this.getRel(f.id, g.id); r2.op = clamp(r2.op + (this.rng.chance(0.6) ? 10 : -15), -100, 100);
+js/knowledge.js	263	expeditionStep	chance	if (!f.alive || f.era < 3 || f.cities.length < 3 || !r.chance(0.04)) continue;
+js/knowledge.js	272	expeditionStep	weighted	const g = r.weighted(tg, q => q.size);
+js/knowledge.js	274	expeditionStep	chance	const ok = r.chance(nav === 1 ? 0.8 : 0.55);
+js/knowledge.js	275	expeditionStep	int	x.exp.push({ f: f.id, g: g.id, y, due: y + r.int(2, 6), ok, by: ex ? ex.id : null, end: null });
+js/knowledge.js	284	mapMythStep	chance	if (!f.alive || f.mapMyth || f.era < 2 || f.era > 5 || f.cities.length < 3 || !r.chance(0.06)) continue;
+js/knowledge.js	288	mapMythStep	next	const ang = r.next() * Math.PI * 2, d = this.reachOf(f) * 2;
+js/knowledge.js	290	mapMythStep	chance	if (f.cities.length >= 6 && r.chance(0.5)) this.log(1, 'cultura', ['Los cartógrafos ', this.art(f) === 'la ' ? 'de la ' : 'del ', this.rf(f), ` dibujan en sus mapas ${f.mapMyth.n}, más allá del mar.`], 'Nadie la había visto, pero todos los marineros conocían a alguien que conocía a alguien que había estado allí.');
+js/laws.js	42	lawOf	chance	if (R.chance(0.3) && e >= 3) L.cit = 'suelo';
+js/laws.js	56	lawName	chance	const nick = r.chance(0.35) ? r.pick([' (la Pepa)', ' (la de los Doce Artículos)', ' (la Constitución de Hierro)', ' (la Carta de los Pobres)', ' (la Constitución Breve)', ' (la del Año Nuevo)']) : '';
+js/laws.js	101	lawStep	chance	if (t.lim > L.lim && !L.susp && r.chance(L.lim === 0 ? 0.08 : 0.15)) {
+js/laws.js	125	lawStep	chance	if (t.vote > L.vote && L.lim >= 1 && r.chance(0.12)) {
+js/laws.js	134	lawStep	chance	if (t.relf !== L.relf && r.chance(0.1)) {
+js/laws.js	143	lawStep	chance	if (t.pol > L.pol && r.chance(0.1)) { L.pol++; histPush(this, f, 'pol', cap1(L_POL[L.pol])); if (L.pol === 3 && big && gap(this, 'pol', 50)) this.log(1, 'politica', [cap1(this.art(f)), this.rf(f), ' reconoce a sus súbditos derechos que ningún gobernante puede arrebatar: a no ser detenido sin juez, a hablar, a reunirse.']); continue; }
+js/laws.js	145	lawStep	chance	if (f.era >= 6 && L.cit !== 'universal' && f.ideo !== 'nacionalismo' && r.chance(0.04)) { L.cit = r.chance(0.5) ? 'suelo' : 'universal'; histPush(this, f, 'cit', 'Ciudadanía ' + L_CIT[L.cit]); }
+js/laws.js	146	lawStep	chance	if (f.ideo === 'nacionalismo' && L.cit !== 'sangre' && r.chance(0.08)) { L.cit = 'sangre'; histPush(this, f, 'cit', 'Ciudadanía ' + L_CIT.sangre); if (big && gap(this, 'cit', 50)) this.log(2, 'politica', [cap1(this.art(f)), this.rf(f), ' sólo reconoce como ciudadanos a los de su sangre: las minorías pierden sus derechos.'], 'Familias que llevaban siglos en el país descubrieron de un día para otro que eran extranjeras.'); }
+js/laws.js	149	lawStep	chance	if (wantProp !== L.prop && r.chance(0.2)) { L.prop = wantProp; histPush(this, f, 'prop', cap1(L_PROP[wantProp])); }
+js/laws.js	224	movStep	chance	if (r.chance(0.7) && c && c.alive) this.newMovement(this.factions[c.faction] || src, null, m);
+js/laws.js	235	movStep	chance	if (!r.chance(p)) continue;
+js/laws.js	244	movStep	chance	if (alive >= 6 || !r.chance(0.18)) return;
+js/laws.js	247	movStep	weighted	const f = r.weighted(cand, q => (q.golden > 0 ? 3 : 1) * Math.sqrt(q.cities.length));
+js/laws.js	258	newMovement	int	const m = { id: (this.movements || (this.movements = [])).length, n: this.movName(u, c, field, idea, against), field, idea, who: ARTWORD[field] || 'artistas', y0: y, y1: null, life: r.int(60, 180), c: c.id, f: f.id, cul: c.culture, era: f.era, fs: [f.id], by: art ? art.id : -1, vs: against ? against.id : -1 };
+js/laws.js	268	symbolStep	chance	if (y % 10 !== 1 || this.maxEra < 4 || !r.chance(0.25)) return;
+js/laws.js	274	symbolStep	weighted	const a = r.weighted(arts, ch => 1 + (ch.fame || 0));
+js/laws.js	290	artFormStep	chance	if (!fs.length || !r.chance(0.12)) continue;
+js/laws.js	291	artFormStep	weighted	const f = r.weighted(fs, q => (q.golden > 0 ? 3 : 1) * q.cities.length);

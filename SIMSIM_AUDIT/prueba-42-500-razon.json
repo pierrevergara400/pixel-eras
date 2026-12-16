@@ -1,0 +1,254 @@
+{
+  "seed": 42,
+  "scenario": "continente",
+  "size": "pequeno",
+  "requestedYear": 500,
+  "variant": "razon",
+  "intervention": "",
+  "interventionYear": 130,
+  "checkpoints": [
+    {
+      "year": 1,
+      "rng": 1501687313,
+      "digest": "9b8f3638c8c1f712ce5712961262378e0ea801754d26d680b3e4993ad6365490",
+      "population": 100,
+      "cities": [
+        5,
+        5
+      ],
+      "states": [
+        5,
+        5
+      ],
+      "governments": {
+        "tribu": 5
+      },
+      "characters": [
+        16,
+        16
+      ],
+      "houses": 10,
+      "religions": [
+        5,
+        5
+      ],
+      "cultures": [
+        5,
+        5
+      ],
+      "wars": [
+        0,
+        0
+      ],
+      "era": [
+        0,
+        0
+      ],
+      "chronicle": 13,
+      "eventSerial": 13,
+      "archive": {
+        "myths": 0,
+        "maps": 0,
+        "items": 0
+      },
+      "emperor": null,
+      "demigods": []
+    },
+    {
+      "year": 100,
+      "rng": 636418353,
+      "digest": "d87b895122587aa0c1933955a17a5b6867c837650613fc635608e2d8ed8c20aa",
+      "population": 291,
+      "cities": [
+        5,
+        5
+      ],
+      "states": [
+        5,
+        5
+      ],
+      "governments": {
+        "tribu": 5
+      },
+      "characters": [
+        104,
+        253
+      ],
+      "houses": 28,
+      "religions": [
+        5,
+        5
+      ],
+      "cultures": [
+        5,
+        5
+      ],
+      "wars": [
+        0,
+        0
+      ],
+      "era": [
+        0,
+        0
+      ],
+      "chronicle": 82,
+      "eventSerial": 82,
+      "archive": {
+        "myths": 0,
+        "maps": 4,
+        "items": 0
+      },
+      "emperor": null,
+      "demigods": []
+    }
+  ],
+  "final": {
+    "year": 500,
+    "rng": 764849730,
+    "digest": "68e1c1c537a57cd7e311013206f0ed3c9df9a6adb56e609ff9b24177da53ee17",
+    "population": 9530,
+    "cities": [
+      56,
+      56
+    ],
+    "states": [
+      5,
+      10
+    ],
+    "governments": {
+      "jefatura": 2,
+      "principado": 1,
+      "confederacion": 1,
+      "ancianos": 1
+    },
+    "characters": [
+      90,
+      1411
+    ],
+    "houses": 159,
+    "religions": [
+      9,
+      10
+    ],
+    "cultures": [
+      5,
+      5
+    ],
+    "wars": [
+      0,
+      7
+    ],
+    "era": [
+      1,
+      1
+    ],
+    "chronicle": 787,
+    "eventSerial": 787,
+    "archive": {
+      "myths": 3,
+      "maps": 20,
+      "items": 2
+    },
+    "emperor": {
+      "v": "razon",
+      "y": 130,
+      "by": "auditoria",
+      "city": 0,
+      "phase": "reina",
+      "rise": 132,
+      "feats": [
+        {
+          "y": 134,
+          "t": "Iedrard funda en Nichae una escuela donde se enseña a dudar de todo."
+        },
+        {
+          "y": 140,
+          "t": "Los sabios de Nichae reciben de Iedrard máquinas que no entienden, pero que funcionan."
+        },
+        {
+          "y": 152,
+          "t": "Un sacerdote escupe a Iedrard en Nichae. Iedrard le perdona y le da trabajo de maestro."
+        },
+        {
+          "y": 165,
+          "t": "Iedrard manda cerrar los templos de Nichae: «Ningún dios os dio el pan que coméis»."
+        },
+        {
+          "y": 177,
+          "t": "En Nichae, Iedrard explica el rayo, el eclipse y la fiebre; los sacerdotes callan."
+        },
+        {
+          "y": 187,
+          "t": "Iedrard quema en la plaza de Nichae los libros de profecías: «Tenéis futuro, no destino»."
+        },
+        {
+          "y": 196,
+          "t": "Iedrard funda en Nichae una escuela donde se enseña a dudar de todo."
+        },
+        {
+          "y": 209,
+          "t": "Un sacerdote escupe a Iedrard en Nichae. Iedrard le perdona y le da trabajo de maestro."
+        }
+      ],
+      "nextFeat": 218,
+      "sons": [],
+      "visits": [],
+      "peak": 1,
+      "legend": "No tiene sombra a mediodía, y los perros se tumban a su paso.",
+      "riseY": 132,
+      "f": 0,
+      "dl": 215,
+      "ended": "asesinato",
+      "endY": 215,
+      "text": "Murió asesinado por un fanático en el año 215. El pueblo al que libró de los dioses lo convirtió en uno.",
+      "split": null
+    },
+    "demigods": []
+  },
+  "maximum": {
+    "cities": 56,
+    "dominance": 0.42,
+    "dominanceYear": 482
+  },
+  "counts": {
+    "cultura": 43,
+    "fundacion": 54,
+    "dinastia": 505,
+    "tecnologia": 28,
+    "desastre": 25,
+    "politica": 64,
+    "diplomacia": 7,
+    "religion": 11,
+    "guerra": 50
+  },
+  "anomalies": {
+    "ownerListMissingCityYears": 67
+  },
+  "examples": {
+    "ownerListMissingCityYears": {
+      "year": 207,
+      "value": [
+        7,
+        4
+      ]
+    }
+  },
+  "elapsedMs": 8038,
+  "errors": [],
+  "persistence": {
+    "bytes": 345192,
+    "meta": {
+      "audit": true
+    },
+    "sameProjection": true,
+    "sameSharedEvent": true,
+    "nextYearMatches": true
+  },
+  "memoryMiB": 134,
+  "scriptsLoaded": 62,
+  "scriptsOmitted": [
+    "js/main.js",
+    "js/director.js",
+    "js/ux.js"
+  ]
+}

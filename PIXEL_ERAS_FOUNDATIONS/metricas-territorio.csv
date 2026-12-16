@@ -1,0 +1,15 @@
+seed,scenario,size,trial,year,population,activeCities,historicalCities,activeStates,historicalStates,concentrationCities,concentrationTiles,concentrationPopulation,wars,meanWarDuration,cultures,religions,living,historicalPeople,houses,era,events,chronicle,naturalMyths,directedMyths,elapsedMs,saveBytes,rssMiB,anomalies,mode,phase,phaseCount,phaseTotalMs,phaseP95Ms
+42,continente,mediano,natural,100,309.81633741753785,5,5,5,5,0.2,0.2,0.2165691780096605,0,,5,5,161,320,33,0,78,78,0,0,244.296,,80.051,0,active,,,,
+42,continente,mediano,natural,100,309.81633741753785,5,5,5,5,0.2,0.2,0.2165691780096605,0,,5,5,161,320,33,0,78,78,0,0,244.296,,80.051,0,active,territorio,99,22.501,0.599
+42,continente,mediano,natural,100,309.81633741753785,5,5,5,5,0.2,0.2,0.2165691780096605,0,,5,5,161,320,33,0,78,78,0,0,244.296,,80.051,0,active,ciudades,99,5.257,0.1
+42,continente,mediano,natural,100,309.81633741753785,5,5,5,5,0.2,0.2,0.2165691780096605,0,,5,5,161,320,33,0,78,78,0,0,244.296,,80.051,0,active,estados,99,17.893,0.317
+42,continente,mediano,natural,100,309.81633741753785,5,5,5,5,0.2,0.2,0.2165691780096605,0,,5,5,161,320,33,0,78,78,0,0,244.296,,80.051,0,active,personajes,99,59.508,1.188
+42,continente,mediano,natural,100,309.81633741753785,5,5,5,5,0.2,0.2,0.2165691780096605,0,,5,5,161,320,33,0,78,78,0,0,244.296,,80.051,0,active,vecinos,99,0.73,0.032
+42,continente,mediano,natural,100,309.81633741753785,5,5,5,5,0.2,0.2,0.2165691780096605,0,,5,5,161,320,33,0,78,78,0,0,244.296,,80.051,0,active,diplomacia,99,0.546,0.013
+42,continente,mediano,natural,100,309.81633741753785,5,5,5,5,0.2,0.2,0.2165691780096605,0,,5,5,161,320,33,0,78,78,0,0,244.296,,80.051,0,active,guerras,99,0.392,0.006
+42,continente,mediano,natural,100,309.81633741753785,5,5,5,5,0.2,0.2,0.2165691780096605,0,,5,5,161,320,33,0,78,78,0,0,244.296,,80.051,0,active,ejercitos,99,1.381,0.019
+42,continente,mediano,natural,100,309.81633741753785,5,5,5,5,0.2,0.2,0.2165691780096605,0,,5,5,161,320,33,0,78,78,0,0,244.296,,80.051,0,active,rutas,99,1.288,0.056
+42,continente,mediano,natural,100,309.81633741753785,5,5,5,5,0.2,0.2,0.2165691780096605,0,,5,5,161,320,33,0,78,78,0,0,244.296,,80.051,0,active,comercio,99,5.949,0.054
+42,continente,mediano,natural,100,309.81633741753785,5,5,5,5,0.2,0.2,0.2165691780096605,0,,5,5,161,320,33,0,78,78,0,0,244.296,,80.051,0,active,paisaje,99,9.61,0.424
+42,continente,mediano,natural,100,309.81633741753785,5,5,5,5,0.2,0.2,0.2165691780096605,0,,5,5,161,320,33,0,78,78,0,0,244.296,,80.051,0,active,saga,99,106.161,3.551
+42,continente,mediano,natural,100,309.81633741753785,5,5,5,5,0.2,0.2,0.2165691780096605,0,,5,5,161,320,33,0,78,78,0,0,244.296,,80.051,0,active,cierre,99,5.972,0.078

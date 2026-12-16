@@ -23,21 +23,31 @@
     if (!c.mix || !c.mix.length) c.mix = [{ cul: c.culture, rel: c.religion, p: 1 }];
     return c.mix;
   };
-  const norm = c => {
+  const norm = (c, y) => {
     const M = c.mix; let tot = 0;
     for (const m of M) tot += Math.max(0, m.p);
     if (tot <= 0) { c.mix = [{ cul: c.culture, rel: c.religion, p: 1 }]; return; }
     for (const m of M) m.p = Math.max(0, m.p) / tot;
     M.sort((a, b) => b.p - a.p);
     // lo que queda por debajo del 1,5% se disuelve en la mayoría; como mucho cinco grupos
-    while (M.length > 1 && (M[M.length - 1].p < 0.015 || M.length > 5)) { const z = M.pop(); M[0].p += z.p; }
+    while (M.length > 1 && (M[M.length - 1].p < 0.015 || M.length > 5)) {
+      const z = M.pop(), into = M[0], people = z.p * c.pop;
+      if (people > 0) {
+        const groups = c.mixCompaction || (c.mixCompaction = {});
+        const key = [z.cul, z.rel, into.cul, into.rel].join('/');
+        const record = groups[key] || (groups[key] = { cul: z.cul, rel: z.rel, intoCul: into.cul, intoRel: into.rel, people: 0, first: y });
+        record.people += people;
+        record.last = y;
+      }
+      into.p += z.p;
+    }
   };
   P.mixAdd = function (c, cul, rel, share) {
     const M = this.mixOf(c); share = clamp(share, 0, 0.9); if (share <= 0) return;
     for (const m of M) m.p *= 1 - share;
     const o = M.find(m => m.cul === cul && m.rel === rel);
     if (o) o.p += share; else M.push({ cul, rel, p: share });
-    norm(c);
+    norm(c, this.year);
   };
   P.mixCul = function (c) {
     const by = new Map();
@@ -45,18 +55,39 @@
     return [...by].sort((a, b) => b[1] - a[1]);
   };
   P.shareOf = function (c, cul) { let s = 0; for (const m of this.mixOf(c)) if (m.cul === cul) s += m.p; return s; };
-  // sacar gente de una ciudad hacia otra: n personas del grupo cul/rel
+  P.receiveCohorts = function (city, cohorts, previousPopulation) {
+    const totals = new Map();
+    const add = (cul, rel, n) => {
+      if (n <= 0) return;
+      const key = cul + '/' + rel;
+      const entry = totals.get(key);
+      if (entry) entry.p += n;
+      else totals.set(key, { cul, rel, p: n });
+    };
+    for (const m of this.mixOf(city)) add(m.cul, m.rel, m.p * previousPopulation);
+    for (const m of cohorts) add(m.cul, m.rel, m.n);
+    city.mix = [...totals.values()];
+    norm(city, this.year);
+  };
+  // Las cohortes elegibles viajan en proporción a su tamaño.
   P.movePeople = function (from, to, cul, rel, n) {
-    if (!from || !to || !from.alive || !to.alive || n <= 0) return 0;
-    const sh = this.shareOf(from, cul); n = Math.min(n, from.pop * sh * 0.9, from.pop * 0.4); if (n < 1) return 0;
-    const M = this.mixOf(from);
-    const k = n / from.pop;
-    let left = k;
-    for (const m of M) if (m.cul === cul && (rel == null || m.rel === rel) && left > 0) { const t = Math.min(m.p, left); m.p -= t; left -= t; }
-    from.pop -= n; norm(from);
-    this.mixAdd(to, cul, rel != null ? rel : from.religion, n / (to.pop + n));
-    to.pop += n; if (to.pop > (to.peak || 0)) to.peak = to.pop;
-    return n;
+    if (!from?.alive || !to?.alive || from === to || !Number.isFinite(n) || n <= 0 || !(from.pop > 0)) return 0;
+    const eligible = this.mixOf(from).filter(m => (cul == null || m.cul === cul) && (rel == null || m.rel === rel));
+    const available = eligible.reduce((sum, m) => sum + m.p * from.pop, 0);
+    const amount = Math.min(n, available * 0.9, from.pop * 0.4);
+    if (amount <= 0 || (cul != null && amount < 1)) return 0;
+    const fraction = amount / available;
+    const moved = eligible.map(m => {
+      const share = m.p * fraction;
+      m.p -= share;
+      return { cul: m.cul, rel: m.rel, n: share * from.pop };
+    });
+    const transferred = moved.reduce((sum, m) => sum + m.n, 0);
+    const previous = to.pop;
+    from.pop -= transferred; norm(from, this.year);
+    to.pop += transferred; to.peak = Math.max(to.peak || 0, to.pop);
+    this.receiveCohorts(to, moved, previous);
+    return transferred;
   };
 
   // ═════════ deriva lenta: asimilación, conversión y convivencia
@@ -75,7 +106,7 @@
     for (const m of M.slice()) {
       if (m.rel !== c.religion && m.p > 0) { const t = m.p * 0.03; m.p -= t; const o = M.find(q => q.cul === m.cul && q.rel === c.religion); if (o) o.p += t; else M.push({ cul: m.cul, rel: c.religion, p: t }); }
     }
-    norm(c);
+    norm(c, this.year);
     // la mayoría decide la cultura de la ciudad
     const cs = this.mixCul(c), top = cs[0];
     if (top && top[0] !== c.culture && top[1] >= 0.5 && this.cultures[top[0]] && this.cultures[top[0]].alive !== false) {
@@ -102,7 +133,7 @@
       for (const [id, [cul, since]] of snap) {
         const c = this.cities[id]; if (!c.alive || c.culture === cul) continue;
         const nu = this.cultures[c.culture];
-        if (nu && nu.parent === cul && nu.founded === y) { for (const m of c.mix) if (m.cul === cul) m.cul = nu.id; norm(c); continue; } // identidad propia: la mezcla se rebautiza
+        if (nu && nu.parent === cul && nu.founded === y) { for (const m of c.mix) if (m.cul === cul) m.cul = nu.id; norm(c, y); continue; } // identidad propia: la mezcla se rebautiza
         // salto de asimilación: se deshace y se deja a la mezcla
         c.culture = cul; c.cultureSince = since;
         const old = this.cultures[cul];
@@ -111,7 +142,7 @@
           const e = this.chron[i]; if (!e || !e.parts) continue;
           const isC = e.parts.some(p => p && p.k === 'c' && p.id === id) && e.parts.some(p => typeof p === 'string' && p.indexOf('adopta la cultura') >= 0);
           const isU = old && e.parts.some(p => p && p.k === 'u' && p.id === old.id) && e.parts.some(p => typeof p === 'string' && p.indexOf('desaparece, absorbida') >= 0);
-          if (isC || isU) this.chron.splice(i, 1);
+          if (isC || isU) this.retractEventAt(i);
         }
       }
     } catch (e) { console.error(e); }
@@ -141,19 +172,29 @@
   P.refugeeStep = function () {
     const x = X(this), y = this.year;
     const fresh = x.refs.filter(r0 => y - r0.y <= 5); x.refs = [];
+    const origins = this.historyArchive?.refugees;
+    if (origins) this.historyArchive.refugees = new Map();
     const tot = new Map();
     for (const r0 of fresh) {
       const c = this.cities[r0.c]; if (!c || !c.alive) continue;
       const own = this.factions[c.faction]; if (own && own.culture === r0.cul) continue;
       const dst = this.haven(c, r0.cul, null, 30, c.faction) || this.haven(c, null, r0.rel, 22, c.faction); if (!dst) continue;
       const n = this.movePeople(c, dst, r0.cul, null, c.pop * this.shareOf(c, r0.cul) * 0.15);
-      if (n > 0) { const k = r0.cul + '>' + dst.faction; const t = tot.get(k) || { n: 0, cul: r0.cul, dst, src: c }; t.n += n; tot.set(k, t); }
+      if (n > 0) {
+        const k = r0.cul + '>' + dst.faction, t = tot.get(k) || { n: 0, cul: r0.cul, dst, src: c };
+        t.n += n;
+        if (!this.historyDisabled) (t.flows ||= []).push({ n, from: c.id, to: dst.id, cause: origins?.get(r0) });
+        tot.set(k, t);
+      }
     }
     for (const t of tot.values()) {
       if (t.n < 120) continue;
       const big = t.n >= 600;
       if (!gap(this, big ? 'refB' : 'ref', big ? 40 : 25)) continue;
-      this.log(big ? 2 : 1, 'guerra', [cap1(fmt(t.n)) + ' ' + los(this.cultures[t.cul]) + ' huyen de la guerra en ', this.rc(t.src), ' y buscan refugio en ', this.rc(t.dst), '.'], 'Cargaron lo que podían llevar a la espalda. Muchos no volverían nunca.');
+      const event = this.log(big ? 2 : 1, 'guerra', [cap1(fmt(t.n)) + ' ' + los(this.cultures[t.cul]) + ' huyen de la guerra en ', this.rc(t.src), ' y buscan refugio en ', this.rc(t.dst), '.'], 'Cargaron lo que podían llevar a la espalda. Muchos no volverían nunca.');
+      if (t.flows) this.historyRecord?.(event, { rule: 'refugeeStep', causes: t.flows.map(f => f.cause),
+        primary: [{ k: 'u', id: t.cul }], affected: t.flows.flatMap(f => [{ k: 'c', id: f.from }, { k: 'c', id: f.to }]),
+        effects: t.flows.map(({ n, from, to, cause }) => ({ name: 'población reasentada', value: n, from, to, cause })) });
     }
   };
   P.persecutionStep = function () {
@@ -175,7 +216,10 @@
       }
       if (moved >= 250 && dst0 && gap(this, 'exodo', 45)) {
         const rel = this.religions[relX];
-        this.log(moved >= 900 ? 2 : 1, 'religion', [this.rp(ru), ' expulsa de ', this.art(f), this.rf(f), ' a quienes no comparten su fe: ' + fmt(moved) + ' fieles ', rel ? 'de ' : '', rel ? this.rr(rel) : '', ' parten hacia ', this.rc(dst0), ' y otras tierras.'], 'Les dieron un plazo para convertirse o marcharse. Se llevaron sus oficios, sus libros y sus deudas, y las ciudades que los acogieron prosperaron.');
+        const event = this.log(moved >= 900 ? 2 : 1, 'religion', [this.rp(ru), ' expulsa de ', this.art(f), this.rf(f), ' a quienes no comparten su fe: ' + fmt(moved) + ' fieles ', rel ? 'de ' : '', rel ? this.rr(rel) : '', ' parten hacia ', this.rc(dst0), ' y otras tierras.'], 'Les dieron un plazo para convertirse o marcharse. Se llevaron sus oficios, sus libros y sus deudas, y las ciudades que los acogieron prosperaron.');
+        this.historyRecord?.(event, { rule: 'persecutionStep', primary: [{ k: 'p', id: ru.id }, { k: 'f', id: f.id }],
+          conditions: [{ name: 'criterio de intolerancia satisfecho', value: true }],
+          effects: [{ name: 'población reasentada total', value: moved }] });
       }
     }
   };
@@ -298,26 +342,28 @@
       const t = clamp((y - n.y0) / Math.max(1, n.eta - n.y0), 0, 1);
       n.x = n.sx + (n.tx - n.sx) * t; n.y = n.sy + (n.ty - n.sy) * t;
       if (y < n.eta) continue;
-      n.alive = false; n.end = y;
-      const c = this.cities[n.tc], u = this.cultures[n.cul];
-      if (!c || !c.alive || !u) continue;
+      const c = this.successorCity(n.tc) || this.citiesNear({ x: n.tx, y: n.ty }, 14).find(city => city.alive);
+      const u = this.cultures[n.cul];
+      if (!c || !u) continue; // el grupo sigue en tránsito hasta encontrar un asentamiento
       const own = this.factions[c.faction];
       const weak = own && (own.cities.length <= 6 || (own.mil || 0) < n.pop / 60 || c.stability < 0.4);
+      let nf = null;
       if (own && weak && r.chance(0.7) && own.cities.length > 1) {
         const grp = [c, ...this.citiesNear(c, 7).filter(o => o.alive && o.faction === own.id && o.id !== c.id).slice(0, 2)];
         if (grp.length >= own.cities.length) grp.length = Math.max(1, own.cities.length - 1);
-        for (const g of grp) this.mixAdd(g, n.cul, n.rel, g === c ? 0.55 : 0.3);
-        c.culture = n.cul; c.cultureSince = y; c.pop += n.pop;
-        let nf = null;
-        try { nf = this.spawnState(own, grp, GOV.horda && this.factions[c.faction].era <= 3 ? 'horda' : 'reino', { how: 'conquista', seat: c, religion: n.rel, origin: 'nomadas' }); } catch (e) { console.error(e); }
-        if (nf) {
-          nf.culture = n.cul;
-          const e = this.log(3, 'guerra', ['Tras ' + (y - n.y0) + ' años de camino, ', los(u), ' llegan a ', this.rc(c), ', la toman y fundan ', this.art(nf), this.rf(nf), '.'], n.why + ' Los que esperaban saqueadores se encontraron con colonos: venían para quedarse.');
-          if (e) e.great = true;
-          continue;
-        }
+        nf = this.spawnState(own, grp, GOV.horda && own.era <= 3 ? 'horda' : 'reino', { how: 'conquista', seat: c, religion: n.rel, origin: 'nomadas' });
       }
-      this.mixAdd(c, n.cul, n.rel, n.pop / (c.pop + n.pop)); c.pop += n.pop;
+      const before = c.pop;
+      c.pop += n.pop;
+      c.peak = Math.max(c.peak || 0, c.pop);
+      this.receiveCohorts(c, n.cohorts || [{ cul: n.cul, rel: n.rel, n: n.pop }], before);
+      n.alive = false; n.end = y;
+      if (nf) {
+        c.culture = nf.culture = n.cul; c.cultureSince = y;
+        const e = this.log(3, 'guerra', ['Tras ' + (y - n.y0) + ' años de camino, ', los(u), ' llegan a ', this.rc(c), ', la toman y fundan ', this.art(nf), this.rf(nf), '.'], n.why + ' Los que esperaban saqueadores se encontraron con colonos: venían para quedarse.');
+        if (e) e.great = true;
+        continue;
+      }
       this.log(2, 'cultura', ['Tras ' + (y - n.y0) + ' años de camino, ', los(u), ' se asientan en paz en ', this.rc(c), (own ? ', bajo la protección ' + (this.art(own) === 'la ' ? 'de la ' : 'del ') : ''), own ? this.rf(own) : '', '.'], n.why + ' Llegaron cansados, y les dieron tierras a cambio de soldados.');
     }
     x.nomads = x.nomads.filter(n => n.alive || y - n.end < 1);
@@ -344,11 +390,19 @@
     if (!tg.length) return;
     const tc = r.weighted(tg, c => (c.food || 1) * (this.factions[c.faction].cities.length <= 6 ? 3 : 1));
     let take = 0;
-    for (const c of pk.cs) { const t = c.pop * 0.4; c.pop -= t; take += t; }
-    take = Math.max(take, 150 + r.int(0, 400)); // los clanes de la estepa se suman a la marcha
+    const cohorts = new Map();
+    for (const c of pk.cs) {
+      const moving = c.pop * 0.4;
+      for (const m of this.mixOf(c)) {
+        const key = m.cul + '/' + m.rel;
+        const group = cohorts.get(key) || { cul: m.cul, rel: m.rel, n: 0 };
+        group.n += m.p * moving; cohorts.set(key, group);
+      }
+      c.pop -= moving; take += moving;
+    }
     const u = this.cultures[f.culture];
     const why = f.lastFamine && y - f.lastFamine < 30 ? 'La hierba se había secado y los rebaños morían.' : f.wars ? 'Sus vecinos los empujaban desde todos lados.' : 'Los ancianos contaban que más allá del horizonte había tierras mejores.';
-    const n = { id: x.nomads.length, cul: f.culture, rel: f.religion, pop: take, sx: src.x, sy: src.y, x: src.x, y: src.y, tx: this.cities[tc.id].x, ty: this.cities[tc.id].y, tc: tc.id, y0: y, eta: y + r.int(60, 200), alive: true, why };
+    const n = { id: x.nomads.length, cul: f.culture, rel: f.religion, pop: take, cohorts: [...cohorts.values()], sx: src.x, sy: src.y, x: src.x, y: src.y, tx: this.cities[tc.id].x, ty: this.cities[tc.id].y, tc: tc.id, y0: y, eta: y + r.int(60, 200), alive: true, why };
     x.nomads.push(n); x.lastNomad = y;
     this.log(2, 'cultura', [cap1(los(u)) + ' abandonan sus tierras en torno a ', this.rc(src), ' y emprenden un largo camino: ' + fmt(take) + ' personas, con sus rebaños y sus carros.'], why);
   };
@@ -378,7 +432,7 @@
       for (const c of cs) {
         for (const m of this.mixOf(c)) if (m.cul === a || m.cul === b) m.cul = nu.id;
         const M = c.mix, mg = new Map(); for (const m of M) { const kk = m.cul + ':' + m.rel; const o = mg.get(kk); if (o) o.p += m.p; else mg.set(kk, { cul: m.cul, rel: m.rel, p: m.p }); }
-        c.mix = [...mg.values()]; norm(c);
+        c.mix = [...mg.values()]; norm(c, y);
         if (this.mixCul(c)[0][0] === nu.id) { c.culture = nu.id; c.cultureSince = y; }
         delete c.coY;
         const f = this.factions[c.faction]; if (f && f.capital === c.id && (f.culture === a || f.culture === b)) f.culture = nu.id;

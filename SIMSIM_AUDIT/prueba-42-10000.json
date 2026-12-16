@@ -1,0 +1,575 @@
+{
+  "seed": 42,
+  "scenario": "continente",
+  "size": "pequeno",
+  "requestedYear": 10000,
+  "variant": "",
+  "intervention": "",
+  "checkpoints": [
+    {
+      "year": 1,
+      "rng": 1501687313,
+      "digest": "9b8f3638c8c1f712ce5712961262378e0ea801754d26d680b3e4993ad6365490",
+      "population": 100,
+      "cities": [
+        5,
+        5
+      ],
+      "states": [
+        5,
+        5
+      ],
+      "governments": {
+        "tribu": 5
+      },
+      "characters": [
+        16,
+        16
+      ],
+      "houses": 10,
+      "religions": [
+        5,
+        5
+      ],
+      "cultures": [
+        5,
+        5
+      ],
+      "wars": [
+        0,
+        0
+      ],
+      "era": [
+        0,
+        0
+      ],
+      "chronicle": 13,
+      "eventSerial": 13,
+      "archive": {
+        "myths": 0,
+        "maps": 0,
+        "items": 0
+      },
+      "emperor": null,
+      "demigods": []
+    },
+    {
+      "year": 100,
+      "rng": 636418353,
+      "digest": "d87b895122587aa0c1933955a17a5b6867c837650613fc635608e2d8ed8c20aa",
+      "population": 291,
+      "cities": [
+        5,
+        5
+      ],
+      "states": [
+        5,
+        5
+      ],
+      "governments": {
+        "tribu": 5
+      },
+      "characters": [
+        104,
+        253
+      ],
+      "houses": 28,
+      "religions": [
+        5,
+        5
+      ],
+      "cultures": [
+        5,
+        5
+      ],
+      "wars": [
+        0,
+        0
+      ],
+      "era": [
+        0,
+        0
+      ],
+      "chronicle": 82,
+      "eventSerial": 82,
+      "archive": {
+        "myths": 0,
+        "maps": 4,
+        "items": 0
+      },
+      "emperor": null,
+      "demigods": []
+    },
+    {
+      "year": 500,
+      "rng": 1587733035,
+      "digest": "4d896298da223098bb0c9ddb395fc6e85a96e7c3f59dcbe63ef3fdeabd064853",
+      "population": 7658,
+      "cities": [
+        45,
+        45
+      ],
+      "states": [
+        3,
+        8
+      ],
+      "governments": {
+        "jefatura": 2,
+        "confederacion": 1
+      },
+      "characters": [
+        71,
+        1158
+      ],
+      "houses": 113,
+      "religions": [
+        5,
+        6
+      ],
+      "cultures": [
+        5,
+        5
+      ],
+      "wars": [
+        0,
+        4
+      ],
+      "era": [
+        1,
+        1
+      ],
+      "chronicle": 568,
+      "eventSerial": 568,
+      "archive": {
+        "myths": 1,
+        "maps": 20,
+        "items": 1
+      },
+      "emperor": null,
+      "demigods": []
+    },
+    {
+      "year": 1000,
+      "rng": 850776347,
+      "digest": "10cacc76f27723ef40b0c0105f0c20c91dfc3ff03bafc51c64d1c45e31d52b5a",
+      "population": 58851,
+      "cities": [
+        196,
+        196
+      ],
+      "states": [
+        21,
+        86
+      ],
+      "governments": {
+        "principado": 3,
+        "reino": 8,
+        "imperio": 1,
+        "confederacion": 1,
+        "condado": 2,
+        "ducado": 6
+      },
+      "characters": [
+        327,
+        4022
+      ],
+      "houses": 396,
+      "religions": [
+        14,
+        35
+      ],
+      "cultures": [
+        6,
+        8
+      ],
+      "wars": [
+        6,
+        90
+      ],
+      "era": [
+        2,
+        2
+      ],
+      "chronicle": 3514,
+      "eventSerial": 3514,
+      "archive": {
+        "myths": 17,
+        "maps": 40,
+        "items": 39
+      },
+      "emperor": null,
+      "demigods": [
+        {
+          "id": 3510,
+          "by": "azar",
+          "archetype": "guerra",
+          "terminal": true,
+          "died": 990
+        }
+      ]
+    },
+    {
+      "year": 2500,
+      "rng": -797188227,
+      "digest": "a0f7b3dbea7f75c8a2f5ee7c08097fb267ef2c10c2c036545172c459abd30a68",
+      "population": 256831,
+      "cities": [
+        217,
+        217
+      ],
+      "states": [
+        5,
+        329
+      ],
+      "governments": {
+        "republica": 1,
+        "mercante": 1,
+        "liga": 1,
+        "electiva": 2
+      },
+      "characters": [
+        34,
+        13930
+      ],
+      "houses": 1397,
+      "religions": [
+        11,
+        115
+      ],
+      "cultures": [
+        26,
+        74
+      ],
+      "wars": [
+        0,
+        484
+      ],
+      "era": [
+        6,
+        6
+      ],
+      "chronicle": 15979,
+      "eventSerial": 16044,
+      "archive": {
+        "myths": 69,
+        "maps": 100,
+        "items": 167
+      },
+      "emperor": null,
+      "demigods": [
+        {
+          "id": 3510,
+          "by": "azar",
+          "archetype": "guerra",
+          "terminal": true,
+          "died": 990
+        }
+      ]
+    },
+    {
+      "year": 5000,
+      "rng": 485747248,
+      "digest": "6cfa14be55a178667b0e2bf2a72fedbb3d46085780a7095c0cc88ab97ce5d59c",
+      "population": 1675039,
+      "cities": [
+        111,
+        240
+      ],
+      "states": [
+        8,
+        551
+      ],
+      "governments": {
+        "imperio": 1,
+        "republica": 6,
+        "federacion": 1
+      },
+      "characters": [
+        66,
+        22293
+      ],
+      "houses": 2574,
+      "religions": [
+        12,
+        370
+      ],
+      "cultures": [
+        15,
+        166
+      ],
+      "wars": [
+        1,
+        834
+      ],
+      "era": [
+        8,
+        8
+      ],
+      "chronicle": 18745,
+      "eventSerial": 34697,
+      "archive": {
+        "myths": 139,
+        "maps": 200,
+        "items": 318
+      },
+      "emperor": null,
+      "demigods": [
+        {
+          "id": 3510,
+          "by": "azar",
+          "archetype": "guerra",
+          "terminal": true,
+          "died": 990
+        }
+      ]
+    },
+    {
+      "year": 7500,
+      "rng": -153793470,
+      "digest": "5fc0083b22ef10f18f979ce775d9e28da7d0ddb977c10a22dd39ce1640b04b0d",
+      "population": 1452090,
+      "cities": [
+        85,
+        240
+      ],
+      "states": [
+        9,
+        723
+      ],
+      "governments": {
+        "reino": 1,
+        "republica": 4,
+        "constitucional": 2,
+        "federacion": 1,
+        "condado": 1
+      },
+      "characters": [
+        125,
+        29295
+      ],
+      "houses": 3627,
+      "religions": [
+        14,
+        572
+      ],
+      "cultures": [
+        17,
+        231
+      ],
+      "wars": [
+        2,
+        1094
+      ],
+      "era": [
+        8,
+        8
+      ],
+      "chronicle": 18955,
+      "eventSerial": 50215,
+      "archive": {
+        "myths": 183,
+        "maps": 300,
+        "items": 442
+      },
+      "emperor": {
+        "v": "tirano",
+        "y": 5309,
+        "by": "azar",
+        "city": 194,
+        "phase": "caida",
+        "rise": 5313,
+        "feats": [
+          {
+            "y": 5312,
+            "t": "En Hoo le llaman padre de los pueblos. Hus no sonríe."
+          },
+          {
+            "y": 5320,
+            "t": "En Khovrei le llaman padre de los pueblos. Hus no sonríe."
+          },
+          {
+            "y": 5329,
+            "t": "Hus acaba con los bandidos de los caminos de Khovrei en un solo verano."
+          },
+          {
+            "y": 5342,
+            "t": "Hus encierra a sus propios hijos en la torre de Khovrei: «Me quieren quitar lo que es mío»."
+          }
+        ],
+        "nextFeat": 5353,
+        "sons": [],
+        "visits": [],
+        "peak": 36,
+        "legend": "Habla todas las lenguas del mundo, también las que ya nadie habla.",
+        "riseY": 5313,
+        "f": 494,
+        "dl": 5400,
+        "turn": 5338,
+        "wars": 3,
+        "coal": 5344,
+        "fallDl": 5377,
+        "coalWar": 872,
+        "ended": "asesinato",
+        "endY": 5350,
+        "text": "Lo mató su propia guardia en el año 5350. Lo recuerdan como el que pudo salvar a la humanidad y quiso poseerla.",
+        "split": null
+      },
+      "demigods": [
+        {
+          "id": 3510,
+          "by": "azar",
+          "archetype": "guerra",
+          "terminal": true,
+          "died": 990
+        }
+      ]
+    }
+  ],
+  "final": {
+    "year": 10000,
+    "rng": 1022706488,
+    "digest": "656881576bd2b7b68d1861ece497e3e3bc5ac9f236345834103f3d49ab54ee95",
+    "population": 1579012,
+    "cities": [
+      78,
+      240
+    ],
+    "states": [
+      4,
+      867
+    ],
+    "governments": {
+      "principado": 1,
+      "republica": 2,
+      "mercante": 1
+    },
+    "characters": [
+      61,
+      35822
+    ],
+    "houses": 4474,
+    "religions": [
+      13,
+      728
+    ],
+    "cultures": [
+      21,
+      289
+    ],
+    "wars": [
+      1,
+      1339
+    ],
+    "era": [
+      8,
+      8
+    ],
+    "chronicle": 18013,
+    "eventSerial": 64801,
+    "archive": {
+      "myths": 220,
+      "maps": 400,
+      "items": 545
+    },
+    "emperor": {
+      "v": "tirano",
+      "y": 5309,
+      "by": "azar",
+      "city": 194,
+      "phase": "caida",
+      "rise": 5313,
+      "feats": [
+        {
+          "y": 5312,
+          "t": "En Hoo le llaman padre de los pueblos. Hus no sonríe."
+        },
+        {
+          "y": 5320,
+          "t": "En Khovrei le llaman padre de los pueblos. Hus no sonríe."
+        },
+        {
+          "y": 5329,
+          "t": "Hus acaba con los bandidos de los caminos de Khovrei en un solo verano."
+        },
+        {
+          "y": 5342,
+          "t": "Hus encierra a sus propios hijos en la torre de Khovrei: «Me quieren quitar lo que es mío»."
+        }
+      ],
+      "nextFeat": 5353,
+      "sons": [],
+      "visits": [],
+      "peak": 36,
+      "legend": "Habla todas las lenguas del mundo, también las que ya nadie habla.",
+      "riseY": 5313,
+      "f": 494,
+      "dl": 5400,
+      "turn": 5338,
+      "wars": 3,
+      "coal": 5344,
+      "fallDl": 5377,
+      "coalWar": 872,
+      "ended": "asesinato",
+      "endY": 5350,
+      "text": "Lo mató su propia guardia en el año 5350. Lo recuerdan como el que pudo salvar a la humanidad y quiso poseerla.",
+      "split": null
+    },
+    "demigods": [
+      {
+        "id": 3510,
+        "by": "azar",
+        "archetype": "guerra",
+        "terminal": true,
+        "died": 990
+      }
+    ]
+  },
+  "maximum": {
+    "cities": 217,
+    "dominance": 0.9358974358974359,
+    "dominanceYear": 9998
+  },
+  "counts": {
+    "cultura": 5659,
+    "fundacion": 1956,
+    "dinastia": 10700,
+    "tecnologia": 1558,
+    "desastre": 1123,
+    "politica": 12768,
+    "diplomacia": 3874,
+    "guerra": 18061,
+    "religion": 7323
+  },
+  "anomalies": {
+    "ownerListMissingCityYears": 5169,
+    "parentAgeBelow12": 1
+  },
+  "examples": {
+    "ownerListMissingCityYears": {
+      "year": 149,
+      "value": [
+        5,
+        4
+      ]
+    },
+    "parentAgeBelow12": {
+      "year": 10000,
+      "value": [
+        34302,
+        9373,
+        34299,
+        9362
+      ]
+    }
+  },
+  "elapsedMs": 282654,
+  "errors": [],
+  "persistence": {},
+  "memoryMiB": 565,
+  "scriptsLoaded": 62,
+  "scriptsOmitted": [
+    "js/main.js",
+    "js/director.js",
+    "js/ux.js"
+  ]
+}

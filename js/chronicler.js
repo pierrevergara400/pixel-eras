@@ -39,9 +39,7 @@
     }
     return news.sort((a, b) => a.y - b.y);
   };
-  const _saga = P.sagaStep;
-  P.sagaStep = function () {
-    _saga.call(this);
+  PX.extendSaga('cronista', function () {
     const y = this.year;
     if (y % 100 === 0 && this.centuries && this.centuries.length) {
       const c = this.centuries[this.centuries.length - 1];
@@ -53,7 +51,7 @@
         this.newCentury = c.c;
       }
     }
-  };
+  });
 
   // ═════════ logros (se guardan en el navegador, valen para todas las partidas)
   const KEY = () => PX.ACH_KEY || 'px-logros';

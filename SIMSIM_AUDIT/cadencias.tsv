@@ -1,0 +1,112 @@
+archivo	línea	contexto local	expresión
+js/sim.js	280	stepPhases	() => { if (this.year % 5 === 0) this.updateNeighbors(); },
+js/sim.js	284	stepPhases	() => { if (this.year % 5 === 2) return this.tradeGen(); },
+js/sim.js	291	stepPhases	if (this.year % 10 === 0) this.recordStats();
+js/politics.js	145	updateTheocracies	if (y % 10 === 3) {
+js/politics.js	252	updateTheocracies	if (y % 5 === 1) for (const f of this.factions) {
+js/politics.js	265	updateTheocracies	if (y % 10 === 7) for (const f of this.factions) {
+js/build.js	188	updateRoads	if (this.year % 25 === 4 || !this._linksDone) {
+js/build.js	259	buildGen	if (this.year % 5 === 4) { yield* this.landGen(); this.updateRoads(); }
+js/build.js	260	buildGen	if (this.year % 50 === 0) this.battlefields = this.battlefields.filter(b => this.year - b.yr < 120);
+js/saga.js	544	sagaStep	if (y % 10 === 0) this.feudStep();
+js/ethos.js	174	sagaStep	if (y % 5 === 2) this.restyleFactions();
+js/ethos.js	175	sagaStep	if (y % 5 === 3 && this.leadingEra() >= 6) this.ideologyStep();
+js/ethos.js	176	sagaStep	if (y % 20 === 7) this.ethosDrift();
+js/living.js	426	peopleStep	if (y % 3 === 0 && r.chance(0.08)) {
+js/living.js	450	peopleStep	if (this.feuds && y % 2 === 0) for (const fd of this.feuds) {
+js/living.js	505	sagaStep	if (y % 10 === 5) this.nameGeo();
+js/living.js	507	sagaStep	if (y % 5 === 4) this.artifactStep();
+js/fracture.js	203	langStep	if (y % 10 !== 3) return;
+js/fracture.js	252	hegemonyStep	if (y % 5 !== 1) return;
+js/fracture.js	271	isolationStep	if (y % 10 !== 6) return;
+js/polities.js	62	langStep	if (y % 10 !== 3) return;
+js/polities.js	366	govStep	if (y % 2 === 0) for (const pf of this.factions) {
+js/polities.js	487	coupStep	if (y % 3) return;
+js/polities.js	529	hegemonyStep	if (y % 5 !== 1) return;
+js/history.js	12	sagaStep	if (this.year % 10 === 0) this.recordPowers();
+js/history.js	13	sagaStep	if (this.year % 25 === 0 || this.year === 1) this.recordMap();
+js/events.js	57	log	if (T.at !== this.year && this.year % 10 === 0) {
+js/titles.js	394	subjectStep	if (y % 5 === 4 && this.maxEra >= 5) {
+js/titles.js	415	sagaStep	if (y % 10 === 5) this.duchyStep();
+js/titles.js	416	sagaStep	if (y % 5 === 1) { this.titleHolders(); this.titleCreate(); }
+js/tongues.js	64	updateCulture	if (y % 25 === 7 && y - (this._lastMix || -999) >= 60) {
+js/cycles.js	101	hegemonyStep	if (y % 5 !== 1) return;
+js/cycles.js	313	sagaStep	if (this.year % 10 === 8) this.nameStep();
+js/society.js	35	conurbStep	if (y % 10 !== 7) return;
+js/society.js	132	classStep	if (y % 2) return;
+js/society.js	189	migrationStep	if (y % 5 !== 3) return;
+js/society.js	263	faithStep	if (y % 3) return;
+js/portrait.js	153	draw2	if (era >= 5 && era <= 6) for (let y = 5; y < H; y += 6) for (let x = 5 + (y % 12 ? 3 : 0); x < W; x += 6) px(x, y, hex(PX.shade(fc, 0.42)));
+js/portrait.js	180	draw2	if (hs === 'trenzas') { for (let y = fy + 8; y < fy + fh + 12; y++) sym(cx - HW - 2, y, y % 3 ? hair : hairD, 2, 1); }
+js/portrait.js	204	draw2	for (let y = bodyTop; y < H; y++) { const hw = Math.min(17, 9 + (y - bodyTop) * 3); px(cx - hw + 1, y, y % 3 ? '#9aa0aa' : '#7a808a', hw * 2 - 2, 1); }
+js/portrait.js	324	draw2	if (hs === 'largo') for (let y = fy; y < fy + fh + (ch.female ? 7 : 2); y++) sym(cx - HW - 2, y, y % 4 ? hair : hairL, 2, 1);
+js/annals.js	13	sagaStep	if (y % 10 === 0) for (const r of this.religions) if (r.alive && r.cities > (r.peakCities || 0)) { r.peakCities = r.cities; r.peakY = y; }
+js/annals.js	14	sagaStep	if (y % 100 !== 0) return;
+js/decline.js	201	sagaStep	if (this.year % 10 === 4) this.decayStep();
+js/decline.js	202	sagaStep	if (this.year % 10 === 6) this.darkStep();
+js/modern.js	239	sagaStep	if (y % 10 === 8) this.coldStep();
+js/modern.js	240	sagaStep	if (y % 10 === 2) this.decolonStep();
+js/modern.js	241	sagaStep	if (y % 10 === 5) this.climateStep();
+js/mapview.js	138	sagaStep	if (this.year % 5 === 3) this.recolorStep(); else this.vassalColors();
+js/economy.js	235	sagaStep	if (this.year % 5 === 1) {
+js/enclaves.js	172	sagaStep	if (this.year % 10 === 7 && this.year > 200) this.enclaveStep();
+js/crowns.js	191	sagaStep	if (y > 300 && y % 3 === 1) this.royalMatchStep();
+js/crowns.js	192	sagaStep	if (y % 2 === 0) this.crownUnionStep();
+js/crowns.js	193	sagaStep	if (y % 10 === 3) this.unionBreakStep();
+js/cartography.js	231	sagaStep	const pre = ['Tierras de ', 'Orbe de ', 'Mundo de ', 'Carta de '][this.year % 4];
+js/court.js	288	sagaStep	if (y % 5 === 2) this.bondStep();
+js/court.js	289	sagaStep	if (y % 3 === 0) this.bastardStep();
+js/court.js	290	sagaStep	if (y % 5 === 4) this.pretenderStep();
+js/govs.js	188	sagaStep	if (this.year % 10 === 6) this.libertyStep();
+js/intrigue.js	181	sagaStep	if (this.year % 5 === 1) this.sectStep();
+js/museums.js	88	museumStep	if (y % 10 === 2) for (const a of A) {
+js/museums.js	106	museumStep	if (this.maxEra >= 7 && y % 100 === 50) {
+js/museums.js	117	sagaStep	P.sagaStep = function () { _saga.call(this); if (this.year % 5 === 2) this.museumStep(); };
+js/chronicler.js	46	sagaStep	if (y % 100 === 0 && this.centuries && this.centuries.length) {
+js/chronicler.js	65	sagaStep	{ k: 'tresmil', n: 'La vieja dinastía', d: 'Una casa da treinta soberanos.', t: s => s.year % 50 === 0 && rulersOfHouse(s) >= 30 },
+js/demigods.js	267	demigodStep	if (y % 3 === 0) for (const rel of this.religions) {
+js/memory.js	339	memoryStep	if (y % 10 !== 7 || y < 20) return;
+js/ambitions.js	473	ambStep	const turn = ((y % 5) + 5) % 5, seen = new Set(), todo = [];
+js/merchants.js	238	houseTick	if (y % 10 === 4) this.houseStage(h, adj);
+js/merchants.js	899	sagaStep	try { if (y % 10 === 3) this.houseFoundStep(); } catch (e) { console.error(e); }
+js/merchants.js	900	sagaStep	try { if (y % 5 === 4) this.houseStep(); } catch (e) { console.error(e); }
+js/merchants.js	901	sagaStep	try { if (y % 10 === 6) this.debtWatch(); } catch (e) { console.error(e); }
+js/legends.js	601	sagaStep	if (y % 10 === 4) run(() => this.mythStep());
+js/legends.js	602	sagaStep	if (y % 7 === 2) run(() => this.ghostStep());
+js/coin.js	285	unionStep	if (y % 20 !== 1) return;
+js/coin.js	480	bubbleStep	if (y % 10 !== 8) return;
+js/coin.js	632	sagaStep	try { if (y % 5 === 1) this.loanPay(); } catch (e) { console.error(e); }
+js/coin.js	633	sagaStep	try { if (y % 10 === 4) this.loanStep(); } catch (e) { console.error(e); }
+js/coin.js	634	sagaStep	try { if (y % 5 === 3) this.tradeWarStep(); } catch (e) { console.error(e); }
+js/coin.js	635	sagaStep	try { if (y % 10 === 1 || y % 20 === 1) this.unionStep(); } catch (e) { console.error(e); }
+js/coin.js	636	sagaStep	try { if (y % 10 === 5) this.intlStep(); } catch (e) { console.error(e); }
+js/coin.js	638	sagaStep	try { if (y % 5 === 4) this.abolStep(); } catch (e) { console.error(e); }
+js/peoples.js	325	nomadStep	if (y % 10 !== 6 || y - x.lastNomad < 300 || x.nomads.some(n => n.alive)) return;
+js/peoples.js	401	sagaStep	if (y % 5 === 1) { run('ref', () => this.refugeeStep()); run('dias', () => this.diasporaStep()); run('fam', () => this.famineFlight()); }
+js/peoples.js	403	sagaStep	if (y % 5 === 2) run('exile', () => this.exileStep());
+js/peoples.js	404	sagaStep	if (y % 20 === 9) run('nat', () => this.nationStep());
+js/peoples.js	406	sagaStep	if (y % 10 === 3) run('ethno', () => this.ethnoStep());
+js/doctrine.js	283	royalSaintStep	if (y % 10 !== 7) return;
+js/doctrine.js	366	pilgrimStep	if (y % 25 !== 11) return;
+js/doctrine.js	393	iconoStep	if (y % 10 !== 3) return;
+js/doctrine.js	413	unionStep2	if (y % 20 !== 13 || this.maxEra < 3 || !gap(this, 'unionChk', 20)) return;
+js/doctrine.js	442	syncStep	if (y % 10 !== 8) return;
+js/doctrine.js	474	secularStep	if (this.maxEra < 6 || y % 10 !== 9) return;
+js/doctrine.js	491	reviveStep	if (this.maxEra < 6 || y % 25 !== 17 || !r.chance(0.12)) return;
+js/doctrine.js	509	miracleStep	if (y % 5 !== 2 || !r.chance(0.15)) return;
+js/doctrine.js	539	sagaStep	if (this.year % 50 === 0) for (const rel of this.religions) if (rel.alive && !rel.doc) this.docOf(rel);
+js/doctrine.js	542	sagaStep	if (this.year % 100 === 37) run('drift', () => { for (const rel of this.religions) { if (!rel.alive || rel.folk) continue; const d = this.docOf(rel); if (rel.cities >= 15 && this.year - rel.founded >= 200 && d.clero < 85) shift(d, 'clero', 3); if (rel.cities <= 2 && d.rigor < 90) shift(d, 'rigor', 2); if (this.maxEra >= 6 && d.tol < 80) shift(d, 'tol', 2); } });
+js/doctrine.js	544	sagaStep	if (this.year % 5 === 0) run('saint', () => this.saintStep());
+js/spheres.js	147	proxyStep	if (this.year % 10 !== 2 || (this.cold && this.cold.y1 == null)) return;
+js/spheres.js	187	crisisStep2	if (y % 5 !== 4 || x.crises.some(c => c.end == null) || !r.chance(0.2)) return;
+js/spheres.js	229	raceStep	if (y % 10 !== 7 || x.races.some(q => q.end == null) || this.maxEra < 4 || !r.chance(0.25)) return;
+js/spheres.js	319	orderStep	if (y % 10) return;
+js/spheres.js	333	partitionStep	if (y % 10 !== 1 || this.maxEra < 3 || !r.chance(0.3)) return;
+js/spheres.js	390	orgStep	if (y % 10 !== 9) return;
+js/knowledge.js	87	worldEraStep	if (y % 10 !== 0) return;
+js/knowledge.js	113	loseStep	if (y % 5 !== 3) return;
+js/knowledge.js	260	expeditionStep	if (y % 10 !== 8 || !this.geo) return;
+js/knowledge.js	282	mapMythStep	if (y % 25 !== 12) return;
+js/laws.js	242	movStep	if (y % 10 !== 3) return;
+js/laws.js	268	symbolStep	if (y % 10 !== 1 || this.maxEra < 4 || !r.chance(0.25)) return;
+js/laws.js	286	artFormStep	if (y % 10 !== 7) return;

@@ -77,7 +77,7 @@
     }
     // los robados aparecen… o no
     for (const a of A) if (a.stolen && a.lost && y - a.stolen.y <= 40 && r.chance(0.08)) {
-      const c = this.cities[a.stolen.from]; if (!c || !c.alive) continue;
+      const c = this.successorCity(a.stolen.from); if (!c) continue;
       a.lost = false; a.city = c.id; a.f = c.faction;
       const th = this.chars[a.stolen.by];
       a.hist.push({ y, t: `Recuperado ${y - a.stolen.y} años después del robo.` });
@@ -113,8 +113,7 @@
       }
     }
   };
-  const _saga = P.sagaStep;
-  P.sagaStep = function () { _saga.call(this); if (this.year % 5 === 2) this.museumStep(); };
+  PX.extendSaga('museos', function () { if (this.year % 5 === 2) this.museumStep(); });
 
   // ═════════ fichas
   const _pCity = U.pCity;

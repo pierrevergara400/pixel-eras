@@ -185,7 +185,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
           nearC.pop *= 0.3;
           this.log(3, 'desastre', ['Un volcán despierta en ', ...this.gp('', g), ': la lava y la ceniza sepultan media ciudad de ', this.rc(nearC), '.'], `Hacía siglos que la montaña dormía; los mitos decían que ${g.myth ? g.myth.replace(/^Según los \w+, /, '').replace(/\.$/, '') : 'algo vivía en su interior'}.`);
         } else this.log(2, 'desastre', ['Un volcán entra en erupción en ', ...this.gp('', g), '. La ceniza oscurece el cielo durante meses' + (hit.length ? ` y arruina las cosechas de ${hit.length} ciudades.` : '.')]);
-        this.ashYears = y + 2;
+        this.addAshfall(g.x, g.y, 14, 0.2);
       }
     }
     // inundación
@@ -305,7 +305,12 @@ var PX = globalThis.PX || (globalThis.PX = {});
         a.hist.push({ y, t: `Desenterrado por ${ar.name} cerca de ${c.name}, tras ${y - a.lostY} años perdido.` });
         ar.deeds.push(`Desenterró ${a.name} (año ${y}).`);
         f.prestige += 30;
-        this.log(3, 'cultura', [`${ar.female ? 'La arqueóloga' : 'El arqueólogo'} `, this.rp(ar), ' desentierra ', this.artArt(a), this.ra(a), ' cerca de ', this.rc(c), `, perdido desde el año ${a.lostY}.`], `Se expone en ${capC.name} y miles de personas hacen cola para verlo.`);
+        const event = this.log(3, 'cultura', [`${ar.female ? 'La arqueóloga' : 'El arqueólogo'} `, this.rp(ar), ' desentierra ', this.artArt(a), this.ra(a), ' cerca de ', this.rc(c), `, perdido desde el año ${a.lostY}.`], `Se expone en ${capC.name} y miles de personas hacen cola para verlo.`);
+        this.historyRecord?.(event, { rule: 'artifactStep.hallazgo', causes: [this.historySource?.('loseArtifact', a.id)],
+          primary: [{ k: 'p', id: ar.id }, { k: 'a', id: a.id }], secondary: [{ k: 'p', id: a.maker }],
+          conditions: [{ name: 'año de la pérdida', value: a.lostY }],
+          effects: [{ name: 'custodia recuperada', ref: { k: 'a', id: a.id }, to: capC.id, custodian: f.id }],
+          legacy: { id: a.maker, kind: a.k === 'instrumento' ? 'científico' : 'cultural', artifact: a.id } });
         continue;
       }
       const c = this.cities[a.city];
@@ -322,7 +327,9 @@ var PX = globalThis.PX || (globalThis.PX = {});
         a.f = taker.id; a.city = taker.capital;
         a.hist.push({ y, t: `Botín de ${taker.name} al tomar ${c.name}.` });
         taker.prestige += 15;
-        this.log(2, 'guerra', [this.rf(taker), ' se lleva ', this.artArt(a), this.ra(a), ' como botín tras tomar ', this.rc(c), '.'], owner ? `Para ${owner.baseName} fue una humillación peor que la derrota.` : undefined);
+        const event = this.log(2, 'guerra', [this.rf(taker), ' se lleva ', this.artArt(a), this.ra(a), ' como botín tras tomar ', this.rc(c), '.'], owner ? `Para ${owner.baseName} fue una humillación peor que la derrota.` : undefined);
+        this.historyRecord?.(event, { rule: 'artifactStep.botin', primary: [{ k: 'f', id: taker.id }, { k: 'a', id: a.id }],
+          effects: [{ name: 'custodia y ubicación', ref: { k: 'a', id: a.id }, from: c.id, to: a.city, previousCustodian: owner?.id, custodian: taker.id }] });
       } else if (owner && owner.alive && a.city !== owner.capital && this.cities[owner.capital]) a.city = owner.capital;
     }
   };
@@ -350,7 +357,9 @@ var PX = globalThis.PX || (globalThis.PX = {});
     a.tx = c ? c.x : 0; a.ty = c ? c.y : 0;
     const t = how === 'saqueo' ? `Desapareció en el saqueo de ${c.name}.` : `Quedó sepultado entre las ruinas de ${c ? c.name : 'una ciudad olvidada'}.`;
     a.hist.push({ y: this.year, t });
-    this.log(2, 'cultura', [this.artArt(a, true), this.ra(a), how === 'saqueo' ? ' desaparece en el saqueo de ' : ' queda sepultado entre las ruinas de ', c ? this.rc(c) : 'una ciudad olvidada', '. Nadie sabe dónde está.']);
+    const event = this.log(2, 'cultura', [this.artArt(a, true), this.ra(a), how === 'saqueo' ? ' desaparece en el saqueo de ' : ' queda sepultado entre las ruinas de ', c ? this.rc(c) : 'una ciudad olvidada', '. Nadie sabe dónde está.']);
+    this.historySourceRecord?.(event, { rule: 'loseArtifact', primary: [{ k: 'a', id: a.id }],
+      effects: [{ name: 'pérdida de custodia', ref: { k: 'a', id: a.id }, from: c?.id, previousCustodian: a.f, value: how }] }, a.id);
   };
 
   // ───────────────────────── PERSONAS

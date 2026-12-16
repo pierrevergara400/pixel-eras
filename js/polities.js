@@ -227,7 +227,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
     for (const o2 of this.factions) if (o2.alive && o2 !== nf) o2.cities = o2.cities.filter(id => this.cities[id].faction === o2.id);
     nf.gov = gov; this.renameFaction(nf);
     nf.gold = Math.round((parent.gold || 0) * group.length / Math.max(1, parent.cities.length + group.length));
-    this.territoryDirty = true;
+    this.markCityOwnershipChanged();
     if (GOV[gov].elective) this.electLeader(nf);
     else {
       const house = this.newHouse(nf, cul, null);

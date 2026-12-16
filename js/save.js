@@ -5,9 +5,10 @@
 var PX = globalThis.PX || (globalThis.PX = {});
 (function () {
   'use strict';
-  const VERSION = 1;
+  const VERSION = PX.SAVE_FORMAT = 2;
+  PX.RULES_VERSION = 2;
   // lo que se puede reconstruir no se guarda
-  const SKIP = new Set(['pather', 'pathCache', '_best', '_seen', '_cost', 'toastQ', 'grid', '_gcx', '_gcy']);
+  const SKIP = new Set(['pather', 'pathCache', '_best', '_seen', '_cost', 'toastQ', 'grid', '_gcx', '_gcy', 'phaseStatus', 'yearFailure', 'phaseProfile', 'historyProfile', 'historyDisabled']);
   const CLASSES = () => ({ Rand: PX.Rand });
   const TYPED = { Int32Array, Uint8Array, Float32Array, Int16Array, Uint16Array, Int8Array, Uint32Array, Float64Array, Uint8ClampedArray };
 
@@ -78,21 +79,34 @@ var PX = globalThis.PX || (globalThis.PX = {});
 
   function decode(data, rootProto) {
     const ids = [], C = CLASSES();
+    const register = (id, value) => {
+      if (!Number.isSafeInteger(id) || id < 0 || Object.hasOwn(ids, id)) throw new Error('Identificador de objeto inválido');
+      ids[id] = value;
+    };
     const dec = (v, isRoot) => {
       if (v === null || typeof v !== 'object') return v;
       if (Array.isArray(v)) { const a = new Array(v.length); for (let i = 0; i < v.length; i++) a[i] = dec(v[i]); return a; }
-      if (v.$r !== undefined) return ids[v.$r];
+      if (v.$r !== undefined) {
+        if (!Number.isSafeInteger(v.$r) || !Object.hasOwn(ids, v.$r)) throw new Error('Referencia de objeto inexistente');
+        return ids[v.$r];
+      }
       if (v.$u) return undefined;
       if (v.$n !== undefined) return Number(v.$n);
       let out;
-      if (v.$t) { out = unb64(v.$t, v.d); if (v.$i !== undefined) ids[v.$i] = out; return out; }
-      if (v.$m) { out = new Map(); if (v.$i !== undefined) ids[v.$i] = out; for (const [k, x] of v.$m) out.set(dec(k), dec(x)); return out; }
-      if (v.$s) { out = new Set(); if (v.$i !== undefined) ids[v.$i] = out; for (const x of v.$s) out.add(dec(x)); return out; }
-      if (v.$a) { out = new Array(v.$a.length); if (v.$i !== undefined) ids[v.$i] = out; for (let i = 0; i < v.$a.length; i++) out[i] = dec(v.$a[i]); return out; }
-      const K = isRoot ? null : v.$c && C[v.$c];
+      if (v.$t) {
+        if (!Object.hasOwn(TYPED, v.$t) || typeof v.d !== 'string') throw new Error('Vector inválido');
+        out = unb64(v.$t, v.d); if (v.$i !== undefined) register(v.$i, out); return out;
+      }
+      if (v.$m) { out = new Map(); if (v.$i !== undefined) register(v.$i, out); for (const [k, x] of v.$m) out.set(dec(k), dec(x)); return out; }
+      if (v.$s) { out = new Set(); if (v.$i !== undefined) register(v.$i, out); for (const x of v.$s) out.add(dec(x)); return out; }
+      if (v.$a) { out = new Array(v.$a.length); if (v.$i !== undefined) register(v.$i, out); for (let i = 0; i < v.$a.length; i++) out[i] = dec(v.$a[i]); return out; }
+      const K = !isRoot && Object.hasOwn(C, v.$c) ? C[v.$c] : null;
       out = isRoot ? Object.create(rootProto) : K ? Object.create(K.prototype) : {};
-      if (v.$i !== undefined) ids[v.$i] = out;
-      for (const k in v) { if (k === '$i' || k === '$c') continue; out[k] = dec(v[k]); }
+      if (v.$i !== undefined) register(v.$i, out);
+      for (const k of Object.keys(v)) {
+        if (k === '$i' || k === '$c') continue;
+        Object.defineProperty(out, k, { value: dec(v[k]), writable: true, configurable: true, enumerable: true });
+      }
       return out;
     };
     return dec(data, true);
@@ -109,20 +123,48 @@ var PX = globalThis.PX || (globalThis.PX = {});
   }
 
   // ── la partida → archivo comprimido
-  PX.saveBlob = async function (sim, meta) {
-    const data = { v: VERSION, meta, sim: encode(sim) };
-    return await gzip(JSON.stringify(data));
+  PX.saveBlob = async function (sim, meta, profile) {
+    if (sim.phaseStatus || sim.yearFailure) throw new Error('Solo se pueden guardar años completos sin errores');
+    const start = profile ? performance.now() : 0;
+    sim.reconcileCityOwners();
+    const data = { v: VERSION, rules: PX.RULES_VERSION, meta, sim: encode(sim) };
+    const text = JSON.stringify(data);
+    if (profile) profile.encodeMs = performance.now() - start;
+    const compressed = await gzip(text);
+    if (profile) profile.gzipMs = performance.now() - start - profile.encodeMs;
+    return compressed;
   };
   PX.loadBlob = async function (blob) {
-    const data = JSON.parse(await gunzip(blob));
-    if (!data || !data.sim) throw new Error('Archivo no válido');
-    const sim = decode(data.sim, PX.Sim.prototype);
-    sim.pather = new PX.Pather(sim.w);
-    sim.pathCache = new Map();
-    sim.grid = new Map();
-    sim.toastQ = [];
-    if (sim.buildGrid) sim.buildGrid();
-    return { sim, meta: data.meta || {} };
+    let data;
+    try { data = JSON.parse(await gunzip(blob)); }
+    catch (error) { throw new Error('Partida truncada o dañada', { cause: error }); }
+    if (!Number.isInteger(data?.v)) throw new Error('La partida no declara una versión de formato válida');
+    if (data.v !== 1 && data.v !== VERSION) throw new Error(`Versión de partida no compatible: ${data.v}`);
+    if (!data.sim || typeof data.sim !== 'object') throw new Error('La partida no contiene un estado válido');
+    try {
+      const sim = decode(data.sim, PX.Sim.prototype);
+      const width = sim.w?.W, height = sim.w?.H;
+      if (!Number.isInteger(sim.year) || sim.year < 1 || !Number.isSafeInteger(width * height) || width <= 0 || height <= 0
+          || sim.w.biome?.length !== width * height || sim.cityOf?.length !== width * height
+          || !(sim.rng instanceof PX.Rand) || !Number.isInteger(sim.rng.s)
+          || !['cities', 'factions', 'chars', 'wars', 'chron', 'living', 'houses', 'cultures', 'religions'].every(key => Array.isArray(sim[key]))) {
+        throw new Error('Estado de simulación incompleto');
+      }
+      sim.pather = new PX.Pather(sim.w);
+      sim.pathCache = new Map();
+      sim.grid = new Map();
+      sim.toastQ = [];
+      if (data.v === 1) sim.reconcileCityOwners(true);
+      if (!sim.eventAnchors) {
+        for (const century of sim.centuries || []) for (const id of century.hitos || []) sim.pinEvent(id);
+        for (const myth of sim.myths || []) sim.pinEvent(myth.ev);
+      }
+      sim.buildGrid();
+      if (!sim.historyArchive) sim.historyStart?.();
+      return { sim, meta: data.meta || {}, formatVersion: data.v, rulesVersion: data.rules ?? 1 };
+    } catch (error) {
+      throw new Error('El estado guardado está dañado o incompleto', { cause: error });
+    }
   };
 
   // ── ranuras en el navegador (IndexedDB: cabe una partida de varios megas)

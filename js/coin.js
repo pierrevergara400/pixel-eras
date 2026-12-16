@@ -611,8 +611,8 @@
         const m = Math.min(tot * 0.02, tot * 0.004 * (E.unemp - 22) / 10);
         srcs.sort((a, b) => b.pop - a.pop);
         let left = m;
-        for (const c of srcs.slice(0, 3)) { const t = Math.min(c.pop * 0.05, left); c.pop -= t; left -= t; }
-        dc.pop += m - left; E.emig = Math.round(m - left);
+        for (const c of srcs.slice(0, 3)) left -= this.movePeople(c, dc, null, null, Math.min(c.pop * 0.05, left));
+        E.emig = Math.round(m - left);
         dst.eco.immig = (dst.eco.immig || 0) + E.emig;
       }
     }

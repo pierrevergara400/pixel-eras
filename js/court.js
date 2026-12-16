@@ -212,9 +212,9 @@
     const r = this.rng, y = this.year;
     for (const f of this.factions) {
       if (!f.alive || this.isElective(f) || !r.chance(0.02)) continue;
-      const ru = ruling(this, f); if (!ru || ru.female || this.age(ru) < 20 || this.age(ru) > 60) continue;
+      const ru = ruling(this, f); if (!ru || ru.female || this.age(ru) < Math.max(20, this.parentAgeMinimum()) || this.age(ru) > 60) continue;
       const cul = this.cultures[f.culture];
-      const mom = this.newChar({ female: true, born: y - r.int(17, 30), culture: cul, traits: [r.pick(['carismatico', 'humilde', 'diplomatico'])] });
+      const mom = this.newChar({ female: true, born: y - Math.max(this.parentAgeMinimum(), r.int(17, 30)), culture: cul, traits: [r.pick(['carismatico', 'humilde', 'diplomatico'])] });
       mom.role = r.pick(['Dama de compañía', 'Cantante de la corte', 'Hija de un molinero', 'Viuda de un capitán']);
       const kid = this.newChar({ f, female: r.chance(0.35), born: y, culture: cul, court: f.id, father: ru, mother: mom });
       kid.bastard = true; kid.role = kid.female ? 'Hija ilegítima' : 'Hijo ilegítimo';

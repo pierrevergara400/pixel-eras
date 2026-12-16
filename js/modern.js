@@ -193,17 +193,25 @@ var PX = globalThis.PX || (globalThis.PX = {});
     const Cl = this.climate;
     if (!Cl) {
       if (y - e8 < 150 || !r.chance(0.08)) return;
-      this.climate = { y0: y, y1: null, lost: 0 };
+      this.climate = { y0: y, y1: null, lost: 0, deaths: 0 };
       this.log(3, 'desastre', ['Los sabios de todo el mundo lo confirman: el clima está cambiando. Los veranos son más largos, el mar sube y las cosechas fallan.'], 'Siglos de fábricas, carbón y motores habían llenado el aire de humo. Lo que se había ganado tan deprisa empezaba a cobrarse su precio.');
       return;
     }
     if (Cl.y1 != null) return;
-    for (const c of this.cities) if (c.alive && (c.coast || c.port)) { const l = Math.round(c.pop * 0.02); c.pop -= l; Cl.lost += l; }
+    if (Cl.deaths == null) Cl.deaths = Cl.lost || 0;
+    for (const c of this.cities) {
+      const exposed = c.coastal === true || c.coast === true || (Number.isInteger(c.port) && c.port >= 0);
+      if (!c.alive || !exposed) continue;
+      const deaths = Math.min(c.pop, Math.round(c.pop * 0.02));
+      c.pop -= deaths;
+      Cl.deaths += deaths;
+    }
+    Cl.lost = Cl.deaths;
     let tec = 0, n = 0; for (const f of this.factions) if (f.alive && f.era >= 8) { n++; if (f.ideo === 'tecnocracia') tec++; }
     if (y - Cl.y0 >= 100 && (n && tec / n > 0.3 || y - Cl.y0 >= 220) && r.chance(0.15)) {
       Cl.y1 = y;
       const c = this.league && this.cities[this.league.city];
-      this.log(3, 'desastre', [c ? ['Los Acuerdos de ', this.rc(c)] : 'Un gran acuerdo mundial', ` frenan el cambio del clima, tras ${y - Cl.y0} años y ${PX.fmtNum(Cl.lost)} desplazados de las costas.`], 'Ingenieros, gobiernos y pueblos enteros cambiaron su manera de vivir. El mar dejó de subir, aunque muchas ciudades costeras ya no volvieron a ser lo que eran.');
+      this.log(3, 'desastre', [c ? ['Los Acuerdos de ', this.rc(c)] : 'Un gran acuerdo mundial', ` frenan el cambio del clima, tras ${y - Cl.y0} años y ${PX.fmtNum(Cl.deaths)} muertes en las costas.`], 'Ingenieros, gobiernos y pueblos enteros cambiaron su manera de vivir. El mar dejó de subir, aunque muchas ciudades costeras ya no volvieron a ser lo que eran.');
     }
   };
 

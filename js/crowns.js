@@ -45,6 +45,8 @@
         const role = (c, h) => c.rulerOf === h.id && c.reignEnd == null ? this.titleOf(c) + ' ' : (c.female ? 'la heredera ' : 'el heredero ');
         const e = this.log(3, 'dinastia', ['Boda real: ', role(a, f), this.rp(a), ', de ', this.art(f), this.rf(f), ', se casa con ', role(b, g), this.rp(b), ', de ', this.art(g), this.rf(g), '.'],
           `Si los dos llegan a reinar, las dos coronas se unirán bajo un mismo trono. Toda la nobleza ${this.art(f) === 'el ' ? 'del ' : 'de la '}${f.name} y ${this.art(g) === 'el ' ? 'del ' : 'de la '}${g.name} asistió a la ceremonia; los embajadores de los demás reinos tomaron nota.`);
+        this.historySourceRecord?.(e, { rule: 'royalMatchStep', primary: [{ k: 'p', id: a.id }, { k: 'p', id: b.id }] },
+          Math.min(a.id, b.id) + '/' + Math.max(a.id, b.id) + '/' + y);
         a.deeds.push(`Se casó con ${b.name}, de ${g.name}, en una boda real (año ${y}).`);
         b.deeds.push(`Se casó con ${a.name}, de ${f.name}, en una boda real (año ${y}).`);
         if (rel.st === 'paz' && r.chance(0.5)) this.makeAlliance(f, g);
@@ -55,7 +57,7 @@
   };
 
   // ───────── la unión
-  P.uniteCrowns = function (keep, lose, how, who, why) {
+  P.uniteCrowns = function (keep, lose, how, who, why, historyMarriage) {
     if (!keep.alive || !lose.alive || keep === lose || keep.merged != null || lose.merged != null || !lose.cities.length || !keep.cities.length) return false;
     const rl = this.peekRel(keep.id, lose.id); if (rl && rl.st === 'guerra') return false;
     for (const w of this.wars) if (w.active && ((has(w.att, keep.id) && has(w.def, lose.id)) || (has(w.def, keep.id) && has(w.att, lose.id)))) return false;
@@ -88,7 +90,11 @@
     this.territoryDirty = true;
     const parts = ['Unión de las coronas: ', ...(who ? [this.rp(who), ' reúne bajo su cetro '] : ['se unen ']), { k: 'f', id: keep.id, n: oldKeep }, ' y ', { k: 'f', id: lose.id, n: oldLose }];
     if (keep.baseName !== keepBase) parts.push('. Nace ', this.art(keep), this.rf(keep), '.'); else parts.push('.');
-    this.log(3, 'dinastia', parts, why);
+    const event = this.log(3, 'dinastia', parts, why);
+    this.historyRecord?.(event, { rule: 'uniteCrowns', causes: [historyMarriage],
+      primary: [{ k: 'f', id: keep.id }, { k: 'f', id: lose.id }, { k: 'p', id: who?.id }],
+      conditions: [{ name: 'vía de unión', value: how }],
+      effects: cities.filter(id => this.cities[id].faction === keep.id).map(id => ({ name: 'soberanía', ref: { k: 'c', id }, from: lose.id, to: keep.id })) });
     return true;
   };
 
@@ -104,7 +110,8 @@
       m.done = true;
       const [keep, lose, who] = fa.cities.length >= fb.cities.length ? [fa, fb, a] : [fb, fa, b];
       const sp = who === a ? b : a;
-      this.uniteCrowns(keep, lose, 'boda', who, `${a.name} y ${b.name} se habían casado en el ${m.y}. Ahora los dos reinaban: ${sp.name} cedió el gobierno a su cónyuge y los dos reinos pasaron a tener un mismo trono, aunque cada uno conservó sus leyes y sus fueros.`);
+      const marriage = this.historySource?.('royalMatchStep', Math.min(m.a, m.b) + '/' + Math.max(m.a, m.b) + '/' + m.y);
+      this.uniteCrowns(keep, lose, 'boda', who, `${a.name} y ${b.name} se habían casado en el ${m.y}. Ahora los dos reinaban: ${sp.name} cedió el gobierno a su cónyuge y los dos reinos pasaron a tener un mismo trono, aunque cada uno conservó sus leyes y sus fueros.`, marriage);
     }
   };
 
@@ -130,7 +137,11 @@
         const common = kids.filter(c => (c.father === sp.id || c.mother === sp.id) && c.rulerOf < 0).sort((p, q) => p.born - q.born)[0];
         if (common) {
           common.how = 'herencia'; common.pred = dead.id; common.house = f.house >= 0 && this.rng.chance(0.3) ? f.house : common.house;
-          this.setRuler(f, common);
+          if (!this.historyDisabled && this.historyContext) {
+            const match = (this.crownMatch || []).find(m => (m.a === dead.id && m.b === sp.id) || (m.b === dead.id && m.a === sp.id));
+            const marriage = match && this.historySource('royalMatchStep', Math.min(match.a, match.b) + '/' + Math.max(match.a, match.b) + '/' + match.y);
+            this.historyContext('coronation', { f: f.id, ch: common.id, spouse: sp.id, marriage }, () => this.setRuler(f, common));
+          } else this.setRuler(f, common);
           common.deeds.push(`Heredó ${f.name} de ${dead.female ? 'su madre' : 'su padre'}; por su otro progenitor, era heredero también de ${this.factions[sp.rulerOf].name} (año ${this.year}).`);
           return;
         }

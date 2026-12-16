@@ -1,0 +1,407 @@
+{
+  "laboratory": "Pixel Eras",
+  "node": "v24.24.0",
+  "runs": [
+    {
+      "configuration": {
+        "seed": 42,
+        "scenario": "continente",
+        "size": "pequeno",
+        "years": 500,
+        "trial": "natural",
+        "save": true,
+        "history": true,
+        "episodes": false
+      },
+      "version": {
+        "format": 2,
+        "rules": 2
+      },
+      "final": {
+        "year": 500,
+        "rng": 98722009,
+        "digest": "9814db57d4519bf2ce598c5af748c433eb80e6cf672a28b6a0699e610040af7a",
+        "population": 7618.7707969569465,
+        "populationByState": [
+          {
+            "id": 0,
+            "name": "Jefatura de Nichae",
+            "cities": 19,
+            "population": 2517.393565018059,
+            "era": 1,
+            "controlledTiles": 285
+          },
+          {
+            "id": 1,
+            "name": "Jefatura de Khe",
+            "cities": 18,
+            "population": 3104.953804892227,
+            "era": 1,
+            "controlledTiles": 328
+          },
+          {
+            "id": 3,
+            "name": "Confederación de Sei",
+            "cities": 9,
+            "population": 1688.0826259038715,
+            "era": 1,
+            "controlledTiles": 168
+          },
+          {
+            "id": 10,
+            "name": "Tribu de Hoqu",
+            "cities": 2,
+            "population": 257.2066215297857,
+            "era": 1,
+            "controlledTiles": 32
+          },
+          {
+            "id": 12,
+            "name": "Jefatura de Phaimaa",
+            "cities": 1,
+            "population": 51.13417961300087,
+            "era": 1,
+            "controlledTiles": 9
+          },
+          {
+            "id": 14,
+            "name": "Tribu de Chung",
+            "cities": 0,
+            "population": 0,
+            "era": 1,
+            "controlledTiles": 0
+          }
+        ],
+        "cities": [
+          49,
+          49
+        ],
+        "states": [
+          6,
+          15
+        ],
+        "concentrationCities": 0.3877551020408163,
+        "concentrationTiles": 0.39902676399026765,
+        "concentrationPopulation": 0.40753999400170865,
+        "wars": [
+          1,
+          9
+        ],
+        "warDuration": {
+          "completed": 8,
+          "mean": 11,
+          "max": 23
+        },
+        "cultures": [
+          5,
+          5
+        ],
+        "religions": [
+          6,
+          6
+        ],
+        "characters": [
+          154,
+          1512
+        ],
+        "houses": 153,
+        "populationInTransit": 0,
+        "institutions": {
+          "merchantHouses": [
+            3,
+            4
+          ],
+          "schools": 0,
+          "banks": 0,
+          "museums": 0,
+          "urbanHistoricalRecords": 0
+        },
+        "era": [
+          1,
+          1
+        ],
+        "eventSerial": 822,
+        "chronicle": 822,
+        "eventAnchors": 210,
+        "mythic": {
+          "natural": [],
+          "directed": []
+        },
+        "state": "active"
+      },
+      "checkpoints": [
+        {
+          "year": 100,
+          "rng": -2077915736,
+          "digest": "24d55b83d521be57f87e1569fa3a1e6a86e6a2ecc9e163cb0983ec010e5a1410",
+          "population": 298.72334092838014,
+          "cities": [
+            5,
+            5
+          ],
+          "states": [
+            5,
+            5
+          ],
+          "concentrationCities": 0.2,
+          "concentrationTiles": 0.203125,
+          "concentrationPopulation": 0.20944249073672241,
+          "wars": [
+            0,
+            0
+          ],
+          "warDuration": {
+            "completed": 0,
+            "mean": null,
+            "max": 0
+          },
+          "cultures": [
+            5,
+            5
+          ],
+          "religions": [
+            5,
+            5
+          ],
+          "characters": [
+            135,
+            301
+          ],
+          "houses": 38,
+          "populationInTransit": 0,
+          "institutions": {
+            "merchantHouses": [
+              0,
+              0
+            ],
+            "schools": 0,
+            "banks": 0,
+            "museums": 0,
+            "urbanHistoricalRecords": 0
+          },
+          "era": [
+            0,
+            0
+          ],
+          "eventSerial": 86,
+          "chronicle": 86,
+          "eventAnchors": 22,
+          "mythic": {
+            "natural": [],
+            "directed": []
+          },
+          "state": "active"
+        }
+      ],
+      "elapsedMs": 1760.123,
+      "phases": {
+        "territorio": {
+          "count": 499,
+          "totalMs": 292.912,
+          "p50Ms": 0.417,
+          "p95Ms": 1.544,
+          "maxMs": 2.237
+        },
+        "ciudades": {
+          "count": 499,
+          "totalMs": 69.382,
+          "p50Ms": 0.088,
+          "p95Ms": 0.358,
+          "maxMs": 2.301
+        },
+        "estados": {
+          "count": 499,
+          "totalMs": 151.432,
+          "p50Ms": 0.208,
+          "p95Ms": 0.716,
+          "maxMs": 2.36
+        },
+        "personajes": {
+          "count": 499,
+          "totalMs": 345.426,
+          "p50Ms": 0.627,
+          "p95Ms": 1.258,
+          "maxMs": 2.425
+        },
+        "vecinos": {
+          "count": 499,
+          "totalMs": 11.075,
+          "p50Ms": 0.001,
+          "p95Ms": 0.186,
+          "maxMs": 0.485
+        },
+        "diplomacia": {
+          "count": 499,
+          "totalMs": 37.07,
+          "p50Ms": 0.046,
+          "p95Ms": 0.196,
+          "maxMs": 2.83
+        },
+        "guerras": {
+          "count": 499,
+          "totalMs": 23.165,
+          "p50Ms": 0.002,
+          "p95Ms": 0.2,
+          "maxMs": 3.933
+        },
+        "ejercitos": {
+          "count": 499,
+          "totalMs": 28.806,
+          "p50Ms": 0.007,
+          "p95Ms": 0.345,
+          "maxMs": 1.713
+        },
+        "rutas": {
+          "count": 499,
+          "totalMs": 15.154,
+          "p50Ms": 0.001,
+          "p95Ms": 0.24,
+          "maxMs": 1.17
+        },
+        "comercio": {
+          "count": 499,
+          "totalMs": 24.77,
+          "p50Ms": 0.037,
+          "p95Ms": 0.112,
+          "maxMs": 0.534
+        },
+        "paisaje": {
+          "count": 499,
+          "totalMs": 109.75,
+          "p50Ms": 0.003,
+          "p95Ms": 1.649,
+          "maxMs": 3.472
+        },
+        "saga": {
+          "count": 499,
+          "totalMs": 581.279,
+          "p50Ms": 0.94,
+          "p95Ms": 2.574,
+          "maxMs": 19.342
+        },
+        "cierre": {
+          "count": 499,
+          "totalMs": 25.175,
+          "p50Ms": 0.029,
+          "p95Ms": 0.076,
+          "maxMs": 3.065
+        }
+      },
+      "rss": {
+        "endMiB": 152.34,
+        "sampledPeakMiB": 113.547,
+        "processPeakKiB": 157088
+      },
+      "history": {
+        "enabled": true,
+        "since": 1,
+        "records": 203,
+        "anchors": 210,
+        "edges": 35,
+        "valid": 35,
+        "absent": 0,
+        "retracted": 0,
+        "orderErrors": 0,
+        "maximumDepth": 1,
+        "withEffects": 9,
+        "entities": 249,
+        "legacies": 0,
+        "metadataBytes": 90408,
+        "summaries": 0,
+        "summarizedEvents": 0,
+        "coverage": {
+          "fundacion": {
+            "active": 41,
+            "structured": 0,
+            "summarized": 0
+          },
+          "cultura": {
+            "active": 36,
+            "structured": 0,
+            "summarized": 0
+          },
+          "dinastia": {
+            "active": 549,
+            "structured": 159,
+            "summarized": 0
+          },
+          "tecnologia": {
+            "active": 24,
+            "structured": 0,
+            "summarized": 0
+          },
+          "desastre": {
+            "active": 20,
+            "structured": 0,
+            "summarized": 0
+          },
+          "politica": {
+            "active": 59,
+            "structured": 0,
+            "summarized": 0
+          },
+          "religion": {
+            "active": 8,
+            "structured": 0,
+            "summarized": 0
+          },
+          "diplomacia": {
+            "active": 14,
+            "structured": 0,
+            "summarized": 0
+          },
+          "guerra": {
+            "active": 71,
+            "structured": 44,
+            "summarized": 0
+          }
+        },
+        "pathLengths": {
+          "0": 168,
+          "1": 35
+        },
+        "query": {
+          "count": 203,
+          "lookupMs": 0.128,
+          "expandColdMs": 0.712,
+          "expandWarmMs": 0.34
+        }
+      },
+      "anomalyCounts": {},
+      "anomalyExamples": {},
+      "populationChecks": {
+        "moves": 10,
+        "conurbations": 0,
+        "nomadPulses": 499
+      },
+      "errors": [],
+      "directedIntervention": null,
+      "persistence": {
+        "bytes": 364674,
+        "saveMs": 222.948,
+        "loadMs": 135.823,
+        "sameDigest": true,
+        "sameHistory": true,
+        "sameNextYear": true
+      },
+      "omittedScripts": [
+        "js/main.js",
+        "js/director.js",
+        "js/ux.js"
+      ],
+      "comparison": {
+        "available": true,
+        "priorDigest": "9814db57d4519bf2ce598c5af748c433eb80e6cf672a28b6a0699e610040af7a",
+        "sameDigest": true,
+        "sameRng": true,
+        "sameEventSerial": true,
+        "population": 0,
+        "activeCities": 0,
+        "activeStates": 0,
+        "wars": 0,
+        "historicalPeople": 0,
+        "events": 0
+      }
+    }
+  ]
+}

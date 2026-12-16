@@ -211,7 +211,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
     nf.subjY = this.year;
     setHolder(this, title, nf.id);
     if (title.tier === 3) for (const id of title.de) { const d = this.titles[id]; if (d.holder === f.id && d.de.some(x => this.cities[x].faction === nf.id)) setHolder(this, d, nf.id); }
-    this.territoryDirty = true;
+    this.markCityOwnershipChanged();
     kid.deeds.push(`Heredó ${this.tname(title)}${subj ? ' como vasallo de ' + f.name : ''} (año ${this.year}).`);
     return nf;
   };
@@ -318,15 +318,15 @@ var PX = globalThis.PX || (globalThis.PX = {});
     return p;
   };
   const _decl = P.declareWar;
-  P.declareWar = function (a, b) {
+  P.declareWar = function (a, b, observed) {
     const cl = this.dejureClaim(a, b);
     if (cl && this.rng.chance(0.55)) {
       const d = this.titles[cl.duchy];
-      const w = this.startWar([a], [b], 'reclamacion', { target: cl.target, cause: cl, name: 'Guerra por el ' + this.tname(d) });
+      const w = this.startWar([a], [b], 'reclamacion', { target: cl.target, cause: cl, observed, name: 'Guerra por el ' + this.tname(d) });
       if (w && w.type === 'reclamacion') w.goal = d.id;
       return;
     }
-    return _decl.call(this, a, b);
+    return _decl.call(this, a, b, observed);
   };
   const _end = P.endWar;
   P.endWar = function (war, outcome) {

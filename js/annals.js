@@ -106,7 +106,9 @@ var PX = globalThis.PX || (globalThis.PX = {});
     if (p.length <= 3 && !hitos.length) p.push(pickV(r, ['Por lo demás, poco cambió.', 'El resto fueron cosechas, bodas y elecciones.', 'Los cronistas apenas encontraron qué contar.']));
     const flat = p.flat().filter(x => x !== '' && x != null);
     for (let i = 0; i < flat.length - 1; i++) if (typeof flat[i] === 'string' && flat[i + 1] === 'el ' && /(^| )(de|a) $/.test(flat[i])) { flat[i] = flat[i].replace(/(^| )(de|a) $/, (m, sp, q) => sp + (q === 'de' ? 'del' : 'al') + ' '); flat.splice(i + 1, 1); }
-    (this.centuries || (this.centuries = [])).push({ c: cn, y0, y1, title, parts: flat, hitos: hitos.slice(-3).map(e => e.id), top: top ? top.id : -1 });
+    const anchors = hitos.slice(-3).map(e => e.id);
+    for (const id of anchors) this.pinEvent(id);
+    (this.centuries || (this.centuries = [])).push({ c: cn, y0, y1, title, parts: flat, hitos: anchors, top: top ? top.id : -1 });
   };
 
   // ── las grandes historias: arcos con principio y final, sacados de lo que ya pasó

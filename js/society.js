@@ -9,26 +9,78 @@ var PX = globalThis.PX || (globalThis.PX = {});
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 
   // ═════════ 1. conurbaciones
+  P.successorCity = function (id) {
+    const seen = new Set();
+    let city = this.cities[id];
+    while (city && !city.alive && city.merged != null && !seen.has(city.id)) {
+      seen.add(city.id);
+      city = this.cities[city.merged];
+    }
+    return city?.alive ? city : null;
+  };
+
+  P.moveUrbanHeritage = function (big, small) {
+    const y = this.year, history = big.urbanHeritage || (big.urbanHeritage = []);
+    for (const entry of small.urbanHeritage || []) history.push(entry.status === 'trasladada' ? { ...entry, status: 'histórica', ended: y } : entry);
+    for (const type of ['school', 'bank', 'museum']) {
+      const object = small[type];
+      if (!object) continue;
+      const active = !big[type] || big[type] === object;
+      if (active) big[type] = object;
+      const record = { type, from: small.id, to: big.id, y, status: active ? 'trasladada' : 'histórica', institution: object };
+      history.push(record);
+      (small.urbanArchive || (small.urbanArchive = [])).push(record);
+      delete small[type];
+    }
+    for (const artifact of this.artifacts || []) {
+      if (artifact.lost || artifact.city !== small.id) continue;
+      artifact.home ??= small.id;
+      artifact.city = big.id;
+      artifact.hist.push({ y, from: small.id, to: big.id, t: `Trasladado de ${small.name} a ${big.name} al unirse ambas ciudades.` });
+    }
+    const houses = (this.houses2 || []).filter(house => house.alive);
+    let portAssigned = houses.some(house => house.ports.includes(big.id));
+    for (const house of houses) {
+      const hadPort = house.ports.includes(small.id);
+      if (house.seat !== small.id && !house.branches.includes(small.id) && !hadPort) continue;
+      if (house.seat === small.id) house.seat = big.id;
+      house.branches = [...new Set(house.branches.map(id => id === small.id ? big.id : id))];
+      if (hadPort) {
+        house.ports = house.ports.filter(id => id !== small.id);
+        if (!portAssigned && big.coastal && big.port >= 0) { house.ports.push(big.id); portAssigned = true; }
+      }
+      house.hist.push({ y, txt: `Trasladó su presencia comercial de ${small.name} a ${big.name}.` });
+    }
+  };
+
   P.mergeCity = function (big, small) {
+    if (!big?.alive || !small?.alive || big === small || big.faction !== small.faction) return false;
     const L = this.land, y = this.year;
     const f = this.factions[big.faction];
+    const before = big.pop;
+    const incoming = this.mixOf(small).map(m => ({ cul: m.cul, rel: m.rel, n: m.p * small.pop }));
     big.pop += small.pop; if (big.pop > big.peak) big.peak = big.pop;
+    this.receiveCohorts(big, incoming, before);
     (big.barrios || (big.barrios = [])).push(small.name, ...(small.barrios || []));
-    big.wonders.push(...small.wonders);
-    if (small.art) (big.art || (big.art = [])).push(...small.art);
-    if (small.school && !big.school) big.school = small.school;
-    if (small.bank && !big.bank) big.bank = small.bank;
+    for (const wonder of small.wonders) if (!big.wonders.includes(wonder)) big.wonders.push(wonder);
+    if (small.art) {
+      const art = big.art || (big.art = []);
+      for (const work of small.art) if (!art.includes(work)) art.push(work);
+    }
+    this.moveUrbanHeritage(big, small);
     for (const sh of this.shrines || []) if (sh.city === small.id) sh.city = big.id;
     for (const id of this.figures || []) { const ch = this.chars[id]; if (ch && ch.city === small.id) ch.city = big.id; }
     if (L && small.urban) {
-      for (const t of small.urban) { if (L.owner[t] === small.id) { L.owner[t] = big.id; big.urban.push(t); } }
-      for (const t of small.fields || []) { if (L.owner[t] === small.id) { L.owner[t] = big.id; big.fields.push(t); } }
+      const urban = big.urban || (big.urban = []), fields = big.fields || (big.fields = []);
+      for (const t of small.urban) { if (L.owner[t] === small.id) { L.owner[t] = big.id; urban.push(t); } }
+      for (const t of small.fields || []) { if (L.owner[t] === small.id) { L.owner[t] = big.id; fields.push(t); } }
       small.urban = []; small.fields = [];
     }
     if (f.capital === small.id) f.capital = big.id;
     small.alive = false; small.destroyed = y; small.pop = 0; small.merged = big.id;
     // su sitio no queda libre: ahora es un barrio de la gran ciudad (no se funda otra aldea encima)
-    this.territoryDirty = true;
+    this.markCityOwnershipChanged();
+    return true;
   };
   P.conurbStep = function () {
     const y = this.year;
@@ -51,8 +103,23 @@ var PX = globalThis.PX || (globalThis.PX = {});
         if (o.id === f.capital && !twin) continue;
         const was = o.name, wasPop = o.pop;
         this.mergeCity(big, o); gone.add(o.id); per.set(f.id, (per.get(f.id) || 0) + 1);
-        if (twin) this.log(big.pop >= 30000 ? 2 : 1, 'fundacion', [this.rc(big), ' y ', { k: 'c', id: o.id, n: was }, ' crecen hasta tocarse: forman una sola gran ciudad, y ', was, ' pasa a ser uno de sus barrios.'], `Entre las dos ya no quedaban campos, solo calles. ${PX.fmtNum(Math.round(big.pop))} habitantes vivían ahora bajo un mismo nombre.`);
-        else if (wasPop > 300) this.log(1, 'fundacion', ['La ciudad de ', this.rc(big), ' crece y engulle la aldea de ', was, ', que pasa a ser un barrio.']);
+        let event;
+        if (twin) event = this.log(big.pop >= 30000 ? 2 : 1, 'fundacion', [this.rc(big), ' y ', { k: 'c', id: o.id, n: was }, ' crecen hasta tocarse: forman una sola gran ciudad, y ', was, ' pasa a ser uno de sus barrios.'], `Entre las dos ya no quedaban campos, solo calles. ${PX.fmtNum(Math.round(big.pop))} habitantes vivían ahora bajo un mismo nombre.`);
+        else if (wasPop > 300) event = this.log(1, 'fundacion', ['La ciudad de ', this.rc(big), ' crece y engulle la aldea de ', was, ', que pasa a ser un barrio.']);
+        if (event && !this.historyDisabled) {
+          const effects = [{ name: 'población incorporada', from: o.id, to: big.id, value: wasPop }];
+          for (const item of o.urbanArchive || []) if (item.y === y && item.to === big.id) {
+            effects.push({ name: 'institución urbana', value: item.type, status: item.status, from: o.id, to: big.id });
+          }
+          for (const artifact of this.artifacts || []) {
+            const move = artifact.hist.at(-1);
+            if (artifact.city === big.id && move?.from === o.id && move.y === y) effects.push({
+              name: 'patrimonio trasladado', ref: { k: 'a', id: artifact.id }, from: o.id, to: big.id,
+            });
+          }
+          this.historyRecord?.(event, { rule: 'conurbStep', primary: [{ k: 'c', id: o.id }, { k: 'c', id: big.id }],
+            conditions: [{ name: 'distancia', value: d }, { name: 'modalidad', value: twin ? 'gemelas' : 'aldea' }], effects });
+        }
         break;
       }
     }
@@ -189,16 +256,15 @@ var PX = globalThis.PX || (globalThis.PX = {});
     if (y % 5 !== 3) return;
     for (const f of this.factions) {
       if (!f.alive || f.era < 6 || f.cities.length < 3) continue;
-      const cs = f.cities.map(id => this.cities[id]);
+      const cs = f.cities.map(id => this.cities[id]).filter(c => c?.alive && c.faction === f.id);
       const hubs = cs.filter(c => c.level >= 4).sort((a, b) => b.pop - a.pop).slice(0, 3);
       if (!hubs.length) continue;
       let moved = 0;
       for (const c of cs) {
         if (c.level >= 4 || c.pop < 40) continue;
         const m = c.pop * (f.era >= 7 ? 0.03 : 0.012);
-        c.pop -= m; moved += m;
+        for (const h of hubs) moved += this.movePeople(c, h, null, null, m / hubs.length);
       }
-      for (const h of hubs) h.pop += moved / hubs.length;
       if (moved > 2000 && !f.exodusY) { f.exodusY = y; this.log(2, 'fundacion', ['Éxodo rural en ', this.rf(f), ': los campesinos abandonan sus aldeas para buscar trabajo en ', this.rc(hubs[0]), '.'], 'En las aldeas solo quedaban los viejos. En la ciudad, los recién llegados se hacinaban en barrios sin agua ni luz.'); }
     }
   };

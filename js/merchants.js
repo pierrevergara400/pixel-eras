@@ -726,8 +726,19 @@
         if (k === 'militar') done = this.revMilitary(f, ru, rec);
         else if (k === 'palaciego') done = this.revPalace(f, ru);
         else if (k === 'religioso') done = this.revReligious(f, ru);
-        else if (k === 'burgues') done = this.revBourgeois(f, ru);
-        else if (k === 'popular') done = this.revPopular(f, ru);
+        else if (k === 'burgues' || k === 'popular') {
+          const run = () => k === 'burgues' ? this.revBourgeois(f, ru) : this.revPopular(f, ru);
+          if (this.historyDisabled || !this.historyContext) done = run();
+          else {
+            const factors = [{ name: 'presión aplicada', value: press[k] }, { name: 'probabilidad aplicada', value: press[k] * P2[k] }];
+            for (const group of k === 'burgues' ? ['mer', 'ari'] : ['cam', 'tra']) {
+              factors.push({ name: 'peso del estamento ' + group, value: est[group] });
+              if (k === 'popular' || group === 'mer') factors.push({ name: 'ánimo del estamento ' + group, value: M[group] });
+            }
+            done = this.historyContext('regime', { f: f.id, ruler: ru.id, rule: 'revolutionStep.' + k, kind: k, factors,
+              conditions: [{ name: 'era', value: e }, { name: 'comprobaciones consecutivas de presión', value: sust[k] }] }, run);
+          }
+        }
         else if (k === 'autogolpe') done = this.revAutogolpe(f, ru);
         if (done) { this.revCount = (this.revCount || 0) + 1; f.lastRevY = y; this._lastRevW = y; f.lastCoupY = y; return; }
       }
@@ -863,7 +874,8 @@
       this.setRuler(f, ch, true); f.house = house.id;
       ch.deeds.push(`Se puso al frente del alzamiento popular y tomó el poder (año ${y}).`);
       if (f.era >= 5) (f.reforms || (f.reforms = {})).servidumbre = y;
-      this.log(3, 'politica', ['Alzamiento popular en ', this.art(f), this.rf(f), ': ', this.rp(ch), ' derroca a ', this.rp(ru), '.'], why + ' Los siervos quemaron los registros de sus señores y marcharon sobre la capital.');
+      const event = this.log(3, 'politica', ['Alzamiento popular en ', this.art(f), this.rf(f), ': ', this.rp(ch), ' derroca a ', this.rp(ru), '.'], why + ' Los siervos quemaron los registros de sus señores y marcharon sobre la capital.');
+      this.historyRegimeEvent?.(event, f, f.gov, { name: 'gobernante', from: ru.id, to: ch.id });
     }
     hurt(this, f, 0.08);
     f.legit.pop = Math.min(100, f.legit.pop + 15);

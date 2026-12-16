@@ -1,0 +1,32 @@
+{
+  "seed": 42,
+  "scenario": "continente",
+  "size": "pequeno",
+  "migration": {
+    "targetCohortBefore": 5,
+    "requested": 20,
+    "moved": 20,
+    "totalAfter": 200
+  },
+  "conurbation": {
+    "populationBefore": 40,
+    "populationAfter": 40,
+    "oldId": 1,
+    "successor": 0,
+    "nativeCulture": 0,
+    "smallCulture": 1,
+    "smallCultureShareAfter": 0,
+    "school": "Escuela receptora"
+  },
+  "climate": {
+    "foundInland": true,
+    "port": -1,
+    "populationAfter": 980
+  },
+  "persistence": {
+    "sharedReferencePreserved": true,
+    "unknownVersion": 999,
+    "unknownVersionAccepted": true
+  },
+  "errors": []
+}

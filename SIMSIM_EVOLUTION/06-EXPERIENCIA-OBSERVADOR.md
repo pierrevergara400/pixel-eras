@@ -1,0 +1,22 @@
+# 06 · The Observer — mirar, seguir y comprender
+
+**Verificado.** Atlas y buscador ya reúnen entidades, la ficha enruta por claves, el Director detecta episodios, el Cronista compone siglos, `mapview` almacena capturas, y `lineage` permite explorar parentesco. Reusar estas superficies y sus rutas. [Atlas/seguimiento](../js/hud.js) · [Fichas](../js/ui.js#L160) · [Director](../js/director.js#L205) · [Cronista](../js/chronicler.js#L354) · [Mapas](../js/mapview.js#L136) · [Linaje](../js/lineage.js)
+
+| Necesidad | Superficie existente y extensión | Interacción y jerarquía |
+|---|---|---|
+| Enciclopedia y archivo de extintos | Atlas, ficha y buscador | Índice único con filtros por tipo, época, estado y región. Incluir nombres anteriores y sucesores. Estado extinto y causa de desaparición visibles en la primera pantalla; ficha de legado conserva ciudades/dinastía, instituciones y diáspora. |
+| Árbol causal, comparación y seguimiento | Crónica y ficha de evento | Selector **Antes / Después / Versiones** y expansión vecinal de hasta cinco nodos, detalle por clic. Seguir hilo/tema además de actor. Comparar dos periodos por indicadores y evidencia; las señales inferidas llevan marca. |
+| Panteón y récords | Atlas y estadísticas de anales | Vistas filtradas de personajes por legado y periodo. Récords fechados y por escenario, como guerra más larga, Estado más duradero, culto de mayor difusión y centro de mayor continuidad. Enlace al momento y métrica. |
+| Atlas eco/cultural/lingüístico/religioso | Capas existentes y fichas | Modo temporal comparte controles. Mostrar porcentajes agregados y regiones, rutas/bienes, áreas de lengua, minorías y dispersión de fe. Distinguir cobertura histórica de información reconstruida. |
+| Director cinematográfico | Director, encuadres y cámara | Ofrecer tres modos optativos: continuo, resumen de hitos y recorridos de episodio. Escenas cortas a partir de eventos enlazados, con pausa opcional y devolución inmediata de cámara al usuario. Reusar eventos ya vistos. |
+| Siglos y comparaciones | Cronista, anales, mapas históricos | Resumen por siglo con principales transformaciones, cobertura y otros siglos accesibles desde ficha. Dos épocas con mismo tamaño de vista y leyendas. Intervalos de muestreo explícitos, sin interpolar cambios de titularidad no demostrados. |
+| Explorador de instituciones y tesoros | Atlas, museo y ficha urbana | Rastrear sede, procedencia, custodios, pérdida y redescubrimiento; filtrar activas e históricas. Una escuela trasladada abre la misma identidad. |
+| Biografía y genealogía | Ficha de personaje y árbol actual | Alternar familia, sucesión y legado. Buscar hijos, casas y vínculos fechados, con nodos plegados y “progenitor desconocido” cuando falta evidencia. Mostrar la cronología incompatible sin alterarla por interfaz. |
+
+## Camino de uso propuesto
+
+Un observador ve “El tratado que cerró el paso del norte”. Abre el hecho desde el Director o Crónica, consulta **Después**, sigue el hilo de migración y abre el mapa de dos fechas. En la ficha de la ciudad nueva ve la proporción documentada y las instituciones trasladadas. Si pausa, el historial del episodio conserva selección y posición de cámara. Un usuario que prefiere observación libre desactiva recomendaciones y mantiene acceso a las mismas fichas.
+
+**Presupuesto de atención y técnica.** Al cargar mostrar un resumen breve y ampliar por gesto. Búsqueda paginada por prefijo/alias, lista virtual en crónicas largas y consultas por año/entidad mediante índices. El grafo provoca lecturas solo del subárbol visible y el recorrido de teclado mueve foco de forma predecible. Historias del Director compiten por un presupuesto de interrupciones, con señales de repetición por arco y control de pausa/sonido/movimiento. Si falta archivo, guardar el acceso a la cronología existente y mostrar qué datos permanecen disponibles. [Peso de eventos](../js/events.js#L52) · [Seguimiento](../js/hud.js#L41) · [Causalidad](02-CAUSALIDAD-HISTORICA.md)
+
+**Aceptación.** En navegador, tres recorridos sin ayuda: seguir una causa, abrir un país extinto y comparar épocas, con teclado y ratón. Guardar/cargar preserva identificadores de seguimiento y el Director no reemite todo el pasado. Probar pausa, filtros, búsqueda con diacríticos, capítulo sin rastros disponibles y mapa con capturas podadas. Meta inicial de apertura p95 ≤150 ms para ficha causal en perfil medido. Lanzar causalidad y archivo por etapas sin rediseño de todo el panel.

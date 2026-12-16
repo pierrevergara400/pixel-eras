@@ -1,0 +1,373 @@
+{
+  "seed": 42,
+  "scenario": "continente",
+  "size": "pequeno",
+  "requestedYear": 500,
+  "variant": "errante",
+  "intervention": "",
+  "interventionYear": 130,
+  "checkpoints": [
+    {
+      "year": 1,
+      "rng": 1501687313,
+      "digest": "9b8f3638c8c1f712ce5712961262378e0ea801754d26d680b3e4993ad6365490",
+      "population": 100,
+      "cities": [
+        5,
+        5
+      ],
+      "states": [
+        5,
+        5
+      ],
+      "governments": {
+        "tribu": 5
+      },
+      "characters": [
+        16,
+        16
+      ],
+      "houses": 10,
+      "religions": [
+        5,
+        5
+      ],
+      "cultures": [
+        5,
+        5
+      ],
+      "wars": [
+        0,
+        0
+      ],
+      "era": [
+        0,
+        0
+      ],
+      "chronicle": 13,
+      "eventSerial": 13,
+      "archive": {
+        "myths": 0,
+        "maps": 0,
+        "items": 0
+      },
+      "emperor": null,
+      "demigods": []
+    },
+    {
+      "year": 100,
+      "rng": 636418353,
+      "digest": "d87b895122587aa0c1933955a17a5b6867c837650613fc635608e2d8ed8c20aa",
+      "population": 291,
+      "cities": [
+        5,
+        5
+      ],
+      "states": [
+        5,
+        5
+      ],
+      "governments": {
+        "tribu": 5
+      },
+      "characters": [
+        104,
+        253
+      ],
+      "houses": 28,
+      "religions": [
+        5,
+        5
+      ],
+      "cultures": [
+        5,
+        5
+      ],
+      "wars": [
+        0,
+        0
+      ],
+      "era": [
+        0,
+        0
+      ],
+      "chronicle": 82,
+      "eventSerial": 82,
+      "archive": {
+        "myths": 0,
+        "maps": 4,
+        "items": 0
+      },
+      "emperor": null,
+      "demigods": []
+    }
+  ],
+  "final": {
+    "year": 500,
+    "rng": -1601233211,
+    "digest": "62f932884ee11deb04d5e7b8f905cb1d9555a377db34c10ff08c2c7136a5b2fb",
+    "population": 10480,
+    "cities": [
+      62,
+      62
+    ],
+    "states": [
+      8,
+      10
+    ],
+    "governments": {
+      "tribu": 3,
+      "jefatura": 5
+    },
+    "characters": [
+      164,
+      1295
+    ],
+    "houses": 132,
+    "religions": [
+      7,
+      8
+    ],
+    "cultures": [
+      5,
+      5
+    ],
+    "wars": [
+      1,
+      5
+    ],
+    "era": [
+      1,
+      1
+    ],
+    "chronicle": 720,
+    "eventSerial": 720,
+    "archive": {
+      "myths": 4,
+      "maps": 20,
+      "items": 3
+    },
+    "emperor": {
+      "v": "errante",
+      "y": 130,
+      "by": "auditoria",
+      "city": 3,
+      "phase": "vaga",
+      "rise": 132,
+      "feats": [
+        {
+          "y": 134,
+          "t": "En Kaigrul, Iedrard dicta a los escribas un tratado de medicina y se va antes de que lo terminen de copiar."
+        },
+        {
+          "y": 141,
+          "t": "En Khe, Iedrard dicta a los escribas un tratado de medicina y se va antes de que lo terminen de copiar."
+        },
+        {
+          "y": 154,
+          "t": "En Kaigrul, Iedrard se sienta con los niños y les enseña las estrellas."
+        },
+        {
+          "y": 162,
+          "t": "Iedrard cruza la frontera de Kaigrul sin escolta; los soldados le abren paso sin saber por qué."
+        },
+        {
+          "y": 168,
+          "t": "Iedrard detiene con una sola palabra una pelea de cuchillos en el mercado de Nichae."
+        },
+        {
+          "y": 181,
+          "t": "En Ruusul, Iedrard dicta a los escribas un tratado de medicina y se va antes de que lo terminen de copiar."
+        },
+        {
+          "y": 191,
+          "t": "Iedrard duerme en el establo de Kaigrul y deja al marcharse un pozo nuevo."
+        },
+        {
+          "y": 197,
+          "t": "Iedrard duerme en el establo de Phaimaa y deja al marcharse un pozo nuevo."
+        },
+        {
+          "y": 210,
+          "t": "Los viejos de Kaigrul juran que Iedrard ya pasó por allí cuando ellos eran niños, con la misma cara."
+        },
+        {
+          "y": 220,
+          "t": "Los viejos de Nichae juran que Iedrard ya pasó por allí cuando ellos eran niños, con la misma cara."
+        },
+        {
+          "y": 231,
+          "t": "Iedrard cruza la frontera de Ruusul sin escolta; los soldados le abren paso sin saber por qué."
+        },
+        {
+          "y": 244,
+          "t": "Iedrard detiene con una sola palabra una pelea de cuchillos en el mercado de Phaimaa."
+        },
+        {
+          "y": 254,
+          "t": "Iedrard detiene con una sola palabra una pelea de cuchillos en el mercado de Kaigrul."
+        },
+        {
+          "y": 261,
+          "t": "Los viejos de Khe juran que Iedrard ya pasó por allí cuando ellos eran niños, con la misma cara."
+        },
+        {
+          "y": 268,
+          "t": "Iedrard duerme en el establo de Khe y deja al marcharse un pozo nuevo."
+        },
+        {
+          "y": 274,
+          "t": "Los viejos de Ruusul juran que Iedrard ya pasó por allí cuando ellos eran niños, con la misma cara."
+        }
+      ],
+      "nextFeat": 285,
+      "sons": [],
+      "visits": [
+        {
+          "y": 130,
+          "c": 0,
+          "f": 0,
+          "t": "enseñó a sus sabios"
+        },
+        {
+          "y": 131,
+          "c": 4,
+          "f": 4,
+          "t": "enseñó a sus sabios"
+        },
+        {
+          "y": 138,
+          "c": 1,
+          "f": 1,
+          "t": "enseñó a sus sabios"
+        },
+        {
+          "y": 151,
+          "c": 4,
+          "f": 4,
+          "t": "enseñó a sus sabios"
+        },
+        {
+          "y": 164,
+          "c": 0,
+          "f": 0,
+          "t": "enseñó a sus sabios"
+        },
+        {
+          "y": 173,
+          "c": 3,
+          "f": 3,
+          "t": "enseñó a sus sabios"
+        },
+        {
+          "y": 185,
+          "c": 4,
+          "f": 4,
+          "t": "enseñó a sus sabios"
+        },
+        {
+          "y": 196,
+          "c": 2,
+          "f": 2,
+          "t": "enseñó a sus sabios"
+        },
+        {
+          "y": 208,
+          "c": 4,
+          "f": 4,
+          "t": "enseñó a sus sabios"
+        },
+        {
+          "y": 219,
+          "c": 0,
+          "f": 0,
+          "t": "enseñó a sus sabios"
+        },
+        {
+          "y": 226,
+          "c": 3,
+          "f": 3,
+          "t": "enseñó a sus sabios"
+        },
+        {
+          "y": 234,
+          "c": 2,
+          "f": 2,
+          "t": "corrigió a Giakhis"
+        },
+        {
+          "y": 248,
+          "c": 4,
+          "f": 4,
+          "t": "enseñó a sus sabios"
+        },
+        {
+          "y": 260,
+          "c": 1,
+          "f": 1,
+          "t": "enseñó a sus sabios"
+        },
+        {
+          "y": 268,
+          "c": 3,
+          "f": 3,
+          "t": "enseñó a sus sabios"
+        }
+      ],
+      "peak": 0,
+      "legend": "No tiene sombra a mediodía, y los perros se tumban a su paso.",
+      "next": 287,
+      "dl": 278,
+      "ended": "partida",
+      "endY": 278,
+      "text": "Se despidió en Ruusul en el año 278, prometiendo volver cuando la humanidad esté a punto de perderse."
+    },
+    "demigods": []
+  },
+  "maximum": {
+    "cities": 62,
+    "dominance": 0.375,
+    "dominanceYear": 315
+  },
+  "counts": {
+    "cultura": 63,
+    "fundacion": 58,
+    "dinastia": 412,
+    "tecnologia": 32,
+    "desastre": 23,
+    "politica": 67,
+    "religion": 10,
+    "diplomacia": 11,
+    "guerra": 44
+  },
+  "anomalies": {
+    "ownerListMissingCityYears": 69
+  },
+  "examples": {
+    "ownerListMissingCityYears": {
+      "year": 142,
+      "value": [
+        5,
+        4
+      ]
+    }
+  },
+  "elapsedMs": 7776,
+  "errors": [],
+  "persistence": {
+    "bytes": 334370,
+    "meta": {
+      "audit": true
+    },
+    "sameProjection": true,
+    "sameSharedEvent": true,
+    "nextYearMatches": true
+  },
+  "memoryMiB": 128,
+  "scriptsLoaded": 62,
+  "scriptsOmitted": [
+    "js/main.js",
+    "js/director.js",
+    "js/ux.js"
+  ]
+}

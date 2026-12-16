@@ -1,0 +1,104 @@
+{
+  "node": "v24.24.0",
+  "exit": 0,
+  "tests": [
+    {
+      "name": "QA-01 motor aislado, huellas auditadas o replay de reglas vigentes",
+      "status": "ok"
+    },
+    {
+      "name": "F-02 el clima distingue costa, puerto cero, interior y abandono",
+      "status": "ok"
+    },
+    {
+      "name": "F-01 una y tres ciudades resuelven el proyecto sin ordenar una muerte",
+      "status": "ok"
+    },
+    {
+      "name": "F-01 sin traidor vivo se puede consolidar",
+      "status": "ok"
+    },
+    {
+      "name": "F-01 una guerra rechazada no marca traición ni duplica Estado al reintentar",
+      "status": "ok"
+    },
+    {
+      "name": "F-01 guardar durante traición y honrar el resultado de guerra una vez",
+      "status": "ok"
+    },
+    {
+      "name": "F-04 la solicitud superior a una cohorte conserva cabezas y fe",
+      "status": "ok"
+    },
+    {
+      "name": "F-04 refugiados conservan la fe de las cohortes elegibles",
+      "status": "ok"
+    },
+    {
+      "name": "F-04 persecución y paro trasladan cohortes desde sus productores reales",
+      "status": "ok"
+    },
+    {
+      "name": "F-03 la barrera reconcilia fundación, captura, anexión, restauración y desaparición",
+      "status": "ok"
+    },
+    {
+      "name": "F-03 propiedad canónica al cierre de 300 años",
+      "status": "ok"
+    },
+    {
+      "name": "F-05 conurbación pondera cultura y fe, conserva ID y registra compactación",
+      "status": "ok"
+    },
+    {
+      "name": "F-07 nacimiento válido para ambos padres y filiaciones no biológicas",
+      "status": "ok"
+    },
+    {
+      "name": "F-08 matrimonios recíprocos e historial intacto ante anomalías legadas",
+      "status": "ok"
+    },
+    {
+      "name": "F-09 lee una partida V1 producida por la base y reanuda un V2",
+      "status": "ok"
+    },
+    {
+      "name": "F-09 rechaza formatos futuros, datos truncados y referencias corruptas",
+      "status": "ok"
+    },
+    {
+      "name": "F-10 el ejecutor no confirma un generador fallido ni permite guardarlo",
+      "status": "ok"
+    },
+    {
+      "name": "F-10 cursor por cuadros y avance síncrono consumen el mismo año",
+      "status": "ok"
+    },
+    {
+      "name": "F-06 conurbación preserva escuelas, patrimonio y procedencia sin duplicar",
+      "status": "ok"
+    },
+    {
+      "name": "F-11 las extensiones migradas preservan orden, contexto y huella",
+      "status": "ok"
+    },
+    {
+      "name": "F-12 el ejecutor y la entrada web comparten creación después del registro",
+      "status": "ok"
+    },
+    {
+      "name": "F-13 la ceniza regional entre lustros afecta cosechas y expira",
+      "status": "ok"
+    },
+    {
+      "name": "F-14 un mito conserva la entrada podada y una retractación queda distinguida",
+      "status": "ok"
+    },
+    {
+      "name": "F-04 los nómadas conservan población en tránsito y se asientan una sola vez",
+      "status": "ok"
+    }
+  ],
+  "passed": 24,
+  "failed": 0
+}

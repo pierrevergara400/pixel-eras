@@ -40,10 +40,11 @@
         do(s, ch) { ch.blessed = s.year + 40; return null; } },
       { k: 'inspira', n: 'Inspirarle', c: 2, d: 'Mejora sus capacidades (+3 en su punto fuerte, +1 en el resto).', ok: (s, ch) => alive(ch) && s.age(ch) >= 12 && !ch.inspired,
         do(s, ch) { const ks = ['mar', 'dip', 'ste', 'lea']; const top = ks.reduce((a, b) => (ch[b] > ch[a] ? b : a)); for (const k of ks) ch[k] = Math.min(25, ch[k] + (k === top ? 3 : 1)); ch.inspired = s.year; ch.deeds.push(`Tuvo una revelación que le cambió la vida (año ${s.year}).`); return null; } },
-      { k: 'heredero', n: 'Que tenga un heredero', c: 3, d: 'Nace un hijo o una hija de este soberano.', ok: (s, ch) => alive(ch) && ch.rulerOf >= 0 && ch.reignEnd == null && s.age(ch) >= 18 && s.age(ch) <= (ch.female ? 44 : 65),
+      { k: 'heredero', n: 'Que tenga un heredero', c: 3, d: 'Nace un hijo o una hija de este soberano.', ok: (s, ch) => alive(ch) && ch.rulerOf >= 0 && ch.reignEnd == null && s.age(ch) >= s.parentAgeMinimum() && s.age(ch) <= (ch.female ? 44 : 65),
         do(s, ch) {
           const f = s.factions[ch.rulerOf], sp = s.chars[ch.spouse];
-          const kid = s.newChar({ f, house: s.houses[ch.house], female: s.rng.chance(0.5), born: s.year, culture: s.cultures[f.culture], court: f.id, father: ch.female ? (alive(sp) ? sp : null) : ch, mother: ch.female ? ch : (alive(sp) ? sp : null) });
+          const partner = alive(sp) && s.age(sp) >= s.parentAgeMinimum() ? sp : null;
+          const kid = s.newChar({ f, house: s.houses[ch.house], female: s.rng.chance(0.5), born: s.year, culture: s.cultures[f.culture], court: f.id, father: ch.female ? partner : ch, mother: ch.female ? ch : partner });
           return [['Nace ', s.rp(kid), ', ', kid.female ? 'hija' : 'hijo', ' de ', s.rp(ch), '. La corte celebra que la línea continúa.'], '', 1];
         } },
     ],

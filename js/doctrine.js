@@ -519,7 +519,7 @@
       try {
         const c0 = this.chron.length;
         this.foundReligion(this.factions[c.faction], rel, c);
-        for (let i = this.chron.length - 1; i >= c0; i--) if (/Cisma/.test(txtOf(this.chron[i]))) { this.chron.splice(i, 1); break; }
+        for (let i = this.chron.length - 1; i >= c0; i--) if (/Cisma/.test(txtOf(this.chron[i]))) { this.retractEventAt(i); break; }
       } finally { this._docForce = null; }
       if (this.religions.length === n0) return;
       const nu = this.religions[this.religions.length - 1];

@@ -1,0 +1,383 @@
+{
+  "seed": 808,
+  "scenario": "archipielago",
+  "size": "pequeno",
+  "requestedYear": 5000,
+  "variant": "",
+  "intervention": "",
+  "checkpoints": [
+    {
+      "year": 1,
+      "rng": 866521100,
+      "digest": "7f6959c08dd5764edd6e634243d13e958cfae3816f65a7eb4a378257758e135b",
+      "population": 60,
+      "cities": [
+        3,
+        3
+      ],
+      "states": [
+        3,
+        3
+      ],
+      "governments": {
+        "tribu": 3
+      },
+      "characters": [
+        9,
+        9
+      ],
+      "houses": 6,
+      "religions": [
+        3,
+        3
+      ],
+      "cultures": [
+        3,
+        3
+      ],
+      "wars": [
+        0,
+        0
+      ],
+      "era": [
+        0,
+        0
+      ],
+      "chronicle": 13,
+      "eventSerial": 13,
+      "archive": {
+        "myths": 0,
+        "maps": 0,
+        "items": 0
+      },
+      "emperor": null,
+      "demigods": []
+    },
+    {
+      "year": 100,
+      "rng": 321286152,
+      "digest": "f98956b8f2d367d28b9488dfc3b9e45c53c95d288cea1dfe96e78f912cb5c349",
+      "population": 171,
+      "cities": [
+        3,
+        3
+      ],
+      "states": [
+        3,
+        3
+      ],
+      "governments": {
+        "tribu": 2,
+        "ancianos": 1
+      },
+      "characters": [
+        66,
+        169
+      ],
+      "houses": 19,
+      "religions": [
+        3,
+        3
+      ],
+      "cultures": [
+        3,
+        3
+      ],
+      "wars": [
+        0,
+        0
+      ],
+      "era": [
+        0,
+        0
+      ],
+      "chronicle": 40,
+      "eventSerial": 40,
+      "archive": {
+        "myths": 0,
+        "maps": 4,
+        "items": 0
+      },
+      "emperor": null,
+      "demigods": []
+    },
+    {
+      "year": 500,
+      "rng": 915410751,
+      "digest": "604e79e58b7665cdd6f616d9ceed278f635b0b6bcee963f078aabe1526335699",
+      "population": 2873,
+      "cities": [
+        16,
+        16
+      ],
+      "states": [
+        3,
+        3
+      ],
+      "governments": {
+        "jefatura": 3
+      },
+      "characters": [
+        100,
+        975
+      ],
+      "houses": 100,
+      "religions": [
+        3,
+        4
+      ],
+      "cultures": [
+        3,
+        3
+      ],
+      "wars": [
+        0,
+        0
+      ],
+      "era": [
+        1,
+        1
+      ],
+      "chronicle": 280,
+      "eventSerial": 280,
+      "archive": {
+        "myths": 3,
+        "maps": 20,
+        "items": 0
+      },
+      "emperor": null,
+      "demigods": []
+    },
+    {
+      "year": 1000,
+      "rng": -721593370,
+      "digest": "93ee03effd57d33420fccecb28d62026567c778243467ee5b13c79adaa652492",
+      "population": 8805,
+      "cities": [
+        62,
+        62
+      ],
+      "states": [
+        8,
+        15
+      ],
+      "governments": {
+        "jefatura": 1,
+        "principado": 3,
+        "reino": 2,
+        "confederacion": 1,
+        "ancianos": 1
+      },
+      "characters": [
+        144,
+        2502
+      ],
+      "houses": 245,
+      "religions": [
+        8,
+        17
+      ],
+      "cultures": [
+        4,
+        5
+      ],
+      "wars": [
+        2,
+        10
+      ],
+      "era": [
+        2,
+        2
+      ],
+      "chronicle": 1048,
+      "eventSerial": 1048,
+      "archive": {
+        "myths": 10,
+        "maps": 40,
+        "items": 7
+      },
+      "emperor": null,
+      "demigods": []
+    },
+    {
+      "year": 2500,
+      "rng": 946002656,
+      "digest": "06d34dda2ffea27c0a99c4ee3ac9e05de7632501d634d45cedbe3067c6fae92e",
+      "population": 72689,
+      "cities": [
+        142,
+        142
+      ],
+      "states": [
+        19,
+        145
+      ],
+      "governments": {
+        "reino": 5,
+        "republica": 3,
+        "mercante": 1,
+        "liga": 1,
+        "califato": 1,
+        "pirata": 1,
+        "condado": 2,
+        "ducado": 5
+      },
+      "characters": [
+        314,
+        14749
+      ],
+      "houses": 1237,
+      "religions": [
+        13,
+        120
+      ],
+      "cultures": [
+        15,
+        58
+      ],
+      "wars": [
+        4,
+        198
+      ],
+      "era": [
+        5,
+        5
+      ],
+      "chronicle": 10302,
+      "eventSerial": 10306,
+      "archive": {
+        "myths": 64,
+        "maps": 100,
+        "items": 103
+      },
+      "emperor": null,
+      "demigods": [
+        {
+          "id": 12907,
+          "by": "azar",
+          "archetype": "sabio",
+          "terminal": true,
+          "died": 2335
+        }
+      ]
+    }
+  ],
+  "final": {
+    "year": 5000,
+    "rng": 193530036,
+    "digest": "83cc342b2bc10a1041e475090acfb90158e2627214e76f60cce1e88d8ccb5683",
+    "population": 420506,
+    "cities": [
+      142,
+      152
+    ],
+    "states": [
+      9,
+      381
+    ],
+    "governments": {
+      "republica": 4,
+      "mercante": 1,
+      "junta": 1,
+      "constitucional": 2,
+      "federacion": 1
+    },
+    "characters": [
+      133,
+      27285
+    ],
+    "houses": 2761,
+    "religions": [
+      10,
+      315
+    ],
+    "cultures": [
+      39,
+      176
+    ],
+    "wars": [
+      3,
+      662
+    ],
+    "era": [
+      7,
+      7
+    ],
+    "chronicle": 19060,
+    "eventSerial": 29365,
+    "archive": {
+      "myths": 137,
+      "maps": 200,
+      "items": 241
+    },
+    "emperor": null,
+    "demigods": [
+      {
+        "id": 12907,
+        "by": "azar",
+        "archetype": "sabio",
+        "terminal": true,
+        "died": 2335
+      },
+      {
+        "id": 17259,
+        "by": "azar",
+        "archetype": "guerra",
+        "terminal": true,
+        "died": 2841
+      },
+      {
+        "id": 24060,
+        "by": "azar",
+        "archetype": "profeta",
+        "terminal": false,
+        "died": 4295
+      },
+      {
+        "id": 26719,
+        "by": "azar",
+        "archetype": "profeta",
+        "terminal": false,
+        "died": 4919
+      }
+    ]
+  },
+  "maximum": {
+    "cities": 142,
+    "dominance": 0.5714285714285714,
+    "dominanceYear": 203
+  },
+  "counts": {
+    "cultura": 2436,
+    "fundacion": 450,
+    "dinastia": 8384,
+    "desastre": 415,
+    "tecnologia": 716,
+    "politica": 5907,
+    "religion": 2174,
+    "guerra": 6253,
+    "diplomacia": 2327
+  },
+  "anomalies": {
+    "ownerListMissingCityYears": 2182
+  },
+  "examples": {
+    "ownerListMissingCityYears": {
+      "year": 139,
+      "value": [
+        3,
+        0
+      ]
+    }
+  },
+  "elapsedMs": 93450,
+  "errors": [],
+  "persistence": {},
+  "memoryMiB": 526,
+  "scriptsLoaded": 62,
+  "scriptsOmitted": [
+    "js/main.js",
+    "js/director.js",
+    "js/ux.js"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "node": "v24.24.0",
+  "results": [
+    {
+      "version": "base",
+      "ms": 1464.7037,
+      "seed": 42,
+      "fromYear": 100,
+      "finalYear": 500,
+      "digest": "4d896298da223098bb0c9ddb395fc6e85a96e7c3f59dcbe63ef3fdeabd064853",
+      "errors": 0
+    },
+    {
+      "version": "actual",
+      "ms": 2020.7528999999995,
+      "seed": 42,
+      "fromYear": 100,
+      "finalYear": 500,
+      "digest": "9814db57d4519bf2ce598c5af748c433eb80e6cf672a28b6a0699e610040af7a",
+      "errors": 0
+    },
+    {
+      "version": "actual perfilado",
+      "ms": 1655.2289,
+      "seed": 42,
+      "fromYear": 100,
+      "finalYear": 500,
+      "digest": "9814db57d4519bf2ce598c5af748c433eb80e6cf672a28b6a0699e610040af7a",
+      "errors": 0
+    },
+    {
+      "version": "actual perfilado",
+      "ms": 1629.2276000000002,
+      "seed": 42,
+      "fromYear": 100,
+      "finalYear": 500,
+      "digest": "9814db57d4519bf2ce598c5af748c433eb80e6cf672a28b6a0699e610040af7a",
+      "errors": 0
+    },
+    {
+      "version": "actual",
+      "ms": 1587.0914999999986,
+      "seed": 42,
+      "fromYear": 100,
+      "finalYear": 500,
+      "digest": "9814db57d4519bf2ce598c5af748c433eb80e6cf672a28b6a0699e610040af7a",
+      "errors": 0
+    },
+    {
+      "version": "base",
+      "ms": 1194.6373999999996,
+      "seed": 42,
+      "fromYear": 100,
+      "finalYear": 500,
+      "digest": "4d896298da223098bb0c9ddb395fc6e85a96e7c3f59dcbe63ef3fdeabd064853",
+      "errors": 0
+    }
+  ]
+}

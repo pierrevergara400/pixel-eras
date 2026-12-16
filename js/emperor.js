@@ -134,7 +134,7 @@
     const alive0 = this.cities.filter(k => k.alive);
     for (let i = 0; i < n; i++) {
       const fem = r.chance(0.25), home = r.pick(alive0), cul = this.cultures[home.culture];
-      const s = this.newChar({ f, house: this.houses[ch.house], female: fem, born: this.year - r.int(18, 26), culture: cul, city: home, court: f.id, father: ch.female ? null : ch, mother: ch.female ? ch : null, traits: ['valiente', 'estratega'], boost: 'mar' });
+      const s = this.newChar({ f, house: this.houses[ch.house], female: fem, born: this.year - r.int(18, 26), culture: cul, city: home, court: f.id, father: ch.female ? null : ch, mother: ch.female ? ch : null, parentKind: 'mitico', traits: ['valiente', 'estratega'], boost: 'mar' });
       s.mar = Math.max(s.mar, 22); s.lea = Math.max(s.lea, 16);
       s.role = g(s, 'Hijo del Emperador', 'Hija del Emperador');
       s.epithet = eps[i % eps.length][fem ? 1 : 0];
@@ -278,38 +278,76 @@
   };
 
   // ───────── la traición del Hijo favorito (Gran Unificación)
+  P.empSettleCrusade = function (ch, f) {
+    const E = ch.emperor;
+    if (E.ended) return;
+    const consolidated = f.cities.length >= 4 && share(this, f) >= 0.35 && !warsOf(this, f).length;
+    E.phase = E.ended = consolidated ? 'consolidado' : 'abandonado';
+    E.endY = this.year;
+    E.text = consolidated ? 'Consolidó su Estado y dejó de exigir un solo trono para toda la humanidad.'
+      : 'Abandonó el mandato de unificación. Conservó la corona de las tierras que aún lo reconocían.';
+    if (f.gov === 'humanidad') this.changeGov(f, f.cities.length >= 8 ? 'imperio' : f.cities.length >= 4 ? 'reino' : 'principado', 'event', E.text);
+    ch.deeds.push(`${E.text} (año ${this.year})`);
+    const event = this.log(3, 'politica', [this.rp(ch), ' cierra su proyecto de unificación en ', this.rf(f), '.'], E.text);
+    event.great = true; event.dios = true; event.emperor = true;
+  };
+
   P.empBetrayal = function (ch, f) {
     const r = this.rng, E = ch.emperor;
+    if (E.ended || E.phase !== 'reina') return false;
+    E.attemptY = this.year;
+    E.attempts = (E.attempts || 0) + 1;
+    E.betrayed = false;
     const sons = E.sons.map(id => this.chars[id]).filter(alive);
-    const tr = this.chars[E.fav] && alive(this.chars[E.fav]) ? this.chars[E.fav] : sons.sort((a, b) => b.mar - a.mar)[0];
-    if (!tr || f.cities.length < 4) { E.betrayed = true; return; }
-    E.betrayed = true; E.traitor = tr.id;
-    // se lleva la mitad más lejana del imperio
-    const cap = this.cities[f.capital], cs = f.cities.map(id => this.cities[id]).filter(k => k && k.alive && k.id !== f.capital);
-    const far = cs.reduce((a, b) => (Math.hypot(b.x - cap.x, b.y - cap.y) > Math.hypot(a.x - cap.x, a.y - cap.y) ? b : a), cs[0]);
-    const lean = k => Math.hypot(k.x - cap.x, k.y - cap.y) - Math.hypot(k.x - far.x, k.y - far.y); // cuanto más lejos de la capital y más cerca del traidor
-    const group = cs.slice().sort((a, b) => lean(b) - lean(a)).slice(0, Math.max(2, Math.floor(f.cities.length * 0.45)));
-    tr.court = -1; f.generals = (f.generals || []).filter(id => id !== tr.id);
-    const nf = this.spawnState(f, group, 'imperio', { leader: tr, how: 'usurpacion', origin: 'traicion', baseName: far.name, seat: far, traits: ['ambicioso'] });
-    nf.mil = f.mil * 0.9;
+    let tr = this.chars[E.rebelLeader], nf = this.factions[E.rebel];
+    if (E.rebel != null && (!alive(tr) || !nf?.alive || nf.ruler !== tr.id)) {
+      E.attemptResult = 'rebelion_disuelta';
+      return false;
+    }
+    if (!nf) {
+      const candidates = sons.filter(s => s !== ch && s.court === f.id && s.rulerOf < 0);
+      tr = candidates.find(s => s.id === E.fav) || candidates.sort((a, b) => b.mar - a.mar)[0];
+      const cap = this.cities[f.capital], cs = f.cities.map(id => this.cities[id]).filter(k => k?.alive && k.faction === f.id && k !== cap);
+      if (!tr || !cap?.alive || cap.faction !== f.id || cs.length < 3) {
+        E.attemptResult = tr ? 'territorio_insuficiente' : 'sin_traidor';
+        return false;
+      }
+      const far = cs.reduce((a, b) => Math.hypot(b.x - cap.x, b.y - cap.y) > Math.hypot(a.x - cap.x, a.y - cap.y) ? b : a);
+      const lean = k => Math.hypot(k.x - cap.x, k.y - cap.y) - Math.hypot(k.x - far.x, k.y - far.y);
+      const group = cs.slice().sort((a, b) => lean(b) - lean(a)).slice(0, Math.max(2, Math.floor((cs.length + 1) * 0.45)));
+      nf = this.spawnState(f, group, 'imperio', { leader: tr, how: 'usurpacion', origin: 'traicion', baseName: far.name, seat: far, traits: ['ambicioso'] });
+      if (!nf) { E.attemptResult = 'secesion_rechazada'; return false; }
+      E.rebel = nf.id; E.rebelLeader = tr.id;
+      nf.mil = f.mil * 0.9;
+      f.generals = (f.generals || []).filter(id => id !== tr.id);
+    }
+    const w = this.startWar([nf], [f], 'civil', { name: 'La Guerra de la Traición', cause: { k: 'civil', why: `${tr.name} reclamaba para sí el trono de la humanidad.` } });
+    if (!w?.active || this.wars[w.id] !== w || !w.att.includes(nf.id) || !w.def.includes(f.id)) {
+      E.attemptResult = 'guerra_rechazada';
+      return false;
+    }
+    E.betrayed = true; E.traitor = tr.id; E.attemptResult = 'guerra_activa';
     // la mitad de sus hermanos se va con él
     const turn = sons.filter(s => s !== tr && r.chance(0.5));
     for (const s of turn) { s.court = nf.id; f.generals = (f.generals || []).filter(id => id !== s.id); (nf.generals || (nf.generals = [])).push(s.id); s.deeds.push(`Siguió a ${tr.name} en su traición (año ${this.year}).`); }
     E.turned = turn.map(s => s.id);
     tr.deeds.push(`Traicionó a su padre ${ch.name} y se alzó con la mitad del Imperio de la Humanidad (año ${this.year}).`);
     tr.epithet = g(tr, 'el Traidor', 'la Traidora');
-    this.startWar([nf], [f], 'civil', { name: 'La Guerra de la Traición', cause: { k: 'civil', why: `${tr.name}, el Hijo favorito, creía que la humanidad debía ser suya, no de su padre.` } });
-    const w = this.wars[this.wars.length - 1]; E.war = w ? w.id : null; E.warEnd = this.year + r.int(5, 12);
+    E.war = w.id; E.warEnd = this.year + r.int(5, 12);
     E.phase = 'traicion';
     const extra = turn.length ? [' Con él se van ', ...turn.flatMap((s, i) => (i ? [i === turn.length - 1 ? ' y ' : ', ', this.rp(s)] : [this.rp(s)])), '.'] : '';
     const e = this.log(3, 'guerra', [this.rp(tr), ', el Hijo favorito de ', this.rp(ch), ', se rebela contra su padre y se proclama señor de ', this.art(nf), this.rf(nf), '.', extra], 'La humanidad, a punto de ser una sola, se partió en dos por la mitad del corazón.');
     e.great = true; e.dios = true; e.emperor = true;
+    return true;
   };
   P.empBetrayalEnd = function (ch, f) {
     const r = this.rng, E = ch.emperor, w = this.wars[E.war], tr = this.chars[E.traitor];
+    if (E.ended) return;
     const tf = tr && tr.rulerOf >= 0 ? this.factions[tr.rulerOf] : null;
-    const win = !f || !f.alive ? 'A' : !tf || !tf.alive ? 'D' : r.chance(0.7 * Math.min(1.4, (f.cities.length + 1) / (tf.cities.length + 1))) ? 'D' : 'A';
-    if (w && w.active) this.endWar(w, 'white'); // el desenlace lo decide lo que sigue, no el tratado
+    const win = !f?.alive ? 'A' : !tf?.alive ? 'D' : w?.winner;
+    E.crisisResolved = this.year;
+    if (w?.active) this.endWar(w, 'white');
+    if (win !== 'D' && win !== 'A') { this.empSettleCrusade(ch, f); return; }
     if (win === 'D') {
       // el Emperador vence: el traidor muere a sus manos y sus tierras vuelven al imperio
       if (tr && alive(tr)) { tr.deeds.push(`Murió a manos de su padre (año ${this.year}).`); this.kill(tr, 'batalla'); }
@@ -345,6 +383,7 @@
       const f = this.factions[E.f]; if (f && f.alive && r.chance(0.2)) { const rel = f.religion; for (const id of f.cities) { const k = this.cities[id]; if (k && r.chance(0.1)) k.religion = rel; } }
       return;
     }
+    if (E.ended) return;
     // su ciudad
     let f = ruled(this, ch);
     let c = this.cities[f ? f.capital : E.city];
@@ -379,7 +418,11 @@
     const sh = share(this, f);
     if (E.v === 'cruzada') {
       if (E.phase === 'traicion') { if (y >= E.warEnd || !this.wars[E.war] || !this.wars[E.war].active) this.empBetrayalEnd(ch, f); return; }
-      if (!E.betrayed && (sh >= 0.35 || y >= E.dl - r.int(0, 10)) && y - E.riseY >= 15) { this.empBetrayal(ch, f); return; }
+      const deadline = (E.dl ?? E.riseY + 70) + 10;
+      if (y >= deadline) { this.empSettleCrusade(ch, f); return; }
+      if (y - (E.attemptY ?? -Infinity) >= 5 && (sh >= 0.35 || y >= E.dl - r.int(0, 10)) && y - E.riseY >= 15) {
+        if (this.empBetrayal(ch, f) || E.rebel != null) return;
+      }
       this.empExpand(ch, f, 1.3);
       return;
     }
@@ -450,7 +493,7 @@
         // cualquier otra muerte pasa por su final, para que su historia se cierre bien
         if (!E.ended) { this.empEnd(ch, cause === 'asesinato' || cause === 'ejecutado' ? 'asesinato' : 'batalla'); return; }
       }
-      if (ch.empSon != null && (cause === 'natural' || cause === 'plaga')) { const em = this.chars[ch.empSon]; if (em && (alive(em) || (em.emperor && em.emperor.phase === 'trono')) && this.age(ch) < 160) return; }
+      if (ch.empSon != null && (cause === 'natural' || cause === 'plaga')) { const em = this.chars[ch.empSon]; if (em && (alive(em) && !em.emperor?.ended || em.emperor?.phase === 'trono') && this.age(ch) < 160) return; }
     }
     return _kill.call(this, ch, cause);
   };
@@ -470,7 +513,8 @@
       b += `<div class="why">${esc(E.legend)}</div>`;
       if (E.text) b += `<div class="why"><b>Desenlace.</b> ${esc(E.text)}</div>`;
       b += `<div class="row"><span class="muted grow">Misión</span><b>${esc(A.mision)}</b></div>`;
-      b += `<div class="row"><span class="muted grow">Estado</span><b>${E.ended && E.phase !== 'trono' ? '—' : esc(PH[E.phase] || '')}</b></div>`;
+      const phaseLabel = E.phase === 'consolidado' ? 'Proyecto consolidado' : E.phase === 'abandonado' ? 'Mandato abandonado' : PH[E.phase];
+      b += `<div class="row"><span class="muted grow">Estado</span><b>${esc(phaseLabel || '—')}</b></div>`;
       const f = s.factions[E.f];
       if (f && E.v !== 'errante' && !E.ended) {
         const sh = share(s, f.alive ? f : null);

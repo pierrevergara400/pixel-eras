@@ -1,0 +1,249 @@
+{
+  "seed": 42,
+  "scenario": "continente",
+  "size": "pequeno",
+  "requestedYear": 500,
+  "variant": "tirano",
+  "intervention": "",
+  "interventionYear": 130,
+  "checkpoints": [
+    {
+      "year": 1,
+      "rng": 1501687313,
+      "digest": "9b8f3638c8c1f712ce5712961262378e0ea801754d26d680b3e4993ad6365490",
+      "population": 100,
+      "cities": [
+        5,
+        5
+      ],
+      "states": [
+        5,
+        5
+      ],
+      "governments": {
+        "tribu": 5
+      },
+      "characters": [
+        16,
+        16
+      ],
+      "houses": 10,
+      "religions": [
+        5,
+        5
+      ],
+      "cultures": [
+        5,
+        5
+      ],
+      "wars": [
+        0,
+        0
+      ],
+      "era": [
+        0,
+        0
+      ],
+      "chronicle": 13,
+      "eventSerial": 13,
+      "archive": {
+        "myths": 0,
+        "maps": 0,
+        "items": 0
+      },
+      "emperor": null,
+      "demigods": []
+    },
+    {
+      "year": 100,
+      "rng": 636418353,
+      "digest": "d87b895122587aa0c1933955a17a5b6867c837650613fc635608e2d8ed8c20aa",
+      "population": 291,
+      "cities": [
+        5,
+        5
+      ],
+      "states": [
+        5,
+        5
+      ],
+      "governments": {
+        "tribu": 5
+      },
+      "characters": [
+        104,
+        253
+      ],
+      "houses": 28,
+      "religions": [
+        5,
+        5
+      ],
+      "cultures": [
+        5,
+        5
+      ],
+      "wars": [
+        0,
+        0
+      ],
+      "era": [
+        0,
+        0
+      ],
+      "chronicle": 82,
+      "eventSerial": 82,
+      "archive": {
+        "myths": 0,
+        "maps": 4,
+        "items": 0
+      },
+      "emperor": null,
+      "demigods": []
+    }
+  ],
+  "final": {
+    "year": 500,
+    "rng": -313192836,
+    "digest": "a717e62c66b3d8776448e5eb258f2f5f21b6a13b33b24ee16f8322d4ecd30058",
+    "population": 7400,
+    "cities": [
+      40,
+      40
+    ],
+    "states": [
+      4,
+      6
+    ],
+    "governments": {
+      "tribu": 1,
+      "jefatura": 2,
+      "reino": 1
+    },
+    "characters": [
+      97,
+      1123
+    ],
+    "houses": 115,
+    "religions": [
+      4,
+      5
+    ],
+    "cultures": [
+      5,
+      5
+    ],
+    "wars": [
+      0,
+      4
+    ],
+    "era": [
+      1,
+      1
+    ],
+    "chronicle": 556,
+    "eventSerial": 556,
+    "archive": {
+      "myths": 5,
+      "maps": 20,
+      "items": 2
+    },
+    "emperor": {
+      "v": "tirano",
+      "y": 130,
+      "by": "auditoria",
+      "city": 0,
+      "phase": "caida",
+      "rise": 132,
+      "feats": [
+        {
+          "y": 134,
+          "t": "En Nichae le llaman padre de los pueblos. Iedrard no sonríe."
+        },
+        {
+          "y": 147,
+          "t": "Iedrard reparte el grano de los palacios entre los hambrientos de Nichae."
+        },
+        {
+          "y": 160,
+          "t": "Iedrard acaba con los bandidos de los caminos de Nichae en un solo verano."
+        },
+        {
+          "y": 167,
+          "t": "Iedrard manda ahorcar a los consejeros de Nichae que le llevaron la contraria."
+        },
+        {
+          "y": 174,
+          "t": "En Nichae, Iedrard hace levantar una estatua suya de cien codos con el trabajo de diez mil esclavos."
+        },
+        {
+          "y": 187,
+          "t": "Las tropas de Iedrard arrasan Nichae por no pagar el nuevo tributo."
+        }
+      ],
+      "nextFeat": 200,
+      "sons": [],
+      "visits": [],
+      "peak": 4,
+      "legend": "No tiene sombra a mediodía, y los perros se tumban a su paso.",
+      "riseY": 132,
+      "f": 0,
+      "dl": 222,
+      "turn": 165,
+      "coal": 177,
+      "fallDl": 197,
+      "coalWar": 1,
+      "ended": "batalla",
+      "endY": 192,
+      "text": "Cayó en la guerra que el mundo entero libró contra él en el año 192. Lo recuerdan como el que pudo salvar a la humanidad y quiso poseerla.",
+      "split": null
+    },
+    "demigods": []
+  },
+  "maximum": {
+    "cities": 40,
+    "dominance": 0.5714285714285714,
+    "dominanceYear": 192
+  },
+  "counts": {
+    "cultura": 40,
+    "fundacion": 39,
+    "dinastia": 335,
+    "tecnologia": 23,
+    "desastre": 25,
+    "politica": 38,
+    "guerra": 46,
+    "religion": 8,
+    "diplomacia": 2
+  },
+  "anomalies": {
+    "ownerListMissingCityYears": 46
+  },
+  "examples": {
+    "ownerListMissingCityYears": {
+      "year": 146,
+      "value": [
+        5,
+        4
+      ]
+    }
+  },
+  "elapsedMs": 6896,
+  "errors": [],
+  "persistence": {
+    "bytes": 300993,
+    "meta": {
+      "audit": true
+    },
+    "sameProjection": true,
+    "sameSharedEvent": true,
+    "nextYearMatches": true
+  },
+  "memoryMiB": 120,
+  "scriptsLoaded": 62,
+  "scriptsOmitted": [
+    "js/main.js",
+    "js/director.js",
+    "js/ux.js"
+  ]
+}

@@ -1,0 +1,784 @@
+{
+  "laboratory": "Pixel Eras",
+  "node": "v24.24.0",
+  "runs": [
+    {
+      "configuration": {
+        "seed": 42,
+        "scenario": "continente",
+        "size": "pequeno",
+        "years": 10000,
+        "trial": "natural",
+        "save": true
+      },
+      "version": {
+        "format": 2,
+        "rules": 2
+      },
+      "final": {
+        "year": 10000,
+        "rng": -2079525506,
+        "digest": "3d8042e60c5c96bdc6bfa0acf9c1ec959432600ec4eba768acfdec758a8adbe0",
+        "population": 1677533.7374424413,
+        "populationByState": [
+          {
+            "id": 619,
+            "name": "República Popular de Saemath",
+            "cities": 40,
+            "population": 761007.8862360019,
+            "era": 8
+          },
+          {
+            "id": 849,
+            "name": "Serenísima República de Khe",
+            "cities": 33,
+            "population": 747331.4283723648,
+            "era": 8
+          },
+          {
+            "id": 880,
+            "name": "Serenísima República de Qul",
+            "cities": 9,
+            "population": 169194.42283407564,
+            "era": 8
+          }
+        ],
+        "cities": [
+          82,
+          232
+        ],
+        "states": [
+          3,
+          884
+        ],
+        "concentrationCities": 0.4878048780487805,
+        "concentrationPopulation": 0.4536468443229227,
+        "wars": [
+          0,
+          1510
+        ],
+        "warDuration": {
+          "completed": 1510,
+          "mean": 8.441721854304635,
+          "max": 51
+        },
+        "cultures": [
+          19,
+          274
+        ],
+        "religions": [
+          14,
+          751
+        ],
+        "characters": [
+          41,
+          36821
+        ],
+        "houses": 4545,
+        "institutions": {
+          "merchantHouses": [
+            7,
+            130
+          ],
+          "schools": 11,
+          "banks": 55,
+          "museums": 61,
+          "urbanHistoricalRecords": 84
+        },
+        "era": [
+          8,
+          8
+        ],
+        "eventSerial": 67214,
+        "chronicle": 15491,
+        "eventAnchors": 408,
+        "mythic": {
+          "natural": [
+            {
+              "id": 4111,
+              "year": 1052,
+              "origin": "azar",
+              "variant": "guerra",
+              "phase": "reina",
+              "outcome": "batalla",
+              "died": 1105
+            },
+            {
+              "id": 4565,
+              "year": 1130,
+              "origin": "azar",
+              "variant": "mar",
+              "phase": "reina",
+              "outcome": "batalla",
+              "died": 1173
+            },
+            {
+              "id": 7567,
+              "year": 1517,
+              "origin": "azar",
+              "variant": "profeta",
+              "phase": "reina",
+              "outcome": "batalla",
+              "died": 1531
+            },
+            {
+              "id": 19328,
+              "year": 3499,
+              "origin": "azar",
+              "variant": "libertador",
+              "phase": "reina",
+              "outcome": "batalla",
+              "died": 3509
+            },
+            {
+              "id": 19473,
+              "year": 3558,
+              "origin": "azar",
+              "variant": "sabio",
+              "phase": "predica",
+              "outcome": "sabio",
+              "died": 3580
+            },
+            {
+              "id": 20329,
+              "year": 3807,
+              "origin": "azar",
+              "variant": "sabio",
+              "phase": "predica",
+              "outcome": "sabio",
+              "died": 3829
+            }
+          ],
+          "directed": []
+        },
+        "state": "active"
+      },
+      "checkpoints": [
+        {
+          "year": 100,
+          "rng": -2077915736,
+          "digest": "24d55b83d521be57f87e1569fa3a1e6a86e6a2ecc9e163cb0983ec010e5a1410",
+          "population": 298.72334092838014,
+          "cities": [
+            5,
+            5
+          ],
+          "states": [
+            5,
+            5
+          ],
+          "concentrationCities": 0.2,
+          "concentrationPopulation": 0.20944249073672241,
+          "wars": [
+            0,
+            0
+          ],
+          "warDuration": {
+            "completed": 0,
+            "mean": null,
+            "max": 0
+          },
+          "cultures": [
+            5,
+            5
+          ],
+          "religions": [
+            5,
+            5
+          ],
+          "characters": [
+            135,
+            301
+          ],
+          "houses": 38,
+          "institutions": {
+            "merchantHouses": [
+              0,
+              0
+            ],
+            "schools": 0,
+            "banks": 0,
+            "museums": 0,
+            "urbanHistoricalRecords": 0
+          },
+          "era": [
+            0,
+            0
+          ],
+          "eventSerial": 86,
+          "chronicle": 86,
+          "eventAnchors": 0,
+          "mythic": {
+            "natural": [],
+            "directed": []
+          },
+          "state": "active"
+        },
+        {
+          "year": 500,
+          "rng": 98722009,
+          "digest": "9814db57d4519bf2ce598c5af748c433eb80e6cf672a28b6a0699e610040af7a",
+          "population": 7618.7707969569465,
+          "cities": [
+            49,
+            49
+          ],
+          "states": [
+            6,
+            15
+          ],
+          "concentrationCities": 0.3877551020408163,
+          "concentrationPopulation": 0.40753999400170865,
+          "wars": [
+            1,
+            9
+          ],
+          "warDuration": {
+            "completed": 8,
+            "mean": 11,
+            "max": 23
+          },
+          "cultures": [
+            5,
+            5
+          ],
+          "religions": [
+            6,
+            6
+          ],
+          "characters": [
+            154,
+            1512
+          ],
+          "houses": 153,
+          "institutions": {
+            "merchantHouses": [
+              3,
+              4
+            ],
+            "schools": 0,
+            "banks": 0,
+            "museums": 0,
+            "urbanHistoricalRecords": 0
+          },
+          "era": [
+            1,
+            1
+          ],
+          "eventSerial": 822,
+          "chronicle": 822,
+          "eventAnchors": 7,
+          "mythic": {
+            "natural": [],
+            "directed": []
+          },
+          "state": "active"
+        },
+        {
+          "year": 1000,
+          "rng": -1348470396,
+          "digest": "b7b1bc77f6dcf0e8a54ebac60f405349b458f0f80a08c76ef991a68e9dfbadb7",
+          "population": 64823.62408407694,
+          "cities": [
+            178,
+            178
+          ],
+          "states": [
+            17,
+            62
+          ],
+          "concentrationCities": 0.398876404494382,
+          "concentrationPopulation": 0.3256489334717277,
+          "wars": [
+            1,
+            63
+          ],
+          "warDuration": {
+            "completed": 62,
+            "mean": 10.016129032258064,
+            "max": 27
+          },
+          "cultures": [
+            6,
+            8
+          ],
+          "religions": [
+            7,
+            23
+          ],
+          "characters": [
+            376,
+            3796
+          ],
+          "houses": 371,
+          "institutions": {
+            "merchantHouses": [
+              2,
+              4
+            ],
+            "schools": 0,
+            "banks": 4,
+            "museums": 0,
+            "urbanHistoricalRecords": 0
+          },
+          "era": [
+            3,
+            3
+          ],
+          "eventSerial": 2961,
+          "chronicle": 2961,
+          "eventAnchors": 28,
+          "mythic": {
+            "natural": [],
+            "directed": []
+          },
+          "state": "active"
+        },
+        {
+          "year": 2500,
+          "rng": -421672345,
+          "digest": "d1783b2598b9e4efc26a6934220afae82db11b7c587ffd95981f6b2d065b2754",
+          "population": 190274.9552062828,
+          "cities": [
+            217,
+            217
+          ],
+          "states": [
+            15,
+            334
+          ],
+          "concentrationCities": 0.20276497695852536,
+          "concentrationPopulation": 0.24418033246666115,
+          "wars": [
+            2,
+            515
+          ],
+          "warDuration": {
+            "completed": 513,
+            "mean": 8.884990253411306,
+            "max": 46
+          },
+          "cultures": [
+            27,
+            57
+          ],
+          "religions": [
+            13,
+            202
+          ],
+          "characters": [
+            214,
+            14564
+          ],
+          "houses": 1499,
+          "institutions": {
+            "merchantHouses": [
+              7,
+              24
+            ],
+            "schools": 9,
+            "banks": 22,
+            "museums": 0,
+            "urbanHistoricalRecords": 0
+          },
+          "era": [
+            5,
+            5
+          ],
+          "eventSerial": 17613,
+          "chronicle": 17572,
+          "eventAnchors": 131,
+          "mythic": {
+            "natural": [
+              {
+                "id": 4111,
+                "year": 1052,
+                "origin": "azar",
+                "variant": "guerra",
+                "phase": "reina",
+                "outcome": "batalla",
+                "died": 1105
+              },
+              {
+                "id": 4565,
+                "year": 1130,
+                "origin": "azar",
+                "variant": "mar",
+                "phase": "reina",
+                "outcome": "batalla",
+                "died": 1173
+              },
+              {
+                "id": 7567,
+                "year": 1517,
+                "origin": "azar",
+                "variant": "profeta",
+                "phase": "reina",
+                "outcome": "batalla",
+                "died": 1531
+              }
+            ],
+            "directed": []
+          },
+          "state": "active"
+        },
+        {
+          "year": 5000,
+          "rng": 431647658,
+          "digest": "6fab09ecd2d4b6578caeecc69eb27c4f3f51f524adb432ae58ec4202d60b1f3d",
+          "population": 1777875.7811424248,
+          "cities": [
+            133,
+            232
+          ],
+          "states": [
+            4,
+            545
+          ],
+          "concentrationCities": 0.7819548872180451,
+          "concentrationPopulation": 0.8733246825330581,
+          "wars": [
+            1,
+            948
+          ],
+          "warDuration": {
+            "completed": 947,
+            "mean": 8.985216473072862,
+            "max": 51
+          },
+          "cultures": [
+            27,
+            135
+          ],
+          "religions": [
+            8,
+            406
+          ],
+          "characters": [
+            40,
+            23311
+          ],
+          "houses": 2474,
+          "institutions": {
+            "merchantHouses": [
+              8,
+              42
+            ],
+            "schools": 11,
+            "banks": 42,
+            "museums": 37,
+            "urbanHistoricalRecords": 56
+          },
+          "era": [
+            8,
+            8
+          ],
+          "eventSerial": 36241,
+          "chronicle": 15411,
+          "eventAnchors": 238,
+          "mythic": {
+            "natural": [
+              {
+                "id": 4111,
+                "year": 1052,
+                "origin": "azar",
+                "variant": "guerra",
+                "phase": "reina",
+                "outcome": "batalla",
+                "died": 1105
+              },
+              {
+                "id": 4565,
+                "year": 1130,
+                "origin": "azar",
+                "variant": "mar",
+                "phase": "reina",
+                "outcome": "batalla",
+                "died": 1173
+              },
+              {
+                "id": 7567,
+                "year": 1517,
+                "origin": "azar",
+                "variant": "profeta",
+                "phase": "reina",
+                "outcome": "batalla",
+                "died": 1531
+              },
+              {
+                "id": 19328,
+                "year": 3499,
+                "origin": "azar",
+                "variant": "libertador",
+                "phase": "reina",
+                "outcome": "batalla",
+                "died": 3509
+              },
+              {
+                "id": 19473,
+                "year": 3558,
+                "origin": "azar",
+                "variant": "sabio",
+                "phase": "predica",
+                "outcome": "sabio",
+                "died": 3580
+              },
+              {
+                "id": 20329,
+                "year": 3807,
+                "origin": "azar",
+                "variant": "sabio",
+                "phase": "predica",
+                "outcome": "sabio",
+                "died": 3829
+              }
+            ],
+            "directed": []
+          },
+          "state": "active"
+        },
+        {
+          "year": 7500,
+          "rng": -858098242,
+          "digest": "b7971a3cec356dd2bca8c5ef1f71af65b571584c5f918121990c4f80ae1c5f1f",
+          "population": 1714325.8299143834,
+          "cities": [
+            93,
+            232
+          ],
+          "states": [
+            5,
+            706
+          ],
+          "concentrationCities": 0.3870967741935484,
+          "concentrationPopulation": 0.38314563155340015,
+          "wars": [
+            1,
+            1212
+          ],
+          "warDuration": {
+            "completed": 1211,
+            "mean": 8.687035507844756,
+            "max": 51
+          },
+          "cultures": [
+            14,
+            204
+          ],
+          "religions": [
+            14,
+            607
+          ],
+          "characters": [
+            93,
+            30189
+          ],
+          "houses": 3526,
+          "institutions": {
+            "merchantHouses": [
+              8,
+              82
+            ],
+            "schools": 7,
+            "banks": 48,
+            "museums": 55,
+            "urbanHistoricalRecords": 78
+          },
+          "era": [
+            8,
+            8
+          ],
+          "eventSerial": 51774,
+          "chronicle": 15477,
+          "eventAnchors": 320,
+          "mythic": {
+            "natural": [
+              {
+                "id": 4111,
+                "year": 1052,
+                "origin": "azar",
+                "variant": "guerra",
+                "phase": "reina",
+                "outcome": "batalla",
+                "died": 1105
+              },
+              {
+                "id": 4565,
+                "year": 1130,
+                "origin": "azar",
+                "variant": "mar",
+                "phase": "reina",
+                "outcome": "batalla",
+                "died": 1173
+              },
+              {
+                "id": 7567,
+                "year": 1517,
+                "origin": "azar",
+                "variant": "profeta",
+                "phase": "reina",
+                "outcome": "batalla",
+                "died": 1531
+              },
+              {
+                "id": 19328,
+                "year": 3499,
+                "origin": "azar",
+                "variant": "libertador",
+                "phase": "reina",
+                "outcome": "batalla",
+                "died": 3509
+              },
+              {
+                "id": 19473,
+                "year": 3558,
+                "origin": "azar",
+                "variant": "sabio",
+                "phase": "predica",
+                "outcome": "sabio",
+                "died": 3580
+              },
+              {
+                "id": 20329,
+                "year": 3807,
+                "origin": "azar",
+                "variant": "sabio",
+                "phase": "predica",
+                "outcome": "sabio",
+                "died": 3829
+              }
+            ],
+            "directed": []
+          },
+          "state": "active"
+        }
+      ],
+      "elapsedMs": 322282.993,
+      "phases": {
+        "territorio": {
+          "count": 9999,
+          "totalMs": 74639.636,
+          "p50Ms": 7.055,
+          "p95Ms": 12.502,
+          "maxMs": 52.003
+        },
+        "ciudades": {
+          "count": 9999,
+          "totalMs": 16606.209,
+          "p50Ms": 1.529,
+          "p95Ms": 2.98,
+          "maxMs": 36.049
+        },
+        "estados": {
+          "count": 9999,
+          "totalMs": 17791.165,
+          "p50Ms": 1.479,
+          "p95Ms": 3.358,
+          "maxMs": 29.476
+        },
+        "personajes": {
+          "count": 9999,
+          "totalMs": 22461.513,
+          "p50Ms": 2.063,
+          "p95Ms": 4.103,
+          "maxMs": 26.433
+        },
+        "vecinos": {
+          "count": 9999,
+          "totalMs": 4808.135,
+          "p50Ms": 0.001,
+          "p95Ms": 3.754,
+          "maxMs": 14.516
+        },
+        "diplomacia": {
+          "count": 9999,
+          "totalMs": 4076.091,
+          "p50Ms": 0.257,
+          "p95Ms": 1.19,
+          "maxMs": 11.576
+        },
+        "guerras": {
+          "count": 9999,
+          "totalMs": 13463,
+          "p50Ms": 0.241,
+          "p95Ms": 6.349,
+          "maxMs": 56.802
+        },
+        "ejercitos": {
+          "count": 9999,
+          "totalMs": 3226.543,
+          "p50Ms": 0.137,
+          "p95Ms": 1.108,
+          "maxMs": 12.365
+        },
+        "rutas": {
+          "count": 9999,
+          "totalMs": 19251.292,
+          "p50Ms": 0.001,
+          "p95Ms": 13.674,
+          "maxMs": 158.232
+        },
+        "comercio": {
+          "count": 9999,
+          "totalMs": 5119.254,
+          "p50Ms": 0.487,
+          "p95Ms": 0.834,
+          "maxMs": 9.71
+        },
+        "paisaje": {
+          "count": 9999,
+          "totalMs": 24083.801,
+          "p50Ms": 0.004,
+          "p95Ms": 13.445,
+          "maxMs": 50.329
+        },
+        "saga": {
+          "count": 9999,
+          "totalMs": 110419.238,
+          "p50Ms": 5.74,
+          "p95Ms": 40.011,
+          "maxMs": 156.988
+        },
+        "cierre": {
+          "count": 9999,
+          "totalMs": 1561.737,
+          "p50Ms": 0.126,
+          "p95Ms": 0.305,
+          "maxMs": 7.467
+        }
+      },
+      "rss": {
+        "endMiB": 788.543,
+        "sampledPeakMiB": 510.816,
+        "processPeakKiB": 931924
+      },
+      "anomalyCounts": {},
+      "anomalyExamples": {},
+      "errors": [],
+      "directedIntervention": null,
+      "persistence": {
+        "bytes": 8054707,
+        "saveMs": 4898.213,
+        "loadMs": 3588.883,
+        "sameDigest": true,
+        "sameNextYear": true
+      },
+      "omittedScripts": [
+        "js/main.js",
+        "js/director.js",
+        "js/ux.js"
+      ],
+      "comparison": {
+        "available": true,
+        "priorDigest": "656881576bd2b7b68d1861ece497e3e3bc5ac9f236345834103f3d49ab54ee95",
+        "sameDigest": false,
+        "population": 98521.73744244128,
+        "activeCities": 4,
+        "activeStates": -1,
+        "wars": 171,
+        "historicalPeople": 999,
+        "events": 2413
+      }
+    }
+  ]
+}

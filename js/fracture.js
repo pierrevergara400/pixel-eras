@@ -76,7 +76,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
       kid.deeds.push(`Recibió ${nf.name} en el reparto de ${oldName} (año ${this.year}).`);
     }
     if (!shares.length) { this.partitions.pop(); return; }
-    this.territoryDirty = true;
+    this.markCityOwnershipChanged();
     for (const a of pt.realms) for (const b of pt.realms) if (a < b) { const rl = this.getRel(a, b); rl.op = r.int(-25, 15); rl.grief += 10; }
     const n = shares.length + 1;
     const parts2 = ['A la muerte de ', this.rp(dead), ', ', this.art(f), { k: 'f', id: f.id, n: oldName }, ` se reparte entre sus ${n} hijos: `, this.rp(heir), ' conserva ', this.rf(f)];
@@ -181,7 +181,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
     leader.deeds.push(`Separó ${group.length} ciudades de ${f.name} y fundó ${nf.name} (año ${this.year}).`);
     this.setRuler(nf, leader, true);
     if (house) this.addFamily(nf, leader);
-    this.territoryDirty = true;
+    this.markCityOwnershipChanged();
     const why = [];
     if (colony) why.push('el mar los separaba de la capital y llevaban generaciones gobernándose solos');
     if (seed.culture !== f.culture) why.push(`eran ${cul.name} y hablaban otra lengua`);

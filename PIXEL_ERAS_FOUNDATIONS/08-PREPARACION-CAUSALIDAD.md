@@ -1,0 +1,7 @@
+# 08 · Preparación para causalidad histórica
+
+Foundations conserva el contrato y el serial de `Sim.log(imp,type,parts,why)`. `getEvent(id)` resuelve entradas activas o ancladas; `pinEvent` conserva las referenciadas por anales y mitos. `retractEventAt` diferencia una entrada retirada de un hueco de V1. El formato V2 conserva el mapa de anclas y referencias compartidas. Durante la fase no se crean aristas causales, explicaciones sintéticas, actores estratégicos ni arcos míticos nuevos. [Log y anclas](../js/sim.js#L68) · [Mitos](../js/legends.js) · [Anales](../js/annals.js) · [Persistencia](../js/save.js)
+
+Una fase futura puede conservar metadatos laterales por ID, con pilotos en guerra/paz. Conviene diferenciar evento emitido, ajuste de importancia por wrappers, retractación y cierre de año sano. Exponer pruebas de procedencia de un artefacto, cantidades compactadas sin confundir con mortalidad y desenlace contextual de Cruzada como tres tipos de dato distintos. Los episodios no deben duplicar el serial porque el hash natural imperial depende de `nextEid`. No atribuir a posteriori causas por coincidencia de fechas.
+
+Las anclas actuales preservan cobertura acotada de referencias. El historial de guerra, inventos y noticias del Cronista pueden tener citas adicionales no migradas al resolver. El plan de archivo causal debe medir retención y decidir cuáles conservar antes de extender productores. [Cobertura pendiente](06-PROBLEMAS-PENDIENTES.md) · [Plan de causalidad](../SIMSIM_EVOLUTION/02-CAUSALIDAD-HISTORICA.md)

@@ -204,7 +204,7 @@
     { k: 'sinverano', tier: 'excepcional', cat: 'Natural', type: 'desastre', n: 'El año sin verano', s: 1,
       pre(s, X) { return X.tot >= 8 ? true : null; },
       run(s, X) {
-        s.ashYears = s.year + 2;
+        s.addAshfall(null, null, null, 0.3);
         for (const c of X.cs) { c.pop *= 0.94; c.stability = Math.max(0, c.stability - 0.08); }
         s.rareLog('sinverano', ['Es el año sin verano: la nieve cae en pleno estío, las cosechas se pudren en el campo y el hambre recorre el mundo entero.'], r0(s, ['Nadie supo explicarlo entonces: los cronistas hablan de un velo oscuro sobre el sol.', 'Los campesinos de todas las tierras comieron semillas, cortezas y, dicen, hasta los zapatos.']));
       } },
@@ -356,6 +356,7 @@
   P.mkMyth = function (o) {
     const ms = this.myths || (this.myths = []);
     const m = { id: (this.mythN = (this.mythN || 0) + 1), y: this.year, ev: o.ev == null ? null : o.ev, sub: o.sub, sk: o.sk || 'p', fs: o.fs || [], k: o.k, real: o.real, versions: o.versions || [], revealed: null, cons: o.cons || [] };
+    this.pinEvent(m.ev);
     ms.push(m); if (ms.length > 450) ms.splice(0, ms.length - 400);
     return m;
   };
@@ -612,8 +613,9 @@
       }).join('');
       const gh = m.ghost && s.cities[m.ghost.c] ? `<div class="why">Un fantasma lo contó en ${ui.lc(s.cities[m.ghost.c])} en el ${fmtYear(m.ghost.y)}.</div>` : '';
       return `<div class="myth"><div class="myth-t">${esc(KIND[m.k] || 'Un mito')} <span class="muted small">· ${fmtYear(m.y)}</span></div>`
-        + `<div class="myth-real"><b>Lo que pasó</b> <span class="muted small">(solo lo ves tú, el observador)</span><br>${esc(m.real)}</div>${vs}`
-        + (m.revealed != null ? `<div class="why">La verdad salió a la luz en el ${fmtYear(m.revealed)}.</div>` : '<div class="muted small">Nadie ha desmentido todavía la versión oficial.</div>') + gh
+        + (m.revealed != null && m.real ? `<div class="myth-real"><b>Versión revelada</b><br>${esc(m.real)}</div>` : '')
+        + `${vs}<details class="myth-real" data-history-detail="mito-${m.id}"><summary>Vista omnisciente</summary>${m.real ? `<b>Relato interno registrado</b><br>${esc(m.real)}` : 'El motor no conserva un relato interno.'}</details>`
+        + (m.revealed != null ? `<div class="why">La versión se reveló en el ${fmtYear(m.revealed)}.</div>` : '<div class="muted small">Vista del historiador · versiones públicas.</div>') + gh
         + (m.cons.length ? '<div class="small muted">' + m.cons.map(c => '· ' + esc(c)).join('<br>') + '</div>' : '') + '</div>';
     }).join('');
   };
@@ -626,7 +628,7 @@
   U.pEvent = function (id) {
     const h = _pEv.call(this, id);
     try {
-      const s = this.sim, e = s.chron.find(x => x.id === id); if (!e) return h;
+      const s = this.sim, e = s.getEvent(id); if (!e || e.retracted) return h;
       let pre = '';
       if (e.rare && TI[e.rare]) pre = `<div class="rare-seal rr-${e.rare}">${TI[e.rare].seal} · ${esc(BY[e.rareK] ? BY[e.rareK].n : '')}</div>`;
       const ms = (s.myths || []).filter(m => m.ev === id);

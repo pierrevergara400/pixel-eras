@@ -1,0 +1,389 @@
+{
+  "seed": 42,
+  "scenario": "continente",
+  "size": "pequeno",
+  "requestedYear": 500,
+  "variant": "cruzada",
+  "intervention": "",
+  "interventionYear": 130,
+  "checkpoints": [
+    {
+      "year": 1,
+      "rng": 1501687313,
+      "digest": "9b8f3638c8c1f712ce5712961262378e0ea801754d26d680b3e4993ad6365490",
+      "population": 100,
+      "cities": [
+        5,
+        5
+      ],
+      "states": [
+        5,
+        5
+      ],
+      "governments": {
+        "tribu": 5
+      },
+      "characters": [
+        16,
+        16
+      ],
+      "houses": 10,
+      "religions": [
+        5,
+        5
+      ],
+      "cultures": [
+        5,
+        5
+      ],
+      "wars": [
+        0,
+        0
+      ],
+      "era": [
+        0,
+        0
+      ],
+      "chronicle": 13,
+      "eventSerial": 13,
+      "archive": {
+        "myths": 0,
+        "maps": 0,
+        "items": 0
+      },
+      "emperor": null,
+      "demigods": []
+    },
+    {
+      "year": 100,
+      "rng": 636418353,
+      "digest": "d87b895122587aa0c1933955a17a5b6867c837650613fc635608e2d8ed8c20aa",
+      "population": 291,
+      "cities": [
+        5,
+        5
+      ],
+      "states": [
+        5,
+        5
+      ],
+      "governments": {
+        "tribu": 5
+      },
+      "characters": [
+        104,
+        253
+      ],
+      "houses": 28,
+      "religions": [
+        5,
+        5
+      ],
+      "cultures": [
+        5,
+        5
+      ],
+      "wars": [
+        0,
+        0
+      ],
+      "era": [
+        0,
+        0
+      ],
+      "chronicle": 82,
+      "eventSerial": 82,
+      "archive": {
+        "myths": 0,
+        "maps": 4,
+        "items": 0
+      },
+      "emperor": null,
+      "demigods": []
+    }
+  ],
+  "final": {
+    "year": 500,
+    "rng": -818716872,
+    "digest": "b4d6e7c25081db7bf8e233249cd67237f7d330f21cbc2b7ee1ea1e8c9d1b4587",
+    "population": 9105,
+    "cities": [
+      44,
+      44
+    ],
+    "states": [
+      5,
+      9
+    ],
+    "governments": {
+      "tribu": 1,
+      "jefatura": 3,
+      "humanidad": 1
+    },
+    "characters": [
+      71,
+      1173
+    ],
+    "houses": 122,
+    "religions": [
+      6,
+      9
+    ],
+    "cultures": [
+      5,
+      5
+    ],
+    "wars": [
+      1,
+      6
+    ],
+    "era": [
+      2,
+      2
+    ],
+    "chronicle": 612,
+    "eventSerial": 612,
+    "archive": {
+      "myths": 6,
+      "maps": 20,
+      "items": 6
+    },
+    "emperor": {
+      "v": "cruzada",
+      "y": 130,
+      "by": "auditoria",
+      "city": 0,
+      "phase": "reina",
+      "rise": 132,
+      "feats": [
+        {
+          "y": 134,
+          "t": "En Nichae, Iedrard sana con las manos a un soldado que ya tenían por muerto."
+        },
+        {
+          "y": 145,
+          "t": "Iedrard cabalga delante de sus legiones en Nichae; los enemigos arrojan las armas al verlo."
+        },
+        {
+          "y": 155,
+          "t": "Iedrard pasa una noche entera hablando con el rey vencido, y al alba el rey le jura lealtad."
+        },
+        {
+          "y": 161,
+          "t": "Iedrard recibe a la vez a doce embajadas en Nichae, y responde a cada una en su propia lengua."
+        },
+        {
+          "y": 173,
+          "t": "Iedrard encuentra a uno de sus Hijos, perdido desde niño en tierras lejanas, y lo reconoce al instante."
+        },
+        {
+          "y": 179,
+          "t": "Iedrard levanta en Nichae un estandarte de oro: «Una sola humanidad». Se ve desde tres leguas."
+        },
+        {
+          "y": 190,
+          "t": "Iedrard cabalga delante de sus legiones en Nichae; los enemigos arrojan las armas al verlo."
+        },
+        {
+          "y": 201,
+          "t": "Iedrard encuentra a uno de sus Hijos, perdido desde niño en tierras lejanas, y lo reconoce al instante."
+        },
+        {
+          "y": 207,
+          "t": "Iedrard encuentra a uno de sus Hijos, perdido desde niño en tierras lejanas, y lo reconoce al instante."
+        },
+        {
+          "y": 213,
+          "t": "Iedrard levanta en Nichae un estandarte de oro: «Una sola humanidad». Se ve desde tres leguas."
+        },
+        {
+          "y": 226,
+          "t": "En Nichae, Iedrard sana con las manos a un soldado que ya tenían por muerto."
+        },
+        {
+          "y": 234,
+          "t": "Iedrard levanta en Nichae un estandarte de oro: «Una sola humanidad». Se ve desde tres leguas."
+        },
+        {
+          "y": 245,
+          "t": "Iedrard cabalga delante de sus legiones en Nichae; los enemigos arrojan las armas al verlo."
+        },
+        {
+          "y": 255,
+          "t": "Iedrard levanta en Nichae un estandarte de oro: «Una sola humanidad». Se ve desde tres leguas."
+        },
+        {
+          "y": 264,
+          "t": "Iedrard encuentra a uno de sus Hijos, perdido desde niño en tierras lejanas, y lo reconoce al instante."
+        },
+        {
+          "y": 274,
+          "t": "En Nichae, Iedrard sana con las manos a un soldado que ya tenían por muerto."
+        },
+        {
+          "y": 280,
+          "t": "Iedrard cabalga delante de sus legiones en Nichae; los enemigos arrojan las armas al verlo."
+        },
+        {
+          "y": 293,
+          "t": "Iedrard levanta en Nichae un estandarte de oro: «Una sola humanidad». Se ve desde tres leguas."
+        },
+        {
+          "y": 303,
+          "t": "Iedrard encuentra a uno de sus Hijos, perdido desde niño en tierras lejanas, y lo reconoce al instante."
+        },
+        {
+          "y": 310,
+          "t": "Iedrard levanta en Nichae un estandarte de oro: «Una sola humanidad». Se ve desde tres leguas."
+        },
+        {
+          "y": 320,
+          "t": "Iedrard encuentra a uno de sus Hijos, perdido desde niño en tierras lejanas, y lo reconoce al instante."
+        },
+        {
+          "y": 326,
+          "t": "Iedrard levanta en Nichae un estandarte de oro: «Una sola humanidad». Se ve desde tres leguas."
+        },
+        {
+          "y": 335,
+          "t": "Iedrard levanta en Nichae un estandarte de oro: «Una sola humanidad». Se ve desde tres leguas."
+        },
+        {
+          "y": 343,
+          "t": "Iedrard recibe a la vez a doce embajadas en Nichae, y responde a cada una en su propia lengua."
+        },
+        {
+          "y": 353,
+          "t": "Iedrard levanta en Nichae un estandarte de oro: «Una sola humanidad». Se ve desde tres leguas."
+        },
+        {
+          "y": 366,
+          "t": "Iedrard levanta en Nichae un estandarte de oro: «Una sola humanidad». Se ve desde tres leguas."
+        },
+        {
+          "y": 377,
+          "t": "Iedrard encuentra a uno de sus Hijos, perdido desde niño en tierras lejanas, y lo reconoce al instante."
+        },
+        {
+          "y": 386,
+          "t": "Iedrard levanta en Nichae un estandarte de oro: «Una sola humanidad». Se ve desde tres leguas."
+        },
+        {
+          "y": 397,
+          "t": "Iedrard pasa una noche entera hablando con el rey vencido, y al alba el rey le jura lealtad."
+        },
+        {
+          "y": 406,
+          "t": "Iedrard recibe a la vez a doce embajadas en Nichae, y responde a cada una en su propia lengua."
+        },
+        {
+          "y": 419,
+          "t": "Iedrard encuentra a uno de sus Hijos, perdido desde niño en tierras lejanas, y lo reconoce al instante."
+        },
+        {
+          "y": 432,
+          "t": "Iedrard levanta en Nichae un estandarte de oro: «Una sola humanidad». Se ve desde tres leguas."
+        },
+        {
+          "y": 443,
+          "t": "En Nichae, Iedrard sana con las manos a un soldado que ya tenían por muerto."
+        },
+        {
+          "y": 455,
+          "t": "Iedrard recibe a la vez a doce embajadas en Nichae, y responde a cada una en su propia lengua."
+        },
+        {
+          "y": 468,
+          "t": "Iedrard encuentra a uno de sus Hijos, perdido desde niño en tierras lejanas, y lo reconoce al instante."
+        },
+        {
+          "y": 476,
+          "t": "Iedrard recibe a la vez a doce embajadas en Nichae, y responde a cada una en su propia lengua."
+        },
+        {
+          "y": 484,
+          "t": "Iedrard pasa una noche entera hablando con el rey vencido, y al alba el rey le jura lealtad."
+        },
+        {
+          "y": 496,
+          "t": "Iedrard levanta en Nichae un estandarte de oro: «Una sola humanidad». Se ve desde tres leguas."
+        }
+      ],
+      "nextFeat": 507,
+      "sons": [
+        325,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332
+      ],
+      "visits": [],
+      "peak": 16,
+      "legend": "No tiene sombra a mediodía, y los perros se tumban a su paso.",
+      "riseY": 132,
+      "f": 0,
+      "dl": 193,
+      "fav": 326,
+      "betrayed": true,
+      "wars": 3
+    },
+    "demigods": [
+      {
+        "id": 838,
+        "by": "azar",
+        "archetype": "profeta",
+        "terminal": false,
+        "died": 366
+      }
+    ]
+  },
+  "maximum": {
+    "cities": 44,
+    "dominance": 0.5,
+    "dominanceYear": 203
+  },
+  "counts": {
+    "cultura": 40,
+    "fundacion": 42,
+    "dinastia": 328,
+    "tecnologia": 31,
+    "desastre": 18,
+    "politica": 73,
+    "guerra": 48,
+    "religion": 30,
+    "diplomacia": 2
+  },
+  "anomalies": {
+    "ownerListMissingCityYears": 52
+  },
+  "examples": {
+    "ownerListMissingCityYears": {
+      "year": 143,
+      "value": [
+        5,
+        4
+      ]
+    }
+  },
+  "elapsedMs": 7198,
+  "errors": [],
+  "persistence": {
+    "bytes": 317712,
+    "meta": {
+      "audit": true
+    },
+    "sameProjection": true,
+    "sameSharedEvent": true,
+    "nextYearMatches": true
+  },
+  "memoryMiB": 133,
+  "scriptsLoaded": 62,
+  "scriptsOmitted": [
+    "js/main.js",
+    "js/director.js",
+    "js/ux.js"
+  ]
+}
