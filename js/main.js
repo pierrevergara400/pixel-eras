@@ -30,14 +30,15 @@
   $('#opt-start').onclick = () => {
     const seedTxt = $('#opt-seed').value.trim() || randSeed();
     const seed = /^\d+$/.test(seedTxt) ? (+seedTxt >>> 0) : PX.hashStr(seedTxt);
-    start(G.scKey, seed, $('#opt-size').value, +$('#opt-years').value, $('#opt-strategy')?.value, $('#opt-institutions')?.value);
+    start(G.scKey, seed, $('#opt-size').value, +$('#opt-years').value, $('#opt-strategy')?.value, $('#opt-institutions')?.value, $('#opt-environment')?.value);
     $('#modal').classList.add('hidden');
   };
 
-  function start(scKey, seed, size, limit, strategy = 'off', institutions = 'off') {
+  function start(scKey, seed, size, limit, strategy = 'off', institutions = 'off', environment = 'off') {
     const sim = PX.createSimulation(scKey, seed, size);
     sim.setStrategyMode?.(strategy);
     sim.setInstitutionMode?.(institutions, PX.Institutions.families);
+    sim.setEnvironmentMode?.(environment);
     G.sim = sim; G.limit = limit; G.acc = 0; G.lastYearUI = -1; G.lastAuto = sim.year;
     G.phase = null; G.recovery = null;
     rend.attach(sim);
@@ -100,6 +101,7 @@
     document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
     const pb = document.querySelector('#mode-pueblos'); const pm = { cultura: 'Cultura', idioma: 'Lengua', religion: 'Religión' }[m];
     if (pb) { pb.classList.toggle('on', !!pm); pb.querySelector('span').textContent = pm || 'Pueblos'; }
+    $('#mode-environment')?.classList.toggle('on', m.startsWith('env-'));
     if (G.sim) ui.renderLegend();
   }
   document.querySelectorAll('#modes [data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));

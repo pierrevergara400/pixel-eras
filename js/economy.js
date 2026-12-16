@@ -42,17 +42,26 @@
 
   // ───────── el paso económico, cada cinco años
   P.econStep = function () {
+    const profile = this.phaseProfile, started = profile ? performance.now() : 0;
     if (this.ashfall) this.ashfall = this.ashfall.filter(event => event.until > this.year - 4);
     const s = this, W = s.w.W, own = s.cityOf, use = s.land ? s.land.use : null, Uu = PX.USE;
     const n = s.cities.length;
     const forest = new Float32Array(n), rock = new Float32Array(n), mines = new Float32Array(n), lux = new Float32Array(n);
+    const environment = s.environment && s.environment.mode !== 'off';
+    const measuredMetal = environment ? new Float64Array(n) : null;
     for (let t = 0; t < own.length; t++) {
       const o = own[t]; if (o < 0) continue;
       const b = s.w.biome[t], u = use ? use[t] : 0;
       if (FOREST.has(b) && u !== Uu.CLEARED && u !== Uu.URBAN && u !== Uu.FIELD) forest[o]++;
       if (ROCK.has(b)) rock[o]++;
-      if (u === Uu.MINE) mines[o]++;
-      const ri = s.w.res[t]; if (ri >= 0) { const R = PX.RES[ri]; if (R.lux) lux[o] += R.lux; if (R.k === 'madera') forest[o] += 4; if (R.k === 'hierro' || R.k === 'cobre') mines[o] += 1; }
+      const ri = s.w.res[t], R = ri >= 0 ? PX.RES[ri] : null;
+      const deposit = R?.k === 'hierro' || R?.k === 'cobre';
+      const city = deposit && environment ? s.cities[o] : null;
+      const output = city?.alive ? s.environmentMine(t, city, 16 * (1 + s.factions[city.faction].era * 0.25)) : null;
+      if (output != null) measuredMetal[o] += output;
+      else { if (u === Uu.MINE) mines[o]++; if (deposit) mines[o]++; }
+      if (R?.lux) lux[o] += R.lux;
+      if (R?.k === 'madera') forest[o] += 4;
     }
     // producción y necesidad por ciudad
     const byF = new Map();
@@ -65,9 +74,15 @@
       e.h = H;
       const p = e.p, nd = e.n;
       p[0] = c.cap * H; nd[0] = pop;
+      if (environment && era >= 1) p[0] = s.environmentCrop(c, f, p[0]);
       const pp = Math.pow(Math.max(1, pop), 0.8);
       p[1] = forest[c.id] * 5 * (1 + era * 0.15) + (era >= 2 ? 0 : 6); nd[1] = era >= 1 ? pp * 0.03 * (era >= 6 ? 0.9 - (era - 6) * 0.2 : 1) : 0; // con el hierro, el ladrillo y el hormigón, la madera pesa menos
       p[2] = (rock[c.id] * 0.9 + mines[c.id] * 8) * (1 + era * 0.25); nd[2] = era >= 2 ? pp * 0.012 * (1 + era * 0.15) : 0;
+      if (environment) {
+        const fallback = era >= 2 ? 0 : 6;
+        if (s.environmentActive('forest')) p[1] = fallback + (p[1] - fallback) * s.environmentWood(c);
+        p[2] += measuredMetal[c.id];
+      }
       p[3] = lux[c.id] * 5 * (1 + era * 0.1); nd[3] = era >= 1 ? pp * 0.006 : 0;
       p[4] = 0; nd[4] = era >= 5 ? pp * 0.02 * (era - 4) : 0;
       let L = byF.get(f.id); if (!L) byF.set(f.id, L = []); L.push(c);
@@ -139,9 +154,14 @@
     s.econFlows = {};
     for (const [fid, A] of pool) s.econFlows[fid] = { from: A.from.map(x => [x[0], x[1], Math.round(x[2])]), to: A.to.map(x => [x[0], x[1], Math.round(x[2])]), def: A.def.map((d, g) => Math.max(0, Math.round(d - A.sur[g] - A.imp[g]))) };
     this.famineReport(famines);
+    if (environment) this.environmentAfterMarket();
     this.boomStep(byF);
     this.landscapeStep();
     this.bankruptStep();
+    if (profile) {
+      if (!profile.has('economía (en saga)')) profile.set('economía (en saga)', []);
+      profile.get('economía (en saga)').push(performance.now() - started);
+    }
   };
 
   // las hambrunas se cuentan por Estado, con su causa

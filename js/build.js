@@ -26,6 +26,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
   P.setUse = function (t, u, city) {
     const L = this.land;
     if (L.use[t] === u && L.owner[t] === city) return;
+    if (L.use[t] !== u && this.environment) this.environmentLandUse(t, L.use[t], u);
     L.use[t] = u; L.owner[t] = city; L.dirty.add(t);
     const W = this.w.W;
     if (t % W) L.dirty.add(t - 1); if ((t + 1) % W) L.dirty.add(t + 1);

@@ -25,7 +25,7 @@
     ? `Año ${e.y} · ${O.eventText(e).slice(0, 190)}` : `#${status.id} · ${status.status}`);
   const uiState = ui => ui.observer ||= { atlas: { k: 'e', page: 0 }, causal: new Map() };
   const preferenceKey = sim => 'px-observer-1/' + [sim.scKey, sim.w.sizeKey, sim.w.seed].join('/');
-  const favoriteKinds = new Set(['f', 'c', 'p', 'h', 'u', 'r', 'm', 'z', 'i', 'a', 'w', 'e']);
+  const favoriteKinds = new Set(['f', 'c', 'p', 'h', 'u', 'r', 'm', 'z', 'v', 'i', 'a', 'w', 'e']);
   const atlasSections = { catalog: 'Enciclopedia', stories: 'Descubrir', pantheon: 'Panteón', records: 'Récords' };
 
   function atlasButton(ui, bar) {
@@ -281,7 +281,7 @@
     let local;
     try { local = JSON.parse(localStorage.getItem(preferenceKey(sim))); } catch (e) { /* preferencias ausentes */ }
     const pref = local || saved;
-    this.follow = new Set((Array.isArray(pref?.favorites) ? pref.favorites : []).filter(key => typeof key === 'string' && /^[afchirupwmenz]:\d+$/.test(key)));
+    this.follow = new Set((Array.isArray(pref?.favorites) ? pref.favorites : []).filter(key => typeof key === 'string' && /^[afchirupwmenzv]:\d+$/.test(key)));
     this.autoPause = pref?.autoPause === true;
     this.observerDescendants = pref?.descendants === true;
     this.observerNotifications = ['all', 'changes', 'quiet', 'off'].includes(pref?.notifications) ? pref.notifications : 'all';

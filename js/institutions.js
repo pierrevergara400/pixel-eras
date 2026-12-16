@@ -274,11 +274,14 @@
     const burden = (debt.tot + amount) / Math.max(40, state.income);
     const after = house.wealth - amount;
     const keepReserve = after < row.goal.reserve;
-    const risk = burden > 5 && (war || expansion) && after < 2.2 * row.goal.reserve;
+    const localExposure = this.environmentCreditExposure?.(house, state);
+    const cropRisk = localExposure?.loss >= 0.11 && burden > 4 && after < 1.8 * row.goal.reserve;
+    const risk = burden > 5 && (war || expansion) && after < 2.2 * row.goal.reserve || cropRisk;
     if (!(keepReserve || risk)) return false;
     const applied = this.institutionActive('house');
-    const reason = keepReserve ? 'reserva insuficiente tras el desembolso' : 'deuda y expansión presionan el riesgo de pago';
+    const reason = keepReserve ? 'reserva insuficiente tras el desembolso' : cropRisk ? 'cosecha observada y deuda elevan el riesgo de pago' : 'deuda y expansión presionan el riesgo de pago';
     const sample = { id: row.id, type: 'credit', y: this.year, state: state.id, amount, after, burden, war, project: expansion ? national.id : null, reason, applied };
+    if (cropRisk) { sample.crop = localExposure; if (applied) this.environmentDecision?.('creditDecisions'); }
     count(this, applied ? 'house/credit-rejected' : 'house/credit-counterfactual');
     if (war || expansion) count(this, applied ? 'house/state-conflict' : 'house/state-conflict-shadow');
     if (applied && (row.lastCreditEvent == null || this.year - row.lastCreditEvent >= 30)) {

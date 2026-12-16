@@ -1,0 +1,9 @@
+# Línea base y rendimiento previo
+
+El punto de partida fue `2d59439`. Antes del piloto pasaron 62 pruebas de Node y 42 comprobaciones de Edge. El nuevo control a 1.000 años reprodujo la huella e historial de The Age of Institutions en las semillas 42, 43 y 44. El archipiélago 808 también reprodujo el resultado a 5.000 años.
+
+En el archipiélago de referencia a 5.000 años, la nueva medición registró 86,71 s frente a 127,09 s de la corrida anterior con la misma huella. El coste dominado por territorio (15,63 s), rutas (12,53 s) y saga (23,22 s) explica por qué conviene medir estas fases y controlar la carga del equipo. El guardado fue de 5.318.359 B, con 3,50 s de guardado y 2,22 s de carga. El máximo muestreado fue 525,3 MiB de RSS y 372,8 MiB de heap. En The Age of Institutions, el mayor tiempo de guardado continental tardío se concentró en codificación y serialización.
+
+Se conservan las referencias de 5.000 y 10.000 años de la fase anterior para los pares continentales. La economía dentro de saga se midió por separado en el control instrumentado de 1.000 años. Acumuló 722, 270 y 194 ms para 42, 43 y 44. Personajes, crónica y archivo causal crecen con la historia. Años, población y ciudades de cada par describen el tamaño de las trayectorias. El tamaño marginal de la capa se obtiene al retirar solamente su raíz de una copia recargada. El mapa previo en Edge medía el coste de dibujo de los tres tamaños. Se reservó una fracción pequeña de la fase para decenas de regiones por año y una capa Canvas reconstruible bajo demanda. [Control instrumentado](control-1000.json) · [Canvas anterior](../PIXEL_ERAS_AGE_OF_INSTITUTIONS/edge-final.json).
+
+[Control a 1.000](base-1000.json) · [Archipiélago a 5.000](base-archipielago-5000.json) · [Referencia institucional](../PIXEL_ERAS_AGE_OF_INSTITUTIONS/15-RENDIMIENTO-FINAL.md).

@@ -1,0 +1,2267 @@
+{
+  "laboratory": "Pixel Eras",
+  "node": "v24.24.0",
+  "runs": [
+    {
+      "configuration": {
+        "seed": 42,
+        "scenario": "continente",
+        "size": "grande",
+        "years": 500,
+        "trial": "natural",
+        "save": true,
+        "history": true,
+        "episodes": false,
+        "dossier": false,
+        "strategy": "active",
+        "strategyBytes": false,
+        "collections": [
+          "environment"
+        ],
+        "institutions": "active",
+        "institutionFamilies": [
+          "house",
+          "school",
+          "museum",
+          "organization"
+        ],
+        "environment": "active",
+        "environmentFamilies": [
+          "soil",
+          "mines",
+          "forest",
+          "climate",
+          "migration",
+          "adaptation"
+        ]
+      },
+      "version": {
+        "format": 2,
+        "rules": 5
+      },
+      "final": {
+        "year": 500,
+        "rng": -27848277,
+        "digest": "c4d07041563d68e713c8faec7c6bed96a4f45761927a31673dd4e5a9aef7a70f",
+        "population": 10354.098610227154,
+        "populationByState": [
+          {
+            "id": 0,
+            "name": "Jefatura de Nichae",
+            "cities": 10,
+            "population": 2352.7833311827153,
+            "era": 1,
+            "controlledTiles": 193
+          },
+          {
+            "id": 1,
+            "name": "Jefatura de Khe",
+            "cities": 8,
+            "population": 1885.6862797505928,
+            "era": 1,
+            "controlledTiles": 151
+          },
+          {
+            "id": 2,
+            "name": "Jefatura de Phaimaa",
+            "cities": 14,
+            "population": 2010.3285106991273,
+            "era": 1,
+            "controlledTiles": 195
+          },
+          {
+            "id": 3,
+            "name": "Jefatura de Ruusul",
+            "cities": 7,
+            "population": 2041.5705888252753,
+            "era": 1,
+            "controlledTiles": 145
+          },
+          {
+            "id": 4,
+            "name": "Señorío de Kaigrul",
+            "cities": 8,
+            "population": 1560.7746714620646,
+            "era": 1,
+            "controlledTiles": 155
+          },
+          {
+            "id": 5,
+            "name": "Consejo de Ancianos de Maaz",
+            "cities": 1,
+            "population": 404.58060851240646,
+            "era": 1,
+            "controlledTiles": 27
+          },
+          {
+            "id": 6,
+            "name": "Tribu de Lombau",
+            "cities": 1,
+            "population": 98.37461979497293,
+            "era": 1,
+            "controlledTiles": 25
+          }
+        ],
+        "cities": [
+          49,
+          49
+        ],
+        "states": [
+          7,
+          7
+        ],
+        "stateDuration": {
+          "completed": 0,
+          "mean": null,
+          "max": 0
+        },
+        "concentrationCities": 0.2857142857142857,
+        "concentrationTiles": 0.21885521885521886,
+        "concentrationPopulation": 0.2272320768568669,
+        "wars": [
+          0,
+          0
+        ],
+        "warDuration": {
+          "completed": 0,
+          "mean": null,
+          "max": 0
+        },
+        "cultures": [
+          5,
+          5
+        ],
+        "religions": [
+          5,
+          6
+        ],
+        "characters": [
+          93,
+          1378
+        ],
+        "houses": 157,
+        "populationInTransit": 0,
+        "institutions": {
+          "merchantHouses": [
+            2,
+            2
+          ],
+          "schools": 0,
+          "banks": 0,
+          "museums": 0,
+          "urbanHistoricalRecords": 0
+        },
+        "era": [
+          1,
+          1
+        ],
+        "eventSerial": 618,
+        "chronicle": 618,
+        "eventAnchors": 145,
+        "mythic": {
+          "natural": [],
+          "directed": []
+        },
+        "state": "active",
+        "producerDigest": "f8fe998a507af711e60073b029defc89384c5ea35b2815c346faf33242d3878a",
+        "physicalDigest": "db1ca7f8ee00950d196cc969daad4bfa8d2e573f8a1f2ee8953484d29a722c6a"
+      },
+      "checkpoints": [
+        {
+          "year": 100,
+          "rng": 1074601020,
+          "digest": "ccc9250127f0a71420e14b468019b89d9b59694dbe1434c632468ac2dc7e6c1f",
+          "population": 296.4787821628606,
+          "cities": [
+            5,
+            5
+          ],
+          "states": [
+            5,
+            5
+          ],
+          "stateDuration": {
+            "completed": 0,
+            "mean": null,
+            "max": 0
+          },
+          "concentrationCities": 0.2,
+          "concentrationTiles": 0.2,
+          "concentrationPopulation": 0.20913745897536967,
+          "wars": [
+            0,
+            0
+          ],
+          "warDuration": {
+            "completed": 0,
+            "mean": null,
+            "max": 0
+          },
+          "cultures": [
+            5,
+            5
+          ],
+          "religions": [
+            5,
+            5
+          ],
+          "characters": [
+            142,
+            293
+          ],
+          "houses": 40,
+          "populationInTransit": 0,
+          "institutions": {
+            "merchantHouses": [
+              0,
+              0
+            ],
+            "schools": 0,
+            "banks": 0,
+            "museums": 0,
+            "urbanHistoricalRecords": 0
+          },
+          "era": [
+            0,
+            0
+          ],
+          "eventSerial": 77,
+          "chronicle": 77,
+          "eventAnchors": 15,
+          "mythic": {
+            "natural": [],
+            "directed": []
+          },
+          "state": "active"
+        }
+      ],
+      "elapsedMs": 2907.415,
+      "phases": {
+        "territorio": {
+          "count": 499,
+          "totalMs": 530.946,
+          "p50Ms": 0.865,
+          "p95Ms": 2.34,
+          "maxMs": 4.477
+        },
+        "ambiente": {
+          "count": 499,
+          "totalMs": 185.823,
+          "p50Ms": 0.356,
+          "p95Ms": 0.557,
+          "maxMs": 3.242
+        },
+        "ciudades": {
+          "count": 499,
+          "totalMs": 97.199,
+          "p50Ms": 0.118,
+          "p95Ms": 0.591,
+          "maxMs": 1.399
+        },
+        "estados": {
+          "count": 499,
+          "totalMs": 192.982,
+          "p50Ms": 0.321,
+          "p95Ms": 0.725,
+          "maxMs": 5.253
+        },
+        "personajes": {
+          "count": 499,
+          "totalMs": 483.895,
+          "p50Ms": 0.865,
+          "p95Ms": 2.053,
+          "maxMs": 7.133
+        },
+        "vecinos": {
+          "count": 499,
+          "totalMs": 11.085,
+          "p50Ms": 0.001,
+          "p95Ms": 0.162,
+          "maxMs": 0.383
+        },
+        "estrategia": {
+          "count": 499,
+          "totalMs": 51.222,
+          "p50Ms": 0.074,
+          "p95Ms": 0.186,
+          "maxMs": 2.796
+        },
+        "diplomacia": {
+          "count": 499,
+          "totalMs": 12.322,
+          "p50Ms": 0.011,
+          "p95Ms": 0.072,
+          "maxMs": 1.95
+        },
+        "guerras": {
+          "count": 499,
+          "totalMs": 2.14,
+          "p50Ms": 0.003,
+          "p95Ms": 0.005,
+          "maxMs": 0.423
+        },
+        "ejercitos": {
+          "count": 499,
+          "totalMs": 19.794,
+          "p50Ms": 0.011,
+          "p95Ms": 0.218,
+          "maxMs": 1.617
+        },
+        "rutas": {
+          "count": 499,
+          "totalMs": 36.051,
+          "p50Ms": 0.001,
+          "p95Ms": 0.617,
+          "maxMs": 2.777
+        },
+        "comercio": {
+          "count": 499,
+          "totalMs": 35.89,
+          "p50Ms": 0.05,
+          "p95Ms": 0.157,
+          "maxMs": 1.826
+        },
+        "paisaje": {
+          "count": 499,
+          "totalMs": 186.487,
+          "p50Ms": 0.005,
+          "p95Ms": 2.581,
+          "maxMs": 6.039
+        },
+        "saga": {
+          "count": 499,
+          "totalMs": 937.312,
+          "p50Ms": 1.317,
+          "p95Ms": 5,
+          "maxMs": 35.702
+        },
+        "instituciones": {
+          "count": 499,
+          "totalMs": 4.529,
+          "p50Ms": 0.006,
+          "p95Ms": 0.019,
+          "maxMs": 0.695
+        },
+        "cierre": {
+          "count": 499,
+          "totalMs": 30.777,
+          "p50Ms": 0.036,
+          "p95Ms": 0.092,
+          "maxMs": 4.963
+        },
+        "economía (en saga)": {
+          "count": 99,
+          "totalMs": 176.646,
+          "p50Ms": 1.014,
+          "p95Ms": 4.728,
+          "maxMs": 5.644
+        }
+      },
+      "heap": {
+        "endMiB": 36.521,
+        "sampledPeakMiB": 46.524
+      },
+      "rss": {
+        "endMiB": 239.07,
+        "sampledPeakMiB": 119.41,
+        "processPeakKiB": 253620
+      },
+      "history": {
+        "enabled": true,
+        "since": 1,
+        "records": 138,
+        "anchors": 145,
+        "edges": 2,
+        "valid": 2,
+        "absent": 0,
+        "retracted": 0,
+        "orderErrors": 0,
+        "maximumDepth": 1,
+        "withEffects": 2,
+        "entities": 161,
+        "legacies": 0,
+        "metadataBytes": 64978,
+        "summaries": 0,
+        "summarizedEvents": 0,
+        "coverage": {
+          "fundacion": {
+            "active": 47,
+            "structured": 0,
+            "summarized": 0
+          },
+          "cultura": {
+            "active": 49,
+            "structured": 0,
+            "summarized": 0
+          },
+          "dinastia": {
+            "active": 395,
+            "structured": 111,
+            "summarized": 0
+          },
+          "tecnologia": {
+            "active": 34,
+            "structured": 0,
+            "summarized": 0
+          },
+          "politica": {
+            "active": 42,
+            "structured": 0,
+            "summarized": 0
+          },
+          "desastre": {
+            "active": 34,
+            "structured": 20,
+            "summarized": 0
+          },
+          "religion": {
+            "active": 5,
+            "structured": 0,
+            "summarized": 0
+          },
+          "diplomacia": {
+            "active": 5,
+            "structured": 0,
+            "summarized": 0
+          },
+          "economia": {
+            "active": 7,
+            "structured": 7,
+            "summarized": 0
+          }
+        },
+        "pathLengths": {
+          "0": 136,
+          "1": 2
+        },
+        "query": {
+          "count": 138,
+          "lookupMs": 0.108,
+          "expandColdMs": 0.623,
+          "expandWarmMs": 0.27
+        },
+        "operations": {
+          "confirm": {
+            "count": 111,
+            "totalMs": 1.016,
+            "p50Ms": 0.008,
+            "p95Ms": 0.019,
+            "maxMs": 0.051
+          }
+        }
+      },
+      "strategy": {
+        "mode": "active",
+        "since": 1,
+        "states": 7,
+        "reviews": 672,
+        "candidates": 2,
+        "continuity": 0,
+        "durations": 9,
+        "closed": 1,
+        "changes": {},
+        "outcomes": {
+          "adopted": 1,
+          "completed": 1
+        },
+        "influenced": {},
+        "decisions": {},
+        "rejected": {},
+        "families": {
+          "survival": 1
+        },
+        "eras": {
+          "1/pequeño/survival": 1
+        },
+        "observed": {
+          "debt": 0,
+          "wars": 0,
+          "tradeSamples": 49,
+          "partnerShare": 49
+        },
+        "plans": 0,
+        "meanDuration": 9,
+        "suspended": 0,
+        "primary": {
+          "survival": 0,
+          "recovery": 0,
+          "trade": 0
+        },
+        "examples": [
+          {
+            "state": 5,
+            "ruler": 1303,
+            "id": 1,
+            "family": "survival",
+            "year": 475,
+            "status": "adopted",
+            "reason": "Reducir agresión o buscar una paz sostenible",
+            "start": 475,
+            "baseline": {
+              "wars": 0,
+              "stability": 0.9999999999999998,
+              "debt": 0,
+              "danger": 0,
+              "crop": {
+                "loss": 0.11110043449301243,
+                "year": 471,
+                "source": "cosecha propia observada"
+              }
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 1,
+              "share": 1,
+              "weight": 1.713,
+              "debt": 0,
+              "era": 1,
+              "cities": 1
+            },
+            "operations": []
+          },
+          {
+            "state": 5,
+            "ruler": 1334,
+            "id": 1,
+            "family": "survival",
+            "year": 484,
+            "status": "completed",
+            "reason": "amenaza y presión fiscal disminuyeron",
+            "start": 475,
+            "baseline": {
+              "wars": 0,
+              "stability": 0.9999999999999998,
+              "debt": 0,
+              "danger": 0,
+              "crop": {
+                "loss": 0.11110043449301243,
+                "year": 471,
+                "source": "cosecha propia observada"
+              }
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 1,
+              "share": 1,
+              "weight": 1.75,
+              "debt": 0,
+              "era": 1,
+              "cities": 1
+            },
+            "operations": []
+          }
+        ],
+        "highlights": {
+          "survival/completed": [
+            {
+              "state": 5,
+              "ruler": 1334,
+              "id": 1,
+              "family": "survival",
+              "year": 484,
+              "status": "completed",
+              "reason": "amenaza y presión fiscal disminuyeron",
+              "start": 475,
+              "baseline": {
+                "wars": 0,
+                "stability": 0.9999999999999998,
+                "debt": 0,
+                "danger": 0,
+                "crop": {
+                  "loss": 0.11110043449301243,
+                  "year": 471,
+                  "source": "cosecha propia observada"
+                }
+              },
+              "observed": {
+                "wars": 0,
+                "stability": 1,
+                "share": 1,
+                "weight": 1.75,
+                "debt": 0,
+                "era": 1,
+                "cities": 1
+              },
+              "operations": []
+            }
+          ]
+        },
+        "meanDebtAtReview": 0,
+        "meanPartnerShare": 1,
+        "profile": {
+          "flujos y deuda": {
+            "count": 500,
+            "totalMs": 4.903500000000349,
+            "maxMs": 0.2952999999997701
+          },
+          "contexto": {
+            "count": 673,
+            "totalMs": 21.495100000000093,
+            "maxMs": 0.9097000000001572
+          },
+          "candidatos y utilidad": {
+            "count": 673,
+            "totalMs": 3.4505000000153814,
+            "maxMs": 0.40430000000014843
+          },
+          "revisión": {
+            "count": 673,
+            "totalMs": 38.85669999999482,
+            "maxMs": 2.0252999999997883
+          },
+          "utilidad": {
+            "count": 2,
+            "totalMs": 0.20280000000093423,
+            "maxMs": 0.18290000000069995
+          }
+        },
+        "evidence": {
+          "states": {
+            "5": "Consejo de Ancianos de Maaz"
+          },
+          "events": {}
+        }
+      },
+      "institutions": {
+        "mode": "active",
+        "groups": {
+          "house": {
+            "active": 2,
+            "suspended": 0,
+            "extinct": 0,
+            "ages": 172,
+            "dated": 2,
+            "movesRetained": 0,
+            "sovereigntiesRetained": 0,
+            "principal": 0,
+            "arrears": 0,
+            "liquid": 698.9374877264681,
+            "artifactsInCustody": 0,
+            "documentedWorks": 0,
+            "books": 0,
+            "members": 0,
+            "goals": 0
+          }
+        },
+        "stats": {
+          "house/registered": 2,
+          "house/goal-adopted": 2,
+          "house/goal-expired": 1,
+          "house/goal-completed": 1
+        },
+        "examples": [],
+        "continuity": {
+          "survived": [],
+          "closed": []
+        },
+        "profile": {
+          "house": {
+            "reviews": 29,
+            "totalMs": 1.1243000000013126,
+            "maxMs": 0.6582000000007611
+          }
+        },
+        "duplicateSources": 0,
+        "invalidReferences": 0
+      },
+      "environment": {
+        "mode": "active",
+        "since": 1,
+        "families": [
+          "soil",
+          "mines",
+          "forest",
+          "climate",
+          "migration",
+          "adaptation"
+        ],
+        "regions": 108,
+        "fertility": 1,
+        "forest": 0.305,
+        "water": 0.992,
+        "degraded": 0,
+        "crises": 7,
+        "anomalies": 44,
+        "fertilityDistribution": [
+          0,
+          0,
+          0,
+          108
+        ],
+        "deposits": 0,
+        "reserve": 0,
+        "exhausted": 0,
+        "snapshots": 1079,
+        "invalid": 0,
+        "stats": {
+          "crisis": 244,
+          "recoveryYears": 3975,
+          "recovery": 237,
+          "grainObserved": 474232.4484175278,
+          "personObservations": 16462.69658078105,
+          "investments": 7,
+          "investmentCost": 276,
+          "adaptedCrops": 24,
+          "savedGrain": 466.69033123727183,
+          "strategicReviews": 2
+        },
+        "episodes": [
+          {
+            "y": 433,
+            "region": 157,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.83
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.901
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 434,
+            "region": 131,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0.768,
+              "water": 0.803
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0.768,
+              "water": 0.948
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 435,
+            "region": 40,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0.221,
+              "water": 0.795
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0.221,
+              "water": 0.998
+            },
+            "applied": true,
+            "causes": [
+              418
+            ],
+            "city": 10,
+            "event": 491,
+            "cityName": "Shekutlan"
+          },
+          {
+            "y": 437,
+            "region": 28,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0.959,
+              "water": 0.8
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0.959,
+              "water": 0.796
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 437,
+            "region": 73,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.746
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.983
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 437,
+            "region": 78,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0.606,
+              "water": 0.789
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0.606,
+              "water": 0.778
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 437,
+            "region": 118,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.835
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 1.068
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 438,
+            "region": 102,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0.008,
+              "water": 0.899
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0.008,
+              "water": 0.945
+            },
+            "applied": true,
+            "causes": [],
+            "city": 17,
+            "cityName": "Quephyo"
+          },
+          {
+            "y": 439,
+            "region": 56,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.81
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.784
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 439,
+            "region": 136,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0.188,
+              "water": 0.787
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0.188,
+              "water": 0.757
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 441,
+            "region": 44,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0.08,
+              "water": 0.788
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0.08,
+              "water": 0.746
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 442,
+            "region": 158,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.769
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.717
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 443,
+            "region": 97,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0.465,
+              "water": 0.779
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0.465,
+              "water": 1.054
+            },
+            "applied": true,
+            "causes": [],
+            "city": 13,
+            "cityName": "Chydia"
+          },
+          {
+            "y": 444,
+            "region": 86,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.776
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.725
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 446,
+            "region": 44,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0.08,
+              "water": 0.746
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0.08,
+              "water": 1.039
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 446,
+            "region": 81,
+            "action": "investment",
+            "city": 7,
+            "state": 2,
+            "paid": 446,
+            "until": 476,
+            "method": "riego",
+            "cost": 40,
+            "applied": true,
+            "causes": [],
+            "event": 508,
+            "cityName": "Try",
+            "stateName": "Jefatura de Phaimaa"
+          },
+          {
+            "y": 447,
+            "region": 78,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0.606,
+              "water": 0.773
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0.606,
+              "water": 0.956
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 447,
+            "region": 88,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.705
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.968
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 447,
+            "region": 158,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.717
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.905
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 449,
+            "region": 56,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.775
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 1.078
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 449,
+            "region": 81,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.787
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.755
+            },
+            "applied": true,
+            "causes": [],
+            "city": 7,
+            "event": 511,
+            "cityName": "Try"
+          },
+          {
+            "y": 450,
+            "region": 65,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.781
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 1.129
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 451,
+            "region": 39,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.784
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.98
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 454,
+            "region": 71,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.768
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.715
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 454,
+            "region": 81,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.755
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.95
+            },
+            "applied": true,
+            "causes": [],
+            "city": 7,
+            "cityName": "Try"
+          },
+          {
+            "y": 454,
+            "region": 86,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.855
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.904
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 456,
+            "region": 59,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.724
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.677
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 457,
+            "region": 53,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.804
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.752
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 458,
+            "region": 22,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.781
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.741
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 459,
+            "region": 156,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.786
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.769
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 461,
+            "region": 54,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.744
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.683
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 461,
+            "region": 59,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.677
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.929
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 462,
+            "region": 38,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.72
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.677
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 462,
+            "region": 138,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0.133,
+              "water": 0.778
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0.133,
+              "water": 0.803
+            },
+            "applied": true,
+            "causes": [],
+            "city": 9,
+            "event": 539,
+            "cityName": "Nollauvul"
+          },
+          {
+            "y": 463,
+            "region": 22,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.741
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.94
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 463,
+            "region": 72,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.752
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.696
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 464,
+            "region": 136,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0.188,
+              "water": 0.755
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0.188,
+              "water": 1.035
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 464,
+            "region": 156,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.769
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 1.006
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 466,
+            "region": 54,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.683
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 1.008
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 467,
+            "region": 28,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0.959,
+              "water": 0.821
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0.959,
+              "water": 0.943
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 467,
+            "region": 38,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.677
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.919
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 471,
+            "region": 41,
+            "action": "investment",
+            "city": 4,
+            "state": 4,
+            "paid": 471,
+            "until": 501,
+            "method": "riego",
+            "cost": 40,
+            "applied": true,
+            "causes": [],
+            "event": 557,
+            "cityName": "Kaigrul",
+            "stateName": "Señorío de Kaigrul"
+          },
+          {
+            "y": 472,
+            "region": 23,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.803
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.774
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 472,
+            "region": 53,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.723
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 1.016
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 472,
+            "region": 108,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.764
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.701
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 472,
+            "region": 158,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.792
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.77
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 473,
+            "region": 72,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.899
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.976
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 473,
+            "region": 117,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0.078,
+              "water": 0.806
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0.078,
+              "water": 0.778
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 473,
+            "region": 152,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0.903,
+              "water": 0.744
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0.903,
+              "water": 1.043
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 474,
+            "region": 41,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.786
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.772
+            },
+            "applied": true,
+            "causes": [],
+            "city": 4,
+            "event": 559,
+            "cityName": "Kaigrul"
+          },
+          {
+            "y": 476,
+            "region": 109,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0.024,
+              "water": 0.769
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0.024,
+              "water": 0.744
+            },
+            "applied": true,
+            "causes": [],
+            "city": 1,
+            "event": 568,
+            "cityName": "Khe"
+          },
+          {
+            "y": 476,
+            "region": 124,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0.008,
+              "water": 0.774
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0.008,
+              "water": 0.759
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 476,
+            "region": 109,
+            "action": "investment",
+            "city": 1,
+            "state": 1,
+            "paid": 476,
+            "until": 506,
+            "method": "riego",
+            "cost": 40,
+            "applied": true,
+            "causes": [],
+            "event": 569,
+            "cityName": "Khe",
+            "stateName": "Jefatura de Khe"
+          },
+          {
+            "y": 477,
+            "region": 23,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.774
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 1.031
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 479,
+            "region": 41,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.772
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 1.023
+            },
+            "applied": true,
+            "causes": [],
+            "city": 4,
+            "cityName": "Kaigrul"
+          },
+          {
+            "y": 479,
+            "region": 71,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.825
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.902
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 480,
+            "region": 115,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0.027,
+              "water": 0.888
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0.027,
+              "water": 0.905
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 481,
+            "region": 109,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0.024,
+              "water": 0.744
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0.024,
+              "water": 1.019
+            },
+            "applied": true,
+            "causes": [],
+            "city": 1,
+            "cityName": "Khe"
+          },
+          {
+            "y": 481,
+            "region": 138,
+            "action": "investment",
+            "city": 9,
+            "state": 3,
+            "paid": 481,
+            "until": 511,
+            "method": "riego",
+            "cost": 40,
+            "applied": true,
+            "causes": [],
+            "event": 575,
+            "cityName": "Nollauvul",
+            "stateName": "Jefatura de Ruusul"
+          },
+          {
+            "y": 483,
+            "region": 87,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.773
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.742
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 483,
+            "region": 117,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0.078,
+              "water": 0.767
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0.078,
+              "water": 1.026
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 483,
+            "region": 122,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.8
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.76
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 486,
+            "region": 102,
+            "action": "investment",
+            "city": 17,
+            "state": 0,
+            "paid": 486,
+            "until": 516,
+            "method": "riego",
+            "cost": 40,
+            "applied": true,
+            "causes": [],
+            "event": 587,
+            "cityName": "Quephyo",
+            "stateName": "Jefatura de Nichae"
+          },
+          {
+            "y": 487,
+            "region": 108,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.882
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.96
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 488,
+            "region": 22,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.782
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.755
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 488,
+            "region": 102,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0.008,
+              "water": 0.798
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0.008,
+              "water": 0.781
+            },
+            "applied": true,
+            "causes": [],
+            "city": 17,
+            "event": 590,
+            "cityName": "Quephyo"
+          },
+          {
+            "y": 490,
+            "region": 45,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0.043,
+              "water": 0.786
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0.043,
+              "water": 0.74
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 491,
+            "region": 124,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0.008,
+              "water": 0.751
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0.008,
+              "water": 1.003
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 491,
+            "region": 138,
+            "action": "investment",
+            "city": 27,
+            "state": 3,
+            "paid": 491,
+            "until": 521,
+            "method": "riego",
+            "cost": 36,
+            "applied": true,
+            "causes": [],
+            "event": 598,
+            "cityName": "Mul",
+            "stateName": "Jefatura de Ruusul"
+          },
+          {
+            "y": 492,
+            "region": 73,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.771
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.753
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 492,
+            "region": 138,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0.133,
+              "water": 0.804
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0.133,
+              "water": 0.911
+            },
+            "applied": true,
+            "causes": [],
+            "city": 9,
+            "cityName": "Nollauvul"
+          },
+          {
+            "y": 492,
+            "region": 158,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.746
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 1.057
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 493,
+            "region": 22,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.755
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.979
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 493,
+            "region": 42,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.731
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.932
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 493,
+            "region": 127,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0.582,
+              "water": 0.795
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0.582,
+              "water": 0.779
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 495,
+            "region": 70,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.78
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.734
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 497,
+            "region": 73,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.753
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 1.004
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 498,
+            "region": 87,
+            "action": "recovery",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.865
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.908
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 499,
+            "region": 26,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0.167,
+              "water": 0.806
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0.167,
+              "water": 0.788
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "y": 500,
+            "region": 60,
+            "action": "crisis",
+            "before": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.792
+            },
+            "after": {
+              "fertility": 1,
+              "cover": 0,
+              "water": 0.75
+            },
+            "applied": true,
+            "causes": []
+          },
+          {
+            "action": "adaptation",
+            "y": 411,
+            "region": 80,
+            "city": 2,
+            "state": 2,
+            "method": "riego",
+            "before": 783.658,
+            "after": 813.431,
+            "applied": true,
+            "causes": [],
+            "cityName": "Phaimaa",
+            "stateName": "Jefatura de Phaimaa"
+          },
+          {
+            "action": "adaptation",
+            "y": 446,
+            "region": 81,
+            "city": 7,
+            "state": 2,
+            "method": "riego",
+            "before": 666.239,
+            "after": 693.525,
+            "applied": true,
+            "causes": [],
+            "cityName": "Try",
+            "stateName": "Jefatura de Phaimaa"
+          },
+          {
+            "action": "adaptation",
+            "y": 471,
+            "region": 41,
+            "city": 4,
+            "state": 4,
+            "method": "riego",
+            "before": 749.118,
+            "after": 779.427,
+            "applied": true,
+            "causes": [],
+            "cityName": "Kaigrul",
+            "stateName": "Señorío de Kaigrul"
+          },
+          {
+            "action": "adaptation",
+            "y": 476,
+            "region": 109,
+            "city": 1,
+            "state": 1,
+            "method": "riego",
+            "before": 829.075,
+            "after": 874.723,
+            "applied": true,
+            "causes": [],
+            "cityName": "Khe",
+            "stateName": "Jefatura de Khe"
+          },
+          {
+            "action": "adaptation",
+            "y": 476,
+            "region": 81,
+            "city": 7,
+            "state": 2,
+            "method": "riego",
+            "before": 806.692,
+            "after": 813.141,
+            "applied": true,
+            "causes": [],
+            "cityName": "Try",
+            "stateName": "Jefatura de Phaimaa"
+          },
+          {
+            "action": "adaptation",
+            "y": 481,
+            "region": 138,
+            "city": 9,
+            "state": 3,
+            "method": "riego",
+            "before": 668.003,
+            "after": 691.248,
+            "applied": true,
+            "causes": [],
+            "cityName": "Nollauvul",
+            "stateName": "Jefatura de Ruusul"
+          },
+          {
+            "action": "adaptation",
+            "y": 486,
+            "region": 102,
+            "city": 17,
+            "state": 0,
+            "method": "riego",
+            "before": 777.46,
+            "after": 806.299,
+            "applied": true,
+            "causes": [],
+            "cityName": "Quephyo",
+            "stateName": "Jefatura de Nichae"
+          },
+          {
+            "action": "adaptation",
+            "y": 491,
+            "region": 138,
+            "city": 27,
+            "state": 3,
+            "method": "riego",
+            "before": 525.08,
+            "after": 544.643,
+            "applied": true,
+            "causes": [],
+            "cityName": "Mul",
+            "stateName": "Jefatura de Ruusul"
+          }
+        ]
+      },
+      "anomalyCounts": {},
+      "anomalyExamples": {},
+      "populationChecks": {
+        "moves": 0,
+        "conurbations": 0,
+        "nomadPulses": 499
+      },
+      "errors": [],
+      "directedIntervention": null,
+      "persistence": {
+        "bytes": 793126,
+        "saveMs": 359.029,
+        "encodeMs": 235.625,
+        "gzipMs": 123.255,
+        "rulesVersion": 5,
+        "loadMs": 188.822,
+        "sameDigest": true,
+        "sameHistory": true,
+        "sameStrategy": true,
+        "sameInstitutionProducers": true,
+        "sameInstitutions": true,
+        "sameEnvironment": true,
+        "samePhysical": true,
+        "collections": {
+          "environment": {
+            "entries": null,
+            "withoutBytes": 772538,
+            "marginalBytes": 20588,
+            "snapshotBytes": 7242
+          }
+        },
+        "sameNextYear": true,
+        "sameNextInstitutionProducers": true,
+        "sameNextInstitutions": true,
+        "sameNextEnvironment": true,
+        "sameNextPhysical": true
+      },
+      "omittedScripts": [
+        "js/main.js",
+        "js/director.js",
+        "js/ux.js"
+      ],
+      "comparison": {
+        "available": true,
+        "priorDigest": "a21ad6235647e7972f72b47d1e1af2323906354fbe0044d63a19a5566b1bc0e3",
+        "sameDigest": false,
+        "sameInstitutionProducers": false,
+        "sameRng": true,
+        "sameEventSerial": false,
+        "population": 0,
+        "activeCities": 0,
+        "activeStates": 0,
+        "wars": 0,
+        "historicalPeople": 0,
+        "events": 27
+      }
+    }
+  ]
+}

@@ -10,7 +10,7 @@
   const archive = sim => sim.historyArchive || (sim.historyArchive = {
     schema: 1, since: state(sim).since ?? sim.year, records: new Map(), summaries: new Map(),
   });
-  const kinds = new Set(['f', 'c', 'p', 'h', 'u', 'r', 'i', 't', 'w', 'tech', 'a', 'g', 'e', 'q', 'z']);
+  const kinds = new Set(['f', 'c', 'p', 'h', 'u', 'r', 'i', 't', 'w', 'tech', 'a', 'g', 'e', 'q', 'z', 'v']);
   const reference = item => item && kinds.has(item.k) &&
     (Number.isInteger(item.id) && item.id >= 0 || item.k === 'tech' && typeof item.id === 'string');
   const refs = items => [...new Map(items.filter(reference).map(({ k, id }) => [k + '/' + id, { k, id }])).values()];

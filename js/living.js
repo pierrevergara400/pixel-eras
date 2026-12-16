@@ -181,11 +181,13 @@ var PX = globalThis.PX || (globalThis.PX = {});
         const hit = alive.filter(c => Math.hypot(c.x - g.x, c.y - g.y) < 14);
         for (const c of hit) c.pop *= 0.88;
         const nearC = hit.sort((a, b) => Math.hypot(a.x - g.x, a.y - g.y) - Math.hypot(b.x - g.x, b.y - g.y))[0];
+        let event;
         if (nearC && r.chance(0.25) && nearC.level <= 3 && nearC.id !== this.factions[nearC.faction].capital) {
           nearC.pop *= 0.3;
-          this.log(3, 'desastre', ['Un volcán despierta en ', ...this.gp('', g), ': la lava y la ceniza sepultan media ciudad de ', this.rc(nearC), '.'], `Hacía siglos que la montaña dormía; los mitos decían que ${g.myth ? g.myth.replace(/^Según los \w+, /, '').replace(/\.$/, '') : 'algo vivía en su interior'}.`);
-        } else this.log(2, 'desastre', ['Un volcán entra en erupción en ', ...this.gp('', g), '. La ceniza oscurece el cielo durante meses' + (hit.length ? ` y arruina las cosechas de ${hit.length} ciudades.` : '.')]);
+          event = this.log(3, 'desastre', ['Un volcán despierta en ', ...this.gp('', g), ': la lava y la ceniza sepultan media ciudad de ', this.rc(nearC), '.'], `Hacía siglos que la montaña dormía; los mitos decían que ${g.myth ? g.myth.replace(/^Según los \w+, /, '').replace(/\.$/, '') : 'algo vivía en su interior'}.`);
+        } else event = this.log(2, 'desastre', ['Un volcán entra en erupción en ', ...this.gp('', g), '. La ceniza oscurece el cielo durante meses' + (hit.length ? ` y arruina las cosechas de ${hit.length} ciudades.` : '.')]);
         this.addAshfall(g.x, g.y, 14, 0.2);
+        this.environmentDisaster?.('ash', g.x, g.y, 0.2, 2, event, nearC);
       }
     }
     // inundación
@@ -194,7 +196,8 @@ var PX = globalThis.PX || (globalThis.PX = {});
       if (cs.length) {
         const c = r.pick(cs), rv = this.geoNear(c).find(([, g]) => g.k === 'rio')[1];
         c.pop *= 0.9; c.stability = Math.max(0, c.stability - 0.1);
-        this.log(2, 'desastre', ['El ', this.rg(rv), ' se desborda y anega ', this.rc(c), '.'], c.level >= 4 ? 'Los diques no bastaron: el agua llegó hasta las escaleras de los templos.' : 'Las lluvias de primavera fueron las más fuertes que recordaban los ancianos.');
+        const event = this.log(2, 'desastre', ['El ', this.rg(rv), ' se desborda y anega ', this.rc(c), '.'], c.level >= 4 ? 'Los diques no bastaron: el agua llegó hasta las escaleras de los templos.' : 'Las lluvias de primavera fueron las más fuertes que recordaban los ancianos.');
+        this.environmentDisaster?.('flood', c.x, c.y, 0.1, 5, event, c);
       }
     }
     // gran incendio

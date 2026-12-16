@@ -48,6 +48,8 @@
           <div class="dd-menu"><button data-mode="cultura" title="Culturas (R)"><i class="ic ic-star"></i> Cultura</button><button data-mode="idioma" title="Lenguas y dialectos (T)"><i class="ic ic-lang"></i> Lengua</button><button data-mode="religion" title="Religiones (E)"><i class="ic ic-faith"></i> Religión</button></div></div>
         <button data-mode="casas" title="Casas reinantes (Y)"><i class="ic ic-shield"></i> Casas</button>
         <button data-mode="comercio" title="Rutas comerciales y recursos (U)"><i class="ic ic-coin"></i> Comercio</button>
+        <div class="dd"><button class="dd-btn" id="mode-environment"><i class="ic ic-mountain"></i> Ambiente <i class="ic ic-down"></i></button>
+          <div class="dd-menu"><button data-mode="env-fertility">Fertilidad</button><button data-mode="env-degradation">Degradación</button><button data-mode="env-cover">Bosque</button><button data-mode="env-water">Agua</button><button data-mode="env-rain">Precipitación</button><button data-mode="env-heat">Temperatura</button><button data-mode="env-mines">Reservas mineras</button></div></div>
       </div>
       <div id="tooltip" class="hidden"></div>
       <div id="statusbar"></div>
@@ -115,6 +117,7 @@
       <label>Tamaño <select id="opt-size"></select></label>
       <label>Estrategia nacional <select id="opt-strategy"><option value="active" selected>Activa</option><option value="shadow">En sombra</option><option value="off">Desactivada</option></select></label>
       <label>Autonomía institucional <select id="opt-institutions"><option value="shadow" selected>En sombra</option><option value="active">Activa</option><option value="off">Desactivada</option></select></label>
+      <label>Simulación ambiental <select id="opt-environment"><option value="shadow" selected>En sombra</option><option value="active">Activa</option><option value="off">Desactivada</option></select></label>
       <label>Duración <select id="opt-years">
         <option value="1000">1.000 años</option>
         <option value="2000">2.000 años</option>
@@ -198,10 +201,12 @@
 <script src="js/history-archive.js"></script>
 <script src="js/national-strategy.js"></script>
 <script src="js/institutions.js"></script>
+<script src="js/environment.js"></script>
 <script src="js/observer-index.js"></script>
 <script src="js/observer-stories.js"></script>
 <script src="js/observer-ui.js"></script>
 <script src="js/national-strategy-ui.js"></script>
 <script src="js/institutions-ui.js"></script>
+<script src="js/environment-ui.js"></script>
 </body>
 </html>

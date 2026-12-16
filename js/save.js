@@ -9,7 +9,9 @@ var PX = globalThis.PX || (globalThis.PX = {});
   PX.RULES_VERSION = 2;
   PX.STRATEGY_RULES_VERSION = 3;
   PX.INSTITUTION_RULES_VERSION = 4;
-  PX.rulesFor = sim => sim.institutions?.activated ? PX.INSTITUTION_RULES_VERSION
+  PX.ENVIRONMENT_RULES_VERSION = 5;
+  PX.rulesFor = sim => sim.environment?.activated ? PX.ENVIRONMENT_RULES_VERSION
+    : sim.institutions?.activated ? PX.INSTITUTION_RULES_VERSION
     : sim.national?.activated ? PX.STRATEGY_RULES_VERSION : PX.RULES_VERSION;
   // lo que se puede reconstruir no se guarda
   const SKIP = new Set(['pather', 'pathCache', '_best', '_seen', '_cost', 'toastQ', 'grid', '_gcx', '_gcy', 'phaseStatus', 'yearFailure', 'phaseProfile', 'historyProfile', 'historyDisabled', 'strategyProfile', 'institutionProfile']);

@@ -98,7 +98,9 @@
     const alternatives = [...supported].filter(id => id !== routes[0]?.[0] && sim.factions[id]?.alive)
       .filter(id => sim.peekRel(f.id, id)?.st !== 'guerra' && !(sim.factions[id].closed > sim.year))
       .slice(0, 12).sort((a, b) => (sim.peekRel(f.id, b)?.op ?? -100) - (sim.peekRel(f.id, a)?.op ?? -100) || a - b);
+    const crop = sim.environmentKnown?.(f);
     return { contacts, threat, danger: threat ? danger(threat) : 0, routes, share, total, debt: debt?.total ?? 0, leverage, alternatives,
+      ...(crop?.loss >= 0.09 ? { crop } : {}),
       known: neighbors.length, stability, resources, income, wars: f.wars || 0, year: sim.year };
   }
 
@@ -116,11 +118,12 @@
     const score = (family, values) => sim.strategyProfile
       ? profile(sim, 'utilidad', () => makeCandidate(family, values)) : makeCandidate(family, values);
     const ruler = sim.chars[f.ruler], traits = ruler?.traits || [];
-    if (d.threat || d.wars >= 2 || d.leverage >= 0.65 || d.stability != null && d.stability < 0.48) {
-      const urgency = Math.max(d.danger, d.wars / 3, d.leverage, d.stability == null ? 0 : 1 - d.stability);
+    if (d.threat || d.wars >= 2 || d.leverage >= 0.65 || d.stability != null && d.stability < 0.48 || d.crop) {
+      const urgency = Math.max(d.danger, d.wars / 3, d.leverage, d.stability == null ? 0 : 1 - d.stability, (d.crop?.loss || 0) * 4.2);
+      if (d.crop) sim.environmentDecision?.('strategicReviews');
       out.push(score('survival', { target: d.threat?.id, value: 0.85, feasible: 0.85, urgency,
         alignment: traits.includes('diplomatico') ? 0.85 : 0.5, risk: d.danger * 0.55, cost: 0.18,
-        baseline: { wars: d.wars, stability: d.stability, debt: d.debt, danger: rounded(d.danger) } }));
+        baseline: { wars: d.wars, stability: d.stability, debt: d.debt, danger: rounded(d.danger), ...(d.crop ? { crop: d.crop } : {}) } }));
     }
     for (const other of d.contacts.slice(0, 5)) {
       const rival = sim.factions[other.id], claim = sim.titles && f.overlord < 0 ? sim.dejureClaim(f, rival) : null;

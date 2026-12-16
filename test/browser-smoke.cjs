@@ -14,6 +14,7 @@ const useBaseline = process.argv.includes("--baseline");
 const screenshotPrefix = process.argv[3] && !process.argv[3].startsWith("--") ? process.argv[3] : null;
 const onlyStrategy = process.argv.includes("--strategy-screenshots");
 const onlyInstitutions = process.argv.includes("--institution-screenshots");
+const onlyEnvironment = process.argv.includes("--environment-screenshots");
 
 function page() {
   return `<!doctype html><meta charset="utf-8"><style>html,body,iframe{width:100%;height:100%;margin:0;border:0;display:block;overflow:hidden}</style><iframe src="/index.html" onload="check(this.contentWindow)"></iframe>
@@ -33,7 +34,7 @@ async function check(w) {
   let observerTimings;
   const screenshot = async name => {
     if (!${Boolean(screenshotPrefix)} || ${onlyStrategy} && !["estrategia", "decision-estrategica"].includes(name) ||
-        ${onlyInstitutions} && !name.startsWith("institucion-")) return;
+        ${onlyInstitutions} && !name.startsWith("institucion-") || ${onlyEnvironment} && !name.startsWith("ambiente-")) return;
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     const response = await fetch("/capture/" + name);
     if (!response.ok) throw new Error("Captura " + name + ": " + await response.text());
@@ -357,6 +358,42 @@ async function check(w) {
         "El guardado V2 conserva las referencias canónicas y los favoritos institucionales");
       g.sim = before;
       g.rend.attach(before);
+      ui.attach(before, g.rend);
+      g.recovery = checkpoint;
+    }
+    if (px.Environment) {
+      const before = g.sim, checkpoint = g.recovery, beforeMode = g.rend.mode, ui = g.ui;
+      const local = px.createSimulation("continente", 42, "pequeno");
+      local.setEnvironmentMode("active");
+      g.sim = local;
+      g.rend.attach(local);
+      ui.attach(local, g.rend);
+      const city = local.cities[0], region = local.environmentAt(city.x, city.y);
+      local.year = 220;
+      region.fertility = 0.64; region.degradation = 0.36; region.water = 0.76; region.cover = 0.24;
+      const oldRng = local.rng.s, oldSerial = local.nextEid;
+      const results = px.Observer.search(local, { k: "v", q: local.environmentRef(region).n });
+      ok(results.rows.some(row => row.id === region.id), "El Atlas encuentra las regiones ambientales");
+      ui.inspect({ k: "c", id: city.id });
+      inspector.querySelector('[data-k="v"]').click();
+      ok(ui.cur.k === "v" && inspector.textContent.includes("CONDICIONES REGIONALES"), "La ficha urbana abre las condiciones de la región");
+      doc.querySelector('[data-mode="env-water"]').click();
+      const start = w.performance.now();
+      g.rend.draw(local.year, start);
+      observerTimings.environmentCanvasBuildMs = w.performance.now() - start;
+      const cached = g.rend.environmentOverlay.canvas;
+      const next = w.performance.now();
+      g.rend.draw(local.year, next);
+      observerTimings.environmentCanvasCachedMs = w.performance.now() - next;
+      ok(g.rend.environmentOverlay.canvas === cached && doc.querySelector('#legend').textContent.includes("Disponibilidad de agua"), "La capa de agua reutiliza su Canvas y muestra su escala");
+      ok(local.rng.s === oldRng && local.nextEid === oldSerial, "Mapa, Atlas y ficha ambiental conservan RNG y serial");
+      inspector.scrollTop = 0;
+      await screenshot("ambiente-agua");
+      const loaded = await px.loadBlob(await px.saveBlob(local));
+      ok(loaded.rulesVersion === 5 && loaded.sim.environmentAt(city.x, city.y).fertility === 0.64, "V2 conserva la región y sus reglas ambientales");
+      g.sim = before;
+      g.rend.attach(before);
+      g.rend.mode = beforeMode;
       ui.attach(before, g.rend);
       g.recovery = checkpoint;
     }

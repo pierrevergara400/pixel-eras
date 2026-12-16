@@ -468,6 +468,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
     stepPhases() {
       return [
         function territorio() { this.year++; this.updateTerritory(); },
+        ...(this.environment?.mode && this.environment.mode !== 'off' ? [function ambiente() { this.environmentStep(); }] : []),
         function ciudades() { this.rebuildFactions(); this.updateCities(); this.reconcileCityOwners(); this.buildGrid(); },
         function estados() { this.updateFactions(); this.reconcileCityOwners(); },
         function personajes() { this.updateCharacters(); this.reconcileCityOwners(); this.updateReligion(); this.updateCulture(); },
@@ -528,7 +529,8 @@ var PX = globalThis.PX || (globalThis.PX = {});
         }
       }
       const res = w.res;
-      for (let t = 0; t < N; t++) { const o = own[t]; if (o >= 0) { const c = this.cities[o]; c.tiles++; c.food += w.food[t]; if (res[t] >= 0) c.res.push(res[t]); } }
+      const deposits = this.environmentActive?.('mines') ? this.environment.mines : null;
+      for (let t = 0; t < N; t++) { const o = own[t]; if (o >= 0) { const c = this.cities[o]; c.tiles++; c.food += w.food[t]; if (res[t] >= 0 && deposits?.get(t)?.left !== 0) c.res.push(res[t]); } }
       // recursos sobre el agua (pescado, púrpura): de la ciudad costera más cercana
       if (!this._seaRes) { this._seaRes = []; for (let t = 0; t < N; t++) if (res[t] >= 0 && BI[bio[t]].water) this._seaRes.push(t); }
       for (const t of this._seaRes) {

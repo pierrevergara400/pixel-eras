@@ -733,15 +733,17 @@ var PX = globalThis.PX || (globalThis.PX = {});
       const past = this.pastY != null && s.mapAt ? s.mapAt(this.pastY) : null;
       if (this.built && !past) { this.built.budget = this.fast ? 3 : 8; this.built.update(); ctx.drawImage(this.built.cv, 0, 0); }
       const key = s.version + '|' + this.mode + '|' + (this.sel ? this.sel.k + this.sel.id : '') + '|' + (past ? past.y : '');
+      const environment = !past && this.mode.startsWith('env-');
       const rnow = performance.now();
       // holdOv: en este cuadro ya se simuló un año costoso; el recoloreado espera al siguiente
-      if (key !== this.ovKey && ((rnow - this.lastOv > (this.fast ? 260 : 140) && !this.holdOv) || this.ovKey.split('|')[1] !== this.mode || this.paused)) { this.buildOverlay(); this.ovKey = key; this.lastOv = rnow; }
-      this._ovPending = key !== this.ovKey;
+      if (!environment && key !== this.ovKey && ((rnow - this.lastOv > (this.fast ? 260 : 140) && !this.holdOv) || this.ovKey.split('|')[1] !== this.mode || this.paused)) { this.buildOverlay(); this.ovKey = key; this.lastOv = rnow; }
+      this._ovPending = !environment && key !== this.ovKey;
       // al acercarse, el color del reino se atenúa para dejar ver el mundo construido
       ctx.globalAlpha = this.mode === 'terreno' ? 1 : this.cam.z > 3 ? 0.32 : this.cam.z > 2.2 ? 0.42 : this.cam.z > 1.2 ? 0.72 : 1;
-      ctx.drawImage(this.ov, 0, 0, s.w.W * T, s.w.H * T);
+      if (environment) { ctx.globalAlpha = 1; this.drawEnvironment?.(ctx); }
+      else ctx.drawImage(this.ov, 0, 0, s.w.W * T, s.w.H * T);
       // fronteras internas: los ducados siempre en su vista; vasallos y provincias solo de cerca
-      if (this.ovSubCv && (this.mode === 'titulos' || this.cam.z >= 1.3)) {
+      if (!environment && this.ovSubCv && (this.mode === 'titulos' || this.cam.z >= 1.3)) {
         ctx.globalAlpha = this.mode === 'titulos' ? 1 : clamp((this.cam.z - 1.3) / 0.6, 0, 1) * 0.9;
         ctx.drawImage(this.ovSubCv, 0, 0, s.w.W * T, s.w.H * T);
       }
