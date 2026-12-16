@@ -12,6 +12,7 @@ const token = randomUUID();
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), "pixel-eras-browser-"));
 const useBaseline = process.argv.includes("--baseline");
 const screenshotPrefix = process.argv[3] && !process.argv[3].startsWith("--") ? process.argv[3] : null;
+const onlyStrategy = process.argv.includes("--strategy-screenshots");
 
 function page() {
   return `<!doctype html><meta charset="utf-8"><style>html,body,iframe{width:100%;height:100%;margin:0;border:0;display:block;overflow:hidden}</style><iframe src="/index.html" onload="check(this.contentWindow)"></iframe>
@@ -30,7 +31,7 @@ async function check(w) {
   let historyTimings;
   let observerTimings;
   const screenshot = async name => {
-    if (!${Boolean(screenshotPrefix)}) return;
+    if (!${Boolean(screenshotPrefix)} || ${onlyStrategy} && !["estrategia", "decision-estrategica"].includes(name)) return;
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     const response = await fetch("/capture/" + name);
     if (!response.ok) throw new Error("Captura " + name + ": " + await response.text());
@@ -270,6 +271,51 @@ async function check(w) {
       observerTimings.worlds = perfSamples;
       g.rend.attach(s);
       ui.attach(s, g.rend);
+      g.recovery = checkpoint;
+    }
+    if (px.NationalStrategy) {
+      const before = g.sim, checkpoint = g.recovery, ui = g.ui;
+      const strategic = px.createSimulation("continente", 42, "pequeno");
+      g.sim = strategic;
+      g.rend.attach(strategic);
+      ui.attach(strategic, g.rend);
+      strategic.setStrategyMode("active");
+      strategic.year = 200;
+      const [nation, rival] = strategic.factions;
+      nation.neighbors = [rival.id]; nation.mil = 45; rival.mil = 220;
+      nation.wars = 2;
+      strategic.getRel(nation.id, rival.id).op = -76;
+      strategic.strategyStep();
+      const stateCardStart = w.performance.now();
+      ui.inspect({ k: "f", id: nation.id });
+      observerTimings.strategyStateCardMs = w.performance.now() - stateCardStart;
+      const visible = inspector.querySelector('[data-k="n"]');
+      ok(visible && inspector.textContent.includes("PROYECTOS NACIONALES"), "La ficha de Estado muestra el objetivo y la situación estratégica");
+      if (${Boolean(screenshotPrefix)}) visible.closest("h4").scrollIntoView({ block: "center" });
+      await screenshot("estrategia");
+      const projectCardStart = w.performance.now();
+      inspector.querySelector('[data-k="n"]').click();
+      observerTimings.strategyProjectCardMs = w.performance.now() - projectCardStart;
+      doc.querySelector('#tab-inspector [data-act="follow"]').click();
+      ok(ui.cur.k === "n" && ui.isFollowed(ui.cur), "Un proyecto nacional abre su ficha y puede seguirse");
+      const plan = strategic.strategyOf(nation.id).plans[0], relation = strategic.getRel(nation.id, rival.id);
+      const trace = strategic.strategyAggression(nation, rival, relation, 0.1);
+      const war = strategic.startWar([nation], [rival], "conquista", { observed: { p: trace.after, op: relation.op,
+        truce: relation.truce, attack: nation.mil, defense: rival.mil, strategy: trace } });
+      const event = strategic.historyWarCause(war);
+      const decisionCardStart = w.performance.now();
+      ui.inspect({ k: "e", id: event });
+      observerTimings.strategyDecisionCardMs = w.performance.now() - decisionCardStart;
+      const cause = inspector.querySelector('[data-k="n"]');
+      ok(inspector.textContent.includes("DECISION ESTRATEGICA") && cause, "La crónica explica la decisión y enlaza el proyecto");
+      if (${Boolean(screenshotPrefix)}) cause.scrollIntoView({ block: "center" });
+      await screenshot("decision-estrategica");
+      const loaded = await px.loadBlob(await px.saveBlob(strategic, { observer: ui.observerPreferences() }));
+      ok(loaded.rulesVersion === 3 && loaded.sim.strategyOf(nation.id).plans[0].id === plan.id && loaded.meta.observer.favorites.some(x => x.startsWith("n:")),
+        "V2 conserva proyectos de reglas 3 y sus favoritos");
+      g.sim = before;
+      g.rend.attach(before);
+      ui.attach(before, g.rend);
       g.recovery = checkpoint;
     }
     const originalDraw = g.rend.draw;

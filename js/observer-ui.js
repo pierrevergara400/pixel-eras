@@ -281,7 +281,7 @@
     let local;
     try { local = JSON.parse(localStorage.getItem(preferenceKey(sim))); } catch (e) { /* preferencias ausentes */ }
     const pref = local || saved;
-    this.follow = new Set((Array.isArray(pref?.favorites) ? pref.favorites : []).filter(key => typeof key === 'string' && /^[afchirupwme]:\d+$/.test(key)));
+    this.follow = new Set((Array.isArray(pref?.favorites) ? pref.favorites : []).filter(key => typeof key === 'string' && /^[afchirupwmen]:\d+$/.test(key)));
     this.autoPause = pref?.autoPause === true;
     this.observerDescendants = pref?.descendants === true;
     this.observerNotifications = ['all', 'changes', 'quiet', 'off'].includes(pref?.notifications) ? pref.notifications : 'all';

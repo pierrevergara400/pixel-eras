@@ -110,7 +110,12 @@
       if (A && D && !(extra && extra.world) && (type === 'conquista' || type === 'reclamacion' || type === 'frontera')) {
         for (const o of X(this).orgs) {
           if (o.y1 != null || o.k !== 'tribunal' || o.members.indexOf(A.id) < 0 || o.members.indexOf(D.id) < 0) continue;
-          if (this.rng.chance(0.3)) { o.saved = (o.saved || 0) + 1; if (o.saved % 3 === 1 && gap(this, 'trib', 30)) this.log(2, 'diplomacia', [cap1(oa(o)) + o.n, ' arbitra entre ', this.art(A), this.rf(A), ' y ', this.art(D), this.rf(D), ': su sentencia evita la guerra.'], 'Los jueces tardaron dos años en fallar. Para entonces, a nadie le quedaban ganas de luchar.'); return null; }
+          if (this.rng.chance(0.3)) {
+            o.saved = (o.saved || 0) + 1;
+            const event = o.saved % 3 === 1 && gap(this, 'trib', 30) ? this.log(2, 'diplomacia', [cap1(oa(o)) + o.n, ' arbitra entre ', this.art(A), this.rf(A), ' y ', this.art(D), this.rf(D), ': su sentencia evita la guerra.'], 'Los jueces tardaron dos años en fallar. Para entonces, a nadie le quedaban ganas de luchar.') : undefined;
+            this.strategyWarVeto?.(extra, 'arbitraje del tribunal', event);
+            return null;
+          }
         }
       }
     } catch (e) { console.error(e); }

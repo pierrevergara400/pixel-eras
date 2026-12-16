@@ -5,6 +5,7 @@ const path = require("node:path");
 const { parseArgs } = require("node:util");
 const { loadEngine, digest, diagnostics } = require("./engine.cjs");
 const history = require("./history-report.cjs");
+const national = require("./strategy-report.cjs");
 
 const { values } = parseArgs({ options: {
   seed: { type: "string", default: "42" }, scenario: { type: "string", default: "continente" },
@@ -13,6 +14,9 @@ const { values } = parseArgs({ options: {
   compare: { type: "string" }, save: { type: "boolean" }, help: { type: "boolean" },
   "history-off": { type: "boolean" }, episodes: { type: "string" },
   dossier: { type: "string" },
+  strategy: { type: "string", default: "off" },
+  "strategy-stories": { type: "string" },
+  "strategy-bytes": { type: "boolean" },
 } });
 const variants = new Set(["cruzada", "razon", "tirano", "errante"]);
 const demi = new Set(["guerra", "profeta", "mar", "libertador", "sabio"]);
@@ -35,6 +39,7 @@ function metrics(sim, observations) {
   }
   for (const state of states) state.controlledTiles = tiles.get(state.id) || 0;
   const ended = sim.wars.filter(w => !w.active && w.end != null);
+  const extinct = sim.factions.filter(f => !f.alive && f.died != null);
   const imperial = sim.empChar();
   const figures = (sim.demigods || []).map(id => {
     const ch = sim.chars[id], d = ch.demigod;
@@ -47,6 +52,8 @@ function metrics(sim, observations) {
   return {
     year: sim.year, rng: sim.rng.s, digest: digest(sim), population: people, populationByState: states,
     cities: [cities.length, sim.cities.length], states: [states.length, sim.factions.length],
+    stateDuration: { completed: extinct.length, mean: extinct.length ? sum(extinct, f => f.died - f.founded) / extinct.length : null,
+      max: Math.max(0, ...extinct.map(f => f.died - f.founded)) },
     concentrationCities: Math.max(0, ...states.map(f => f.cities)) / (cities.length || 1),
     concentrationTiles: Math.max(0, ...tiles.values()) / (sum([...tiles.values()], n => n) || 1),
     concentrationPopulation: Math.max(0, ...states.map(f => f.population)) / (people || 1),
@@ -138,6 +145,8 @@ async function run(config) {
   const engine = loadEngine(), { PX } = engine;
   if (!Object.hasOwn(PX.SCENARIOS, config.scenario) || !Object.hasOwn(PX.SIZES, config.size)) throw new Error("Escenario o tamaño desconocido");
   const sim = engine.create({ ...config, noResources: config.trial === "no-resources" });
+  sim.setStrategyMode(config.strategy);
+  sim.strategyProfile = new Map();
   sim.historyDisabled = !config.history;
   sim.phaseProfile = new Map();
   sim.historyProfile = { prune: [], confirm: [] };
@@ -170,6 +179,8 @@ async function run(config) {
   const final = metrics(sim, { failure });
   const populationChecks = { ...conservation };
   const phases = phaseMetrics(sim.phaseProfile);
+  const strategy = { ...sim.strategyMetrics(), profile: Object.fromEntries(sim.strategyProfile) };
+  strategy.evidence = national.evidence(sim, strategy);
   const historical = history.inspect(sim);
   historical.operations = phaseMetrics(Object.entries(sim.historyProfile).filter(([, samples]) => samples.length));
   const episodes = config.episodes ? history.select(sim, 8) : undefined;
@@ -186,7 +197,8 @@ async function run(config) {
       persistence.encodeMs = rounded(profile.encodeMs);
       persistence.gzipMs = rounded(profile.gzipMs);
       const load = performance.now();
-      const { sim: another } = await PX.loadBlob(blob);
+      const { sim: another, rulesVersion } = await PX.loadBlob(blob);
+      persistence.rulesVersion = rulesVersion;
       another.historyDisabled = sim.historyDisabled;
       persistence.loadMs = rounded(performance.now() - load);
       persistence.sameDigest = digest(another) === final.digest;
@@ -194,15 +206,27 @@ async function run(config) {
         since: world.historyArchive.since, records: [...world.historyArchive.records], summaries: [...world.historyArchive.summaries],
       });
       persistence.sameHistory = archiveState(sim) === archiveState(another);
+      const strategicState = world => world.national && JSON.stringify({ ...world.national, states: [...world.national.states] });
+      persistence.sameStrategy = strategicState(sim) === strategicState(another);
+      if (config.strategyBytes && another.national) {
+        // Copia aislada del mundo recargado. Medir el mismo grafo sin el registro lateral.
+        const savedStrategy = another.national;
+        try {
+          delete another.national;
+          const stripped = await PX.saveBlob(another, { laboratory: true });
+          persistence.withoutStrategyBytes = stripped.size;
+          persistence.strategyBytes = blob.size - stripped.size;
+        } finally { another.national = savedStrategy; }
+      }
       if (!sim.pending) {
         sim.step(); another.step();
         persistence.sameNextYear = digest(another) === digest(sim);
       }
     } catch (error) { persistence.error = error.stack; }
   }
-  return { configuration: config, version: { format: PX.SAVE_FORMAT, rules: PX.RULES_VERSION },
+  return { configuration: config, version: { format: PX.SAVE_FORMAT, rules: PX.rulesFor(sim) },
     final, checkpoints, elapsedMs, phases, rss: { endMiB: rounded(measuredRssMiB()), sampledPeakMiB: rounded(rssPeakSample), processPeakKiB: process.resourceUsage().maxRSS },
-    history: historical, episodes, dossier, anomalyCounts, anomalyExamples, populationChecks, errors: engine.errors, failure, directedIntervention: injected, persistence, omittedScripts: engine.omittedScripts };
+    history: historical, strategy, episodes, dossier, anomalyCounts, anomalyExamples, populationChecks, errors: engine.errors, failure, directedIntervention: injected, persistence, omittedScripts: engine.omittedScripts };
 }
 
 function compare(run, prior) {
@@ -222,33 +246,37 @@ function compare(run, prior) {
 }
 
 function csv(runs) {
-  const columns = ["seed", "scenario", "size", "trial", "year", "population", "activeCities", "historicalCities", "activeStates", "historicalStates", "concentrationCities", "concentrationTiles", "concentrationPopulation", "wars", "meanWarDuration", "cultures", "religions", "living", "historicalPeople", "houses", "era", "events", "chronicle", "naturalMyths", "directedMyths", "elapsedMs", "saveBytes", "rssMiB", "anomalies", "mode", "history", "records", "edges", "anchors", "missing", "retracted", "depth", "phase", "phaseCount", "phaseTotalMs", "phaseP95Ms"];
+  const columns = ["seed", "scenario", "size", "trial", "year", "population", "activeCities", "historicalCities", "activeStates", "historicalStates", "concentrationCities", "concentrationTiles", "concentrationPopulation", "wars", "meanWarDuration", "cultures", "religions", "living", "historicalPeople", "houses", "era", "events", "chronicle", "naturalMyths", "directedMyths", "elapsedMs", "saveBytes", "rssMiB", "anomalies", "mode", "history", "records", "edges", "anchors", "missing", "retracted", "depth", "strategy", "adopted", "completed", "failed", "abandoned", "reviews", "continuity", "phase", "phaseCount", "phaseTotalMs", "phaseP95Ms"];
   return [columns, ...runs.flatMap(r => {
     const f = r.final, c = r.configuration;
     const row = [c.seed, c.scenario, c.size, c.trial, f.year, f.population, ...f.cities, ...f.states, f.concentrationCities, f.concentrationTiles, f.concentrationPopulation, f.wars[1],
       f.warDuration.mean, f.cultures[0], f.religions[0], ...f.characters, f.houses, f.era[0], f.eventSerial, f.chronicle, f.mythic.natural.length, f.mythic.directed.length,
       r.elapsedMs, r.persistence.bytes, r.rss.endMiB, sum(Object.values(r.anomalyCounts), n => n), f.state,
-      r.history.enabled, r.history.records, r.history.edges, r.history.anchors, r.history.absent, r.history.retracted, r.history.maximumDepth];
+      r.history.enabled, r.history.records, r.history.edges, r.history.anchors, r.history.absent, r.history.retracted, r.history.maximumDepth,
+      c.strategy, r.strategy.outcomes?.adopted, r.strategy.outcomes?.completed, r.strategy.outcomes?.failed,
+      r.strategy.outcomes?.abandoned, r.strategy.reviews, r.strategy.continuity];
     return [[...row], ...Object.entries(r.phases).map(([name, p]) => [...row, name, p.count, p.totalMs, p.p95Ms])];
   })].map(row => columns.map((_, i) => row[i] ?? "").join(",")).join("\n") + "\n";
 }
 
 (async () => {
-  if (values.help) return console.log("Pixel Eras Laboratory\nnode tools/laboratory.cjs --seed 42,43 --scenario continente --size pequeno --years 1000 --trial natural --save --json resultados.json --csv metricas.csv --compare archivo.json --episodes historias.md --dossier mundo.md\nAñade --history-off para medir una ejecución equivalente sin archivo causal.");
+  if (values.help) return console.log("Pixel Eras Laboratory\nnode tools/laboratory.cjs --seed 42,43 --scenario continente --size pequeno --years 1000 --trial natural --strategy shadow --save --json resultados.json --csv metricas.csv --compare archivo.json --episodes historias.md --dossier mundo.md\nModos estratégicos: off, shadow, active. Usa --strategy-stories historias-estrategicas.md para exportar episodios y --save --strategy-bytes para aislar el tamaño del registro estratégico. Añade --history-off para medir sin archivo causal.");
   const seeds = values.seed.split(",").map(Number), years = Number(values.years), trial = values.trial;
   if (values.seed.split(",").some(value => value.trim() === "") || seeds.some(n => !Number.isInteger(n) || n < 0 || n > 0xffffffff)
       || !Number.isInteger(years) || years < 1 || years > 10000 || !["natural", "no-resources", "hegemonia"].includes(trial)
         && !variants.has(trial) && !(trial.startsWith("demi:") && demi.has(trial.slice(5)))) throw new Error("Semilla, horizonte o ensayo inválido");
-  const configured = [values.json, values.csv, values.episodes, values.dossier].filter(Boolean);
+  if (!["off", "shadow", "active"].includes(values.strategy)) throw new Error("Modo estratégico inválido");
+  const configured = [values.json, values.csv, values.episodes, values.dossier, values["strategy-stories"]].filter(Boolean);
   if (configured.some((file, i) => fs.existsSync(file) || configured.findIndex(other => path.resolve(other) === path.resolve(file)) !== i)
       || values.json && path.extname(values.json).toLowerCase() !== ".json"
       || values.csv && path.extname(values.csv).toLowerCase() !== ".csv"
-      || [values.episodes, values.dossier].some(file => file && path.extname(file).toLowerCase() !== ".md")) throw new Error("Elige rutas nuevas con extensión .json, .csv o .md");
+      || [values.episodes, values.dossier, values["strategy-stories"]].some(file => file && path.extname(file).toLowerCase() !== ".md")) throw new Error("Elige rutas nuevas con extensión .json, .csv o .md");
   const reference = values.compare ? JSON.parse(fs.readFileSync(values.compare, "utf8").replace(/^\uFEFF/, "")) : null;
   const runs = [];
   for (const seed of seeds) {
     const result = await run({ seed, scenario: values.scenario, size: values.size, years, trial, save: values.save || false,
-      history: !values["history-off"], episodes: !!values.episodes, dossier: !!values.dossier });
+      history: !values["history-off"], episodes: !!values.episodes, dossier: !!values.dossier, strategy: values.strategy,
+      strategyBytes: !!values["strategy-bytes"] });
     if (reference) result.comparison = compare(result, reference);
     runs.push(result);
   }
@@ -258,6 +286,7 @@ function csv(runs) {
   if (values.csv) fs.writeFileSync(values.csv, csv(runs), { flag: "wx" });
   if (values.episodes) fs.writeFileSync(values.episodes, history.markdown(runs), { flag: "wx" });
   if (values.dossier) fs.writeFileSync(values.dossier, history.dossierMarkdown(runs), { flag: "wx" });
+  if (values["strategy-stories"]) fs.writeFileSync(values["strategy-stories"], national.stories(runs), { flag: "wx" });
   if (runs.some(r => r.failure || r.errors.length || r.persistence.error || r.persistence.sameDigest === false || r.persistence.sameNextYear === false
-      || r.persistence.sameHistory === false || r.history.orderErrors)) process.exitCode = 1;
+      || r.persistence.sameHistory === false || r.persistence.sameStrategy === false || r.history.orderErrors)) process.exitCode = 1;
 })().catch(error => { console.error(error.stack || error); process.exitCode = 1; });

@@ -1,0 +1,101 @@
+[
+  {
+    "repeat": 1,
+    "mode": "off",
+    "year": 500,
+    "ms": 1557.629,
+    "rssMiB": 115.371,
+    "gzipBytes": 364674,
+    "reviewMs": null,
+    "events": 822,
+    "digest": "9814db57d4519bf2ce598c5af748c433eb80e6cf672a28b6a0699e610040af7a"
+  },
+  {
+    "repeat": 1,
+    "mode": "shadow",
+    "year": 500,
+    "ms": 1676.386,
+    "rssMiB": 112.148,
+    "gzipBytes": 370168,
+    "reviewMs": 44.501,
+    "events": 822,
+    "digest": "9814db57d4519bf2ce598c5af748c433eb80e6cf672a28b6a0699e610040af7a"
+  },
+  {
+    "repeat": 1,
+    "mode": "active",
+    "year": 500,
+    "ms": 1646.661,
+    "rssMiB": 115.934,
+    "gzipBytes": 367819,
+    "reviewMs": 40.208,
+    "events": 825,
+    "digest": "00d2b8092621cd693b8a3e71a19f14d6205f71f93818068e41995740588b0484"
+  },
+  {
+    "repeat": 2,
+    "mode": "active",
+    "year": 500,
+    "ms": 1618.333,
+    "rssMiB": 114.742,
+    "gzipBytes": 367819,
+    "reviewMs": 39.938,
+    "events": 825,
+    "digest": "00d2b8092621cd693b8a3e71a19f14d6205f71f93818068e41995740588b0484"
+  },
+  {
+    "repeat": 2,
+    "mode": "shadow",
+    "year": 500,
+    "ms": 1669.969,
+    "rssMiB": 113.926,
+    "gzipBytes": 370168,
+    "reviewMs": 44.134,
+    "events": 822,
+    "digest": "9814db57d4519bf2ce598c5af748c433eb80e6cf672a28b6a0699e610040af7a"
+  },
+  {
+    "repeat": 2,
+    "mode": "off",
+    "year": 500,
+    "ms": 1688.186,
+    "rssMiB": 114.906,
+    "gzipBytes": 364674,
+    "reviewMs": null,
+    "events": 822,
+    "digest": "9814db57d4519bf2ce598c5af748c433eb80e6cf672a28b6a0699e610040af7a"
+  },
+  {
+    "repeat": 3,
+    "mode": "off",
+    "year": 500,
+    "ms": 1608.234,
+    "rssMiB": 114.758,
+    "gzipBytes": 364674,
+    "reviewMs": null,
+    "events": 822,
+    "digest": "9814db57d4519bf2ce598c5af748c433eb80e6cf672a28b6a0699e610040af7a"
+  },
+  {
+    "repeat": 3,
+    "mode": "shadow",
+    "year": 500,
+    "ms": 1631.96,
+    "rssMiB": 115.949,
+    "gzipBytes": 370168,
+    "reviewMs": 41.892,
+    "events": 822,
+    "digest": "9814db57d4519bf2ce598c5af748c433eb80e6cf672a28b6a0699e610040af7a"
+  },
+  {
+    "repeat": 3,
+    "mode": "active",
+    "year": 500,
+    "ms": 1537.452,
+    "rssMiB": 114.93,
+    "gzipBytes": 367819,
+    "reviewMs": 37.823,
+    "events": 825,
+    "digest": "00d2b8092621cd693b8a3e71a19f14d6205f71f93818068e41995740588b0484"
+  }
+]

@@ -30,12 +30,13 @@
   $('#opt-start').onclick = () => {
     const seedTxt = $('#opt-seed').value.trim() || randSeed();
     const seed = /^\d+$/.test(seedTxt) ? (+seedTxt >>> 0) : PX.hashStr(seedTxt);
-    start(G.scKey, seed, $('#opt-size').value, +$('#opt-years').value);
+    start(G.scKey, seed, $('#opt-size').value, +$('#opt-years').value, $('#opt-strategy')?.value);
     $('#modal').classList.add('hidden');
   };
 
-  function start(scKey, seed, size, limit) {
+  function start(scKey, seed, size, limit, strategy = 'off') {
     const sim = PX.createSimulation(scKey, seed, size);
+    sim.setStrategyMode?.(strategy);
     G.sim = sim; G.limit = limit; G.acc = 0; G.lastYearUI = -1; G.lastAuto = sim.year;
     G.phase = null; G.recovery = null;
     rend.attach(sim);

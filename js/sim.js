@@ -449,7 +449,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
         return true;
       } catch (cause) {
         this.yearFailure = { ...this.phaseStatus, rng: this.rng.s, seed: this.w.seed,
-          scenario: this.scKey, size: this.w.sizeKey, rules: PX.RULES_VERSION, message: cause.message || String(cause) };
+          scenario: this.scKey, size: this.w.sizeKey, rules: PX.rulesFor?.(this) ?? PX.RULES_VERSION, message: cause.message || String(cause) };
         throw new Error(`Año ${this.yearFailure.year}, fase ${this.yearFailure.phase}: ${this.yearFailure.message}`, { cause });
       } finally {
         if (profile) {
@@ -472,6 +472,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
         function estados() { this.updateFactions(); this.reconcileCityOwners(); },
         function personajes() { this.updateCharacters(); this.reconcileCityOwners(); this.updateReligion(); this.updateCulture(); },
         function vecinos() { if (this.year % 5 === 0) this.updateNeighbors(); },
+        ...(this.national?.mode && this.national.mode !== 'off' ? [function estrategia() { this.strategyStep(); }] : []),
         function diplomacia() { this.updateDiplomacy(); this.reconcileCityOwners(); },
         function guerras() { this.updateWars(); this.reconcileCityOwners(); },
         function ejercitos() { this.updateArmies(); this.updateVoyages(); this.reconcileCityOwners(); },
@@ -805,6 +806,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
       c.conquered = soft ? this.year - 25 : this.year;
       c.owners.push(nf.id);
       if (!soft) c.stability = Math.min(c.stability, 0.4);
+      if (this.national) this.strategyMilestone?.(of, nf, c);
       if (of.capital === c.id) of.capital = -1;
       this.markCityOwnershipChanged();
     }
@@ -1531,7 +1533,26 @@ var PX = globalThis.PX || (globalThis.PX = {});
           if (rl.st === 'paz') {
             if (y > rl.truce) {
               const pA = this.aggression(f, g, rl), pB = this.aggression(g, f, rl);
-              if (r.chance(pA)) this.declareWar(f, g, { p: pA, op: rl.op, truce: rl.truce, attack: f.mil, defense: g.mil });
+              if (this.national?.mode === 'active') {
+                const off = (a, b, p) => this.strategyWarRoll(a, b, rl, p);
+                const declare = (a, b, pick, p) => this.declareWar(a, b, { p: pick.trace?.after ?? p,
+                  op: rl.op, truce: rl.truce, attack: a.mil, defense: b.mil, strategy: pick.trace });
+                const first = off(f, g, pA);
+                if (first.pass) declare(f, g, first, pA);
+                else {
+                  const second = off(g, f, pB);
+                  if (second.pass) declare(g, f, second, pB);
+                  else {
+                    const alliance = this.strategyAllianceRoll(f, g, rl, 0.02);
+                    if (alliance.pass) {
+                      const event = this.makeAlliance(f, g);
+                      this.strategyDecisionResult(alliance.trace, event ? 'executed' : 'rejected', event, event ? 'alianza firmada' : 'la relación dejó de estar en paz');
+                      if (event && alliance.trace) this.historyRecord?.(event, { rule: 'makeAlliance', primary: [{ k: 'f', id: f.id }, { k: 'f', id: g.id }],
+                        decision: { mode: 'probabilidad', strategy: { ...alliance.trace } }, effects: [{ name: 'alianza bilateral' }] });
+                    }
+                  }
+                }
+              } else if (r.chance(pA)) this.declareWar(f, g, { p: pA, op: rl.op, truce: rl.truce, attack: f.mil, defense: g.mil });
               else if (r.chance(pB)) this.declareWar(g, f, { p: pB, op: rl.op, truce: rl.truce, attack: g.mil, defense: f.mil });
               else if (rl.op > 45 && r.chance(0.02)) this.makeAlliance(f, g);
             }
@@ -1575,13 +1596,13 @@ var PX = globalThis.PX || (globalThis.PX = {});
       const rl = this.getRel(a.id, b.id);
       if (rl.st !== 'paz') return;
       rl.st = 'alianza'; rl.since = this.year;
-      this.log(2, 'diplomacia', [this.rf(a), ' y ', this.rf(b), ' firman una alianza.']);
+      return this.log(2, 'diplomacia', [this.rf(a), ' y ', this.rf(b), ' firman una alianza.']);
     }
 
     // ───────────────────────── guerra
     declareWar(a, b, observed) {
       const cb = this.casusBelli(a, b);
-      this.startWar([a], [b], cb.k === 'santa' || cb.k === 'cruzada' ? 'santa' : 'conquista', { target: cb.target, cause: cb, observed });
+      return this.startWar([a], [b], cb.k === 'santa' || cb.k === 'cruzada' ? 'santa' : 'conquista', { target: cb.target, cause: cb, observed });
     }
 
     startWar(att, def, type, extra) {
@@ -1665,7 +1686,8 @@ var PX = globalThis.PX || (globalThis.PX = {});
           const ra = this.chars[A.ruler], rd = this.chars[D.ruler];
           if (ra && has(ra.traits, 'diplomatico')) p += 0.02;
           if (rd && has(rd.traits, 'diplomatico')) p += 0.02;
-          if (r.chance(p)) this.endWar(war, war.score > 25 ? 'A' : war.score < -25 ? 'D' : 'white');
+          const peace = this.national?.mode === 'active' ? this.strategyPeaceRoll(war, A, D, p) : { pass: r.chance(p) };
+          if (peace.pass) this.endWar(war, war.score > 25 ? 'A' : war.score < -25 ? 'D' : 'white', peace.trace);
         }
       }
     }

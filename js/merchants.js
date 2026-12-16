@@ -541,7 +541,9 @@
           const d = this.debtOf(A);
           const hm = d.dep ? d.main : null;
           if (hm && this.cities[hm.seat] && this.cities[hm.seat].faction === D.id && this.rng.chance(0.75)) {
-            if (this.year - (hm.vetoY || -999) >= 40) { hm.vetoY = this.year; this.hlog(1, 'diplomacia', [...this.ah2(hm, true), ', de quien depende ', this.art(A), this.rf(A), ', le niega más crédito y evita una guerra contra ', this.rf(D), '.'], 'Los banqueros no prestan para atacar su propia casa.'); }
+            let event;
+            if (this.year - (hm.vetoY || -999) >= 40) { hm.vetoY = this.year; event = this.hlog(1, 'diplomacia', [...this.ah2(hm, true), ', de quien depende ', this.art(A), this.rf(A), ', le niega más crédito y evita una guerra contra ', this.rf(D), '.'], 'Los banqueros no prestan para atacar su propia casa.'); }
+            this.strategyWarVeto?.(extra, 'veto del acreedor extranjero', event);
             return null;
           }
         }

@@ -84,10 +84,14 @@ var PX = globalThis.PX || (globalThis.PX = {});
     // la organización internacional media entre sus miembros
     if (L && L.y1 == null && (type === 'conquista' || type === 'reclamacion') && !(extra && extra.world) && L.members.indexOf(A.id) >= 0 && L.members.indexOf(D.id) >= 0 && this.rng.chance(0.4)) {
       L.saved = (L.saved || 0) + 1;
-      if (L.saved % 4 === 1) this.log(2, 'diplomacia', [L.n, ' media entre ', this.rf(A), ' y ', this.rf(D), ' y evita una guerra.'], 'Los delegados discutieron durante meses en su gran salón; al final, nadie quiso cargar con la culpa de romper la paz.');
+      const event = L.saved % 4 === 1 ? this.log(2, 'diplomacia', [L.n, ' media entre ', this.rf(A), ' y ', this.rf(D), ' y evita una guerra.'], 'Los delegados discutieron durante meses en su gran salón; al final, nadie quiso cargar con la culpa de romper la paz.') : undefined;
+      this.strategyWarVeto?.(extra, 'mediación internacional', event);
       return null;
     }
-    if (type === 'conquista' && !(extra && extra.world) && D.parent >= 0 && D.founded > 1 && this.year - D.founded < 25 && A.id !== D.parent && this.rng.chance(0.65)) return null;
+    if (type === 'conquista' && !(extra && extra.world) && D.parent >= 0 && D.founded > 1 && this.year - D.founded < 25 && A.id !== D.parent && this.rng.chance(0.65)) {
+      this.strategyWarVeto?.(extra, 'protección de la independencia reciente');
+      return null;
+    }
     const w = _sw.call(this, att, def, type, extra);
     if (!w) return w;
     const gp = this.greatPowers();

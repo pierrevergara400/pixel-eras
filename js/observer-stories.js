@@ -99,39 +99,47 @@
   }
   function recommend(s, excluded = new Set(), limit = 8) {
     const index = O.indexed(s);
+    const group = id => {
+      const war = s.historyArchive?.records.get(id)?.war ?? s.getEvent(id)?.parts?.find(ref => ref?.k === 'w')?.id;
+      return war == null ? 'event/' + id : 'war/' + war;
+    };
+    const disputed = id => (index.myths.get(id) || []).some(m => new Set((m.versions || []).map(v => O.normal(v.txt)).filter(Boolean)).size > 1);
     if (!index.recommended) {
       const ranks = new Map();
       for (const entry of s.historyArchive?.records.values() || []) {
         if (O.eventState(s, entry.id) !== 'conservado') continue;
         const event = s.getEvent(entry.id), related = s.historyEffects(entry.id).length;
         const category = entry.rule === 'artifactStep.hallazgo' ? 'Hallazgo patrimonial' : entry.rule === 'refugeeStep' ? 'Migración documentada'
-          : entry.rule === 'uniteCrowns' ? 'Unión dinástica' : entry.rule === 'endWar' ? 'Tratado' : index.myths.has(entry.id) ? 'Relatos en disputa' : null;
+          : entry.rule === 'uniteCrowns' ? 'Unión dinástica' : entry.rule === 'endWar' && s.wars[entry.war]?.peace ? 'Tratado'
+            : disputed(entry.id) ? 'Relatos en disputa' : entry.decision?.strategy ? 'Proyecto nacional en acción' : null;
         if (!category && !related && event.imp < 3) continue;
         const weight = (event.imp || 0) + Math.min(6, related + entry.causes.length) + (event.rare ? 2 : 0) + (category ? 2 : 0);
-        ranks.set(entry.id, { id: entry.id, year: entry.year, category: category || 'Episodio causal', heuristic: weight, related });
+        ranks.set(entry.id, { id: entry.id, year: entry.year, category: category || (entry.rule === 'endWar' ? 'Fin de una guerra' : 'Episodio causal'),
+          heuristic: weight, related, group: group(entry.id) });
       }
       for (const [id] of index.myths) {
         const event = s.getEvent(id);
-        if (event && O.eventState(s, id) === 'conservado' && !ranks.has(id)) ranks.set(id, { id, year: event.y, category: 'Relatos en disputa', heuristic: 4 });
+        if (event && O.eventState(s, id) === 'conservado' && !ranks.has(id)) ranks.set(id, { id, year: event.y,
+          category: disputed(id) ? 'Relatos en disputa' : 'Relato documentado', heuristic: 4, group: group(id) });
       }
       for (const f of s.factions) if (!f.alive && f.died != null) {
         const key = 'f:' + f.id;
         const event = (index.entities.get(key) || []).findLast(e => e.y === f.died && (e.type === 'politica' || e.type === 'guerra'));
-        if (event && !ranks.has(event.id)) ranks.set(event.id, { id: event.id, year: event.y, category: 'Estado desaparecido', heuristic: 4 });
+        if (event && !ranks.has(event.id)) ranks.set(event.id, { id: event.id, year: event.y, category: 'Estado desaparecido', heuristic: 4, group: group(event.id) });
       }
       if (!ranks.size) for (const event of index.events) if (event.imp >= 3) {
-        ranks.set(event.id, { id: event.id, year: event.y, category: 'Hecho destacado de crónica', heuristic: event.imp });
+        ranks.set(event.id, { id: event.id, year: event.y, category: 'Hecho destacado de crónica', heuristic: event.imp, group: group(event.id) });
       }
       index.recommended = [...ranks.values()].sort((a, b) => b.heuristic - a.heuristic || a.id - b.id);
     }
-    const out = [], used = new Set();
+    const out = [], used = new Set(), groups = new Set([...excluded].map(group));
     for (const row of index.recommended) {
-      if (excluded.has(row.id) || used.has(row.category)) continue;
-      out.push(row); used.add(row.category);
+      if (groups.has(row.group) || used.has(row.category)) continue;
+      out.push(row); used.add(row.category); groups.add(row.group);
       if (out.length >= limit) return out;
     }
     for (const row of index.recommended) {
-      if (!excluded.has(row.id) && !out.includes(row)) out.push(row);
+      if (!groups.has(row.group)) { out.push(row); groups.add(row.group); }
       if (out.length >= limit) return out;
     }
     return out;

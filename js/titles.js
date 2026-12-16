@@ -324,7 +324,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
       const d = this.titles[cl.duchy];
       const w = this.startWar([a], [b], 'reclamacion', { target: cl.target, cause: cl, observed, name: 'Guerra por el ' + this.tname(d) });
       if (w && w.type === 'reclamacion') w.goal = d.id;
-      return;
+      return w;
     }
     return _decl.call(this, a, b, observed);
   };

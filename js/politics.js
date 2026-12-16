@@ -45,10 +45,13 @@ var PX = globalThis.PX || (globalThis.PX = {});
         let v = 1 + comp + Math.sqrt(Math.min(c.pop, o.pop)) / 25;
         if (o.faction === c.faction) v *= 0.6;
         if (sea) v *= 1.3;
-        cands.push({ o, d, sea, key, v, s: v / (1 + d / (sea ? 60 : 30)) * (sea ? 1.6 : 1) });
+        const base = v / (1 + d / (sea ? 60 : 30)) * (sea ? 1.6 : 1);
+        const strategy = this.national?.mode === 'active' ? this.strategyRouteScore(f, g, base) : null;
+        cands.push({ o, d, sea, key, v, s: strategy?.after ?? base, base, strategy });
       }
       cands.sort((a, b) => b.s - a.s);
-      for (const cd of cands) {
+      for (let i = 0; i < cands.length; i++) {
+        const cd = cands[i];
         if ((links.get(c.id) || 0) >= maxR) break;
         const o = cd.o;
         let track;
@@ -61,7 +64,14 @@ var PX = globalThis.PX || (globalThis.PX = {});
         const a = c.id < o.id ? c : o, b = c.id < o.id ? o : c;
         const rt = { key: cd.key, a: a.id, b: b.id, sea: cd.sea, track, v: cd.v, since: prev ? prev.since : this.year, rev: track === null ? false : (c.id !== a.id && !cd.sea) };
         routes.push(rt);
-        if (!prev && c.faction !== o.faction) this.noteRoute(rt, c, o);
+        const e = !prev && c.faction !== o.faction ? this.noteRoute(rt, c, o) : undefined;
+        if (cd.strategy) {
+          const alternative = cands.slice(i + 1).find(other => other.base > cd.base && other.o.faction !== cd.o.faction);
+          this.strategyRouteResult(cd.strategy, e, rt, !!alternative, alternative?.o.faction);
+          if (e) this.historyRecord?.(e, { rule: 'tradeGen', primary: [{ k: 'f', id: f.id }, { k: 'f', id: o.faction }],
+            decision: { mode: 'prioridad', strategy: { ...cd.strategy, alternative: alternative?.o.faction } },
+            effects: [{ name: 'ruta trazada', from: c.id, to: o.id, value: rt.v }] });
+        }
       }
     }
     this.routes = routes;
@@ -76,7 +86,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
     rl.tradeLogged = this.year;
     const goods = [...new Set(c.res.concat(o.res).filter(k => PX.RES[k].lux))].slice(0, 3).map(k => PX.RES[k].n.toLowerCase());
     const what = goods.length ? ', intercambiando ' + (goods.length > 1 ? goods.slice(0, -1).join(', ') + ' y ' + goods[goods.length - 1] : goods[0]) : '';
-    this.log(rt.sea ? 2 : 1, 'diplomacia', [rt.sea ? 'Los mercaderes de ' : 'Las caravanas de ', this.rc(c), ' (', this.rf(f), ') abren una ruta ', rt.sea ? 'marítima' : 'comercial', ' con ', this.rc(o), ' (', this.rf(g), ')', what, '.'],
+    return this.log(rt.sea ? 2 : 1, 'diplomacia', [rt.sea ? 'Los mercaderes de ' : 'Las caravanas de ', this.rc(c), ' (', this.rf(f), ') abren una ruta ', rt.sea ? 'marítima' : 'comercial', ' con ', this.rc(o), ' (', this.rf(g), ')', what, '.'],
       'El comercio enriquece a ambos reinos, acerca a sus pueblos y difunde ideas y técnicas.');
   };
 

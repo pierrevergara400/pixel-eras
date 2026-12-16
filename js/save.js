@@ -7,8 +7,10 @@ var PX = globalThis.PX || (globalThis.PX = {});
   'use strict';
   const VERSION = PX.SAVE_FORMAT = 2;
   PX.RULES_VERSION = 2;
+  PX.STRATEGY_RULES_VERSION = 3;
+  PX.rulesFor = sim => sim.national?.activated ? PX.STRATEGY_RULES_VERSION : PX.RULES_VERSION;
   // lo que se puede reconstruir no se guarda
-  const SKIP = new Set(['pather', 'pathCache', '_best', '_seen', '_cost', 'toastQ', 'grid', '_gcx', '_gcy', 'phaseStatus', 'yearFailure', 'phaseProfile', 'historyProfile', 'historyDisabled']);
+  const SKIP = new Set(['pather', 'pathCache', '_best', '_seen', '_cost', 'toastQ', 'grid', '_gcx', '_gcy', 'phaseStatus', 'yearFailure', 'phaseProfile', 'historyProfile', 'historyDisabled', 'strategyProfile']);
   const CLASSES = () => ({ Rand: PX.Rand });
   const TYPED = { Int32Array, Uint8Array, Float32Array, Int16Array, Uint16Array, Int8Array, Uint32Array, Float64Array, Uint8ClampedArray };
 
@@ -127,7 +129,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
     if (sim.phaseStatus || sim.yearFailure) throw new Error('Solo se pueden guardar años completos sin errores');
     const start = profile ? performance.now() : 0;
     sim.reconcileCityOwners();
-    const data = { v: VERSION, rules: PX.RULES_VERSION, meta, sim: encode(sim) };
+    const data = { v: VERSION, rules: PX.rulesFor(sim), meta, sim: encode(sim) };
     const text = JSON.stringify(data);
     if (profile) profile.encodeMs = performance.now() - start;
     const compressed = await gzip(text);

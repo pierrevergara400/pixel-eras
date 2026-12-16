@@ -150,7 +150,8 @@
     this.historyRecord(event, { rule: 'startWar', war: war.id,
       primary: [{ k: 'f', id: attacker.id }, { k: 'f', id: defender.id }],
       secondary: war.leaders.map(id => ({ k: 'p', id })).concat(war.joined.map(({ f }) => ({ k: 'f', id: f }))),
-      decision: { mode: extra.observed ? 'probabilidad' : 'disparador contextual', kind: war.type, reason: war.cause },
+      decision: { mode: extra.observed ? 'probabilidad' : 'disparador contextual', kind: war.type, reason: war.cause,
+        ...(extra.observed?.strategy ? { strategy: { ...extra.observed.strategy } } : {}) },
       conditions: extra.observed ? [{ name: 'tregua hasta', value: extra.observed.truce }] :
         extra.target ? [{ name: 'objetivo de la regla', value: extra.target.name }] : [],
       factors: extra.observed ? [{ name: 'probabilidad aplicada', value: extra.observed.p }, { name: 'opinión bilateral', value: extra.observed.op },
@@ -173,6 +174,8 @@
   P.historyPeaceEvent = function (event, war) {
     const context = runtime.get(this)?.peace.at(-1);
     if (context && context.war === war) context.event = event;
+    const decision = this.strategyPeaceEvent?.(event, war);
+    if (context && decision) context.strategy = { ...decision };
   };
 
   P.historyRefugeeOrigin = function (queue, event) {
@@ -224,6 +227,7 @@
           if (relation?.lastWar === war.id) effects.push({ name: 'tregua y agravio', from: a, to: d, until: relation.truce, value: relation.grief });
         }
         this.historyRecord(context.event, { rule: 'endWar', war: war.id, causes: [opening(this, war)],
+          ...(context.strategy ? { decision: { mode: 'probabilidad', strategy: context.strategy } } : {}),
           primary: war.att.concat(war.def).map(id => ({ k: 'f', id })), affected, effects });
         for (const item of this.ppl?.refs || []) if (!queuedBefore.has(item)) this.historyRefugeeOrigin(item, context.event);
       }

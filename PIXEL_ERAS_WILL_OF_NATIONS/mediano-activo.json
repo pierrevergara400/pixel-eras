@@ -1,0 +1,6293 @@
+{
+  "laboratory": "Pixel Eras",
+  "node": "v24.24.0",
+  "runs": [
+    {
+      "configuration": {
+        "seed": 42,
+        "scenario": "continente",
+        "size": "mediano",
+        "years": 1000,
+        "trial": "natural",
+        "save": true,
+        "history": true,
+        "episodes": false,
+        "dossier": false,
+        "strategy": "active"
+      },
+      "version": {
+        "format": 2,
+        "rules": 2
+      },
+      "final": {
+        "year": 1000,
+        "rng": 698026462,
+        "digest": "b137a38b64795db42916d3f43141cf58f9748b505702a3eeedfd8527b55ab3f5",
+        "population": 75752.54922135822,
+        "populationByState": [
+          {
+            "id": 0,
+            "name": "Reino de Nichae",
+            "cities": 28,
+            "population": 9447.83969011242,
+            "era": 1,
+            "controlledTiles": 473
+          },
+          {
+            "id": 1,
+            "name": "Imperio de Khe",
+            "cities": 26,
+            "population": 10974.719723332651,
+            "era": 2,
+            "controlledTiles": 432
+          },
+          {
+            "id": 2,
+            "name": "Reino de Phaimaa",
+            "cities": 15,
+            "population": 5426.835321170928,
+            "era": 2,
+            "controlledTiles": 223
+          },
+          {
+            "id": 3,
+            "name": "Imperio de Ruusul",
+            "cities": 52,
+            "population": 20223.30182223794,
+            "era": 2,
+            "controlledTiles": 846
+          },
+          {
+            "id": 4,
+            "name": "Reino Solar de Kaigrul",
+            "cities": 13,
+            "population": 4738.915764920673,
+            "era": 2,
+            "controlledTiles": 200
+          },
+          {
+            "id": 18,
+            "name": "Ducado de Gaa",
+            "cities": 7,
+            "population": 3654.271807090428,
+            "era": 2,
+            "controlledTiles": 126
+          },
+          {
+            "id": 19,
+            "name": "Reino Solar de Shaagran",
+            "cities": 9,
+            "population": 3603.4583609915458,
+            "era": 2,
+            "controlledTiles": 132
+          },
+          {
+            "id": 20,
+            "name": "Doble Reino de Sayb",
+            "cities": 3,
+            "population": 1049.8866696260343,
+            "era": 2,
+            "controlledTiles": 66
+          },
+          {
+            "id": 26,
+            "name": "Ducado de Unukhira",
+            "cities": 5,
+            "population": 1776.194702074255,
+            "era": 2,
+            "controlledTiles": 74
+          },
+          {
+            "id": 33,
+            "name": "Reino de Ydechath",
+            "cities": 4,
+            "population": 2064.9754553484204,
+            "era": 2,
+            "controlledTiles": 65
+          },
+          {
+            "id": 35,
+            "name": "Reino de Beaph",
+            "cities": 11,
+            "population": 2500.953790619485,
+            "era": 2,
+            "controlledTiles": 165
+          },
+          {
+            "id": 36,
+            "name": "Ducado de Mos",
+            "cities": 6,
+            "population": 2107.169084231201,
+            "era": 2,
+            "controlledTiles": 139
+          },
+          {
+            "id": 40,
+            "name": "Ducado de Eabos",
+            "cities": 5,
+            "population": 994.6684500055007,
+            "era": 2,
+            "controlledTiles": 58
+          },
+          {
+            "id": 46,
+            "name": "Ducado de Daidume",
+            "cities": 2,
+            "population": 1036.6080159031626,
+            "era": 2,
+            "controlledTiles": 37
+          },
+          {
+            "id": 48,
+            "name": "Ducado de Aachaabr",
+            "cities": 3,
+            "population": 909.8133771473529,
+            "era": 2,
+            "controlledTiles": 41
+          },
+          {
+            "id": 50,
+            "name": "Reino de Cuucos",
+            "cities": 3,
+            "population": 1390.7910643297769,
+            "era": 3,
+            "controlledTiles": 59
+          },
+          {
+            "id": 52,
+            "name": "Principado de Quodrai",
+            "cities": 0,
+            "population": 0,
+            "era": 1,
+            "controlledTiles": 0
+          },
+          {
+            "id": 53,
+            "name": "Reino de Ydryaheim",
+            "cities": 10,
+            "population": 962.1198778652362,
+            "era": 1,
+            "controlledTiles": 117
+          },
+          {
+            "id": 54,
+            "name": "Reino de Oequ",
+            "cities": 6,
+            "population": 684.5114540357356,
+            "era": 1,
+            "controlledTiles": 70
+          },
+          {
+            "id": 56,
+            "name": "Principado de Idryy",
+            "cities": 4,
+            "population": 1333.3575028648816,
+            "era": 1,
+            "controlledTiles": 67
+          },
+          {
+            "id": 57,
+            "name": "Principado de Vaithiothun",
+            "cities": 3,
+            "population": 290.9669902746192,
+            "era": 2,
+            "controlledTiles": 40
+          },
+          {
+            "id": 58,
+            "name": "Ducado de Aaev",
+            "cities": 4,
+            "population": 310.7206974820459,
+            "era": 2,
+            "controlledTiles": 43
+          },
+          {
+            "id": 60,
+            "name": "Ducado de Bis",
+            "cities": 1,
+            "population": 31.837112045514026,
+            "era": 2,
+            "controlledTiles": 8
+          },
+          {
+            "id": 62,
+            "name": "Ducado de Syyphepolis",
+            "cities": 2,
+            "population": 238.63248764847918,
+            "era": 2,
+            "controlledTiles": 16
+          }
+        ],
+        "cities": [
+          222,
+          222
+        ],
+        "states": [
+          24,
+          63
+        ],
+        "concentrationCities": 0.23423423423423423,
+        "concentrationTiles": 0.24192164712610809,
+        "concentrationPopulation": 0.2669652972752505,
+        "wars": [
+          1,
+          45
+        ],
+        "warDuration": {
+          "completed": 44,
+          "mean": 8,
+          "max": 28
+        },
+        "cultures": [
+          10,
+          12
+        ],
+        "religions": [
+          14,
+          27
+        ],
+        "characters": [
+          352,
+          4232
+        ],
+        "houses": 397,
+        "populationInTransit": 0,
+        "institutions": {
+          "merchantHouses": [
+            5,
+            7
+          ],
+          "schools": 0,
+          "banks": 5,
+          "museums": 0,
+          "urbanHistoricalRecords": 0
+        },
+        "era": [
+          3,
+          3
+        ],
+        "eventSerial": 2991,
+        "chronicle": 2991,
+        "eventAnchors": 694,
+        "mythic": {
+          "natural": [],
+          "directed": []
+        },
+        "state": "active"
+      },
+      "checkpoints": [
+        {
+          "year": 100,
+          "rng": 1325205599,
+          "digest": "57d962d22c0a746b8333200cda4b655f6f5384361c2b4f56ea036cb8a036e7f1",
+          "population": 309.81633741753785,
+          "cities": [
+            5,
+            5
+          ],
+          "states": [
+            5,
+            5
+          ],
+          "concentrationCities": 0.2,
+          "concentrationTiles": 0.2,
+          "concentrationPopulation": 0.2165691780096605,
+          "wars": [
+            0,
+            0
+          ],
+          "warDuration": {
+            "completed": 0,
+            "mean": null,
+            "max": 0
+          },
+          "cultures": [
+            5,
+            5
+          ],
+          "religions": [
+            5,
+            5
+          ],
+          "characters": [
+            161,
+            320
+          ],
+          "houses": 33,
+          "populationInTransit": 0,
+          "institutions": {
+            "merchantHouses": [
+              0,
+              0
+            ],
+            "schools": 0,
+            "banks": 0,
+            "museums": 0,
+            "urbanHistoricalRecords": 0
+          },
+          "era": [
+            0,
+            0
+          ],
+          "eventSerial": 78,
+          "chronicle": 78,
+          "eventAnchors": 16,
+          "mythic": {
+            "natural": [],
+            "directed": []
+          },
+          "state": "active"
+        },
+        {
+          "year": 500,
+          "rng": -621871822,
+          "digest": "10d3defa8f70a55a1a096b96d058072d638dc4fb5315240b30ddc6ef95f990f7",
+          "population": 10028.408774346299,
+          "cities": [
+            41,
+            41
+          ],
+          "states": [
+            6,
+            11
+          ],
+          "concentrationCities": 0.21951219512195122,
+          "concentrationTiles": 0.21228304405874499,
+          "concentrationPopulation": 0.25950902241189033,
+          "wars": [
+            0,
+            3
+          ],
+          "warDuration": {
+            "completed": 3,
+            "mean": 6.666666666666667,
+            "max": 12
+          },
+          "cultures": [
+            5,
+            5
+          ],
+          "religions": [
+            8,
+            9
+          ],
+          "characters": [
+            145,
+            1581
+          ],
+          "houses": 158,
+          "populationInTransit": 0,
+          "institutions": {
+            "merchantHouses": [
+              1,
+              2
+            ],
+            "schools": 0,
+            "banks": 0,
+            "museums": 0,
+            "urbanHistoricalRecords": 0
+          },
+          "era": [
+            1,
+            1
+          ],
+          "eventSerial": 650,
+          "chronicle": 650,
+          "eventAnchors": 161,
+          "mythic": {
+            "natural": [],
+            "directed": []
+          },
+          "state": "active"
+        }
+      ],
+      "elapsedMs": 11403.499,
+      "phases": {
+        "territorio": {
+          "count": 999,
+          "totalMs": 2461.104,
+          "p50Ms": 1.62,
+          "p95Ms": 6.746,
+          "maxMs": 12.964
+        },
+        "ciudades": {
+          "count": 999,
+          "totalMs": 811.568,
+          "p50Ms": 0.409,
+          "p95Ms": 2.652,
+          "maxMs": 7.749
+        },
+        "estados": {
+          "count": 999,
+          "totalMs": 953.79,
+          "p50Ms": 0.58,
+          "p95Ms": 2.903,
+          "maxMs": 7.319
+        },
+        "personajes": {
+          "count": 999,
+          "totalMs": 1449.7,
+          "p50Ms": 0.981,
+          "p95Ms": 3.859,
+          "maxMs": 9.4
+        },
+        "vecinos": {
+          "count": 999,
+          "totalMs": 152.062,
+          "p50Ms": 0.001,
+          "p95Ms": 0.923,
+          "maxMs": 6.534
+        },
+        "estrategia": {
+          "count": 999,
+          "totalMs": 234.726,
+          "p50Ms": 0.092,
+          "p95Ms": 0.848,
+          "maxMs": 4.224
+        },
+        "diplomacia": {
+          "count": 999,
+          "totalMs": 216.462,
+          "p50Ms": 0.082,
+          "p95Ms": 0.949,
+          "maxMs": 3.057
+        },
+        "guerras": {
+          "count": 999,
+          "totalMs": 325.186,
+          "p50Ms": 0.004,
+          "p95Ms": 2.064,
+          "maxMs": 20.07
+        },
+        "ejercitos": {
+          "count": 999,
+          "totalMs": 152.45,
+          "p50Ms": 0.012,
+          "p95Ms": 0.748,
+          "maxMs": 3.323
+        },
+        "rutas": {
+          "count": 999,
+          "totalMs": 491.579,
+          "p50Ms": 0.001,
+          "p95Ms": 4.001,
+          "maxMs": 14.854
+        },
+        "comercio": {
+          "count": 999,
+          "totalMs": 167.869,
+          "p50Ms": 0.104,
+          "p95Ms": 0.525,
+          "maxMs": 1.735
+        },
+        "paisaje": {
+          "count": 999,
+          "totalMs": 837.449,
+          "p50Ms": 0.004,
+          "p95Ms": 6.129,
+          "maxMs": 15.658
+        },
+        "saga": {
+          "count": 999,
+          "totalMs": 2834.003,
+          "p50Ms": 1.797,
+          "p95Ms": 9.114,
+          "maxMs": 24.456
+        },
+        "cierre": {
+          "count": 999,
+          "totalMs": 90.671,
+          "p50Ms": 0.053,
+          "p95Ms": 0.252,
+          "maxMs": 3.847
+        }
+      },
+      "rss": {
+        "endMiB": 272.164,
+        "sampledPeakMiB": 182.242,
+        "processPeakKiB": 288964
+      },
+      "history": {
+        "enabled": true,
+        "since": 1,
+        "records": 668,
+        "anchors": 694,
+        "edges": 178,
+        "valid": 178,
+        "absent": 0,
+        "retracted": 0,
+        "orderErrors": 0,
+        "maximumDepth": 2,
+        "withEffects": 46,
+        "entities": 785,
+        "legacies": 0,
+        "metadataBytes": 313258,
+        "summaries": 0,
+        "summarizedEvents": 0,
+        "coverage": {
+          "fundacion": {
+            "active": 213,
+            "structured": 0,
+            "summarized": 0
+          },
+          "cultura": {
+            "active": 226,
+            "structured": 0,
+            "summarized": 0
+          },
+          "dinastia": {
+            "active": 1481,
+            "structured": 424,
+            "summarized": 0
+          },
+          "tecnologia": {
+            "active": 76,
+            "structured": 0,
+            "summarized": 0
+          },
+          "desastre": {
+            "active": 63,
+            "structured": 0,
+            "summarized": 0
+          },
+          "politica": {
+            "active": 186,
+            "structured": 0,
+            "summarized": 0
+          },
+          "diplomacia": {
+            "active": 189,
+            "structured": 16,
+            "summarized": 0
+          },
+          "religion": {
+            "active": 89,
+            "structured": 0,
+            "summarized": 0
+          },
+          "guerra": {
+            "active": 468,
+            "structured": 228,
+            "summarized": 0
+          }
+        },
+        "pathLengths": {
+          "0": 490,
+          "1": 177,
+          "2": 1
+        },
+        "query": {
+          "count": 400,
+          "lookupMs": 0.462,
+          "expandColdMs": 2.379,
+          "expandWarmMs": 1.548
+        },
+        "operations": {
+          "confirm": {
+            "count": 429,
+            "totalMs": 5.234,
+            "p50Ms": 0.009,
+            "p95Ms": 0.027,
+            "maxMs": 0.17
+          }
+        }
+      },
+      "strategy": {
+        "mode": "active",
+        "since": 1,
+        "states": 63,
+        "reviews": 2215,
+        "candidates": 1580,
+        "continuity": 204,
+        "durations": 4467,
+        "closed": 313,
+        "changes": {
+          "suspended": 29,
+          "active": 14,
+          "successionBreak": 1
+        },
+        "outcomes": {
+          "adopted": 337,
+          "completed": 142,
+          "abandoned": 98,
+          "failed": 75
+        },
+        "influenced": {
+          "trade.order": 128,
+          "alliance": 1
+        },
+        "decisions": {
+          "trade/executed": 290,
+          "peace/executed": 1,
+          "alliance/rejected": 17,
+          "alliance/executed": 2,
+          "aggression/executed": 2
+        },
+        "rejected": {
+          "opinión insuficiente para una alianza ordinaria": 17
+        },
+        "families": {
+          "survival": 113,
+          "trade": 158,
+          "recovery": 66
+        },
+        "eras": {
+          "0/pequeño/survival": 1,
+          "1/medio/trade": 16,
+          "1/pequeño/trade": 4,
+          "1/medio/recovery": 11,
+          "1/pequeño/survival": 6,
+          "1/pequeño/recovery": 1,
+          "1/medio/survival": 11,
+          "1/grande/recovery": 10,
+          "1/grande/trade": 4,
+          "1/grande/survival": 7,
+          "2/grande/survival": 27,
+          "2/grande/trade": 28,
+          "2/grande/recovery": 33,
+          "2/pequeño/trade": 56,
+          "2/medio/survival": 29,
+          "2/pequeño/survival": 31,
+          "2/medio/trade": 48,
+          "2/medio/recovery": 8,
+          "2/pequeño/recovery": 2,
+          "3/grande/survival": 1,
+          "3/grande/recovery": 1,
+          "3/grande/trade": 1,
+          "3/pequeño/trade": 1
+        },
+        "observed": {
+          "debt": 622,
+          "wars": 329,
+          "tradeSamples": 1199,
+          "partnerShare": 952.1746216766632
+        },
+        "plans": 24,
+        "meanDuration": 14.272,
+        "suspended": 1,
+        "primary": {
+          "survival": 3,
+          "recovery": 6,
+          "trade": 11
+        },
+        "examples": [
+          {
+            "state": 58,
+            "ruler": 3545,
+            "id": 1,
+            "family": "survival",
+            "target": 38,
+            "year": 984,
+            "status": "completed",
+            "reason": "amenaza y presión fiscal disminuyeron",
+            "start": 982,
+            "baseline": {
+              "wars": 1,
+              "stability": 0.9003074348332134,
+              "debt": 0,
+              "danger": 0.5
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 0.932,
+              "share": 1,
+              "weight": 4.451,
+              "debt": 0,
+              "era": 2,
+              "cities": 3
+            },
+            "operations": []
+          },
+          {
+            "state": 0,
+            "ruler": 3543,
+            "id": 13,
+            "family": "survival",
+            "target": 55,
+            "year": 985,
+            "status": "adopted",
+            "reason": "Reducir agresión o buscar una paz sostenible",
+            "start": 985,
+            "baseline": {
+              "wars": 1,
+              "stability": 0.9527553597439999,
+              "debt": 0,
+              "danger": 0.5
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 0.953,
+              "share": 0.344,
+              "weight": 27.118,
+              "debt": 0,
+              "era": 1,
+              "cities": 17
+            },
+            "operations": []
+          },
+          {
+            "state": 26,
+            "ruler": 3798,
+            "id": 7,
+            "family": "trade",
+            "target": 19,
+            "year": 985,
+            "status": "continued",
+            "reason": "sucesión con objetivo conservado",
+            "start": 984,
+            "baseline": {
+              "share": 1,
+              "weight": 8.754,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 1,
+              "share": 1,
+              "weight": 8.754,
+              "debt": 0,
+              "era": 2,
+              "cities": 5
+            },
+            "operations": []
+          },
+          {
+            "state": 45,
+            "ruler": 4023,
+            "id": 1,
+            "family": "trade",
+            "target": 2,
+            "year": 985,
+            "status": "failed",
+            "reason": "horizonte agotado sin cumplir la meta",
+            "start": 955,
+            "baseline": {
+              "share": 1,
+              "weight": 1.223,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 1,
+              "share": 1,
+              "weight": 1.273,
+              "debt": 0,
+              "era": 2,
+              "cities": 2
+            },
+            "operations": [
+              {
+                "state": 45,
+                "ruler": 3346,
+                "goal": 1,
+                "family": "trade",
+                "year": 957,
+                "target": 2,
+                "operation": "trade",
+                "before": 0.8108015932848158,
+                "after": 0.9567458800760826,
+                "reason": "ruta alternativa para reducir concentración",
+                "reviewed": 955,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.2,
+                "changed": true,
+                "route": 5400179,
+                "alternative": 35,
+                "status": "executed",
+                "event": 2507,
+                "result": "ruta elegida sobre otra de mayor puntuación base aún no trazada"
+              },
+              {
+                "state": 45,
+                "ruler": 3346,
+                "goal": 1,
+                "family": "trade",
+                "year": 962,
+                "target": 2,
+                "operation": "trade",
+                "before": 0.8011836023763241,
+                "after": 0.9453966508040624,
+                "reason": "ruta alternativa para reducir concentración",
+                "reviewed": 960,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.2,
+                "changed": true,
+                "route": 8500179,
+                "alternative": 35,
+                "status": "executed",
+                "result": "ruta elegida sobre otra de mayor puntuación base aún no trazada"
+              },
+              {
+                "state": 45,
+                "ruler": 3346,
+                "goal": 1,
+                "family": "trade",
+                "year": 967,
+                "target": 2,
+                "operation": "trade",
+                "before": 0.8218232447269537,
+                "after": 0.9697514287778053,
+                "reason": "ruta alternativa para reducir concentración",
+                "reviewed": 965,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.2,
+                "changed": true,
+                "route": 5400179,
+                "alternative": 35,
+                "status": "executed",
+                "result": "ruta elegida sobre otra de mayor puntuación base aún no trazada"
+              },
+              {
+                "state": 45,
+                "ruler": 3346,
+                "goal": 1,
+                "family": "trade",
+                "year": 972,
+                "target": 35,
+                "operation": "trade",
+                "before": 0.9609254493479779,
+                "after": 0.8648329044131801,
+                "reason": "reducir prioridad del socio dominante",
+                "reviewed": 970,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.2,
+                "changed": false,
+                "route": 13000179,
+                "status": "executed",
+                "result": "ruta válida con prioridad ajustada"
+              },
+              {
+                "state": 45,
+                "ruler": 4023,
+                "goal": 1,
+                "family": "trade",
+                "year": 977,
+                "target": 2,
+                "operation": "trade",
+                "before": 0.8334257274915623,
+                "after": 0.9834423584400435,
+                "reason": "ruta alternativa para reducir concentración",
+                "reviewed": 977,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.2,
+                "changed": true,
+                "route": 5400179,
+                "alternative": 35,
+                "status": "executed",
+                "result": "ruta elegida sobre otra de mayor puntuación base aún no trazada"
+              },
+              {
+                "state": 45,
+                "ruler": 4023,
+                "goal": 1,
+                "family": "trade",
+                "year": 982,
+                "target": 35,
+                "operation": "trade",
+                "before": 1.0912692509025546,
+                "after": 0.9821423258122991,
+                "reason": "reducir prioridad del socio dominante",
+                "reviewed": 980,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.2,
+                "changed": false,
+                "route": 14500179,
+                "status": "executed",
+                "result": "ruta válida con prioridad ajustada"
+              }
+            ]
+          },
+          {
+            "state": 55,
+            "ruler": 4005,
+            "id": 1,
+            "family": "trade",
+            "target": 52,
+            "year": 985,
+            "status": "suspended",
+            "reason": "flujo, apertura o seguridad insuficientes",
+            "start": 975,
+            "baseline": {
+              "share": 1,
+              "weight": 2.072,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 0.953,
+              "share": null,
+              "weight": 0,
+              "debt": 0,
+              "era": 1,
+              "cities": 4
+            },
+            "operations": [
+              {
+                "state": 55,
+                "ruler": 4005,
+                "goal": 1,
+                "family": "trade",
+                "year": 982,
+                "target": 52,
+                "operation": "trade",
+                "before": 0.9268236871521756,
+                "after": 1.093651950839567,
+                "reason": "ruta alternativa para reducir concentración",
+                "reviewed": 980,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.2,
+                "changed": false,
+                "route": 10900169,
+                "status": "executed",
+                "event": 2793,
+                "result": "ruta válida con prioridad ajustada"
+              }
+            ]
+          },
+          {
+            "state": 55,
+            "ruler": 4005,
+            "id": 3,
+            "family": "survival",
+            "target": 0,
+            "year": 985,
+            "status": "adopted",
+            "reason": "Reducir agresión o buscar una paz sostenible",
+            "start": 985,
+            "baseline": {
+              "wars": 1,
+              "stability": 0.9527553597439999,
+              "debt": 0,
+              "danger": 0.5
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 0.953,
+              "share": null,
+              "weight": 0,
+              "debt": 0,
+              "era": 1,
+              "cities": 4
+            },
+            "operations": []
+          },
+          {
+            "state": 4,
+            "ruler": 3629,
+            "id": 12,
+            "family": "recovery",
+            "target": 46,
+            "city": 69,
+            "year": 986,
+            "status": "failed",
+            "reason": "horizonte agotado sin cumplir la meta",
+            "start": 956,
+            "baseline": {
+              "owner": 46,
+              "ratio": 0.144,
+              "opinion": 2.745,
+              "truce": 0
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 1,
+              "share": 0.397,
+              "weight": 22.033,
+              "debt": 0,
+              "era": 2,
+              "cities": 11
+            },
+            "operations": []
+          },
+          {
+            "state": 19,
+            "ruler": 3630,
+            "id": 5,
+            "family": "survival",
+            "target": 2,
+            "year": 986,
+            "status": "adopted",
+            "reason": "Reducir agresión o buscar una paz sostenible",
+            "start": 986,
+            "baseline": {
+              "wars": 1,
+              "stability": 0.9999999999999998,
+              "debt": 0,
+              "danger": 0.5
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 1,
+              "share": 0.428,
+              "weight": 14.746,
+              "debt": 0,
+              "era": 2,
+              "cities": 7
+            },
+            "operations": []
+          },
+          {
+            "state": 54,
+            "ruler": 4004,
+            "id": 1,
+            "family": "trade",
+            "target": 56,
+            "year": 986,
+            "status": "continued",
+            "reason": "sucesión con objetivo conservado",
+            "start": 981,
+            "baseline": {
+              "share": 0.725,
+              "weight": 4.92,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 0.962,
+              "share": 0.632,
+              "weight": 3.702,
+              "debt": 0,
+              "era": 1,
+              "cities": 6
+            },
+            "operations": []
+          },
+          {
+            "state": 18,
+            "ruler": 3900,
+            "id": 10,
+            "family": "trade",
+            "target": 35,
+            "year": 987,
+            "status": "adopted",
+            "reason": "Priorizar rutas viables con un socio alternativo",
+            "start": 987,
+            "baseline": {
+              "share": 0.605,
+              "weight": 14.695,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 0.984,
+              "share": 0.605,
+              "weight": 14.695,
+              "debt": 0,
+              "era": 2,
+              "cities": 7
+            },
+            "operations": []
+          },
+          {
+            "state": 33,
+            "ruler": 3643,
+            "id": 11,
+            "family": "trade",
+            "target": 19,
+            "year": 987,
+            "status": "failed",
+            "reason": "horizonte agotado sin cumplir la meta",
+            "start": 957,
+            "baseline": {
+              "share": 1,
+              "weight": 11.16,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 0.998,
+              "share": 0.677,
+              "weight": 5.92,
+              "debt": 0,
+              "era": 2,
+              "cities": 4
+            },
+            "operations": [
+              {
+                "state": 33,
+                "ruler": 3283,
+                "goal": 11,
+                "family": "trade",
+                "year": 957,
+                "target": 2,
+                "operation": "trade",
+                "before": 1.6275243793674725,
+                "after": 1.4647719414307252,
+                "reason": "reducir prioridad del socio dominante",
+                "reviewed": 957,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.4,
+                "changed": false,
+                "route": 900026,
+                "status": "executed",
+                "result": "ruta válida con prioridad ajustada"
+              },
+              {
+                "state": 33,
+                "ruler": 3397,
+                "goal": 11,
+                "family": "trade",
+                "year": 977,
+                "target": 2,
+                "operation": "trade",
+                "before": 1.4011494598135614,
+                "after": 1.2610345138322052,
+                "reason": "reducir prioridad del socio dominante",
+                "reviewed": 977,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.4,
+                "changed": false,
+                "route": 4100126,
+                "status": "executed",
+                "result": "ruta válida con prioridad ajustada"
+              },
+              {
+                "state": 33,
+                "ruler": 3526,
+                "goal": 11,
+                "family": "trade",
+                "year": 982,
+                "target": 2,
+                "operation": "trade",
+                "before": 1.4057492221000172,
+                "after": 1.2651742998900155,
+                "reason": "reducir prioridad del socio dominante",
+                "reviewed": 982,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.4,
+                "changed": false,
+                "route": 4100126,
+                "status": "executed",
+                "result": "ruta válida con prioridad ajustada"
+              }
+            ]
+          },
+          {
+            "state": 48,
+            "ruler": 3667,
+            "id": 3,
+            "family": "trade",
+            "target": 59,
+            "year": 987,
+            "status": "adopted",
+            "reason": "Priorizar rutas viables con un socio alternativo",
+            "start": 987,
+            "baseline": {
+              "share": 1,
+              "weight": 6.668,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 0.994,
+              "share": 1,
+              "weight": 6.668,
+              "debt": 0,
+              "era": 2,
+              "cities": 3
+            },
+            "operations": []
+          },
+          {
+            "state": 18,
+            "ruler": 3900,
+            "goal": 10,
+            "family": "trade",
+            "year": 987,
+            "target": 35,
+            "operation": "trade",
+            "before": 1.4343802930818346,
+            "after": 1.6925687458365648,
+            "reason": "ruta alternativa para reducir concentración",
+            "reviewed": 987,
+            "expectedCost": 0.16,
+            "expectedRisk": 0.4,
+            "changed": true,
+            "route": 8200087,
+            "alternative": 20,
+            "status": "executed",
+            "result": "ruta elegida sobre otra de mayor puntuación base aún no trazada"
+          },
+          {
+            "state": 55,
+            "ruler": 4005,
+            "id": 3,
+            "family": "survival",
+            "target": 0,
+            "year": 988,
+            "status": "abandoned",
+            "reason": "Estado desaparecido",
+            "start": 985,
+            "baseline": {
+              "wars": 1,
+              "stability": 0.9527553597439999,
+              "debt": 0,
+              "danger": 0.5
+            },
+            "operations": []
+          },
+          {
+            "state": 55,
+            "ruler": 4005,
+            "id": 2,
+            "family": "recovery",
+            "target": 52,
+            "city": 181,
+            "year": 988,
+            "status": "abandoned",
+            "reason": "Estado desaparecido",
+            "start": 980,
+            "baseline": {
+              "owner": 52,
+              "ratio": 0.392,
+              "opinion": 5.967,
+              "truce": 0
+            },
+            "operations": []
+          },
+          {
+            "state": 55,
+            "ruler": 4005,
+            "id": 1,
+            "family": "trade",
+            "target": 52,
+            "year": 988,
+            "status": "abandoned",
+            "reason": "Estado desaparecido",
+            "start": 975,
+            "baseline": {
+              "share": 1,
+              "weight": 2.072,
+              "debt": 0
+            },
+            "operations": [
+              {
+                "state": 55,
+                "ruler": 4005,
+                "goal": 1,
+                "family": "trade",
+                "year": 982,
+                "target": 52,
+                "operation": "trade",
+                "before": 0.9268236871521756,
+                "after": 1.093651950839567,
+                "reason": "ruta alternativa para reducir concentración",
+                "reviewed": 980,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.2,
+                "changed": false,
+                "route": 10900169,
+                "status": "executed",
+                "event": 2793,
+                "result": "ruta válida con prioridad ajustada"
+              }
+            ]
+          },
+          {
+            "state": 59,
+            "ruler": 3640,
+            "id": 1,
+            "family": "trade",
+            "target": 4,
+            "year": 988,
+            "status": "abandoned",
+            "reason": "Estado desaparecido",
+            "start": 981,
+            "baseline": {
+              "share": 1,
+              "weight": 5.072,
+              "debt": 0
+            },
+            "operations": []
+          },
+          {
+            "state": 3,
+            "ruler": 3882,
+            "id": 34,
+            "family": "recovery",
+            "target": 53,
+            "city": 210,
+            "year": 988,
+            "status": "continued",
+            "reason": "sucesión con objetivo conservado",
+            "start": 977,
+            "baseline": {
+              "owner": 53,
+              "ratio": 0.015,
+              "opinion": -6.76,
+              "truce": 0
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 0.945,
+              "share": 0.889,
+              "weight": 12.882,
+              "debt": 0,
+              "era": 2,
+              "cities": 50
+            },
+            "operations": []
+          },
+          {
+            "state": 3,
+            "ruler": 3882,
+            "id": 33,
+            "family": "trade",
+            "target": 0,
+            "year": 988,
+            "status": "continued",
+            "reason": "sucesión con objetivo conservado",
+            "start": 967,
+            "baseline": {
+              "share": 0.645,
+              "weight": 16.537,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 0.945,
+              "share": 0.889,
+              "weight": 12.882,
+              "debt": 0,
+              "era": 2,
+              "cities": 50
+            },
+            "operations": []
+          },
+          {
+            "state": 52,
+            "ruler": 3992,
+            "id": 1,
+            "family": "trade",
+            "target": 54,
+            "year": 988,
+            "status": "suspended",
+            "reason": "flujo, apertura o seguridad insuficientes",
+            "start": 978,
+            "baseline": {
+              "share": 1,
+              "weight": 7.541,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 0.974,
+              "share": null,
+              "weight": 0,
+              "debt": 0,
+              "era": 1,
+              "cities": 8
+            },
+            "operations": [
+              {
+                "state": 52,
+                "ruler": 3992,
+                "goal": 1,
+                "family": "trade",
+                "year": 982,
+                "target": 0,
+                "operation": "trade",
+                "before": 0.8945904539936003,
+                "after": 0.8051314085942403,
+                "reason": "reducir prioridad del socio dominante",
+                "reviewed": 978,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.2,
+                "changed": false,
+                "route": 10600211,
+                "status": "executed",
+                "result": "ruta válida con prioridad ajustada"
+              },
+              {
+                "state": 52,
+                "ruler": 3992,
+                "goal": 1,
+                "family": "trade",
+                "year": 987,
+                "target": 0,
+                "operation": "trade",
+                "before": 0.9070095732584272,
+                "after": 0.8163086159325845,
+                "reason": "reducir prioridad del socio dominante",
+                "reviewed": 983,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.2,
+                "changed": false,
+                "route": 11700211,
+                "status": "executed",
+                "result": "ruta válida con prioridad ajustada"
+              }
+            ]
+          },
+          {
+            "state": 52,
+            "ruler": 3992,
+            "id": 2,
+            "family": "survival",
+            "target": 0,
+            "year": 988,
+            "status": "adopted",
+            "reason": "Reducir agresión o buscar una paz sostenible",
+            "start": 988,
+            "baseline": {
+              "wars": 1,
+              "stability": 0.9743164366454649,
+              "debt": 0,
+              "danger": 0.5
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 0.974,
+              "share": null,
+              "weight": 0,
+              "debt": 0,
+              "era": 1,
+              "cities": 8
+            },
+            "operations": []
+          },
+          {
+            "state": 58,
+            "ruler": 4113,
+            "id": 2,
+            "family": "trade",
+            "target": 57,
+            "year": 988,
+            "status": "continued",
+            "reason": "sucesión con objetivo conservado",
+            "start": 982,
+            "baseline": {
+              "share": 1,
+              "weight": 1.851,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 0.972,
+              "share": 1,
+              "weight": 4.433,
+              "debt": 0,
+              "era": 2,
+              "cities": 3
+            },
+            "operations": [
+              {
+                "state": 58,
+                "ruler": 3545,
+                "goal": 2,
+                "family": "trade",
+                "year": 982,
+                "target": 1,
+                "operation": "trade",
+                "before": 1.1321227666695466,
+                "after": 1.018910490002592,
+                "reason": "reducir prioridad del socio dominante",
+                "reviewed": 982,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.4,
+                "changed": false,
+                "route": 14600168,
+                "status": "executed",
+                "result": "ruta válida con prioridad ajustada"
+              },
+              {
+                "state": 58,
+                "ruler": 3545,
+                "goal": 2,
+                "family": "trade",
+                "year": 987,
+                "target": 1,
+                "operation": "trade",
+                "before": 1.104555317775977,
+                "after": 0.9940997859983793,
+                "reason": "reducir prioridad del socio dominante",
+                "reviewed": 987,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.4,
+                "changed": false,
+                "route": 14600168,
+                "status": "executed",
+                "result": "ruta válida con prioridad ajustada"
+              }
+            ]
+          },
+          {
+            "state": 26,
+            "ruler": 3798,
+            "id": 7,
+            "family": "trade",
+            "target": 19,
+            "year": 989,
+            "status": "completed",
+            "reason": "concentración comercial reducida con flujo preservado",
+            "start": 984,
+            "baseline": {
+              "share": 1,
+              "weight": 8.754,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 1,
+              "share": 0.772,
+              "weight": 8.353,
+              "debt": 0,
+              "era": 2,
+              "cities": 5
+            },
+            "operations": []
+          },
+          {
+            "state": 36,
+            "ruler": 3532,
+            "id": 12,
+            "family": "trade",
+            "target": 50,
+            "year": 989,
+            "status": "adopted",
+            "reason": "Priorizar rutas viables con un socio alternativo",
+            "start": 989,
+            "baseline": {
+              "share": 0.65,
+              "weight": 17.635,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 0.995,
+              "share": 0.65,
+              "weight": 17.635,
+              "debt": 0,
+              "era": 2,
+              "cities": 5
+            },
+            "operations": []
+          },
+          {
+            "state": 46,
+            "ruler": 3636,
+            "id": 1,
+            "family": "trade",
+            "target": 4,
+            "year": 989,
+            "status": "failed",
+            "reason": "horizonte agotado sin cumplir la meta",
+            "start": 959,
+            "baseline": {
+              "share": 0.659,
+              "weight": 9.486,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 1,
+              "share": 0.5,
+              "weight": 6.497,
+              "debt": 0,
+              "era": 2,
+              "cities": 2
+            },
+            "operations": [
+              {
+                "state": 46,
+                "ruler": 3636,
+                "goal": 1,
+                "family": "trade",
+                "year": 962,
+                "target": 19,
+                "operation": "trade",
+                "before": 2.223566627257352,
+                "after": 2.001209964531617,
+                "reason": "reducir prioridad del socio dominante",
+                "reviewed": 959,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.2,
+                "changed": false,
+                "route": 9200131,
+                "status": "executed",
+                "result": "ruta válida con prioridad ajustada"
+              },
+              {
+                "state": 46,
+                "ruler": 3636,
+                "goal": 1,
+                "family": "trade",
+                "year": 967,
+                "target": 19,
+                "operation": "trade",
+                "before": 2.231718617785167,
+                "after": 2.00854675600665,
+                "reason": "reducir prioridad del socio dominante",
+                "reviewed": 964,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.2,
+                "changed": false,
+                "route": 9200131,
+                "status": "executed",
+                "result": "ruta válida con prioridad ajustada"
+              },
+              {
+                "state": 46,
+                "ruler": 3636,
+                "goal": 1,
+                "family": "trade",
+                "year": 972,
+                "target": 19,
+                "operation": "trade",
+                "before": 2.2391365766008096,
+                "after": 2.0152229189407285,
+                "reason": "reducir prioridad del socio dominante",
+                "reviewed": 969,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.2,
+                "changed": false,
+                "route": 9200131,
+                "status": "executed",
+                "result": "ruta válida con prioridad ajustada"
+              },
+              {
+                "state": 46,
+                "ruler": 3636,
+                "goal": 1,
+                "family": "trade",
+                "year": 977,
+                "target": 19,
+                "operation": "trade",
+                "before": 2.246655873155237,
+                "after": 2.0219902858397134,
+                "reason": "reducir prioridad del socio dominante",
+                "reviewed": 974,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.2,
+                "changed": false,
+                "route": 9200131,
+                "status": "executed",
+                "result": "ruta válida con prioridad ajustada"
+              },
+              {
+                "state": 46,
+                "ruler": 3636,
+                "goal": 1,
+                "family": "trade",
+                "year": 982,
+                "target": 19,
+                "operation": "trade",
+                "before": 2.252348182052237,
+                "after": 2.0271133638470133,
+                "reason": "reducir prioridad del socio dominante",
+                "reviewed": 979,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.2,
+                "changed": false,
+                "route": 9200131,
+                "status": "executed",
+                "result": "ruta válida con prioridad ajustada"
+              },
+              {
+                "state": 46,
+                "ruler": 3636,
+                "goal": 1,
+                "family": "trade",
+                "year": 987,
+                "target": 19,
+                "operation": "trade",
+                "before": 2.2559439080194728,
+                "after": 2.0303495172175254,
+                "reason": "reducir prioridad del socio dominante",
+                "reviewed": 984,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.2,
+                "changed": false,
+                "route": 9200131,
+                "status": "executed",
+                "result": "ruta válida con prioridad ajustada"
+              }
+            ]
+          },
+          {
+            "state": 56,
+            "ruler": 4007,
+            "id": 1,
+            "family": "trade",
+            "target": 55,
+            "year": 989,
+            "status": "abandoned",
+            "reason": "socio alternativo fuera de alcance",
+            "start": 979,
+            "baseline": {
+              "share": 0.78,
+              "weight": 6.387,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 0.981,
+              "share": 0.653,
+              "weight": 7.649,
+              "debt": 0,
+              "era": 1,
+              "cities": 4
+            },
+            "operations": []
+          },
+          {
+            "state": 56,
+            "ruler": 4007,
+            "id": 2,
+            "family": "trade",
+            "target": 53,
+            "year": 989,
+            "status": "adopted",
+            "reason": "Priorizar rutas viables con un socio alternativo",
+            "start": 989,
+            "baseline": {
+              "share": 0.653,
+              "weight": 7.649,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 0.981,
+              "share": 0.653,
+              "weight": 7.649,
+              "debt": 0,
+              "era": 1,
+              "cities": 4
+            },
+            "operations": []
+          },
+          {
+            "state": 2,
+            "ruler": 3617,
+            "id": 29,
+            "family": "survival",
+            "target": 19,
+            "year": 991,
+            "status": "continued",
+            "reason": "sucesión con objetivo conservado",
+            "start": 983,
+            "baseline": {
+              "wars": 1,
+              "stability": 0.8800164607984943,
+              "debt": 0,
+              "danger": 0.5
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 0.858,
+              "share": 0.56,
+              "weight": 12.099,
+              "debt": 0,
+              "era": 2,
+              "cities": 17
+            },
+            "operations": []
+          },
+          {
+            "state": 2,
+            "ruler": 3617,
+            "id": 30,
+            "family": "trade",
+            "target": 20,
+            "year": 991,
+            "status": "continued",
+            "reason": "sucesión con objetivo conservado",
+            "start": 983,
+            "baseline": {
+              "share": 0.689,
+              "weight": 12.902,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 0.858,
+              "share": 0.56,
+              "weight": 12.099,
+              "debt": 0,
+              "era": 2,
+              "cities": 17
+            },
+            "operations": []
+          },
+          {
+            "state": 2,
+            "ruler": 3617,
+            "id": 28,
+            "family": "recovery",
+            "target": 35,
+            "city": 84,
+            "year": 991,
+            "status": "continued",
+            "reason": "sucesión con objetivo conservado",
+            "start": 977,
+            "baseline": {
+              "owner": 35,
+              "ratio": 0.46,
+              "opinion": 19.5,
+              "truce": 0
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 0.858,
+              "share": 0.56,
+              "weight": 12.099,
+              "debt": 0,
+              "era": 2,
+              "cities": 17
+            },
+            "operations": []
+          },
+          {
+            "state": 19,
+            "ruler": 4083,
+            "id": 5,
+            "family": "survival",
+            "target": 2,
+            "year": 991,
+            "status": "continued",
+            "reason": "sucesión con objetivo conservado",
+            "start": 986,
+            "baseline": {
+              "wars": 1,
+              "stability": 0.9999999999999998,
+              "debt": 0,
+              "danger": 0.5
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 0.93,
+              "share": 0.509,
+              "weight": 6.619,
+              "debt": 0,
+              "era": 2,
+              "cities": 8
+            },
+            "operations": []
+          },
+          {
+            "state": 1,
+            "ruler": 3627,
+            "id": 33,
+            "family": "recovery",
+            "target": 36,
+            "city": 59,
+            "year": 992,
+            "status": "continued",
+            "reason": "sucesión con objetivo conservado",
+            "start": 977,
+            "baseline": {
+              "owner": 36,
+              "ratio": 0.125,
+              "opinion": 13.4,
+              "truce": 1006
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 1,
+              "share": 0.347,
+              "weight": 23.614,
+              "debt": 0,
+              "era": 2,
+              "cities": 26
+            },
+            "operations": []
+          },
+          {
+            "state": 18,
+            "ruler": 4154,
+            "id": 10,
+            "family": "trade",
+            "target": 35,
+            "year": 992,
+            "status": "completed",
+            "reason": "concentración comercial reducida con flujo preservado",
+            "start": 987,
+            "baseline": {
+              "share": 0.605,
+              "weight": 14.695,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 0.995,
+              "share": 0.373,
+              "weight": 14.288,
+              "debt": 0,
+              "era": 2,
+              "cities": 7
+            },
+            "operations": [
+              {
+                "state": 18,
+                "ruler": 3900,
+                "goal": 10,
+                "family": "trade",
+                "year": 987,
+                "target": 35,
+                "operation": "trade",
+                "before": 1.4343802930818346,
+                "after": 1.6925687458365648,
+                "reason": "ruta alternativa para reducir concentración",
+                "reviewed": 987,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.4,
+                "changed": true,
+                "route": 8200087,
+                "alternative": 20,
+                "status": "executed",
+                "result": "ruta elegida sobre otra de mayor puntuación base aún no trazada"
+              }
+            ]
+          },
+          {
+            "state": 33,
+            "ruler": 3643,
+            "id": 13,
+            "family": "trade",
+            "target": 35,
+            "year": 992,
+            "status": "adopted",
+            "reason": "Priorizar rutas viables con un socio alternativo",
+            "start": 992,
+            "baseline": {
+              "share": 0.779,
+              "weight": 8.696,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 0.999,
+              "share": 0.779,
+              "weight": 8.696,
+              "debt": 0,
+              "era": 2,
+              "cities": 4
+            },
+            "operations": []
+          },
+          {
+            "state": 48,
+            "ruler": 3667,
+            "id": 3,
+            "family": "trade",
+            "target": 59,
+            "year": 992,
+            "status": "completed",
+            "reason": "concentración comercial reducida con flujo preservado",
+            "start": 987,
+            "baseline": {
+              "share": 1,
+              "weight": 6.668,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 0.998,
+              "share": 0.75,
+              "weight": 7.605,
+              "debt": 0,
+              "era": 2,
+              "cities": 3
+            },
+            "operations": [
+              {
+                "state": 48,
+                "ruler": 3667,
+                "goal": 3,
+                "family": "trade",
+                "year": 987,
+                "target": 4,
+                "operation": "trade",
+                "before": 1.6598996083292503,
+                "after": 1.4939096474963254,
+                "reason": "reducir prioridad del socio dominante",
+                "reviewed": 987,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.2,
+                "changed": false,
+                "route": 5800123,
+                "status": "executed",
+                "result": "ruta válida con prioridad ajustada"
+              }
+            ]
+          },
+          {
+            "state": 48,
+            "ruler": 3667,
+            "id": 4,
+            "family": "trade",
+            "target": 26,
+            "year": 992,
+            "status": "adopted",
+            "reason": "Priorizar rutas viables con un socio alternativo",
+            "start": 992,
+            "baseline": {
+              "share": 0.75,
+              "weight": 7.605,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 0.998,
+              "share": 0.75,
+              "weight": 7.605,
+              "debt": 0,
+              "era": 2,
+              "cities": 3
+            },
+            "operations": []
+          },
+          {
+            "state": 53,
+            "ruler": 3997,
+            "id": 3,
+            "family": "survival",
+            "target": 3,
+            "year": 992,
+            "status": "adopted",
+            "reason": "Reducir agresión o buscar una paz sostenible",
+            "start": 992,
+            "baseline": {
+              "wars": 0,
+              "stability": 0.9899641755314038,
+              "debt": 0,
+              "danger": 0.256
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 0.99,
+              "share": 0.497,
+              "weight": 11.186,
+              "debt": 0,
+              "era": 1,
+              "cities": 9
+            },
+            "operations": []
+          },
+          {
+            "state": 56,
+            "ruler": 4156,
+            "id": 2,
+            "family": "trade",
+            "target": 53,
+            "year": 992,
+            "status": "continued",
+            "reason": "sucesión con objetivo conservado",
+            "start": 989,
+            "baseline": {
+              "share": 0.653,
+              "weight": 7.649,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 0.99,
+              "share": 0.653,
+              "weight": 7.649,
+              "debt": 0,
+              "era": 1,
+              "cities": 4
+            },
+            "operations": []
+          },
+          {
+            "state": 33,
+            "ruler": 3643,
+            "goal": 13,
+            "family": "trade",
+            "year": 992,
+            "target": 35,
+            "operation": "trade",
+            "before": 1.4871247061060657,
+            "after": 1.7548071532051575,
+            "reason": "ruta alternativa para reducir concentración",
+            "reviewed": 992,
+            "expectedCost": 0.16,
+            "expectedRisk": 0.4,
+            "changed": true,
+            "route": 2600030,
+            "alternative": 18,
+            "status": "executed",
+            "result": "ruta elegida sobre otra de mayor puntuación base aún no trazada"
+          },
+          {
+            "state": 2,
+            "ruler": 3617,
+            "id": 30,
+            "family": "trade",
+            "target": 20,
+            "year": 993,
+            "status": "completed",
+            "reason": "concentración comercial reducida con flujo preservado",
+            "start": 983,
+            "baseline": {
+              "share": 0.689,
+              "weight": 12.902,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 0.839,
+              "share": 0.493,
+              "weight": 18.103,
+              "debt": 0,
+              "era": 2,
+              "cities": 16
+            },
+            "operations": []
+          },
+          {
+            "state": 2,
+            "ruler": 3617,
+            "id": 28,
+            "family": "recovery",
+            "target": 35,
+            "city": 84,
+            "year": 993,
+            "status": "abandoned",
+            "reason": "el objetivo perdió su razón de existir",
+            "start": 977,
+            "baseline": {
+              "owner": 35,
+              "ratio": 0.46,
+              "opinion": 19.5,
+              "truce": 0
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 0.839,
+              "share": 0.493,
+              "weight": 18.103,
+              "debt": 0,
+              "era": 2,
+              "cities": 16
+            },
+            "operations": []
+          },
+          {
+            "state": 36,
+            "ruler": 3614,
+            "id": 12,
+            "family": "trade",
+            "target": 50,
+            "year": 993,
+            "status": "continued",
+            "reason": "sucesión con objetivo conservado",
+            "start": 989,
+            "baseline": {
+              "share": 0.65,
+              "weight": 17.635,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 0.998,
+              "share": 0.553,
+              "weight": 17.791,
+              "debt": 0,
+              "era": 2,
+              "cities": 5
+            },
+            "operations": []
+          },
+          {
+            "state": 26,
+            "ruler": 3798,
+            "id": 8,
+            "family": "survival",
+            "target": 2,
+            "year": 994,
+            "status": "adopted",
+            "reason": "Reducir agresión o buscar una paz sostenible",
+            "start": 994,
+            "baseline": {
+              "wars": 2,
+              "stability": 1,
+              "debt": 0,
+              "danger": 0.5
+            },
+            "observed": {
+              "wars": 2,
+              "stability": 1,
+              "share": 0.548,
+              "weight": 10.151,
+              "debt": 0,
+              "era": 2,
+              "cities": 5
+            },
+            "operations": []
+          },
+          {
+            "state": 36,
+            "ruler": 3774,
+            "id": 12,
+            "family": "trade",
+            "target": 50,
+            "year": 994,
+            "status": "continued",
+            "reason": "sucesión con objetivo conservado",
+            "start": 989,
+            "baseline": {
+              "share": 0.65,
+              "weight": 17.635,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 0.998,
+              "share": 0.628,
+              "weight": 15.649,
+              "debt": 0,
+              "era": 2,
+              "cities": 5
+            },
+            "operations": []
+          },
+          {
+            "state": 36,
+            "ruler": 3774,
+            "id": 13,
+            "family": "survival",
+            "target": 57,
+            "year": 994,
+            "status": "adopted",
+            "reason": "Reducir agresión o buscar una paz sostenible",
+            "start": 994,
+            "baseline": {
+              "wars": 1,
+              "stability": 0.9984980565790665,
+              "debt": 0,
+              "danger": 0.5
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 0.998,
+              "share": 0.628,
+              "weight": 15.649,
+              "debt": 0,
+              "era": 2,
+              "cities": 5
+            },
+            "operations": []
+          },
+          {
+            "state": 46,
+            "ruler": 3636,
+            "id": 2,
+            "family": "survival",
+            "target": 2,
+            "year": 994,
+            "status": "adopted",
+            "reason": "Reducir agresión o buscar una paz sostenible",
+            "start": 994,
+            "baseline": {
+              "wars": 2,
+              "stability": 0.9999999964790546,
+              "debt": 0,
+              "danger": 0.5
+            },
+            "observed": {
+              "wars": 2,
+              "stability": 1,
+              "share": 0.613,
+              "weight": 8.412,
+              "debt": 0,
+              "era": 2,
+              "cities": 2
+            },
+            "operations": []
+          },
+          {
+            "state": 0,
+            "ruler": 3543,
+            "id": 12,
+            "family": "recovery",
+            "target": 56,
+            "city": 37,
+            "year": 995,
+            "status": "suspended",
+            "reason": "coste, fuerza o información insuficiente",
+            "start": 980,
+            "baseline": {
+              "owner": 56,
+              "ratio": 0.151,
+              "opinion": -2.089,
+              "truce": 0
+            },
+            "observed": {
+              "wars": 2,
+              "stability": 0.963,
+              "share": 0.466,
+              "weight": 11.953,
+              "debt": 0,
+              "era": 1,
+              "cities": 24
+            },
+            "operations": []
+          },
+          {
+            "state": 60,
+            "ruler": 3907,
+            "id": 1,
+            "family": "survival",
+            "target": 57,
+            "year": 995,
+            "status": "adopted",
+            "reason": "Reducir agresión o buscar una paz sostenible",
+            "start": 995,
+            "baseline": {
+              "wars": 1,
+              "stability": 0.8629863241015115,
+              "debt": 0,
+              "danger": 0.5
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 0.863,
+              "share": null,
+              "weight": 0,
+              "debt": 0,
+              "era": 2,
+              "cities": 2
+            },
+            "operations": []
+          },
+          {
+            "state": 0,
+            "ruler": 3920,
+            "id": 13,
+            "family": "survival",
+            "target": 55,
+            "year": 996,
+            "status": "continued",
+            "reason": "sucesión con objetivo conservado",
+            "start": 985,
+            "baseline": {
+              "wars": 1,
+              "stability": 0.9527553597439999,
+              "debt": 0,
+              "danger": 0.5
+            },
+            "observed": {
+              "wars": 2,
+              "stability": 0.953,
+              "share": 0.466,
+              "weight": 11.953,
+              "debt": 0,
+              "era": 1,
+              "cities": 25
+            },
+            "operations": []
+          },
+          {
+            "state": 0,
+            "ruler": 3920,
+            "id": 12,
+            "family": "recovery",
+            "target": 56,
+            "city": 37,
+            "year": 996,
+            "status": "continued",
+            "reason": "sucesión con objetivo conservado",
+            "start": 980,
+            "baseline": {
+              "owner": 56,
+              "ratio": 0.151,
+              "opinion": -2.089,
+              "truce": 0
+            },
+            "observed": {
+              "wars": 2,
+              "stability": 0.953,
+              "share": 0.466,
+              "weight": 11.953,
+              "debt": 0,
+              "era": 1,
+              "cities": 25
+            },
+            "operations": []
+          },
+          {
+            "state": 1,
+            "ruler": 4184,
+            "id": 33,
+            "family": "recovery",
+            "target": 36,
+            "city": 59,
+            "year": 996,
+            "status": "continued",
+            "reason": "sucesión con objetivo conservado",
+            "start": 977,
+            "baseline": {
+              "owner": 36,
+              "ratio": 0.125,
+              "opinion": 13.4,
+              "truce": 1006
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 1,
+              "share": 0.324,
+              "weight": 25.503,
+              "debt": 0,
+              "era": 2,
+              "cities": 26
+            },
+            "operations": []
+          },
+          {
+            "state": 4,
+            "ruler": 3649,
+            "id": 14,
+            "family": "recovery",
+            "target": 46,
+            "city": 69,
+            "year": 996,
+            "status": "adopted",
+            "reason": "Priorizar la reclamación por la vía diplomática existente",
+            "start": 996,
+            "baseline": {
+              "owner": 46,
+              "ratio": 0.148,
+              "opinion": 10.036,
+              "truce": 0
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 0.982,
+              "share": 0.381,
+              "weight": 25.378,
+              "debt": 0,
+              "era": 2,
+              "cities": 13
+            },
+            "operations": []
+          },
+          {
+            "state": 57,
+            "ruler": 4018,
+            "id": 1,
+            "family": "trade",
+            "target": 1,
+            "year": 996,
+            "status": "suspended",
+            "reason": "flujo, apertura o seguridad insuficientes",
+            "start": 978,
+            "baseline": {
+              "share": 0.571,
+              "weight": 3.68,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 0.967,
+              "share": null,
+              "weight": 0,
+              "debt": 0,
+              "era": 2,
+              "cities": 3
+            },
+            "operations": [
+              {
+                "state": 57,
+                "ruler": 4018,
+                "goal": 1,
+                "family": "trade",
+                "year": 982,
+                "target": 1,
+                "operation": "trade",
+                "before": 1.1540633860999667,
+                "after": 1.3617947955979606,
+                "reason": "ruta alternativa para reducir concentración",
+                "reviewed": 978,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.2,
+                "changed": false,
+                "route": 7600111,
+                "status": "executed",
+                "result": "ruta válida con prioridad ajustada"
+              },
+              {
+                "state": 57,
+                "ruler": 4018,
+                "goal": 1,
+                "family": "trade",
+                "year": 992,
+                "target": 1,
+                "operation": "trade",
+                "before": 1.4071424942931507,
+                "after": 1.6604281432659178,
+                "reason": "ruta alternativa para reducir concentración",
+                "reviewed": 988,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.2,
+                "changed": false,
+                "route": 10400111,
+                "status": "executed",
+                "result": "ruta válida con prioridad ajustada"
+              }
+            ]
+          },
+          {
+            "state": 57,
+            "ruler": 4018,
+            "id": 2,
+            "family": "survival",
+            "target": 3,
+            "year": 996,
+            "status": "adopted",
+            "reason": "Reducir agresión o buscar una paz sostenible",
+            "start": 996,
+            "baseline": {
+              "wars": 1,
+              "stability": 0.9669437639519664,
+              "debt": 0,
+              "danger": 0.616
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 0.967,
+              "share": null,
+              "weight": 0,
+              "debt": 0,
+              "era": 2,
+              "cities": 3
+            },
+            "operations": []
+          },
+          {
+            "state": 3,
+            "ruler": 3882,
+            "id": 33,
+            "family": "trade",
+            "target": 0,
+            "year": 997,
+            "status": "failed",
+            "reason": "horizonte agotado sin cumplir la meta",
+            "start": 967,
+            "baseline": {
+              "share": 0.645,
+              "weight": 16.537,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 0.905,
+              "share": 0.873,
+              "weight": 11.267,
+              "debt": 0,
+              "era": 2,
+              "cities": 51
+            },
+            "operations": []
+          },
+          {
+            "state": 3,
+            "ruler": 3882,
+            "id": 35,
+            "family": "survival",
+            "target": 57,
+            "year": 997,
+            "status": "adopted",
+            "reason": "Reducir agresión o buscar una paz sostenible",
+            "start": 997,
+            "baseline": {
+              "wars": 1,
+              "stability": 0.9047566783776071,
+              "debt": 0,
+              "danger": 0.501
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 0.905,
+              "share": 0.873,
+              "weight": 11.267,
+              "debt": 0,
+              "era": 2,
+              "cities": 51
+            },
+            "operations": []
+          },
+          {
+            "state": 33,
+            "ruler": 3643,
+            "id": 13,
+            "family": "trade",
+            "target": 35,
+            "year": 997,
+            "status": "completed",
+            "reason": "concentración comercial reducida con flujo preservado",
+            "start": 992,
+            "baseline": {
+              "share": 0.779,
+              "weight": 8.696,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 1,
+              "share": 0.612,
+              "weight": 10.483,
+              "debt": 0,
+              "era": 2,
+              "cities": 4
+            },
+            "operations": [
+              {
+                "state": 33,
+                "ruler": 3643,
+                "goal": 13,
+                "family": "trade",
+                "year": 992,
+                "target": 35,
+                "operation": "trade",
+                "before": 1.4871247061060657,
+                "after": 1.7548071532051575,
+                "reason": "ruta alternativa para reducir concentración",
+                "reviewed": 992,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.4,
+                "changed": true,
+                "route": 2600030,
+                "alternative": 18,
+                "status": "executed",
+                "result": "ruta elegida sobre otra de mayor puntuación base aún no trazada"
+              }
+            ]
+          },
+          {
+            "state": 33,
+            "ruler": 3643,
+            "id": 14,
+            "family": "trade",
+            "target": 19,
+            "year": 997,
+            "status": "adopted",
+            "reason": "Priorizar rutas viables con un socio alternativo",
+            "start": 997,
+            "baseline": {
+              "share": 0.612,
+              "weight": 10.483,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 1,
+              "share": 0.612,
+              "weight": 10.483,
+              "debt": 0,
+              "era": 2,
+              "cities": 4
+            },
+            "operations": []
+          },
+          {
+            "state": 46,
+            "ruler": 3846,
+            "id": 2,
+            "family": "survival",
+            "target": 2,
+            "year": 997,
+            "status": "continued",
+            "reason": "sucesión con objetivo conservado",
+            "start": 994,
+            "baseline": {
+              "wars": 2,
+              "stability": 0.9999999964790546,
+              "debt": 0,
+              "danger": 0.5
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 1,
+              "share": 0.613,
+              "weight": 8.412,
+              "debt": 0,
+              "era": 2,
+              "cities": 2
+            },
+            "operations": []
+          },
+          {
+            "state": 46,
+            "ruler": 3846,
+            "id": 3,
+            "family": "trade",
+            "target": 4,
+            "year": 997,
+            "status": "adopted",
+            "reason": "Priorizar rutas viables con un socio alternativo",
+            "start": 997,
+            "baseline": {
+              "share": 0.613,
+              "weight": 8.412,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 1,
+              "share": 0.613,
+              "weight": 8.412,
+              "debt": 0,
+              "era": 2,
+              "cities": 2
+            },
+            "operations": []
+          },
+          {
+            "state": 53,
+            "ruler": 3997,
+            "id": 3,
+            "family": "survival",
+            "target": 3,
+            "year": 997,
+            "status": "completed",
+            "reason": "amenaza y presión fiscal disminuyeron",
+            "start": 992,
+            "baseline": {
+              "wars": 0,
+              "stability": 0.9899641755314038,
+              "debt": 0,
+              "danger": 0.256
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 0.997,
+              "share": 0.496,
+              "weight": 11.226,
+              "debt": 0,
+              "era": 1,
+              "cities": 10
+            },
+            "operations": []
+          },
+          {
+            "state": 2,
+            "ruler": 3617,
+            "id": 31,
+            "family": "trade",
+            "target": 33,
+            "year": 998,
+            "status": "adopted",
+            "reason": "Priorizar rutas viables con un socio alternativo",
+            "start": 998,
+            "baseline": {
+              "share": 0.584,
+              "weight": 15.516,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 0.809,
+              "share": 0.584,
+              "weight": 15.516,
+              "debt": 0,
+              "era": 2,
+              "cities": 15
+            },
+            "operations": []
+          },
+          {
+            "state": 48,
+            "ruler": 3709,
+            "id": 4,
+            "family": "trade",
+            "target": 26,
+            "year": 998,
+            "status": "continued",
+            "reason": "sucesión con objetivo conservado",
+            "start": 992,
+            "baseline": {
+              "share": 0.75,
+              "weight": 7.605,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 1,
+              "share": 0.779,
+              "weight": 7.025,
+              "debt": 0,
+              "era": 2,
+              "cities": 3
+            },
+            "operations": [
+              {
+                "state": 48,
+                "ruler": 3667,
+                "goal": 4,
+                "family": "trade",
+                "year": 992,
+                "target": 4,
+                "operation": "trade",
+                "before": 1.127171542052085,
+                "after": 1.0144543878468764,
+                "reason": "reducir prioridad del socio dominante",
+                "reviewed": 992,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.2,
+                "changed": false,
+                "route": 5800132,
+                "status": "executed",
+                "result": "ruta válida con prioridad ajustada"
+              },
+              {
+                "state": 48,
+                "ruler": 3667,
+                "goal": 4,
+                "family": "trade",
+                "year": 997,
+                "target": 26,
+                "operation": "trade",
+                "before": 1.3728676457600182,
+                "after": 1.6199838219968214,
+                "reason": "ruta alternativa para reducir concentración",
+                "reviewed": 997,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.2,
+                "changed": false,
+                "route": 4700058,
+                "status": "executed",
+                "result": "ruta válida con prioridad ajustada"
+              }
+            ]
+          },
+          {
+            "state": 57,
+            "ruler": 4018,
+            "id": 1,
+            "family": "trade",
+            "target": 1,
+            "year": 998,
+            "status": "active",
+            "reason": "socio alternativo al alcance",
+            "start": 978,
+            "baseline": {
+              "share": 0.571,
+              "weight": 3.68,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 0.915,
+              "share": 1,
+              "weight": 5.038,
+              "debt": 0,
+              "era": 2,
+              "cities": 3
+            },
+            "operations": [
+              {
+                "state": 57,
+                "ruler": 4018,
+                "goal": 1,
+                "family": "trade",
+                "year": 982,
+                "target": 1,
+                "operation": "trade",
+                "before": 1.1540633860999667,
+                "after": 1.3617947955979606,
+                "reason": "ruta alternativa para reducir concentración",
+                "reviewed": 978,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.2,
+                "changed": false,
+                "route": 7600111,
+                "status": "executed",
+                "result": "ruta válida con prioridad ajustada"
+              },
+              {
+                "state": 57,
+                "ruler": 4018,
+                "goal": 1,
+                "family": "trade",
+                "year": 992,
+                "target": 1,
+                "operation": "trade",
+                "before": 1.4071424942931507,
+                "after": 1.6604281432659178,
+                "reason": "ruta alternativa para reducir concentración",
+                "reviewed": 988,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.2,
+                "changed": false,
+                "route": 10400111,
+                "status": "executed",
+                "result": "ruta válida con prioridad ajustada"
+              }
+            ]
+          },
+          {
+            "state": 62,
+            "ruler": 3762,
+            "id": 1,
+            "family": "trade",
+            "target": 2,
+            "year": 998,
+            "status": "adopted",
+            "reason": "Priorizar rutas viables con un socio alternativo",
+            "start": 998,
+            "baseline": {
+              "share": 1,
+              "weight": 1.525,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 0.991,
+              "share": 1,
+              "weight": 1.525,
+              "debt": 0,
+              "era": 2,
+              "cities": 2
+            },
+            "operations": []
+          },
+          {
+            "state": 0,
+            "ruler": 3920,
+            "id": 12,
+            "family": "recovery",
+            "target": 56,
+            "city": 37,
+            "year": 999,
+            "status": "active",
+            "reason": "reclamación todavía viable",
+            "start": 980,
+            "baseline": {
+              "owner": 56,
+              "ratio": 0.151,
+              "opinion": -2.089,
+              "truce": 0
+            },
+            "observed": {
+              "wars": 1,
+              "stability": 0.976,
+              "share": 0.466,
+              "weight": 11.977,
+              "debt": 0,
+              "era": 1,
+              "cities": 26
+            },
+            "operations": []
+          },
+          {
+            "state": 3,
+            "ruler": 3882,
+            "id": 35,
+            "family": "survival",
+            "target": 57,
+            "year": 999,
+            "status": "completed",
+            "reason": "amenaza y presión fiscal disminuyeron",
+            "start": 997,
+            "baseline": {
+              "wars": 1,
+              "stability": 0.9047566783776071,
+              "debt": 0,
+              "danger": 0.501
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 0.888,
+              "share": 0.768,
+              "weight": 13.052,
+              "debt": 0,
+              "era": 2,
+              "cities": 51
+            },
+            "operations": []
+          },
+          {
+            "state": 36,
+            "ruler": 3774,
+            "id": 13,
+            "family": "survival",
+            "target": 57,
+            "year": 999,
+            "status": "completed",
+            "reason": "amenaza y presión fiscal disminuyeron",
+            "start": 994,
+            "baseline": {
+              "wars": 1,
+              "stability": 0.9984980565790665,
+              "debt": 0,
+              "danger": 0.5
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 0.974,
+              "share": 0.576,
+              "weight": 17.399,
+              "debt": 0,
+              "era": 2,
+              "cities": 6
+            },
+            "operations": []
+          },
+          {
+            "state": 57,
+            "ruler": 4018,
+            "id": 2,
+            "family": "survival",
+            "target": 3,
+            "year": 999,
+            "status": "completed",
+            "reason": "amenaza y presión fiscal disminuyeron",
+            "start": 996,
+            "baseline": {
+              "wars": 1,
+              "stability": 0.9669437639519664,
+              "debt": 0,
+              "danger": 0.616
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 0.932,
+              "share": 1,
+              "weight": 5.038,
+              "debt": 0,
+              "era": 2,
+              "cities": 3
+            },
+            "operations": []
+          },
+          {
+            "state": 60,
+            "ruler": 3907,
+            "id": 1,
+            "family": "survival",
+            "target": 57,
+            "year": 999,
+            "status": "completed",
+            "reason": "amenaza y presión fiscal disminuyeron",
+            "start": 995,
+            "baseline": {
+              "wars": 1,
+              "stability": 0.8629863241015115,
+              "debt": 0,
+              "danger": 0.5
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 0.748,
+              "share": 1,
+              "weight": 1.222,
+              "debt": 0,
+              "era": 2,
+              "cities": 1
+            },
+            "operations": []
+          },
+          {
+            "state": 60,
+            "ruler": 3907,
+            "id": 2,
+            "family": "trade",
+            "target": 3,
+            "year": 999,
+            "status": "adopted",
+            "reason": "Priorizar rutas viables con un socio alternativo",
+            "start": 999,
+            "baseline": {
+              "share": 1,
+              "weight": 1.222,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 0.748,
+              "share": 1,
+              "weight": 1.222,
+              "debt": 0,
+              "era": 2,
+              "cities": 1
+            },
+            "operations": []
+          },
+          {
+            "state": 2,
+            "ruler": 3617,
+            "id": 29,
+            "family": "survival",
+            "target": 19,
+            "year": 1000,
+            "status": "completed",
+            "reason": "amenaza y presión fiscal disminuyeron",
+            "start": 983,
+            "baseline": {
+              "wars": 1,
+              "stability": 0.8800164607984943,
+              "debt": 0,
+              "danger": 0.5
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 0.812,
+              "share": 0.584,
+              "weight": 15.516,
+              "debt": 0,
+              "era": 2,
+              "cities": 15
+            },
+            "operations": []
+          },
+          {
+            "state": 2,
+            "ruler": 3617,
+            "id": 32,
+            "family": "recovery",
+            "target": 19,
+            "city": 202,
+            "year": 1000,
+            "status": "adopted",
+            "reason": "Priorizar la reclamación por la vía diplomática existente",
+            "start": 1000,
+            "baseline": {
+              "owner": 19,
+              "ratio": 0.688,
+              "opinion": -32.694,
+              "truce": 1029
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 0.812,
+              "share": 0.584,
+              "weight": 15.516,
+              "debt": 0,
+              "era": 2,
+              "cities": 15
+            },
+            "operations": []
+          },
+          {
+            "state": 19,
+            "ruler": 4083,
+            "id": 5,
+            "family": "survival",
+            "target": 2,
+            "year": 1000,
+            "status": "completed",
+            "reason": "amenaza y presión fiscal disminuyeron",
+            "start": 986,
+            "baseline": {
+              "wars": 1,
+              "stability": 0.9999999999999998,
+              "debt": 0,
+              "danger": 0.5
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 0.944,
+              "share": 0.39,
+              "weight": 17.705,
+              "debt": 0,
+              "era": 2,
+              "cities": 9
+            },
+            "operations": []
+          },
+          {
+            "state": 19,
+            "ruler": 4083,
+            "id": 6,
+            "family": "recovery",
+            "target": 2,
+            "city": 193,
+            "year": 1000,
+            "status": "adopted",
+            "reason": "Priorizar la reclamación por la vía diplomática existente",
+            "start": 1000,
+            "baseline": {
+              "owner": 2,
+              "ratio": 1.451,
+              "opinion": -32.694,
+              "truce": 1029
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 0.944,
+              "share": 0.39,
+              "weight": 17.705,
+              "debt": 0,
+              "era": 2,
+              "cities": 9
+            },
+            "operations": []
+          },
+          {
+            "state": 20,
+            "ruler": 3711,
+            "id": 10,
+            "family": "trade",
+            "target": 18,
+            "year": 1000,
+            "status": "failed",
+            "reason": "horizonte agotado sin cumplir la meta",
+            "start": 970,
+            "baseline": {
+              "share": 0.71,
+              "weight": 5.069,
+              "debt": 0
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 1,
+              "share": 0.644,
+              "weight": 5.7,
+              "debt": 0,
+              "era": 2,
+              "cities": 3
+            },
+            "operations": []
+          },
+          {
+            "state": 26,
+            "ruler": 3798,
+            "id": 8,
+            "family": "survival",
+            "target": 2,
+            "year": 1000,
+            "status": "completed",
+            "reason": "amenaza y presión fiscal disminuyeron",
+            "start": 994,
+            "baseline": {
+              "wars": 2,
+              "stability": 1,
+              "debt": 0,
+              "danger": 0.5
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 0.923,
+              "share": 0.451,
+              "weight": 10.163,
+              "debt": 0,
+              "era": 2,
+              "cities": 5
+            },
+            "operations": []
+          },
+          {
+            "state": 46,
+            "ruler": 3846,
+            "id": 2,
+            "family": "survival",
+            "target": 2,
+            "year": 1000,
+            "status": "completed",
+            "reason": "amenaza y presión fiscal disminuyeron",
+            "start": 994,
+            "baseline": {
+              "wars": 2,
+              "stability": 0.9999999964790546,
+              "debt": 0,
+              "danger": 0.5
+            },
+            "observed": {
+              "wars": 0,
+              "stability": 1,
+              "share": 0.656,
+              "weight": 9.468,
+              "debt": 0,
+              "era": 2,
+              "cities": 2
+            },
+            "operations": []
+          },
+          {
+            "state": 52,
+            "ruler": 3992,
+            "id": 2,
+            "family": "survival",
+            "target": 0,
+            "year": 1001,
+            "status": "abandoned",
+            "reason": "Estado desaparecido",
+            "start": 988,
+            "baseline": {
+              "wars": 1,
+              "stability": 0.9743164366454649,
+              "debt": 0,
+              "danger": 0.5
+            },
+            "operations": []
+          },
+          {
+            "state": 52,
+            "ruler": 3992,
+            "id": 1,
+            "family": "trade",
+            "target": 54,
+            "year": 1001,
+            "status": "abandoned",
+            "reason": "Estado desaparecido",
+            "start": 978,
+            "baseline": {
+              "share": 1,
+              "weight": 7.541,
+              "debt": 0
+            },
+            "operations": [
+              {
+                "state": 52,
+                "ruler": 3992,
+                "goal": 1,
+                "family": "trade",
+                "year": 982,
+                "target": 0,
+                "operation": "trade",
+                "before": 0.8945904539936003,
+                "after": 0.8051314085942403,
+                "reason": "reducir prioridad del socio dominante",
+                "reviewed": 978,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.2,
+                "changed": false,
+                "route": 10600211,
+                "status": "executed",
+                "result": "ruta válida con prioridad ajustada"
+              },
+              {
+                "state": 52,
+                "ruler": 3992,
+                "goal": 1,
+                "family": "trade",
+                "year": 987,
+                "target": 0,
+                "operation": "trade",
+                "before": 0.9070095732584272,
+                "after": 0.8163086159325845,
+                "reason": "reducir prioridad del socio dominante",
+                "reviewed": 983,
+                "expectedCost": 0.16,
+                "expectedRisk": 0.2,
+                "changed": false,
+                "route": 11700211,
+                "status": "executed",
+                "result": "ruta válida con prioridad ajustada"
+              }
+            ]
+          }
+        ],
+        "highlights": {
+          "survival/completed": [
+            {
+              "state": 6,
+              "ruler": 1029,
+              "id": 1,
+              "family": "survival",
+              "target": 0,
+              "year": 394,
+              "status": "completed",
+              "reason": "amenaza y presión fiscal disminuyeron",
+              "start": 389,
+              "baseline": {
+                "wars": 0,
+                "stability": 0.9999999670899088,
+                "debt": 0,
+                "danger": 0.254
+              },
+              "observed": {
+                "wars": 0,
+                "stability": 1,
+                "share": 1,
+                "weight": 1.354,
+                "debt": 0,
+                "era": 1,
+                "cities": 1
+              },
+              "operations": []
+            },
+            {
+              "state": 3,
+              "ruler": 1212,
+              "id": 1,
+              "family": "survival",
+              "target": 8,
+              "year": 413,
+              "status": "completed",
+              "reason": "amenaza y presión fiscal disminuyeron",
+              "start": 407,
+              "baseline": {
+                "wars": 1,
+                "stability": 0.9795199999999998,
+                "debt": 0,
+                "danger": 0.511
+              },
+              "observed": {
+                "wars": 0,
+                "stability": 0.933,
+                "share": null,
+                "weight": 0,
+                "debt": 0,
+                "era": 1,
+                "cities": 5
+              },
+              "operations": []
+            },
+            {
+              "state": 1,
+              "ruler": 1247,
+              "id": 2,
+              "family": "survival",
+              "target": 7,
+              "year": 432,
+              "status": "completed",
+              "reason": "amenaza y presión fiscal disminuyeron",
+              "start": 429,
+              "baseline": {
+                "wars": 1,
+                "stability": 0.9999999999999998,
+                "debt": 0,
+                "danger": 0.5
+              },
+              "observed": {
+                "wars": 0,
+                "stability": 0.954,
+                "share": null,
+                "weight": 0,
+                "debt": 0,
+                "era": 1,
+                "cities": 7
+              },
+              "operations": []
+            },
+            {
+              "state": 13,
+              "ruler": 2780,
+              "id": 12,
+              "family": "survival",
+              "target": 34,
+              "year": 896,
+              "status": "completed",
+              "reason": "amenaza y presión fiscal disminuyeron",
+              "start": 872,
+              "baseline": {
+                "wars": 2,
+                "stability": 0.9423999492898982,
+                "debt": 0,
+                "danger": 0.5
+              },
+              "observed": {
+                "wars": 0,
+                "stability": 0.966,
+                "share": 1,
+                "weight": 1.396,
+                "debt": 0,
+                "era": 2,
+                "cities": 1
+              },
+              "operations": [
+                {
+                  "state": 13,
+                  "ruler": 2780,
+                  "goal": 12,
+                  "family": "survival",
+                  "year": 874,
+                  "target": 23,
+                  "operation": "alliance",
+                  "before": 0.02,
+                  "after": 0.025,
+                  "reason": "cooperación defensiva frente a amenaza vecina compartida",
+                  "reviewed": 874,
+                  "expectedCost": 0.18,
+                  "expectedRisk": 0.275,
+                  "status": "rejected",
+                  "result": "opinión insuficiente para una alianza ordinaria"
+                },
+                {
+                  "state": 13,
+                  "ruler": 2780,
+                  "goal": 12,
+                  "family": "survival",
+                  "year": 879,
+                  "target": 23,
+                  "operation": "alliance",
+                  "before": 0.02,
+                  "after": 0.025,
+                  "reason": "cooperación defensiva frente a amenaza vecina compartida",
+                  "reviewed": 879,
+                  "expectedCost": 0.18,
+                  "expectedRisk": 0.275,
+                  "status": "rejected",
+                  "result": "opinión insuficiente para una alianza ordinaria"
+                },
+                {
+                  "state": 13,
+                  "ruler": 2780,
+                  "goal": 12,
+                  "family": "survival",
+                  "year": 884,
+                  "target": 23,
+                  "operation": "alliance",
+                  "before": 0.02,
+                  "after": 0.025,
+                  "reason": "cooperación defensiva frente a amenaza vecina compartida",
+                  "reviewed": 883,
+                  "expectedCost": 0.18,
+                  "expectedRisk": 0.275,
+                  "status": "rejected",
+                  "result": "opinión insuficiente para una alianza ordinaria"
+                },
+                {
+                  "state": 13,
+                  "ruler": 2780,
+                  "goal": 12,
+                  "family": "survival",
+                  "year": 888,
+                  "target": 29,
+                  "operation": "alliance",
+                  "before": 0.02,
+                  "after": 0.025,
+                  "reason": "cooperación defensiva frente a amenaza vecina compartida",
+                  "reviewed": 887,
+                  "expectedCost": 0.18,
+                  "expectedRisk": 0.275,
+                  "status": "rejected",
+                  "result": "opinión insuficiente para una alianza ordinaria"
+                },
+                {
+                  "state": 13,
+                  "ruler": 2780,
+                  "goal": 12,
+                  "family": "survival",
+                  "year": 889,
+                  "target": 23,
+                  "operation": "alliance",
+                  "before": 0.02,
+                  "after": 0.025,
+                  "reason": "cooperación defensiva frente a amenaza vecina compartida",
+                  "reviewed": 889,
+                  "expectedCost": 0.18,
+                  "expectedRisk": 0.275,
+                  "status": "rejected",
+                  "result": "opinión insuficiente para una alianza ordinaria"
+                }
+              ]
+            }
+          ],
+          "trade/completed": [
+            {
+              "state": 0,
+              "ruler": 1108,
+              "id": 1,
+              "family": "trade",
+              "target": 6,
+              "year": 395,
+              "status": "completed",
+              "reason": "concentración comercial reducida con flujo preservado",
+              "start": 390,
+              "baseline": {
+                "share": 1,
+                "weight": 3.785,
+                "debt": 0
+              },
+              "observed": {
+                "wars": 0,
+                "stability": 1,
+                "share": 0.739,
+                "weight": 5.18,
+                "debt": 0,
+                "era": 1,
+                "cities": 4
+              },
+              "operations": [
+                {
+                  "state": 0,
+                  "ruler": 1108,
+                  "goal": 1,
+                  "family": "trade",
+                  "year": 392,
+                  "target": 5,
+                  "operation": "trade",
+                  "before": 1.3499071134075589,
+                  "after": 1.214916402066803,
+                  "reason": "reducir prioridad del socio dominante",
+                  "reviewed": 390,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 7,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                }
+              ]
+            },
+            {
+              "state": 1,
+              "ruler": 1982,
+              "id": 7,
+              "family": "trade",
+              "target": 3,
+              "year": 699,
+              "status": "completed",
+              "reason": "concentración comercial reducida con flujo preservado",
+              "start": 669,
+              "baseline": {
+                "share": 1,
+                "weight": 13.902,
+                "debt": 0
+              },
+              "observed": {
+                "wars": 0,
+                "stability": 1,
+                "share": 0.502,
+                "weight": 12.358,
+                "debt": 0,
+                "era": 1,
+                "cities": 19
+              },
+              "operations": [
+                {
+                  "state": 1,
+                  "ruler": 1856,
+                  "goal": 7,
+                  "family": "trade",
+                  "year": 672,
+                  "target": 13,
+                  "operation": "trade",
+                  "before": 3.9731153556379124,
+                  "after": 3.575803820074121,
+                  "reason": "reducir prioridad del socio dominante",
+                  "reviewed": 669,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 100005,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                },
+                {
+                  "state": 1,
+                  "ruler": 1856,
+                  "goal": 7,
+                  "family": "trade",
+                  "year": 677,
+                  "target": 13,
+                  "operation": "trade",
+                  "before": 3.9755307675739826,
+                  "after": 3.5779776908165846,
+                  "reason": "reducir prioridad del socio dominante",
+                  "reviewed": 674,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 100005,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                },
+                {
+                  "state": 1,
+                  "ruler": 1856,
+                  "goal": 7,
+                  "family": "trade",
+                  "year": 687,
+                  "target": 13,
+                  "operation": "trade",
+                  "before": 3.55948424771408,
+                  "after": 3.203535822942672,
+                  "reason": "reducir prioridad del socio dominante",
+                  "reviewed": 684,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 100022,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                },
+                {
+                  "state": 1,
+                  "ruler": 1982,
+                  "goal": 7,
+                  "family": "trade",
+                  "year": 692,
+                  "target": 13,
+                  "operation": "trade",
+                  "before": 3.5684108026947943,
+                  "after": 3.211569722425315,
+                  "reason": "reducir prioridad del socio dominante",
+                  "reviewed": 692,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 100022,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                },
+                {
+                  "state": 1,
+                  "ruler": 1982,
+                  "goal": 7,
+                  "family": "trade",
+                  "year": 697,
+                  "target": 3,
+                  "operation": "trade",
+                  "before": 2.9652557774208335,
+                  "after": 3.499001817356583,
+                  "reason": "ruta alternativa para reducir concentración",
+                  "reviewed": 694,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": true,
+                  "route": 100059,
+                  "alternative": 13,
+                  "status": "executed",
+                  "event": 1108,
+                  "result": "ruta elegida sobre otra de mayor puntuación base aún no trazada"
+                }
+              ]
+            },
+            {
+              "state": 13,
+              "ruler": 1962,
+              "id": 4,
+              "family": "trade",
+              "target": 3,
+              "year": 702,
+              "status": "completed",
+              "reason": "concentración comercial reducida con flujo preservado",
+              "start": 682,
+              "baseline": {
+                "share": 1,
+                "weight": 3.684,
+                "debt": 0
+              },
+              "observed": {
+                "wars": 0,
+                "stability": 0.996,
+                "share": 0.827,
+                "weight": 7.443,
+                "debt": 0,
+                "era": 1,
+                "cities": 6
+              },
+              "operations": []
+            },
+            {
+              "state": 1,
+              "ruler": 2658,
+              "id": 18,
+              "family": "trade",
+              "target": 23,
+              "year": 864,
+              "status": "completed",
+              "reason": "concentración comercial reducida con flujo preservado",
+              "start": 840,
+              "baseline": {
+                "share": 0.563,
+                "weight": 18.395,
+                "debt": 0
+              },
+              "observed": {
+                "wars": 0,
+                "stability": 1,
+                "share": 0.333,
+                "weight": 25.665,
+                "debt": 0,
+                "era": 2,
+                "cities": 24
+              },
+              "operations": [
+                {
+                  "state": 1,
+                  "ruler": 2658,
+                  "goal": 18,
+                  "family": "trade",
+                  "year": 842,
+                  "target": 13,
+                  "operation": "trade",
+                  "before": 1.3965020887733044,
+                  "after": 1.256851879895974,
+                  "reason": "reducir prioridad del socio dominante",
+                  "reviewed": 840,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 1800035,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                },
+                {
+                  "state": 1,
+                  "ruler": 2658,
+                  "goal": 18,
+                  "family": "trade",
+                  "year": 847,
+                  "target": 13,
+                  "operation": "trade",
+                  "before": 1.4003933529339918,
+                  "after": 1.2603540176405927,
+                  "reason": "reducir prioridad del socio dominante",
+                  "reviewed": 844,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 1800035,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                },
+                {
+                  "state": 1,
+                  "ruler": 2658,
+                  "goal": 18,
+                  "family": "trade",
+                  "year": 852,
+                  "target": 13,
+                  "operation": "trade",
+                  "before": 1.4045692207604137,
+                  "after": 1.2641122986843722,
+                  "reason": "reducir prioridad del socio dominante",
+                  "reviewed": 849,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 1800035,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                },
+                {
+                  "state": 1,
+                  "ruler": 2658,
+                  "goal": 18,
+                  "family": "trade",
+                  "year": 857,
+                  "target": 13,
+                  "operation": "trade",
+                  "before": 1.092222345354976,
+                  "after": 0.9830001108194784,
+                  "reason": "reducir prioridad del socio dominante",
+                  "reviewed": 854,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 3500051,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                }
+              ]
+            }
+          ],
+          "trade/continued": [
+            {
+              "state": 6,
+              "ruler": 1107,
+              "id": 2,
+              "family": "trade",
+              "target": 5,
+              "year": 407,
+              "status": "continued",
+              "reason": "sucesión con objetivo conservado",
+              "start": 394,
+              "baseline": {
+                "share": 1,
+                "weight": 1.354,
+                "debt": 0
+              },
+              "observed": {
+                "wars": 0,
+                "stability": 1,
+                "share": 1,
+                "weight": 1.382,
+                "debt": 0,
+                "era": 1,
+                "cities": 1
+              },
+              "operations": [
+                {
+                  "state": 6,
+                  "ruler": 1029,
+                  "goal": 2,
+                  "family": "trade",
+                  "year": 397,
+                  "target": 0,
+                  "operation": "trade",
+                  "before": 1.1287198591955825,
+                  "after": 1.0158478732760243,
+                  "reason": "reducir prioridad del socio dominante",
+                  "reviewed": 394,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 1500020,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                },
+                {
+                  "state": 6,
+                  "ruler": 1029,
+                  "goal": 2,
+                  "family": "trade",
+                  "year": 402,
+                  "target": 0,
+                  "operation": "trade",
+                  "before": 1.14176117899368,
+                  "after": 1.027585061094312,
+                  "reason": "reducir prioridad del socio dominante",
+                  "reviewed": 399,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 1500020,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                }
+              ]
+            },
+            {
+              "state": 0,
+              "ruler": 1199,
+              "id": 3,
+              "family": "trade",
+              "target": 6,
+              "year": 421,
+              "status": "continued",
+              "reason": "sucesión con objetivo conservado",
+              "start": 405,
+              "baseline": {
+                "share": 0.739,
+                "weight": 5.3,
+                "debt": 0
+              },
+              "observed": {
+                "wars": 0,
+                "stability": 1,
+                "share": 1,
+                "weight": 1.425,
+                "debt": 0,
+                "era": 1,
+                "cities": 5
+              },
+              "operations": []
+            },
+            {
+              "state": 13,
+              "ruler": 1929,
+              "id": 2,
+              "family": "trade",
+              "target": 3,
+              "year": 649,
+              "status": "continued",
+              "reason": "sucesión con objetivo conservado",
+              "start": 642,
+              "baseline": {
+                "share": 1,
+                "weight": 17.002,
+                "debt": 0
+              },
+              "observed": {
+                "wars": 1,
+                "stability": 0.996,
+                "share": null,
+                "weight": 0,
+                "debt": 0,
+                "era": 1,
+                "cities": 9
+              },
+              "operations": [
+                {
+                  "state": 13,
+                  "ruler": 1927,
+                  "goal": 2,
+                  "family": "trade",
+                  "year": 642,
+                  "target": 1,
+                  "operation": "trade",
+                  "before": 1.9970045079870482,
+                  "after": 1.7973040571883434,
+                  "reason": "reducir prioridad del socio dominante",
+                  "reviewed": 642,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 1800062,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                },
+                {
+                  "state": 13,
+                  "ruler": 1927,
+                  "goal": 2,
+                  "family": "trade",
+                  "year": 647,
+                  "target": 1,
+                  "operation": "trade",
+                  "before": 2.0036081621153086,
+                  "after": 1.8032473459037777,
+                  "reason": "reducir prioridad del socio dominante",
+                  "reviewed": 647,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 1800062,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                }
+              ]
+            },
+            {
+              "state": 1,
+              "ruler": 2237,
+              "id": 10,
+              "family": "trade",
+              "target": 3,
+              "year": 766,
+              "status": "continued",
+              "reason": "sucesión con objetivo conservado",
+              "start": 737,
+              "baseline": {
+                "share": 0.695,
+                "weight": 12.063,
+                "debt": 0
+              },
+              "observed": {
+                "wars": 0,
+                "stability": 1,
+                "share": 0.584,
+                "weight": 21.388,
+                "debt": 0,
+                "era": 2,
+                "cities": 19
+              },
+              "operations": [
+                {
+                  "state": 1,
+                  "ruler": 2102,
+                  "goal": 10,
+                  "family": "trade",
+                  "year": 737,
+                  "target": 3,
+                  "operation": "trade",
+                  "before": 4.574957354918976,
+                  "after": 5.398449678804392,
+                  "reason": "ruta alternativa para reducir concentración",
+                  "reviewed": 737,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 100062,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                },
+                {
+                  "state": 1,
+                  "ruler": 2102,
+                  "goal": 10,
+                  "family": "trade",
+                  "year": 742,
+                  "target": 3,
+                  "operation": "trade",
+                  "before": 4.581175231647869,
+                  "after": 5.405786773344485,
+                  "reason": "ruta alternativa para reducir concentración",
+                  "reviewed": 739,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 100062,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                },
+                {
+                  "state": 1,
+                  "ruler": 2144,
+                  "goal": 10,
+                  "family": "trade",
+                  "year": 747,
+                  "target": 3,
+                  "operation": "trade",
+                  "before": 4.590902846916311,
+                  "after": 5.417265359361247,
+                  "reason": "ruta alternativa para reducir concentración",
+                  "reviewed": 744,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 100062,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                },
+                {
+                  "state": 1,
+                  "ruler": 2150,
+                  "goal": 10,
+                  "family": "trade",
+                  "year": 752,
+                  "target": 3,
+                  "operation": "trade",
+                  "before": 4.598702879970248,
+                  "after": 5.426469398364892,
+                  "reason": "ruta alternativa para reducir concentración",
+                  "reviewed": 749,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 100062,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                },
+                {
+                  "state": 1,
+                  "ruler": 2176,
+                  "goal": 10,
+                  "family": "trade",
+                  "year": 757,
+                  "target": 3,
+                  "operation": "trade",
+                  "before": 4.60919968107048,
+                  "after": 5.438855623663167,
+                  "reason": "ruta alternativa para reducir concentración",
+                  "reviewed": 756,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 100062,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                },
+                {
+                  "state": 1,
+                  "ruler": 2176,
+                  "goal": 10,
+                  "family": "trade",
+                  "year": 762,
+                  "target": 3,
+                  "operation": "trade",
+                  "before": 4.617667607492126,
+                  "after": 5.448847776840708,
+                  "reason": "ruta alternativa para reducir concentración",
+                  "reviewed": 759,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 100062,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                }
+              ]
+            }
+          ],
+          "trade/abandoned": [
+            {
+              "state": 5,
+              "ruler": 1028,
+              "id": 1,
+              "family": "trade",
+              "target": 6,
+              "year": 408,
+              "status": "abandoned",
+              "reason": "Estado desaparecido",
+              "start": 390,
+              "baseline": {
+                "share": 1,
+                "weight": 3.785,
+                "debt": 0
+              },
+              "operations": []
+            },
+            {
+              "state": 6,
+              "ruler": 1107,
+              "id": 2,
+              "family": "trade",
+              "target": 5,
+              "year": 409,
+              "status": "abandoned",
+              "reason": "socio alternativo fuera de alcance",
+              "start": 394,
+              "baseline": {
+                "share": 1,
+                "weight": 1.354,
+                "debt": 0
+              },
+              "observed": {
+                "wars": 0,
+                "stability": 1,
+                "share": 1,
+                "weight": 1.397,
+                "debt": 0,
+                "era": 1,
+                "cities": 1
+              },
+              "operations": [
+                {
+                  "state": 6,
+                  "ruler": 1029,
+                  "goal": 2,
+                  "family": "trade",
+                  "year": 397,
+                  "target": 0,
+                  "operation": "trade",
+                  "before": 1.1287198591955825,
+                  "after": 1.0158478732760243,
+                  "reason": "reducir prioridad del socio dominante",
+                  "reviewed": 394,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 1500020,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                },
+                {
+                  "state": 6,
+                  "ruler": 1029,
+                  "goal": 2,
+                  "family": "trade",
+                  "year": 402,
+                  "target": 0,
+                  "operation": "trade",
+                  "before": 1.14176117899368,
+                  "after": 1.027585061094312,
+                  "reason": "reducir prioridad del socio dominante",
+                  "reviewed": 399,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 1500020,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                },
+                {
+                  "state": 6,
+                  "ruler": 1107,
+                  "goal": 2,
+                  "family": "trade",
+                  "year": 407,
+                  "target": 0,
+                  "operation": "trade",
+                  "before": 1.153783073876821,
+                  "after": 1.038404766489139,
+                  "reason": "reducir prioridad del socio dominante",
+                  "reviewed": 407,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 1500020,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                }
+              ]
+            },
+            {
+              "state": 3,
+              "ruler": 1329,
+              "id": 5,
+              "family": "trade",
+              "target": 10,
+              "year": 482,
+              "status": "abandoned",
+              "reason": "socio alternativo fuera de alcance",
+              "start": 477,
+              "baseline": {
+                "share": 1,
+                "weight": 1.36,
+                "debt": 0
+              },
+              "observed": {
+                "wars": 1,
+                "stability": 1,
+                "share": 1,
+                "weight": 1.373,
+                "debt": 0,
+                "era": 1,
+                "cities": 6
+              },
+              "operations": []
+            },
+            {
+              "state": 16,
+              "ruler": 2222,
+              "id": 1,
+              "family": "trade",
+              "target": 1,
+              "year": 732,
+              "status": "abandoned",
+              "reason": "Estado desaparecido",
+              "start": 704,
+              "baseline": {
+                "share": 1,
+                "weight": 1.259,
+                "debt": 0
+              },
+              "operations": [
+                {
+                  "state": 16,
+                  "ruler": 2220,
+                  "goal": 1,
+                  "family": "trade",
+                  "year": 707,
+                  "target": 1,
+                  "operation": "trade",
+                  "before": 0.9668604523459448,
+                  "after": 1.1408953337682148,
+                  "reason": "ruta alternativa para reducir concentración",
+                  "reviewed": 704,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": true,
+                  "route": 7600113,
+                  "alternative": 13,
+                  "status": "executed",
+                  "event": 1130,
+                  "result": "ruta elegida sobre otra de mayor puntuación base aún no trazada"
+                },
+                {
+                  "state": 16,
+                  "ruler": 2220,
+                  "goal": 1,
+                  "family": "trade",
+                  "year": 712,
+                  "target": 1,
+                  "operation": "trade",
+                  "before": 0.956058389469869,
+                  "after": 1.1281488995744453,
+                  "reason": "ruta alternativa para reducir concentración",
+                  "reviewed": 709,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": true,
+                  "route": 7600113,
+                  "alternative": 13,
+                  "status": "executed",
+                  "result": "ruta elegida sobre otra de mayor puntuación base aún no trazada"
+                },
+                {
+                  "state": 16,
+                  "ruler": 2220,
+                  "goal": 1,
+                  "family": "trade",
+                  "year": 717,
+                  "target": 1,
+                  "operation": "trade",
+                  "before": 0.9485569767452168,
+                  "after": 1.1192972325593558,
+                  "reason": "ruta alternativa para reducir concentración",
+                  "reviewed": 714,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": true,
+                  "route": 7600113,
+                  "alternative": 13,
+                  "status": "executed",
+                  "result": "ruta elegida sobre otra de mayor puntuación base aún no trazada"
+                },
+                {
+                  "state": 16,
+                  "ruler": 2220,
+                  "goal": 1,
+                  "family": "trade",
+                  "year": 722,
+                  "target": 1,
+                  "operation": "trade",
+                  "before": 0.9417783061265519,
+                  "after": 1.1112984012293312,
+                  "reason": "ruta alternativa para reducir concentración",
+                  "reviewed": 719,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": true,
+                  "route": 7600113,
+                  "alternative": 13,
+                  "status": "executed",
+                  "result": "ruta elegida sobre otra de mayor puntuación base aún no trazada"
+                },
+                {
+                  "state": 16,
+                  "ruler": 2222,
+                  "goal": 1,
+                  "family": "trade",
+                  "year": 727,
+                  "target": 1,
+                  "operation": "trade",
+                  "before": 0.936838883230469,
+                  "after": 1.1054698822119533,
+                  "reason": "ruta alternativa para reducir concentración",
+                  "reviewed": 727,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": true,
+                  "route": 7600113,
+                  "alternative": 13,
+                  "status": "executed",
+                  "result": "ruta elegida sobre otra de mayor puntuación base aún no trazada"
+                }
+              ]
+            }
+          ],
+          "trade/suspended": [
+            {
+              "state": 0,
+              "ruler": 1108,
+              "id": 3,
+              "family": "trade",
+              "target": 6,
+              "year": 410,
+              "status": "suspended",
+              "reason": "flujo, apertura o seguridad insuficientes",
+              "start": 405,
+              "baseline": {
+                "share": 0.739,
+                "weight": 5.3,
+                "debt": 0
+              },
+              "observed": {
+                "wars": 0,
+                "stability": 1,
+                "share": 1,
+                "weight": 1.397,
+                "debt": 0,
+                "era": 1,
+                "cities": 5
+              },
+              "operations": []
+            },
+            {
+              "state": 1,
+              "ruler": 1795,
+              "id": 4,
+              "family": "trade",
+              "target": 3,
+              "year": 649,
+              "status": "suspended",
+              "reason": "flujo, apertura o seguridad insuficientes",
+              "start": 644,
+              "baseline": {
+                "share": 1,
+                "weight": 17.043,
+                "debt": 0
+              },
+              "observed": {
+                "wars": 1,
+                "stability": 1,
+                "share": null,
+                "weight": 0,
+                "debt": 0,
+                "era": 1,
+                "cities": 14
+              },
+              "operations": [
+                {
+                  "state": 1,
+                  "ruler": 1795,
+                  "goal": 4,
+                  "family": "trade",
+                  "year": 647,
+                  "target": 13,
+                  "operation": "trade",
+                  "before": 4.0991160061317125,
+                  "after": 3.689204405518541,
+                  "reason": "reducir prioridad del socio dominante",
+                  "reviewed": 644,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 100017,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                }
+              ]
+            },
+            {
+              "state": 13,
+              "ruler": 1929,
+              "id": 2,
+              "family": "trade",
+              "target": 3,
+              "year": 649,
+              "status": "suspended",
+              "reason": "flujo, apertura o seguridad insuficientes",
+              "start": 642,
+              "baseline": {
+                "share": 1,
+                "weight": 17.002,
+                "debt": 0
+              },
+              "observed": {
+                "wars": 1,
+                "stability": 0.996,
+                "share": null,
+                "weight": 0,
+                "debt": 0,
+                "era": 1,
+                "cities": 9
+              },
+              "operations": [
+                {
+                  "state": 13,
+                  "ruler": 1927,
+                  "goal": 2,
+                  "family": "trade",
+                  "year": 642,
+                  "target": 1,
+                  "operation": "trade",
+                  "before": 1.9970045079870482,
+                  "after": 1.7973040571883434,
+                  "reason": "reducir prioridad del socio dominante",
+                  "reviewed": 642,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 1800062,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                },
+                {
+                  "state": 13,
+                  "ruler": 1927,
+                  "goal": 2,
+                  "family": "trade",
+                  "year": 647,
+                  "target": 1,
+                  "operation": "trade",
+                  "before": 2.0036081621153086,
+                  "after": 1.8032473459037777,
+                  "reason": "reducir prioridad del socio dominante",
+                  "reviewed": 647,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 1800062,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                }
+              ]
+            },
+            {
+              "state": 41,
+              "ruler": 3285,
+              "id": 3,
+              "family": "trade",
+              "target": 38,
+              "year": 959,
+              "status": "suspended",
+              "reason": "flujo, apertura o seguridad insuficientes",
+              "start": 944,
+              "baseline": {
+                "share": 1,
+                "weight": 4.322,
+                "debt": 0
+              },
+              "observed": {
+                "wars": 1,
+                "stability": null,
+                "share": null,
+                "weight": 0,
+                "debt": 0,
+                "era": 2,
+                "cities": 0
+              },
+              "operations": [
+                {
+                  "state": 41,
+                  "ruler": 3285,
+                  "goal": 3,
+                  "family": "trade",
+                  "year": 947,
+                  "target": 1,
+                  "operation": "trade",
+                  "before": 1.1211513660185988,
+                  "after": 1.009036229416739,
+                  "reason": "reducir prioridad del socio dominante",
+                  "reviewed": 946,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.4,
+                  "changed": false,
+                  "route": 14600168,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                },
+                {
+                  "state": 41,
+                  "ruler": 3285,
+                  "goal": 3,
+                  "family": "trade",
+                  "year": 952,
+                  "target": 1,
+                  "operation": "trade",
+                  "before": 1.1272522643012737,
+                  "after": 1.0145270378711464,
+                  "reason": "reducir prioridad del socio dominante",
+                  "reviewed": 949,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.4,
+                  "changed": false,
+                  "route": 14600168,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                },
+                {
+                  "state": 41,
+                  "ruler": 3285,
+                  "goal": 3,
+                  "family": "trade",
+                  "year": 957,
+                  "target": 1,
+                  "operation": "trade",
+                  "before": 1.1040648125268244,
+                  "after": 0.993658331274142,
+                  "reason": "reducir prioridad del socio dominante",
+                  "reviewed": 954,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.4,
+                  "changed": false,
+                  "route": 14600168,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                }
+              ]
+            }
+          ],
+          "recovery/completed": [
+            {
+              "state": 3,
+              "ruler": 1212,
+              "id": 2,
+              "family": "recovery",
+              "target": 8,
+              "city": 14,
+              "year": 412,
+              "status": "completed",
+              "reason": "ciudad recuperada",
+              "start": 407,
+              "baseline": {
+                "owner": 8,
+                "ratio": 0.554,
+                "opinion": -3.985,
+                "truce": 0
+              },
+              "observed": {
+                "wars": 1,
+                "stability": 0.916,
+                "share": null,
+                "weight": 0,
+                "debt": 0,
+                "era": 1,
+                "cities": 4
+              },
+              "operations": []
+            },
+            {
+              "state": 3,
+              "ruler": 1212,
+              "id": 3,
+              "family": "recovery",
+              "target": 8,
+              "city": 19,
+              "year": 413,
+              "status": "completed",
+              "reason": "ciudad recuperada",
+              "start": 412,
+              "baseline": {
+                "owner": 8,
+                "ratio": 0.223,
+                "opinion": -7.245,
+                "truce": 0
+              },
+              "observed": {
+                "wars": 0,
+                "stability": 0.933,
+                "share": null,
+                "weight": 0,
+                "debt": 0,
+                "era": 1,
+                "cities": 5
+              },
+              "operations": []
+            },
+            {
+              "state": 1,
+              "ruler": 1247,
+              "id": 1,
+              "family": "recovery",
+              "target": 7,
+              "city": 22,
+              "year": 431,
+              "status": "completed",
+              "reason": "ciudad recuperada",
+              "start": 419,
+              "baseline": {
+                "owner": 7,
+                "ratio": 0.022,
+                "opinion": 29.082,
+                "truce": 0
+              },
+              "observed": {
+                "wars": 1,
+                "stability": 0.942,
+                "share": null,
+                "weight": 0,
+                "debt": 0,
+                "era": 1,
+                "cities": 7
+              },
+              "operations": []
+            },
+            {
+              "state": 3,
+              "ruler": 1651,
+              "id": 8,
+              "family": "recovery",
+              "target": 9,
+              "city": 31,
+              "year": 551,
+              "status": "completed",
+              "reason": "ciudad recuperada",
+              "start": 547,
+              "baseline": {
+                "owner": 9,
+                "ratio": 0.084,
+                "opinion": 40.026,
+                "truce": 0
+              },
+              "observed": {
+                "wars": 1,
+                "stability": 1,
+                "share": null,
+                "weight": 0,
+                "debt": 0,
+                "era": 1,
+                "cities": 13
+              },
+              "operations": []
+            }
+          ],
+          "survival/abandoned": [
+            {
+              "state": 8,
+              "ruler": 1237,
+              "id": 1,
+              "family": "survival",
+              "target": 3,
+              "year": 413,
+              "status": "abandoned",
+              "reason": "Estado desaparecido",
+              "start": 407,
+              "baseline": {
+                "wars": 1,
+                "stability": 0.873239134109671,
+                "debt": 0,
+                "danger": 0.533
+              },
+              "operations": []
+            },
+            {
+              "state": 7,
+              "ruler": 1143,
+              "id": 1,
+              "family": "survival",
+              "target": 1,
+              "year": 431,
+              "status": "abandoned",
+              "reason": "Estado desaparecido",
+              "start": 428,
+              "baseline": {
+                "wars": 1,
+                "stability": 0.9995977461186876,
+                "debt": 0,
+                "danger": 0.5
+              },
+              "operations": []
+            },
+            {
+              "state": 10,
+              "ruler": 1490,
+              "id": 1,
+              "family": "survival",
+              "target": 3,
+              "year": 483,
+              "status": "abandoned",
+              "reason": "Estado desaparecido",
+              "start": 480,
+              "baseline": {
+                "wars": 1,
+                "stability": 0.95805696,
+                "debt": 0,
+                "danger": 0.5
+              },
+              "operations": []
+            },
+            {
+              "state": 32,
+              "ruler": 2996,
+              "id": 1,
+              "family": "survival",
+              "target": 3,
+              "year": 895,
+              "status": "abandoned",
+              "reason": "Estado desaparecido",
+              "start": 873,
+              "baseline": {
+                "wars": 1,
+                "stability": 0.8843640413896358,
+                "debt": 0,
+                "danger": 0.757
+              },
+              "operations": [
+                {
+                  "state": 32,
+                  "ruler": 2996,
+                  "goal": 1,
+                  "family": "survival",
+                  "year": 877,
+                  "target": 1,
+                  "operation": "alliance",
+                  "before": 0.02,
+                  "after": 0.025,
+                  "reason": "cooperación defensiva frente a amenaza vecina compartida",
+                  "reviewed": 877,
+                  "expectedCost": 0.18,
+                  "expectedRisk": 0.416,
+                  "status": "rejected",
+                  "result": "opinión insuficiente para una alianza ordinaria"
+                },
+                {
+                  "state": 32,
+                  "ruler": 2996,
+                  "goal": 1,
+                  "family": "survival",
+                  "year": 884,
+                  "target": 29,
+                  "operation": "alliance",
+                  "before": 0.02,
+                  "after": 0.025,
+                  "reason": "cooperación defensiva frente a amenaza vecina compartida",
+                  "reviewed": 883,
+                  "expectedCost": 0.18,
+                  "expectedRisk": 0.416,
+                  "status": "rejected",
+                  "result": "opinión insuficiente para una alianza ordinaria"
+                },
+                {
+                  "state": 32,
+                  "ruler": 2996,
+                  "goal": 1,
+                  "family": "survival",
+                  "year": 889,
+                  "target": 29,
+                  "operation": "alliance",
+                  "before": 0.02,
+                  "after": 0.025,
+                  "reason": "cooperación defensiva frente a amenaza vecina compartida",
+                  "reviewed": 888,
+                  "expectedCost": 0.18,
+                  "expectedRisk": 0.416,
+                  "status": "rejected",
+                  "result": "opinión insuficiente para una alianza ordinaria"
+                }
+              ]
+            }
+          ],
+          "recovery/suspended": [
+            {
+              "state": 0,
+              "ruler": 1108,
+              "id": 2,
+              "family": "recovery",
+              "target": 6,
+              "city": 20,
+              "year": 420,
+              "status": "suspended",
+              "reason": "coste, fuerza o información insuficiente",
+              "start": 400,
+              "baseline": {
+                "owner": 6,
+                "ratio": 0.122,
+                "opinion": 1.284,
+                "truce": 0
+              },
+              "observed": {
+                "wars": 0,
+                "stability": 1,
+                "share": 1,
+                "weight": 1.425,
+                "debt": 0,
+                "era": 1,
+                "cities": 5
+              },
+              "operations": []
+            },
+            {
+              "state": 1,
+              "ruler": 1843,
+              "id": 6,
+              "family": "recovery",
+              "target": 13,
+              "city": 5,
+              "year": 659,
+              "status": "suspended",
+              "reason": "coste, fuerza o información insuficiente",
+              "start": 657,
+              "baseline": {
+                "owner": 13,
+                "ratio": 0.655,
+                "opinion": 23.614,
+                "truce": 0
+              },
+              "observed": {
+                "wars": 2,
+                "stability": 0.863,
+                "share": null,
+                "weight": 0,
+                "debt": 0,
+                "era": 1,
+                "cities": 16
+              },
+              "operations": []
+            },
+            {
+              "state": 3,
+              "ruler": 2721,
+              "id": 20,
+              "family": "recovery",
+              "target": 23,
+              "city": 124,
+              "year": 872,
+              "status": "suspended",
+              "reason": "coste, fuerza o información insuficiente",
+              "start": 847,
+              "baseline": {
+                "owner": 23,
+                "ratio": 0.001,
+                "opinion": -4.897,
+                "truce": 0
+              },
+              "observed": {
+                "wars": 2,
+                "stability": 0.967,
+                "share": 0.678,
+                "weight": 8.398,
+                "debt": 0,
+                "era": 2,
+                "cities": 37
+              },
+              "operations": []
+            },
+            {
+              "state": 0,
+              "ruler": 2909,
+              "id": 10,
+              "family": "recovery",
+              "target": 3,
+              "city": 122,
+              "year": 925,
+              "status": "suspended",
+              "reason": "coste, fuerza o información insuficiente",
+              "start": 915,
+              "baseline": {
+                "owner": 3,
+                "ratio": 1.244,
+                "opinion": 25.166,
+                "truce": 856
+              },
+              "observed": {
+                "wars": 1,
+                "stability": 0.818,
+                "share": null,
+                "weight": 0,
+                "debt": 0,
+                "era": 2,
+                "cities": 42
+              },
+              "operations": []
+            }
+          ],
+          "recovery/continued": [
+            {
+              "state": 0,
+              "ruler": 1199,
+              "id": 2,
+              "family": "recovery",
+              "target": 6,
+              "city": 20,
+              "year": 421,
+              "status": "continued",
+              "reason": "sucesión con objetivo conservado",
+              "start": 400,
+              "baseline": {
+                "owner": 6,
+                "ratio": 0.122,
+                "opinion": 1.284,
+                "truce": 0
+              },
+              "observed": {
+                "wars": 0,
+                "stability": 1,
+                "share": 1,
+                "weight": 1.425,
+                "debt": 0,
+                "era": 1,
+                "cities": 5
+              },
+              "operations": []
+            },
+            {
+              "state": 3,
+              "ruler": 1438,
+              "id": 4,
+              "family": "recovery",
+              "target": 9,
+              "city": 31,
+              "year": 490,
+              "status": "continued",
+              "reason": "sucesión con objetivo conservado",
+              "start": 467,
+              "baseline": {
+                "owner": 9,
+                "ratio": 0.062,
+                "opinion": 28.876,
+                "truce": 0
+              },
+              "observed": {
+                "wars": 0,
+                "stability": 1,
+                "share": 1,
+                "weight": 1.404,
+                "debt": 0,
+                "era": 1,
+                "cities": 8
+              },
+              "operations": []
+            },
+            {
+              "state": 3,
+              "ruler": 1550,
+              "id": 7,
+              "family": "recovery",
+              "target": 9,
+              "city": 31,
+              "year": 513,
+              "status": "continued",
+              "reason": "sucesión con objetivo conservado",
+              "start": 507,
+              "baseline": {
+                "owner": 9,
+                "ratio": 0.066,
+                "opinion": 35.018,
+                "truce": 0
+              },
+              "observed": {
+                "wars": 0,
+                "stability": 0.997,
+                "share": 1,
+                "weight": 1.475,
+                "debt": 0,
+                "era": 1,
+                "cities": 9
+              },
+              "operations": []
+            },
+            {
+              "state": 1,
+              "ruler": 3202,
+              "id": 24,
+              "family": "recovery",
+              "target": 34,
+              "city": 162,
+              "year": 942,
+              "status": "continued",
+              "reason": "sucesión con objetivo conservado",
+              "start": 914,
+              "baseline": {
+                "owner": 34,
+                "ratio": 0.058,
+                "opinion": -2.399,
+                "truce": 903
+              },
+              "observed": {
+                "wars": 1,
+                "stability": 0.992,
+                "share": 0.48,
+                "weight": 24.274,
+                "debt": 0,
+                "era": 2,
+                "cities": 21
+              },
+              "operations": [
+                {
+                  "state": 1,
+                  "ruler": 3190,
+                  "goal": 24,
+                  "family": "recovery",
+                  "year": 940,
+                  "target": 34,
+                  "operation": "aggression",
+                  "before": 0.0660532132486089,
+                  "after": 0.08256651656076112,
+                  "reason": "reclamación vigente y capacidad estimada",
+                  "reviewed": 939,
+                  "expectedCost": 0.34,
+                  "expectedRisk": 0.029,
+                  "draw": 0.03317958558909595,
+                  "changed": false,
+                  "status": "executed",
+                  "event": 2316,
+                  "result": "guerra 30 · reclamacion"
+                }
+              ]
+            }
+          ],
+          "recovery/failed": [
+            {
+              "state": 0,
+              "ruler": 1199,
+              "id": 2,
+              "family": "recovery",
+              "target": 6,
+              "city": 20,
+              "year": 430,
+              "status": "failed",
+              "reason": "horizonte agotado sin cumplir la meta",
+              "start": 400,
+              "baseline": {
+                "owner": 6,
+                "ratio": 0.122,
+                "opinion": 1.284,
+                "truce": 0
+              },
+              "observed": {
+                "wars": 0,
+                "stability": 1,
+                "share": 1,
+                "weight": 1.454,
+                "debt": 0,
+                "era": 1,
+                "cities": 5
+              },
+              "operations": []
+            },
+            {
+              "state": 3,
+              "ruler": 1438,
+              "id": 4,
+              "family": "recovery",
+              "target": 9,
+              "city": 31,
+              "year": 497,
+              "status": "failed",
+              "reason": "horizonte agotado sin cumplir la meta",
+              "start": 467,
+              "baseline": {
+                "owner": 9,
+                "ratio": 0.062,
+                "opinion": 28.876,
+                "truce": 0
+              },
+              "observed": {
+                "wars": 0,
+                "stability": 1,
+                "share": 1,
+                "weight": 1.417,
+                "debt": 0,
+                "era": 1,
+                "cities": 8
+              },
+              "operations": []
+            },
+            {
+              "state": 3,
+              "ruler": 1651,
+              "id": 7,
+              "family": "recovery",
+              "target": 9,
+              "city": 31,
+              "year": 537,
+              "status": "failed",
+              "reason": "horizonte agotado sin cumplir la meta",
+              "start": 507,
+              "baseline": {
+                "owner": 9,
+                "ratio": 0.066,
+                "opinion": 35.018,
+                "truce": 0
+              },
+              "observed": {
+                "wars": 0,
+                "stability": 1,
+                "share": 1,
+                "weight": 1.534,
+                "debt": 0,
+                "era": 1,
+                "cities": 12
+              },
+              "operations": []
+            },
+            {
+              "state": 1,
+              "ruler": 3202,
+              "id": 24,
+              "family": "recovery",
+              "target": 34,
+              "city": 162,
+              "year": 944,
+              "status": "failed",
+              "reason": "horizonte agotado sin cumplir la meta",
+              "start": 914,
+              "baseline": {
+                "owner": 34,
+                "ratio": 0.058,
+                "opinion": -2.399,
+                "truce": 903
+              },
+              "observed": {
+                "wars": 1,
+                "stability": 0.995,
+                "share": 0.572,
+                "weight": 29.644,
+                "debt": 0,
+                "era": 2,
+                "cities": 23
+              },
+              "operations": [
+                {
+                  "state": 1,
+                  "ruler": 3190,
+                  "goal": 24,
+                  "family": "recovery",
+                  "year": 940,
+                  "target": 34,
+                  "operation": "aggression",
+                  "before": 0.0660532132486089,
+                  "after": 0.08256651656076112,
+                  "reason": "reclamación vigente y capacidad estimada",
+                  "reviewed": 939,
+                  "expectedCost": 0.34,
+                  "expectedRisk": 0.029,
+                  "draw": 0.03317958558909595,
+                  "changed": false,
+                  "status": "executed",
+                  "event": 2316,
+                  "result": "guerra 30 · reclamacion"
+                }
+              ]
+            }
+          ],
+          "survival/continued": [
+            {
+              "state": 7,
+              "ruler": 1143,
+              "id": 1,
+              "family": "survival",
+              "target": 1,
+              "year": 430,
+              "status": "continued",
+              "reason": "sucesión con objetivo conservado",
+              "start": 428,
+              "baseline": {
+                "wars": 1,
+                "stability": 0.9995977461186876,
+                "debt": 0,
+                "danger": 0.5
+              },
+              "observed": {
+                "wars": 1,
+                "stability": 0.968,
+                "share": null,
+                "weight": 0,
+                "debt": 0,
+                "era": 1,
+                "cities": 1
+              },
+              "operations": []
+            },
+            {
+              "state": 1,
+              "ruler": 1843,
+              "id": 5,
+              "family": "survival",
+              "target": 13,
+              "year": 657,
+              "status": "continued",
+              "reason": "sucesión con objetivo conservado",
+              "start": 649,
+              "baseline": {
+                "wars": 1,
+                "stability": 0.999999999999812,
+                "debt": 0,
+                "danger": 0.5
+              },
+              "observed": {
+                "wars": 1,
+                "stability": 0.864,
+                "share": null,
+                "weight": 0,
+                "debt": 0,
+                "era": 1,
+                "cities": 16
+              },
+              "operations": []
+            },
+            {
+              "state": 2,
+              "ruler": 2055,
+              "id": 3,
+              "family": "survival",
+              "target": 12,
+              "year": 659,
+              "status": "continued",
+              "reason": "sucesión con objetivo conservado",
+              "start": 650,
+              "baseline": {
+                "wars": 1,
+                "stability": 0.947100999885234,
+                "debt": 0,
+                "danger": 0.5
+              },
+              "observed": {
+                "wars": 1,
+                "stability": 0.839,
+                "share": null,
+                "weight": 0,
+                "debt": 0,
+                "era": 1,
+                "cities": 18
+              },
+              "operations": []
+            },
+            {
+              "state": 1,
+              "ruler": 1856,
+              "id": 5,
+              "family": "survival",
+              "target": 13,
+              "year": 661,
+              "status": "continued",
+              "reason": "sucesión con objetivo conservado",
+              "start": 649,
+              "baseline": {
+                "wars": 1,
+                "stability": 0.999999999999812,
+                "debt": 0,
+                "danger": 0.5
+              },
+              "observed": {
+                "wars": 1,
+                "stability": 0.88,
+                "share": null,
+                "weight": 0,
+                "debt": 0,
+                "era": 1,
+                "cities": 16
+              },
+              "operations": [
+                {
+                  "state": 1,
+                  "ruler": 1843,
+                  "goal": 5,
+                  "family": "survival",
+                  "year": 659,
+                  "target": 13,
+                  "operation": "peace",
+                  "before": 0.051748492063492066,
+                  "after": 0.06468561507936509,
+                  "reason": "coste acumulado y prioridad de consolidación",
+                  "reviewed": 659,
+                  "expectedCost": 0.18,
+                  "expectedRisk": 0.275,
+                  "draw": 0.04847560357302427,
+                  "changed": false,
+                  "status": "executed",
+                  "event": 991,
+                  "result": "resultado D"
+                }
+              ]
+            }
+          ],
+          "trade/failed": [
+            {
+              "state": 0,
+              "ruler": 1199,
+              "id": 3,
+              "family": "trade",
+              "target": 6,
+              "year": 435,
+              "status": "failed",
+              "reason": "horizonte agotado sin cumplir la meta",
+              "start": 405,
+              "baseline": {
+                "share": 0.739,
+                "weight": 5.3,
+                "debt": 0
+              },
+              "observed": {
+                "wars": 0,
+                "stability": 1,
+                "share": 1,
+                "weight": 1.467,
+                "debt": 0,
+                "era": 1,
+                "cities": 5
+              },
+              "operations": []
+            },
+            {
+              "state": 13,
+              "ruler": 1929,
+              "id": 2,
+              "family": "trade",
+              "target": 3,
+              "year": 672,
+              "status": "failed",
+              "reason": "horizonte agotado sin cumplir la meta",
+              "start": 642,
+              "baseline": {
+                "share": 1,
+                "weight": 17.002,
+                "debt": 0
+              },
+              "observed": {
+                "wars": 0,
+                "stability": 0.968,
+                "share": 1,
+                "weight": 13.902,
+                "debt": 0,
+                "era": 1,
+                "cities": 9
+              },
+              "operations": [
+                {
+                  "state": 13,
+                  "ruler": 1927,
+                  "goal": 2,
+                  "family": "trade",
+                  "year": 642,
+                  "target": 1,
+                  "operation": "trade",
+                  "before": 1.9970045079870482,
+                  "after": 1.7973040571883434,
+                  "reason": "reducir prioridad del socio dominante",
+                  "reviewed": 642,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 1800062,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                },
+                {
+                  "state": 13,
+                  "ruler": 1927,
+                  "goal": 2,
+                  "family": "trade",
+                  "year": 647,
+                  "target": 1,
+                  "operation": "trade",
+                  "before": 2.0036081621153086,
+                  "after": 1.8032473459037777,
+                  "reason": "reducir prioridad del socio dominante",
+                  "reviewed": 647,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 1800062,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                },
+                {
+                  "state": 13,
+                  "ruler": 1929,
+                  "goal": 2,
+                  "family": "trade",
+                  "year": 667,
+                  "target": 1,
+                  "operation": "trade",
+                  "before": 2.0260787242659304,
+                  "after": 1.8234708518393374,
+                  "reason": "reducir prioridad del socio dominante",
+                  "reviewed": 667,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 1800062,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                }
+              ]
+            },
+            {
+              "state": 3,
+              "ruler": 2138,
+              "id": 10,
+              "family": "trade",
+              "target": 13,
+              "year": 732,
+              "status": "failed",
+              "reason": "horizonte agotado sin cumplir la meta",
+              "start": 699,
+              "baseline": {
+                "share": 1,
+                "weight": 6.199,
+                "debt": 0
+              },
+              "observed": {
+                "wars": 1,
+                "stability": 1,
+                "share": 1,
+                "weight": 2.133,
+                "debt": 0,
+                "era": 2,
+                "cities": 27
+              },
+              "operations": []
+            },
+            {
+              "state": 1,
+              "ruler": 2254,
+              "id": 10,
+              "family": "trade",
+              "target": 3,
+              "year": 767,
+              "status": "failed",
+              "reason": "horizonte agotado sin cumplir la meta",
+              "start": 737,
+              "baseline": {
+                "share": 0.695,
+                "weight": 12.063,
+                "debt": 0
+              },
+              "observed": {
+                "wars": 0,
+                "stability": 1,
+                "share": 0.584,
+                "weight": 21.388,
+                "debt": 0,
+                "era": 2,
+                "cities": 19
+              },
+              "operations": [
+                {
+                  "state": 1,
+                  "ruler": 2102,
+                  "goal": 10,
+                  "family": "trade",
+                  "year": 737,
+                  "target": 3,
+                  "operation": "trade",
+                  "before": 4.574957354918976,
+                  "after": 5.398449678804392,
+                  "reason": "ruta alternativa para reducir concentración",
+                  "reviewed": 737,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 100062,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                },
+                {
+                  "state": 1,
+                  "ruler": 2102,
+                  "goal": 10,
+                  "family": "trade",
+                  "year": 742,
+                  "target": 3,
+                  "operation": "trade",
+                  "before": 4.581175231647869,
+                  "after": 5.405786773344485,
+                  "reason": "ruta alternativa para reducir concentración",
+                  "reviewed": 739,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 100062,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                },
+                {
+                  "state": 1,
+                  "ruler": 2144,
+                  "goal": 10,
+                  "family": "trade",
+                  "year": 747,
+                  "target": 3,
+                  "operation": "trade",
+                  "before": 4.590902846916311,
+                  "after": 5.417265359361247,
+                  "reason": "ruta alternativa para reducir concentración",
+                  "reviewed": 744,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 100062,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                },
+                {
+                  "state": 1,
+                  "ruler": 2150,
+                  "goal": 10,
+                  "family": "trade",
+                  "year": 752,
+                  "target": 3,
+                  "operation": "trade",
+                  "before": 4.598702879970248,
+                  "after": 5.426469398364892,
+                  "reason": "ruta alternativa para reducir concentración",
+                  "reviewed": 749,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 100062,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                },
+                {
+                  "state": 1,
+                  "ruler": 2176,
+                  "goal": 10,
+                  "family": "trade",
+                  "year": 757,
+                  "target": 3,
+                  "operation": "trade",
+                  "before": 4.60919968107048,
+                  "after": 5.438855623663167,
+                  "reason": "ruta alternativa para reducir concentración",
+                  "reviewed": 756,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 100062,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                },
+                {
+                  "state": 1,
+                  "ruler": 2176,
+                  "goal": 10,
+                  "family": "trade",
+                  "year": 762,
+                  "target": 3,
+                  "operation": "trade",
+                  "before": 4.617667607492126,
+                  "after": 5.448847776840708,
+                  "reason": "ruta alternativa para reducir concentración",
+                  "reviewed": 759,
+                  "expectedCost": 0.16,
+                  "expectedRisk": 0.2,
+                  "changed": false,
+                  "route": 100062,
+                  "status": "executed",
+                  "result": "ruta válida con prioridad ajustada"
+                }
+              ]
+            }
+          ],
+          "recovery/abandoned": [
+            {
+              "state": 1,
+              "ruler": 1843,
+              "id": 3,
+              "family": "recovery",
+              "target": 13,
+              "city": 35,
+              "year": 657,
+              "status": "abandoned",
+              "reason": "reclamación vigente ausente",
+              "start": 634,
+              "baseline": {
+                "owner": 13,
+                "ratio": 0.933,
+                "opinion": 8.101,
+                "truce": 0
+              },
+              "observed": {
+                "wars": 1,
+                "stability": 0.864,
+                "share": null,
+                "weight": 0,
+                "debt": 0,
+                "era": 1,
+                "cities": 16
+              },
+              "operations": []
+            },
+            {
+              "state": 13,
+              "ruler": 1929,
+              "id": 1,
+              "family": "recovery",
+              "target": 1,
+              "city": 1,
+              "year": 657,
+              "status": "abandoned",
+              "reason": "reclamación vigente ausente",
+              "start": 632,
+              "baseline": {
+                "owner": 1,
+                "ratio": 1.285,
+                "opinion": 2.436,
+                "truce": 0
+              },
+              "observed": {
+                "wars": 1,
+                "stability": 0.919,
+                "share": null,
+                "weight": 0,
+                "debt": 0,
+                "era": 1,
+                "cities": 8
+              },
+              "operations": []
+            },
+            {
+              "state": 1,
+              "ruler": 2658,
+              "id": 14,
+              "family": "recovery",
+              "target": 3,
+              "city": 22,
+              "year": 836,
+              "status": "abandoned",
+              "reason": "la nueva corona priorizó la consolidación ante una crisis",
+              "start": 834,
+              "baseline": {
+                "owner": 3,
+                "ratio": 1.418,
+                "opinion": -17.074,
+                "truce": 836
+              },
+              "observed": {
+                "wars": 1,
+                "stability": 1,
+                "share": 0.55,
+                "weight": 17.401,
+                "debt": 0,
+                "era": 2,
+                "cities": 16
+              },
+              "operations": []
+            },
+            {
+              "state": 3,
+              "ruler": 2576,
+              "id": 17,
+              "family": "recovery",
+              "target": 1,
+              "city": 124,
+              "year": 837,
+              "status": "abandoned",
+              "reason": "el objetivo perdió su razón de existir",
+              "start": 807,
+              "baseline": {
+                "owner": 1,
+                "ratio": 0.484,
+                "opinion": -8.463,
+                "truce": 836
+              },
+              "observed": {
+                "wars": 0,
+                "stability": 0.999,
+                "share": 0.745,
+                "weight": 10.51,
+                "debt": 0,
+                "era": 2,
+                "cities": 39
+              },
+              "operations": []
+            }
+          ],
+          "operation/peace/executed": [
+            {
+              "state": 1,
+              "ruler": 1843,
+              "goal": 5,
+              "family": "survival",
+              "year": 659,
+              "target": 13,
+              "operation": "peace",
+              "before": 0.051748492063492066,
+              "after": 0.06468561507936509,
+              "reason": "coste acumulado y prioridad de consolidación",
+              "reviewed": 659,
+              "expectedCost": 0.18,
+              "expectedRisk": 0.275,
+              "draw": 0.04847560357302427,
+              "changed": false,
+              "status": "executed",
+              "event": 991,
+              "result": "resultado D"
+            }
+          ],
+          "operation/trade/executed": [
+            {
+              "state": 1,
+              "ruler": 1982,
+              "goal": 7,
+              "family": "trade",
+              "year": 697,
+              "target": 3,
+              "operation": "trade",
+              "before": 2.9652557774208335,
+              "after": 3.499001817356583,
+              "reason": "ruta alternativa para reducir concentración",
+              "reviewed": 694,
+              "expectedCost": 0.16,
+              "expectedRisk": 0.2,
+              "changed": true,
+              "route": 100059,
+              "alternative": 13,
+              "status": "executed",
+              "event": 1108,
+              "result": "ruta elegida sobre otra de mayor puntuación base aún no trazada"
+            },
+            {
+              "state": 16,
+              "ruler": 2220,
+              "goal": 1,
+              "family": "trade",
+              "year": 707,
+              "target": 1,
+              "operation": "trade",
+              "before": 0.9668604523459448,
+              "after": 1.1408953337682148,
+              "reason": "ruta alternativa para reducir concentración",
+              "reviewed": 704,
+              "expectedCost": 0.16,
+              "expectedRisk": 0.2,
+              "changed": true,
+              "route": 7600113,
+              "alternative": 13,
+              "status": "executed",
+              "event": 1130,
+              "result": "ruta elegida sobre otra de mayor puntuación base aún no trazada"
+            },
+            {
+              "state": 16,
+              "ruler": 2220,
+              "goal": 1,
+              "family": "trade",
+              "year": 712,
+              "target": 1,
+              "operation": "trade",
+              "before": 0.956058389469869,
+              "after": 1.1281488995744453,
+              "reason": "ruta alternativa para reducir concentración",
+              "reviewed": 709,
+              "expectedCost": 0.16,
+              "expectedRisk": 0.2,
+              "changed": true,
+              "route": 7600113,
+              "alternative": 13,
+              "status": "executed",
+              "result": "ruta elegida sobre otra de mayor puntuación base aún no trazada"
+            },
+            {
+              "state": 16,
+              "ruler": 2220,
+              "goal": 1,
+              "family": "trade",
+              "year": 717,
+              "target": 1,
+              "operation": "trade",
+              "before": 0.9485569767452168,
+              "after": 1.1192972325593558,
+              "reason": "ruta alternativa para reducir concentración",
+              "reviewed": 714,
+              "expectedCost": 0.16,
+              "expectedRisk": 0.2,
+              "changed": true,
+              "route": 7600113,
+              "alternative": 13,
+              "status": "executed",
+              "result": "ruta elegida sobre otra de mayor puntuación base aún no trazada"
+            },
+            {
+              "state": 16,
+              "ruler": 2220,
+              "goal": 1,
+              "family": "trade",
+              "year": 722,
+              "target": 1,
+              "operation": "trade",
+              "before": 0.9417783061265519,
+              "after": 1.1112984012293312,
+              "reason": "ruta alternativa para reducir concentración",
+              "reviewed": 719,
+              "expectedCost": 0.16,
+              "expectedRisk": 0.2,
+              "changed": true,
+              "route": 7600113,
+              "alternative": 13,
+              "status": "executed",
+              "result": "ruta elegida sobre otra de mayor puntuación base aún no trazada"
+            },
+            {
+              "state": 16,
+              "ruler": 2222,
+              "goal": 1,
+              "family": "trade",
+              "year": 727,
+              "target": 1,
+              "operation": "trade",
+              "before": 0.936838883230469,
+              "after": 1.1054698822119533,
+              "reason": "ruta alternativa para reducir concentración",
+              "reviewed": 727,
+              "expectedCost": 0.16,
+              "expectedRisk": 0.2,
+              "changed": true,
+              "route": 7600113,
+              "alternative": 13,
+              "status": "executed",
+              "result": "ruta elegida sobre otra de mayor puntuación base aún no trazada"
+            }
+          ],
+          "operation/alliance/rejected": [
+            {
+              "state": 2,
+              "ruler": 2300,
+              "goal": 11,
+              "family": "survival",
+              "year": 785,
+              "target": 18,
+              "operation": "alliance",
+              "before": 0.02,
+              "after": 0.025,
+              "reason": "cooperación defensiva frente a amenaza vecina compartida",
+              "reviewed": 783,
+              "expectedCost": 0.18,
+              "expectedRisk": 0.275,
+              "status": "rejected",
+              "result": "opinión insuficiente para una alianza ordinaria"
+            },
+            {
+              "state": 13,
+              "ruler": 2780,
+              "goal": 12,
+              "family": "survival",
+              "year": 874,
+              "target": 23,
+              "operation": "alliance",
+              "before": 0.02,
+              "after": 0.025,
+              "reason": "cooperación defensiva frente a amenaza vecina compartida",
+              "reviewed": 874,
+              "expectedCost": 0.18,
+              "expectedRisk": 0.275,
+              "status": "rejected",
+              "result": "opinión insuficiente para una alianza ordinaria"
+            },
+            {
+              "state": 32,
+              "ruler": 2996,
+              "goal": 1,
+              "family": "survival",
+              "year": 877,
+              "target": 1,
+              "operation": "alliance",
+              "before": 0.02,
+              "after": 0.025,
+              "reason": "cooperación defensiva frente a amenaza vecina compartida",
+              "reviewed": 877,
+              "expectedCost": 0.18,
+              "expectedRisk": 0.416,
+              "status": "rejected",
+              "result": "opinión insuficiente para una alianza ordinaria"
+            },
+            {
+              "state": 13,
+              "ruler": 2780,
+              "goal": 12,
+              "family": "survival",
+              "year": 879,
+              "target": 23,
+              "operation": "alliance",
+              "before": 0.02,
+              "after": 0.025,
+              "reason": "cooperación defensiva frente a amenaza vecina compartida",
+              "reviewed": 879,
+              "expectedCost": 0.18,
+              "expectedRisk": 0.275,
+              "status": "rejected",
+              "result": "opinión insuficiente para una alianza ordinaria"
+            },
+            {
+              "state": 13,
+              "ruler": 2780,
+              "goal": 12,
+              "family": "survival",
+              "year": 884,
+              "target": 23,
+              "operation": "alliance",
+              "before": 0.02,
+              "after": 0.025,
+              "reason": "cooperación defensiva frente a amenaza vecina compartida",
+              "reviewed": 883,
+              "expectedCost": 0.18,
+              "expectedRisk": 0.275,
+              "status": "rejected",
+              "result": "opinión insuficiente para una alianza ordinaria"
+            },
+            {
+              "state": 32,
+              "ruler": 2996,
+              "goal": 1,
+              "family": "survival",
+              "year": 884,
+              "target": 29,
+              "operation": "alliance",
+              "before": 0.02,
+              "after": 0.025,
+              "reason": "cooperación defensiva frente a amenaza vecina compartida",
+              "reviewed": 883,
+              "expectedCost": 0.18,
+              "expectedRisk": 0.416,
+              "status": "rejected",
+              "result": "opinión insuficiente para una alianza ordinaria"
+            }
+          ],
+          "operation/alliance/executed": [
+            {
+              "state": 23,
+              "ruler": 2806,
+              "goal": 2,
+              "family": "survival",
+              "year": 888,
+              "target": 29,
+              "operation": "alliance",
+              "before": 0.02,
+              "after": 0.025,
+              "reason": "cooperación defensiva frente a amenaza vecina compartida",
+              "reviewed": 887,
+              "expectedCost": 0.18,
+              "expectedRisk": 0.14,
+              "draw": 0.024450819473713636,
+              "changed": true,
+              "status": "executed",
+              "event": 1929,
+              "result": "alianza firmada"
+            },
+            {
+              "state": 34,
+              "ruler": 3673,
+              "goal": 15,
+              "family": "survival",
+              "year": 966,
+              "target": 38,
+              "operation": "alliance",
+              "before": 0.02,
+              "after": 0.025,
+              "reason": "cooperación defensiva frente a amenaza vecina compartida",
+              "reviewed": 966,
+              "expectedCost": 0.18,
+              "expectedRisk": 0.287,
+              "draw": 0.016051049111410975,
+              "changed": false,
+              "status": "executed",
+              "event": 2608,
+              "result": "alianza firmada"
+            }
+          ],
+          "operation/aggression/executed": [
+            {
+              "state": 34,
+              "ruler": 3082,
+              "goal": 4,
+              "family": "survival",
+              "year": 898,
+              "target": 24,
+              "operation": "aggression",
+              "before": 0.01027474599174469,
+              "after": 0.007603312033891071,
+              "reason": "consolidación defensiva",
+              "reviewed": 896,
+              "expectedCost": 0.18,
+              "expectedRisk": 0.227,
+              "draw": 0.001999747008085251,
+              "changed": false,
+              "status": "executed",
+              "event": 1995,
+              "result": "guerra 22 · conquista"
+            },
+            {
+              "state": 1,
+              "ruler": 3190,
+              "goal": 24,
+              "family": "recovery",
+              "year": 940,
+              "target": 34,
+              "operation": "aggression",
+              "before": 0.0660532132486089,
+              "after": 0.08256651656076112,
+              "reason": "reclamación vigente y capacidad estimada",
+              "reviewed": 939,
+              "expectedCost": 0.34,
+              "expectedRisk": 0.029,
+              "draw": 0.03317958558909595,
+              "changed": false,
+              "status": "executed",
+              "event": 2316,
+              "result": "guerra 30 · reclamacion"
+            }
+          ],
+          "survival/failed": [
+            {
+              "state": 30,
+              "ruler": 2995,
+              "id": 2,
+              "family": "survival",
+              "target": 0,
+              "year": 900,
+              "status": "failed",
+              "reason": "horizonte agotado sin cumplir la meta",
+              "start": 875,
+              "baseline": {
+                "wars": 1,
+                "stability": 0.9879559340066946,
+                "debt": 0,
+                "danger": 0.254
+              },
+              "observed": {
+                "wars": 1,
+                "stability": 1,
+                "share": 1,
+                "weight": 11.764,
+                "debt": 0,
+                "era": 2,
+                "cities": 3
+              },
+              "operations": []
+            },
+            {
+              "state": 34,
+              "ruler": 3082,
+              "id": 4,
+              "family": "survival",
+              "target": 3,
+              "year": 909,
+              "status": "failed",
+              "reason": "horizonte agotado sin cumplir la meta",
+              "start": 886,
+              "baseline": {
+                "wars": 0,
+                "stability": 0.9928937062111396,
+                "debt": 0,
+                "danger": 0.413
+              },
+              "observed": {
+                "wars": 0,
+                "stability": 0.999,
+                "share": 0.606,
+                "weight": 8.515,
+                "debt": 0,
+                "era": 2,
+                "cities": 7
+              },
+              "operations": [
+                {
+                  "state": 34,
+                  "ruler": 3082,
+                  "goal": 4,
+                  "family": "survival",
+                  "year": 898,
+                  "target": 24,
+                  "operation": "aggression",
+                  "before": 0.01027474599174469,
+                  "after": 0.007603312033891071,
+                  "reason": "consolidación defensiva",
+                  "reviewed": 896,
+                  "expectedCost": 0.18,
+                  "expectedRisk": 0.227,
+                  "draw": 0.001999747008085251,
+                  "changed": false,
+                  "status": "executed",
+                  "event": 1995,
+                  "result": "guerra 22 · conquista"
+                }
+              ]
+            },
+            {
+              "state": 40,
+              "ruler": 3693,
+              "id": 3,
+              "family": "survival",
+              "target": 3,
+              "year": 975,
+              "status": "failed",
+              "reason": "horizonte agotado sin cumplir la meta",
+              "start": 950,
+              "baseline": {
+                "wars": 0,
+                "stability": 0.9981110534068522,
+                "debt": 0,
+                "danger": 0.248
+              },
+              "observed": {
+                "wars": 1,
+                "stability": 1,
+                "share": 1,
+                "weight": 8.057,
+                "debt": 0,
+                "era": 2,
+                "cities": 5
+              },
+              "operations": []
+            }
+          ]
+        },
+        "meanDebtAtReview": 0.281,
+        "meanPartnerShare": 0.795,
+        "profile": {
+          "flujos y deuda": {
+            "count": 1000,
+            "totalMs": 30.549800000005007,
+            "maxMs": 0.7143999999989319
+          },
+          "contexto": {
+            "count": 2218,
+            "totalMs": 71.59919999996748,
+            "maxMs": 1.5036000000000058
+          },
+          "candidatos y utilidad": {
+            "count": 2218,
+            "totalMs": 52.69820000000311,
+            "maxMs": 0.39539999999942665
+          },
+          "revisión": {
+            "count": 2218,
+            "totalMs": 185.37500000001648,
+            "maxMs": 1.6797999999998865
+          }
+        }
+      },
+      "anomalyCounts": {},
+      "anomalyExamples": {},
+      "populationChecks": {
+        "moves": 129,
+        "conurbations": 0,
+        "nomadPulses": 999
+      },
+      "errors": [],
+      "directedIntervention": null,
+      "persistence": {
+        "bytes": 1055692,
+        "saveMs": 737.134,
+        "encodeMs": 551.624,
+        "gzipMs": 185.283,
+        "loadMs": 442.201,
+        "sameDigest": true,
+        "sameHistory": true,
+        "sameStrategy": true,
+        "sameNextYear": true
+      },
+      "omittedScripts": [
+        "js/main.js",
+        "js/director.js",
+        "js/ux.js"
+      ],
+      "comparison": {
+        "available": true,
+        "priorDigest": "03116bd5da71aa0db41add7f7e0c3bded33395b834c880ad564957e610c0cc4a",
+        "sameDigest": false,
+        "sameRng": false,
+        "sameEventSerial": false,
+        "population": 11976.121040377046,
+        "activeCities": 2,
+        "activeStates": -1,
+        "wars": -25,
+        "historicalPeople": -356,
+        "events": -428
+      }
+    }
+  ]
+}
