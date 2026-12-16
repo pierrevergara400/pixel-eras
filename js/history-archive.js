@@ -307,7 +307,7 @@
   });
   const pEvent = U.pEvent;
   U.pEvent = function (id) {
-    const s = this.sim, q = s.historyQuery(id, 24);
+    const s = this.sim, advanced = this.observerRelations, q = s.historyQuery(id, advanced ? 0 : 24);
     if (q.status === 'sin confirmar') return '<p class="muted">Acontecimiento sin confirmar. El año todavía no tiene un cierre válido.</p>';
     const h = pEvent.call(this, id);
     if (q.status !== 'registrado') return h;
@@ -317,15 +317,16 @@
       body += `<p class="small">Registro #${id} · evidencia del motor · ${escape(entry.rule)}${q.since ? ' · observación desde el año ' + q.since : ''}</p>`;
       if (entry.decision) body += '<p><b>Decisión</b> · ' + [entry.decision.mode, entry.decision.kind, entry.decision.reason].filter(Boolean).map(escape).join(' · ') + '</p>';
       if (entry.primary.length) body += '<p><b>Actores</b> · ' + entry.primary.map(ref => entity(this, ref)).join(' · ') + '</p>';
-      if (entry.causes.length) body += '<b>Causas verificadas</b>' + items(entry.causes.slice(0, 3).map(c => link(s, c)));
-      else body += '<p class="muted">Antecedente directo desconocido o sin registro.</p>';
-      body += detail('causas', 'Más causas', entry.causes.slice(3, 24).map(c => link(s, c)));
+      if (entry.causes.length && !advanced) body += '<b>Causas verificadas</b>' + items(entry.causes.slice(0, 3).map(c => link(s, c)));
+      if (!entry.causes.length) body += '<p class="muted">Antecedente directo desconocido o sin registro.</p>';
+      if (!advanced) body += detail('causas', 'Más causas', entry.causes.slice(3, 24).map(c => link(s, c)));
       body += detail('condiciones', 'Condiciones habilitantes', facts(this, entry.conditions));
       body += detail('factores', 'Factores observados', facts(this, entry.factors));
       body += detail('consecuencias', 'Consecuencias observadas', facts(this, entry.effects.slice(0, 24)));
       body += detail('entidades', 'Entidades secundarias y afectadas', [...entry.secondary, ...entry.affected].slice(0, 24).map(ref => entity(this, ref)));
     } else body += '<p class="muted">Causalidad estructurada desconocida para este acontecimiento.</p>';
-    if (q.effectCount) {
+    if (advanced) body += advanced.call(this, id);
+    else if (q.effectCount) {
       body += '<b>Consecuencias posteriores verificadas</b>' + items(q.effects.slice(0, 3).map(c => link(s, c)));
       body += detail('posteriores', 'Más consecuencias', q.effects.slice(3).map(c => link(s, c)));
       body += `<p class="small muted">${q.effectCount} vínculos posteriores · relevancia causal ${q.relevance.causal}</p>`;

@@ -1,0 +1,18 @@
+#atlas-bar .atlas-q[hidden] { display: none; }
+.observer-form, .observer-pages { display: flex; flex-wrap: wrap; align-items: end; gap: .45rem; margin: .6rem 0; }
+.observer-form label { display: grid; gap: .16rem; color: var(--muted); font-size: .9em; }
+.observer-form input, .observer-form select { max-width: 100%; }
+.observer-form input[type="number"] { width: 6.4rem; }
+.observer-form input[type="search"] { width: min(12rem, 100%); }
+.observer-form input[name="entity"] { width: 7rem; }
+.observer-form details { flex-basis: 100%; }
+.observer-form details[open] label { display: inline-grid; margin: .3rem .3rem 0 0; }
+.observer-pages { align-items: center; justify-content: start; font-size: .9em; }
+.observer-pages [aria-pressed="true"] { color: var(--gold); border-color: var(--gold); }
+.observer-list { padding-inline-start: 1.2rem; margin-block: .45rem .8rem; }
+.observer-list li { padding: .35rem .05rem; border-bottom: 1px solid var(--line2); overflow-wrap: anywhere; }
+.observer-list button { margin: .3rem .3rem 0 0; }
+.observer-story-actions { display: flex; flex-wrap: wrap; align-items: center; }
+.observer-relations h4 { color: var(--gold); margin: .7rem 0 .25rem; }
+.observer-epochs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 1rem; }
+.observer-epochs canvas { display: block; width: 100%; height: auto; margin-top: .4rem; border: 1px solid var(--line2); image-rendering: pixelated; }

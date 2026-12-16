@@ -492,6 +492,7 @@
   const insBefore = (h, mark, b) => { const i = h.indexOf(mark); return i >= 0 ? h.slice(0, i) + b + h.slice(i) : null; };
   const firstH3 = (h, b) => { const i = h.indexOf('<h3'); return i >= 0 ? h.slice(0, i) + b + h.slice(i) : h + b; };
   if (U) {
+    const populationView = c => c.mix?.length ? c.mix : [{ cul: c.culture, rel: c.religion, p: 1 }];
     U.popHTML = function (c) {
       const s = this.sim; if (!c.mix || c.mix.length < 2) return '';
       let h = '<h3>POBLACIÓN</h3><div class="ppl-stack">';
@@ -512,7 +513,7 @@
       const s = this.sim; let home = 0, out = 0; const top = [];
       for (const c of s.cities) {
         if (!c.alive || !c.mix) continue;
-        const sh = s.shareOf(c, u.id); if (sh <= 0) continue;
+        const sh = populationView(c).reduce((share, group) => share + (group.cul === u.id ? group.p : 0), 0); if (sh <= 0) continue;
         const n = c.pop * sh, f = s.factions[c.faction];
         if (f && f.culture === u.id) home += n; else { out += n; top.push([c, n]); }
       }
@@ -532,7 +533,7 @@
     };
     U.minHTML = function (f) {
       const s = this.sim, by = new Map(); let tot = 0;
-      for (const id of f.cities) { const c = s.cities[id]; if (!c || !c.alive) continue; tot += c.pop; for (const m of s.mixOf(c)) if (m.cul !== f.culture) by.set(m.cul, (by.get(m.cul) || 0) + c.pop * m.p); }
+      for (const id of f.cities) { const c = s.cities[id]; if (!c || !c.alive) continue; tot += c.pop; for (const m of populationView(c)) if (m.cul !== f.culture) by.set(m.cul, (by.get(m.cul) || 0) + c.pop * m.p); }
       const L = [...by].filter(q => q[1] / tot >= 0.03).sort((a, b) => b[1] - a[1]).slice(0, 4);
       const ex = (s.ppl ? s.ppl.exiles : []).filter(e => e.alive && e.host === f.id);
       if (!L.length && !ex.length) return '';

@@ -296,8 +296,8 @@
     }
   };
   const _pan = P.pantheon;
-  if (_pan) P.pantheon = function (rel) {
-    const g = _pan.call(this, rel);
+  if (_pan) P.pantheon = function (rel, store) {
+    const g = _pan.call(this, rel, store);
     if (!rel.deified || !rel.deified.length) return g;
     return g.concat(rel.deified.map(q => ({ n: q.n, female: q.female, dom: ['el trono', q.female ? 'del Trono, la Reina Divinizada' : 'del Trono, el Rey Divinizado'], deified: q.ch })));
   };
@@ -558,13 +558,13 @@
   const firstH3 = (h, b) => { const i = h.indexOf('<h3'); return i >= 0 ? h.slice(0, i) + b + h.slice(i) : h + b; };
   if (U) {
     U.docHTML = function (rel) {
-      const s = this.sim, d = s.docOf(rel); if (!d) return '';
+      const s = this.sim, d = rel.doc; if (!d) return '<h3>DOCTRINA</h3><p class="muted">La doctrina todavía no está registrada.</p>';
       let h = '<h3>DOCTRINA</h3>';
       if (rel.split) {
         const pa = s.religions[rel.split.from];
         h += `<div class="small">Se separó ${pa ? (s.relArt(pa) === 'la ' ? 'de la ' : s.relArt(pa) === 'el ' ? 'del ' : 'de los ') + this.lr(pa) : ''} en ${fy(rel.split.y)}. ${esc(rel.split.txt)}</div>`;
       }
-      const pd = rel.split && s.religions[rel.split.from] ? s.docOf(s.religions[rel.split.from]) : null;
+      const pd = rel.split ? s.religions[rel.split.from]?.doc : null;
       for (const D of DIM) {
         const v = d[D.k], chg = pd && rel.split.dims.indexOf(D.k) >= 0;
         h += `<div class="doc-row${chg ? ' chg' : ''}" title="${esc(D.n)}: ${v}"><span class="doc-lo">${esc(D.lo)}</span><span class="doc-bar"><i style="left:${clamp(v, 2, 98)}%"></i>${chg ? `<b style="left:${clamp(pd[D.k], 2, 98)}%"></b>` : ''}</span><span class="doc-hi">${esc(D.hi)}</span></div>`;
@@ -591,7 +591,7 @@
     };
     U.faithHTML = function (f) {
       const s = this.sim, ru = s.chars[f.ruler];
-      const pop = s.popFaith(f), fa = ru ? s.faithOf(ru) : null;
+      const pop = s.popFaith(f), fa = ru?.faith;
       const diffPop = pop.rel !== f.religion, diffRu = fa && fa.rel !== f.religion;
       if (!diffPop && !diffRu && !f.secular && !(pop.off < 0.75)) return '';
       let h = '<h3>FE</h3>';

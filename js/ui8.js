@@ -49,17 +49,21 @@ var PX = globalThis.PX || (globalThis.PX = {});
   // ───────── avisos: uno a la vez; solo hitos y lo de tu pueblo
   U.toasts = function () {
     const s = this.sim, box = $('#toasts');
-    let pick = null;
-    for (let i = this.seen; i < s.chron.length; i++) {
-      const e = s.chron[i];
-      const own = e.imp >= 3 && (this.followHit(e) || isMine(this, e));
-      if (own && this.autoPause && this.onPause && e.imp >= 3) this.onPause();
-      if (own || e.imp >= 4) pick = { e, own };
+    let pick = null, favorite = null;
+    const after = this.observerSeen ?? (s.chron[this.seen - 1]?.id || 0);
+    for (let i = s.chron.length - 1; i >= 0 && s.chron[i].id > after; i--) {
+      const e = s.chron[i], own = e.imp >= 3 && isMine(this, e);
+      if (!favorite && (e.imp >= 2 || s.historyArchive?.records.has(e.id)) && this.followHit(e)) favorite = { e, own: true, favorite: true };
+      if (!pick && (own || e.imp >= 4)) pick = { e, own };
+      if (favorite && pick) break;
     }
+    this.observerSeen = s.nextEid - 1;
     this.seen = s.chron.length; s.toastQ.length = 0;
+    pick = favorite || pick;
     if (!pick) return;
     const { e, own } = pick;
-    box.innerHTML = `<div class="toast t-${e.type}${own ? ' own' : ''}${e.imp >= 4 ? ' hito' : ''}"><span class="t-k">${own ? ico('star') + ' TU PUEBLO' : ico(PX.TYPE_ICON[e.type] || 'scroll') + ' HITO'} · ${e.y}</span><div class="t-body">${e.parts.map(p => this.ref(p)).join('')}</div></div>`;
+    if (own && this.autoPause && this.onPause && e.imp >= 3) this.onPause();
+    box.innerHTML = `<div class="toast t-${e.type}${own ? ' own' : ''}${e.imp >= 4 ? ' hito' : ''}"><a href="#" class="t-k" data-k="e" data-id="${e.id}">${own ? ico('star') + (pick.favorite ? ' FAVORITO' : ' TU PUEBLO') : ico(PX.TYPE_ICON[e.type] || 'scroll') + ' HITO'} · ${e.y}</a><div class="t-body">${e.parts.map(p => this.ref(p)).join('')}</div></div>`;
     clearTimeout(this._tt); this._tt = setTimeout(() => { box.innerHTML = ''; }, own ? 8000 : 6000);
   };
 

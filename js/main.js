@@ -280,7 +280,7 @@
   const metaOf = (name) => {
     const s = G.sim, ages = s.worldAges(), age = ages[ages.length - 1];
     const top = s.factions.filter(f => f.alive).sort((a, b) => b.cities.length - a.cities.length)[0];
-    return { name: name || (top ? top.baseName : 'Mundo') + ' · año ' + s.year, year: s.year, era: PX.ERAS[s.leadingEra()].n, age: age ? age.n : '', scKey: s.scKey, limit: G.limit, date: Date.now(), cam: Object.assign({}, rend.cam), mode: rend.mode };
+    return { name: name || (top ? top.baseName : 'Mundo') + ' · año ' + s.year, year: s.year, era: PX.ERAS[s.leadingEra()].n, age: age ? age.n : '', scKey: s.scKey, limit: G.limit, date: Date.now(), cam: Object.assign({}, rend.cam), mode: rend.mode, observer: ui.observerPreferences?.() };
   };
   async function saveTo(slot, name) {
     const sim = G.sim;
@@ -313,7 +313,7 @@
     rend.attach(sim);
     if (meta.mode) setMode(meta.mode);
     if (meta.cam) Object.assign(rend.cam, meta.cam);
-    ui.attach(sim, rend);
+    ui.attach(sim, rend, meta.observer);
     setSpeed(0);
     $('#modal').classList.add('hidden');
   }

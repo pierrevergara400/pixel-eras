@@ -63,7 +63,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
   U.navBar = function () {
     const r = this.cur;
     const crumbs = this.hist.slice(-3).map((h, i, a) => `<a class="crumb" data-act="hist" data-i="${this.hist.length - a.length + i}">${esc(this.refLabel(h).slice(0, 18))}</a>`).join('<span class="sep">›</span>');
-    const canF = r && 'fphcurw'.includes(r.k);
+    const canF = this.canFollow ? this.canFollow(r) : r && 'fphcurw'.includes(r.k);
     const on = this.isFollowed(r);
     return `<div class="navbar"><button data-act="back" title="Atrás (Alt+←)"${this.hist.length ? '' : ' disabled'}>◀</button><button data-act="fwd" title="Adelante (Alt+→)"${this.fwd.length ? '' : ' disabled'}>▶</button><span class="crumbs">${crumbs}</span>`
       + (canF ? `<button data-act="follow" class="fol${on ? ' on' : ''}" title="Seguir: avisos y crónica propia (F)">${on ? '★ Siguiendo' : '☆ Seguir'}</button>` : '')
@@ -282,7 +282,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
         const node = (u, d) => {
           if (!D && L(u) === 0) return '';
           if (q && d > 0 && !m(u.name) && !m(PX.tongueAdj(u))) { let any = ''; for (const k of kids.get(u.id) || []) any += node(k, d + 1); return any; }
-          const lx = PX.lexOf(s, u);
+          const lx = PX.lexOf(s, u, false);
           const tag = u.dialect ? '<span class="tag dial">dialecto</span>' : u.tongueY ? '<span class="tag lang">lengua</span>' : '';
           const st = u.alive && u.cities > 0 ? `${Math.max(1, Math.round(u.pop / pop * 100))}% · ${u.cities} ciud.` : '<span class="muted">extinta</span>';
           let o = `<div class="ltree" style="padding-left:${6 + d * 14}px"><span class="lsw" style="background:${PX.langCss(s, u)}"></span><span class="grow">${this.ref({ k: 'u', id: u.id, n: PX.tongueName(u) })} ${tag}<br><span class="muted small">«${esc(lx.rey)}» rey · «${esc(lx.agua)}» agua · ${u.tongueY || u.founded}</span></span><span class="num">${st}</span></div>`;

@@ -701,7 +701,7 @@
     U.hacHTML = function (f) {
       const s = this.sim, E = f.eco; if (!E) return '';
       let h = `<h3>${ico('coin')} HACIENDA</h3>`;
-      const c = s.coinOf(f), x = X(s);
+      const c = s.coinOf(f), x = s.coinX;
       if (c) {
         const own = f.coin.union == null;
         h += `<div class="row"><span class="grow">Moneda</span><span class="num">${esc(cap1(c.art + c.name))} <span class="muted small">· ${METAL[c.metal]}${f.coin.debase >= 20 ? ' · envilecida ' + Math.round(f.coin.debase) + '%' : ''}</span></span></div>`;
@@ -712,7 +712,7 @@
           const u = s.coinUnions.find(q => q.alive && q.lead === f.id);
           if (u) h += `<div class="small">Su moneda rige en la unión con ${u.members.filter(id => id !== f.id).map(id => this.lf(s.factions[id])).join(', ')}.</div>`;
         }
-        if (x.intl && x.intl.f === f.id) h += '<div class="banner good">Su moneda es la moneda internacional del mundo</div>';
+        if (x?.intl?.f === f.id) h += '<div class="banner good">Su moneda es la moneda internacional del mundo</div>';
       }
       if (f.sys) h += `<div class="row"><span class="grow">Sistema económico</span><span class="num">${esc(cap1(SYS[f.sys].n))} <span class="muted small">· desde ${PX.fmtYear ? PX.fmtYear(f.sysY) : f.sysY}</span></span></div>`;
       h += bar('Inflación', E.infl, `${inflWord(E.infl)} · ${Math.round(E.infl)}`, colBad(E.infl));

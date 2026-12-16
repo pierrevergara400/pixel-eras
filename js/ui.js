@@ -114,7 +114,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
         if (act === 'fwd') this.forward();
         if (act === 'hist') { const i = +b.dataset.i; const r = this.hist[i]; if (r) { this.fwd.push(this.cur, ...this.hist.slice(i + 1).reverse()); this.hist.length = i; this.cur = r; this.rend.sel = r; this.renderInspector(); } }
         if (act === 'follow') this.toggleFollow(this.cur);
-        if (act === 'unfollow') { this.follow.delete(b.dataset.key); this.refresh(true); }
+        if (act === 'unfollow') { this.follow.delete(b.dataset.key); this.saveObserverPreferences?.(); this.refresh(true); }
         if (act === 'center') this.focusRef(this.cur);
         if (act === 'dead') { this.showDead = !this.showDead; this.refresh(true); }
         if (this.onAct) this.onAct(act, b);
@@ -178,6 +178,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
       else if (k === 'g') h = this.pGeo(s.geo[id]);
       else if (k === 'a') h = this.pArtifact(s.artifacts[id]);
       else if (k === 'm') h = this.pSite(s.sites[id]);
+      else if (this.observerCard) h = this.observerCard(k, id);
       // la fuente pixel de los títulos no tiene tildes
       el.innerHTML = back + h.replace(/<h3>([^<]*)<\/h3>/g, (m, t) => '<h3>' + t.normalize('NFD').replace(/[\u0300-\u036f]/g, '') + '</h3>');
       this.sectionize(el);
@@ -402,7 +403,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
         ['Fieles', fmtNum(r.followers)],
         ['Ciudades', String(r.cities)],
       ]);
-      const gods = s.pantheon(r);
+      const gods = s.pantheon(r, false);
       h += `<h3>${gods.length > 1 ? 'PANTEÓN' : 'DIVINIDAD'}</h3>` + gods.map(g => `<div class="row"><span class="grow">${g.main ? '☀ ' : g.foe ? '☾ ' : '· '}<b>${esc(g.n)}</b></span><span class="num">${esc(s.godTitle(g))}${g.main ? ' · supremo' : g.foe ? ' · enemigo' : ''}</span></div>`).join('');
       h += '<h3>DOGMAS</h3>' + r.tenets.map(t => `<span class="chip" title="${esc(PX.TENETS[t].d)}">${esc(PX.TENETS[t].n)}</span>`).join('');
       if (states.length) h += '<h3>RELIGIÓN OFICIAL DE</h3>' + states.map(f => `<div class="row">${this.lf(f)}</div>`).join('');
@@ -428,7 +429,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
         u.family != null && u.family !== u.id && s.cultures[u.family] && ['Familia', `${this.lu(s.cultures[u.family])} <span class="muted">(${s.cultures.filter(x => x.family === u.family).length} culturas)</span>`],
         ['Idioma', `<span class="muted">ej.: ${esc(m)}, ${esc(fe)}, ${esc(pl)}</span>`],
       ]);
-      h += '<h3>MITO DE ORIGEN</h3><div class="bio">' + s.mythOf(u).map(p => this.para(p)).join('') + '</div>';
+      h += '<h3>MITO DE ORIGEN</h3><div class="bio">' + s.mythOf(u, false).map(p => this.para(p)).join('') + '</div>';
       h += '<h3>COSTUMBRES</h3>' + u.traditions.map(t => `<span class="chip" title="${esc(PX.TRADITIONS[t].d)}">${esc(PX.TRADITIONS[t].n)}</span>`).join('');
       if (u.ethos) {
         h += '<h3>CARÁCTER</h3>' + ['guerra', 'fe', 'apertura', 'orden'].map(a => { const v = u.ethos[a], L = PX.ETHOS_AX[a]; return `<div class="row ethos"><span class="${v < -0.25 ? 'on' : 'muted'}" style="width:96px">${L[0]}</span><span class="grow"><span class="bar" style="position:relative;display:block;margin-top:0"><i style="position:absolute;left:${v < 0 ? 50 + v * 50 : 50}%;width:${Math.max(2, Math.abs(v) * 50)}%;background:${v < 0 ? 'var(--blue)' : 'var(--gold)'}"></i><i style="position:absolute;left:50%;width:1px;background:#666"></i></span></span><span class="${v > 0.25 ? 'on' : 'muted'}" style="width:96px;text-align:right">${L[1]}</span></div>`; }).join('');
@@ -442,7 +443,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
         if (kids.length) h += `<div class="row"><span class="muted" style="width:96px">Descendientes</span><span class="grow" style="white-space:normal">${kids.slice(0, 16).map(a => this.lu(a)).join(', ')}${kids.length > 16 ? ` y ${kids.length - 16} más` : ''}</span></div>`;
       }
       {
-        const lx = PX.lexOf(s, u), p = u.parent >= 0 ? s.cultures[u.parent] : null, plx = p ? PX.lexOf(s, p) : null;
+        const lx = PX.lexOf(s, u, false), p = u.parent >= 0 ? s.cultures[u.parent] : null, plx = p ? PX.lexOf(s, p, false) : null;
         const sis = s.cultures.filter(x => x.parent === u.id && x.tongueY);
         h += `<h3>LENGUA: ${esc(PX.tongueName(u).toUpperCase())}</h3>`;
         h += `<p class="small">${u.dialect ? 'Dialecto' : 'Lengua'} ${p ? `nacida del ${this.ref({ k: 'u', id: p.id, n: PX.tongueAdj(p) })} ${u.tongueY ? 'en el año ' + u.tongueY : ''}${u.splitWhy === 'mar' ? ', al otro lado del mar' : u.splitWhy === 'aislamiento' ? ', en el aislamiento' : u.splitWhy === 'frontera' ? ', tras una frontera' : u.splitWhy === 'lejania' ? ', en tierras lejanas' : ''}` : 'madre de su propia familia'}.</p>`;
@@ -508,8 +509,10 @@ var PX = globalThis.PX || (globalThis.PX = {});
       const refs = e.parts.filter(p => typeof p === 'object');
       const seen = new Set();
       let ctx = '';
+      const records = { p: s.chars, f: s.factions, w: s.wars, c: s.cities, r: s.religions };
       for (const p of refs) {
         const key = p.k + p.id; if (seen.has(key)) continue; seen.add(key);
+        if (records[p.k] && !records[p.k][p.id]) continue;
         if (p.k === 'p') { const ch = s.chars[p.id]; const bio = s.biography(ch); ctx += `<div class="ctx">${this.pp(ch, 'md')}<div>${this.lp(ch, true)}${bio[1] ? this.para(bio[1]) : this.para(bio[0])}</div></div>`; }
         else if (p.k === 'f') { const f = s.factions[p.id]; const ru = s.chars[f.ruler]; ctx += `<div class="ctx"><img class="flag" src="${PX.flagURL(f)}"><div>${this.lf(f)}<p>${PX.GOV[f.gov].n}, ${f.cities.length} ${f.cities.length === 1 ? 'ciudad' : 'ciudades'}, ${fmtNum(f.pop)} hab.${ru ? ' Gobierna ' + this.lp(ru, true) + '.' : ''}</p></div></div>`; }
         else if (p.k === 'w') { const w = s.wars[p.id]; if (w.why && w.why !== e.why) ctx += `<div class="ctx"><div>${this.lw(w)}<p>${esc(w.why)}</p></div></div>`; }
@@ -567,7 +570,10 @@ var PX = globalThis.PX || (globalThis.PX = {});
         if (Number.isSafeInteger(id) && id > 0) this.inspect({ k: 'e', id });
       };
     }
-    entryText(e) { return e._t || (e._t = e.parts.map(p => typeof p === 'string' ? p : p.n).join('').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')); }
+    entryText(e) {
+      if (PX.Observer) return PX.Observer.normalizedEvent(e);
+      return e.parts.map(p => typeof p === 'string' ? p : p.n).join('').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
     renderChronicle() {
       const s = this.sim; if (!s) return;
       const list = $('#chron-list');

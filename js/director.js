@@ -48,15 +48,15 @@
   };
 
   const D = G.director = {
-    on: localStorage.getItem('px-director') !== '0', // activo por defecto
+    mode: localStorage.getItem('px-director-mode') || (localStorage.getItem('px-director') === '1' ? 'cinema' : 'free'),
+    on: false,
     pauseOn: new Set(JSON.parse(localStorage.getItem('px-director-pause') || '["mio"]')),
     lastId: -1, queue: [], showing: null, lastShow: 0, resume: 0, fly: null,
     wide: localStorage.getItem('px-dir-wide') !== '0', // plano general entre momentos
     userT: 0, wideT: 0, snap: null, marks: null,
   };
-  // los momentos decisivos pausan por defecto, también en partidas con ajustes ya guardados
-  if (localStorage.getItem('px-director-v') !== '2') { D.pauseOn.add('epico'); localStorage.setItem('px-director-v', '2'); localStorage.setItem('px-director-pause', JSON.stringify([...D.pauseOn])); }
-  const save = () => { localStorage.setItem('px-dir-wide', D.wide ? '1' : '0'); localStorage.setItem('px-director', D.on ? '1' : '0'); localStorage.setItem('px-director-pause', JSON.stringify([...D.pauseOn])); };
+  D.on = D.mode !== 'free';
+  const save = () => { localStorage.setItem('px-dir-wide', D.wide ? '1' : '0'); localStorage.setItem('px-director', D.on ? '1' : '0'); localStorage.setItem('px-director-mode', D.mode); localStorage.setItem('px-director-pause', JSON.stringify([...D.pauseOn])); };
 
   // ───────── dónde ocurre
   function whereOf(s, e) {
@@ -177,16 +177,16 @@
     el.innerHTML = `<div class="dir-vis">${visualOf(s, e)}</div><div class="dir-body">
       <div class="dir-k">${m.mine ? '★ ' : ''}${m.K.n} <span>· ${PX.fmtYear(e.y)}</span></div>
       <div class="dir-t">${e.parts.map(p => G.ui.ref(p)).join('')}</div>
+      <a href="#" class="lk" data-k="e" data-id="${e.id}">Abrir historia</a>
       ${why ? `<div class="dir-why">${esc(why)}</div>` : ''}
       ${pause ? '<button class="dir-go" data-dir="go">Continuar ▶</button>' : '<div class="dir-bar"><i></i></div>'}
     </div>`;
     el.classList.remove('hidden', 'out'); el.classList.toggle('paused', !!pause);
     void el.offsetWidth; el.classList.add('in');
-    const w = whereOf(s, e); if (w) flyTo(w.c.x, w.c.y, w.z);
+    const w = D.mode === 'cinema' && whereOf(s, e); if (w) flyTo(w.c.x, w.c.y, w.z);
     D.showing = { m, t0: performance.now(), pause };
     D.lastShow = performance.now();
     if (pause) { D.resume = G.speed || D.resume || 20; G.setSpeed(0); }
-    else if (G.speed > 5) { D.resume = G.speed; G.setSpeed(1); } // se frena para leer
   }
   function close(go) {
     if (!D.showing) return;
@@ -196,13 +196,20 @@
     if ((go || !wasPause) && D.resume && G.speed <= 1) G.setSpeed(D.resume);
     D.resume = 0;
     // tras un cambio de fronteras, la cámara se aleja para enseñar lo que ha cambiado alrededor
-    if (D.wide && shown && TERR.has(shown.K.k) && performance.now() - D.userT > 4000) setTimeout(() => { if (!D.showing && D.on) pullBack(shown.e); }, 250);
+    if (D.mode === 'cinema' && D.wide && shown && TERR.has(shown.K.k) && performance.now() - D.userT > 4000) setTimeout(() => {
+      if (!D.showing && D.mode === 'cinema' && performance.now() - D.userT > 4000) pullBack(shown.e);
+    }, 250);
   }
 
   // ───────── el bucle del director
   const READ = 4200, GAP = 8000; // entre momento y momento, al menos 8 s a velocidad normal
-  setInterval(() => {
+  D.tick = () => {
     const s = G.sim; if (!s) return;
+    if (D.simRef !== s) {
+      D.simRef = s; D.lastId = s.nextEid - 1; D.fly = null; D.queue.length = 0; D.resume = 0; close();
+      snapNow(s); D.marks = null;
+    }
+    if (s.phaseStatus || s.yearFailure) return;
     // recoger momentos nuevos (por id: la crónica se recorta a veces)
     const ch = s.chron; let i = ch.length - 1;
     const fresh = [];
@@ -211,8 +218,12 @@
     if (D.lastId < 0) return;
     if (!D.on) { D.queue.length = 0; if (D.showing && !D.showing.pause) close(); return; }
     for (const e of fresh.reverse()) {
-      const c = classify(s, e); if (!c) continue;
-      const pause = (c.mine && D.pauseOn.has('mio')) || (c.K.cat && D.pauseOn.has(c.K.cat) && c.sc >= 6);
+      const record = s.historyArchive?.records.get(e.id);
+      const tied = record?.causes.some(id => G.ui.follow.has('e:' + id));
+      const c = classify(s, e) || (tied ? { K: { k: 'otro', n: 'CONTINÚA UN EPISODIO' }, sc: 8, mine: true } : null);
+      if (!c) continue;
+      if (tied) c.sc += 5;
+      const pause = D.mode === 'cinema' && ((c.mine && D.pauseOn.has('mio')) || (c.K.cat && D.pauseOn.has(c.K.cat) && c.sc >= 6));
       if (c.sc < 7.5 && !pause) continue;
       D.queue.push({ e, K: c.K, sc: c.sc + (pause ? 20 : 0), mine: c.mine, pause });
     }
@@ -224,15 +235,15 @@
       const bar = card && card.querySelector('.dir-bar i'); if (bar) bar.style.width = Math.max(0, 100 - (now - D.showing.t0) / READ * 100) + '%';
       return;
     }
-    if (D.simRef !== s) { D.simRef = s; snapNow(s); D.marks = null; }
     // plano general: si hace rato que no pasa nada, la cámara abre al mundo entero y marca lo que ha cambiado
-    if (D.wide && G.speed > 0 && !D.queue.length && now - (D.lastClose || 0) > 9000 && now - D.userT > 25000 && now - D.wideT > 30000 && G.rend.cam.z > fitZ() * 1.35) wideShot();
+    if (D.mode === 'cinema' && D.wide && G.speed > 0 && !D.queue.length && now - (D.lastClose || 0) > 9000 && now - D.userT > 25000 && now - D.wideT > 30000 && G.rend.cam.z > fitZ() * 1.35) wideShot();
     if (G.speed === 0 || !D.queue.length) return;
     const top = D.queue[0];
     if (now - (D.lastClose || 0) < (top.pause ? 3000 : GAP)) return;
     D.queue.shift();
     show(top, top.pause);
-  }, 120);
+  };
+  setInterval(D.tick, 120);
 
   // ───────── botón y opciones
   const bar = document.getElementById('speed');
@@ -245,15 +256,22 @@
   document.body.appendChild(pop);
   const paint = () => {
     btn.classList.toggle('on', D.on);
-    pop.innerHTML = '<div class="lg-t">Pausar en</div>' + Object.entries(CATS).map(([k, n]) => `<label><input type="checkbox" data-c="${k}"${D.pauseOn.has(k) ? ' checked' : ''}> ${n}</label>`).join('') +
-      '<div class="muted small">Sin pausa, el director solo frena el tiempo unos segundos.</div>' +
+    btn.dataset.mode = D.mode;
+    pop.innerHTML = '<label>Modo <select data-director-mode><option value="free">Observación libre</option><option value="featured">Historias destacadas</option><option value="cinema">Cinematográfico</option></select></label>' +
+      '<div class="lg-t">Pausas del modo cinematográfico</div>' + Object.entries(CATS).map(([k, n]) => `<label><input type="checkbox" data-c="${k}"${D.pauseOn.has(k) ? ' checked' : ''}> ${n}</label>`).join('') +
       `<div class="lg-t" style="margin-top:6px">Cámara</div><label><input type="checkbox" data-w="1"${D.wide ? ' checked' : ''}> Alejarse para ver las consecuencias y abrir el plano general entre momentos</label>`;
+    pop.querySelector('[data-director-mode]').value = D.mode;
   };
   paint();
-  const toggle = () => { D.on = !D.on; save(); paint(); if (!D.on) close(); };
+  D.setMode = mode => {
+    if (!['free', 'featured', 'cinema'].includes(mode)) return;
+    D.mode = mode; D.on = mode !== 'free'; D.fly = null; D.queue.length = 0; D.userT = performance.now();
+    close(true); save(); paint();
+  };
+  const toggle = () => D.setMode(D.on ? 'free' : 'featured');
   btn.onclick = toggle;
   opt.onclick = ev => { const r = opt.getBoundingClientRect(); pop.style.left = Math.max(4, r.right - 230) + 'px'; pop.style.top = (r.bottom + 4) + 'px'; pop.classList.toggle('hidden'); ev.stopPropagation(); };
-  pop.addEventListener('change', ev => { if (ev.target.dataset.w) { D.wide = ev.target.checked; save(); return; } const k = ev.target.dataset.c; if (!k) return; if (ev.target.checked) D.pauseOn.add(k); else D.pauseOn.delete(k); save(); });
+  pop.addEventListener('change', ev => { if (ev.target.hasAttribute('data-director-mode')) { D.setMode(ev.target.value); return; } if (ev.target.dataset.w) { D.wide = ev.target.checked; save(); return; } const k = ev.target.dataset.c; if (!k) return; if (ev.target.checked) D.pauseOn.add(k); else D.pauseOn.delete(k); save(); });
   document.addEventListener('click', ev => { if (!pop.contains(ev.target) && ev.target !== opt) pop.classList.add('hidden'); });
   window.addEventListener('keydown', ev => {
     if (ev.ctrlKey || ev.metaKey || ev.altKey || /INPUT|TEXTAREA/.test((ev.target.tagName || ''))) return;

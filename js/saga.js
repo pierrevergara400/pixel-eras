@@ -548,7 +548,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
   const DOMAINS = [['el cielo', 'del Cielo'], ['el mar', 'del Mar'], ['la guerra', 'de la Guerra'], ['la cosecha', 'de la Cosecha'], ['la muerte', 'de la Muerte'], ['el fuego', 'del Fuego'],
     ['los ríos', 'de los Ríos'], ['la caza', 'de la Caza'], ['la luna', 'de la Luna'], ['el sol', 'del Sol'], ['las tormentas', 'de las Tormentas'], ['el amor', 'del Amor'],
     ['la sabiduría', 'de la Sabiduría'], ['los caminos', 'de los Caminos'], ['la forja', 'de la Forja'], ['los sueños', 'de los Sueños']];
-  P.pantheon = function (rel) {
+  P.pantheon = function (rel, store = true) {
     if (rel._pantheon) return rel._pantheon;
     const R = new PX.Rand(rel.id * 7919 + 17);
     const cul = this.cultures[rel.culture] || this.cultures[0];
@@ -568,13 +568,13 @@ var PX = globalThis.PX || (globalThis.PX = {});
       }
     }
     if (has(rel.tenets, 'dualismo')) gods.push({ n: PX.Lang.male(L, R), female: false, dom: ['la oscuridad', 'de la Oscuridad'], foe: true });
-    rel._pantheon = gods;
+    if (store) rel._pantheon = gods;
     return gods;
   };
 
   P.godTitle = function (g) { return (g.female ? 'Diosa ' : 'Dios ') + g.dom[1]; };
 
-  P.mythOf = function (cul) {
+  P.mythOf = function (cul, store = true) {
     if (cul._myth) return cul._myth;
     const R = new PX.Rand(cul.id * 104729 + 3);
     const out = [];
@@ -599,7 +599,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
     out.push([`Por eso creen que ${dest}.`]);
     const ends = R.pick(['el mundo acabará cuando el último río se seque', 'un día el sol se cansará y los dioses harán un mundo nuevo', 'la serpiente del caos despertará al final de los tiempos', 'cuando se olvide el último nombre de sus antepasados, el mundo se desvanecerá']);
     out.push([`Sus sabios enseñan que ${ends}.`]);
-    cul._myth = out;
+    if (store) cul._myth = out;
     return out;
   };
 })();

@@ -1,0 +1,84 @@
+{
+  "tests": [
+    "El mundo de fondo arranca pausado",
+    "El fondo usa las extensiones completas",
+    "El modal funda el mismo mundo con la misma semilla",
+    "IndexedDB escribe y enumera la ranura aislada",
+    "IndexedDB conserva la proyección del mundo",
+    "El navegador carga el fixture V1",
+    "El fixture V1 reanuda en navegador",
+    "La ficha de paz muestra la declaración como causa verificada",
+    "El enlace navega al acontecimiento y muestra el vínculo inverso",
+    "La ficha expresa la ausencia",
+    "Atlas abre con sus categorías",
+    "La ficha personal sigue disponible",
+    "La genealogía abre y dibuja sus personajes",
+    "El Director cambia de estado con su control",
+    "El Cronista abre y muestra su contenido",
+    "El navegador conserva el vínculo causal al guardar y cargar",
+    "A/B · Fichas, favoritos y Director en modo de observación conservan la proyección",
+    "A · Estado extinto, fundación, gobernantes y sucesor por ID",
+    "B · Paginación causal tras la declaración de guerra",
+    "C · Artefacto, pérdida y recuperación enlazadas",
+    "D · Dinastía enlazada con su genealogía",
+    "E · Favorito y aviso real de pérdida",
+    "F · Comparación con fechas de capturas reales",
+    "G · Casilla y asentamientos consultables",
+    "H · Control de cámara devuelto sin alterar la velocidad previa",
+    "I · V1 consultable con causalidad previa desconocida",
+    "J · Guardado V2 conserva preferencias y enlaces causales",
+    "Descubrimiento de historias reales sin conocer IDs",
+    "Error de render no invalida la partida",
+    "El error de motor detiene la fase",
+    "El error crítico bloquea .pxe",
+    "La interfaz recupera el checkpoint válido"
+  ],
+  "historyTimings": {
+    "openMs": 17.5,
+    "navigateMs": 7
+  },
+  "observerTimings": {
+    "atlasSearchMs": 8.5,
+    "causalPageMs": 3.3,
+    "lineageMs": 1.4,
+    "epochsMs": 8,
+    "placeMs": 1.6,
+    "saveMs": 65.6,
+    "loadMs": 9,
+    "worlds": [
+      {
+        "size": "pequeno",
+        "width": 128,
+        "height": 96,
+        "generationMs": 33.80000001192093,
+        "drawMs": 2,
+        "searchMs": 0.09999996423721313,
+        "frameMs": 25,
+        "fps": 40,
+        "jsHeapBytes": 55288881
+      },
+      {
+        "size": "mediano",
+        "width": 180,
+        "height": 128,
+        "generationMs": 82.39999997615814,
+        "drawMs": 4.699999988079071,
+        "searchMs": 0.10000002384185791,
+        "frameMs": 16.658333333333342,
+        "fps": 60.03001500750372,
+        "jsHeapBytes": 61311568
+      },
+      {
+        "size": "grande",
+        "width": 256,
+        "height": 180,
+        "generationMs": 134,
+        "drawMs": 12.800000011920929,
+        "searchMs": 0.09999996423721313,
+        "frameMs": 16.658333333333303,
+        "fps": 60.03001500750386,
+        "jsHeapBytes": 86049977
+      }
+    ]
+  }
+}

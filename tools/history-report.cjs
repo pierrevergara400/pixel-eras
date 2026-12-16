@@ -127,4 +127,38 @@ function markdown(runs) {
   return lines.join("\n");
 }
 
-module.exports = { inspect, select, markdown };
+function dossierMarkdown(runs) {
+  const lines = ["# Dossier de mundo · Pixel Eras", "", "Resultados de una simulación. Las recomendaciones usan una heurística de selección. Los récords tienen la cobertura de su fuente.", ""];
+  for (const { dossier: d } of runs) {
+    lines.push("## " + d.world.scenario + " · semilla " + d.world.seed + " · año " + d.world.year, "",
+      "El índice recupera " + d.coverage.retained + " acontecimientos y " + d.coverage.summaries + " grupos de poda.", "", "### Estados y personajes", "");
+    for (const f of d.states) lines.push("- Estado f/" + f.id + " · " + f.name + " · " + f.peakCities + " ciudades en su pico.");
+    for (const [kind, rows] of Object.entries(d.people)) if (rows.length) lines.push("- " + kind + " · " + rows.map(p => p.name + " (p/" + p.id + ", " + p.value + ")").join(", ") + ".");
+    lines.push("", "### Récords observados", "");
+    for (const r of d.records) lines.push("- " + r.name + " · " + r.value + " " + r.unit + " · " + r.ref.k + "/" + r.ref.id + " · " + (r.from ?? "año desconocido") + "–" + (r.to ?? "año desconocido") + ". " + r.source + ".");
+    lines.push("", "### Guerras por duración registrada", "");
+    for (const war of d.wars) lines.push("- w/" + war.id + " · " + war.name + " · " + war.from + "–" + war.to + " · " + war.duration + " años." +
+      (war.treaty ? " Acuerdo " + war.treaty + "." : "") + (war.opening ? " Declaración #" + war.opening + "." : ""));
+    lines.push("", "### Continuidad patrimonial documentada", "", "Intervalo entre creación y última anotación disponible.", "");
+    for (const artifact of d.artifacts) lines.push("- a/" + artifact.id + " · " + artifact.name + " · " + artifact.created + "–" + artifact.lastMention + "." +
+      (artifact.records.length ? " Acontecimientos " + artifact.records.map(id => "#" + id).join(", ") + "." : " Sin acontecimiento consultable."));
+    lines.push("", "### Historias recomendadas", "");
+    for (const story of d.stories) {
+      lines.push("#### " + story.category + " · #" + story.episode.initial, "");
+      for (const node of story.episode.nodes) lines.push("- Año " + node.year + " · #" + node.id + " · " + node.text + (node.rule ? " Regla `" + node.rule + "`." : ""));
+      const links = story.episode.links.map(link => "#" + link.from + " → #" + link.to + " (" + link.status + ")");
+      lines.push("", links.length ? "Relaciones documentadas " + links.join(", ") + "." : "Sin aristas directas en este episodio.", "");
+      if (story.episode.gaps.length) lines.push("Lagunas " + story.episode.gaps.map(row => "#" + row.id + " " + row.status).join(", ") + ".", "");
+    }
+    lines.push("### Profundidad causal observada", "");
+    for (const item of d.deepEpisodes) lines.push("- #" + item.episode.initial + " · " + item.depth + " aristas en la cadena ascendente más larga observada. " +
+      item.episode.links.map(link => "#" + link.from + " → #" + link.to).join(", ") + ".");
+    lines.push("");
+    lines.push("### Cobertura por siglo", "", "| Años | Hechos conservados | Salidas agregadas | Grupos parciales |", "| --- | ---: | ---: | ---: |");
+    for (const p of d.periods) lines.push("| " + p.from + "–" + p.to + " | " + p.retained + " | " + p.pruned + " | " + p.partialBuckets + " |");
+    lines.push("");
+  }
+  return lines.join("\n");
+}
+
+module.exports = { inspect, select, markdown, dossierMarkdown };

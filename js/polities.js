@@ -19,14 +19,15 @@ var PX = globalThis.PX || (globalThis.PX = {});
   };
   PX.tongueName = u => { const a = PX.tongueAdj(u); return a.charAt(0).toUpperCase() + a.slice(1); };
   // vocabulario: las lenguas hijas heredan palabras transformadas (cognados)
-  PX.lexOf = function (s, u) {
+  PX.lexOf = function (s, u, store = true) {
     if (u.lex) return u.lex;
     const p = u.parent >= 0 ? s.cultures[u.parent] : null;
     const r = new PX.Rand(u.id * 7919 + 13);
     const lex = {};
-    if (p && p.lang && p.lang.C.length === u.lang.C.length) { const pl = PX.lexOf(s, p); for (const k of LEX) lex[k] = Lang.shift(pl[k], p.lang, u.lang); }
+    if (p && p.lang && p.lang.C.length === u.lang.C.length) { const pl = PX.lexOf(s, p, store); for (const k of LEX) lex[k] = Lang.shift(pl[k], p.lang, u.lang); }
     else for (const k of LEX) lex[k] = Lang.word(u.lang, r, 1, 2).toLowerCase();
-    return (u.lex = lex);
+    if (store) u.lex = lex;
+    return lex;
   };
   // colores de la capa Idioma: las lenguas hermanas comparten tono
   function rgb2hsl(c) {

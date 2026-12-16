@@ -174,7 +174,7 @@
   btn.innerHTML = '📜 <span class="lbl">Cronista</span>';
   $('#btn-saves').before(btn);
   const modal = document.createElement('div'); modal.id = 'cr-modal'; modal.className = 'hidden';
-  modal.innerHTML = '<div id="cr-box"><div class="cr-tabs"><button data-t="apuestas">🎲 Apuestas</button><button data-t="logros">🏆 Logros</button><button data-t="portadas">📰 Portadas</button><button class="x" data-t="x">✕</button></div><div id="cr-body"></div></div>';
+  modal.innerHTML = '<div id="cr-box"><div class="cr-tabs"><button data-t="apuestas">🎲 Apuestas</button><button data-t="logros">🏆 Logros</button><button data-t="portadas">📰 Portadas</button><button data-t="anuario">Anuario</button><button class="x" data-t="x">✕</button></div><div id="cr-body"></div></div>';
   document.body.appendChild(modal);
   const toast = document.createElement('div'); toast.id = 'cr-toast'; toast.className = 'hidden';
   const paper = document.createElement('div'); paper.id = 'cr-paper'; paper.className = 'hidden';
@@ -241,6 +241,7 @@
   function renderModal() {
     const s = G.sim; if (!s) return;
     modal.querySelectorAll('.cr-tabs [data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
+    if (tab === 'anuario' && PX.ObserverView) return PX.ObserverView.renderYearbook(G.ui, $('#cr-body'));
     $('#cr-body').innerHTML = tab === 'apuestas' ? betHTML(s) : tab === 'logros' ? achHTML() : papersHTML(s);
   }
   modal.addEventListener('click', e => {

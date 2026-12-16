@@ -12,6 +12,7 @@ const { values } = parseArgs({ options: {
   trial: { type: "string", default: "natural" }, json: { type: "string" }, csv: { type: "string" },
   compare: { type: "string" }, save: { type: "boolean" }, help: { type: "boolean" },
   "history-off": { type: "boolean" }, episodes: { type: "string" },
+  dossier: { type: "string" },
 } });
 const variants = new Set(["cruzada", "razon", "tirano", "errante"]);
 const demi = new Set(["guerra", "profeta", "mar", "libertador", "sabio"]);
@@ -172,6 +173,7 @@ async function run(config) {
   const historical = history.inspect(sim);
   historical.operations = phaseMetrics(Object.entries(sim.historyProfile).filter(([, samples]) => samples.length));
   const episodes = config.episodes ? history.select(sim, 8) : undefined;
+  const dossier = config.dossier ? PX.Observer.dossier(sim) : undefined;
   for (const issue of sim.auditGenealogy()) record("genealogy:" + issue.code, issue);
   const persistence = {};
   if (config.save && !failure) {
@@ -200,7 +202,7 @@ async function run(config) {
   }
   return { configuration: config, version: { format: PX.SAVE_FORMAT, rules: PX.RULES_VERSION },
     final, checkpoints, elapsedMs, phases, rss: { endMiB: rounded(measuredRssMiB()), sampledPeakMiB: rounded(rssPeakSample), processPeakKiB: process.resourceUsage().maxRSS },
-    history: historical, episodes, anomalyCounts, anomalyExamples, populationChecks, errors: engine.errors, failure, directedIntervention: injected, persistence, omittedScripts: engine.omittedScripts };
+    history: historical, episodes, dossier, anomalyCounts, anomalyExamples, populationChecks, errors: engine.errors, failure, directedIntervention: injected, persistence, omittedScripts: engine.omittedScripts };
 }
 
 function compare(run, prior) {
@@ -232,21 +234,21 @@ function csv(runs) {
 }
 
 (async () => {
-  if (values.help) return console.log("Pixel Eras Laboratory\nnode tools/laboratory.cjs --seed 42,43 --scenario continente --size pequeno --years 1000 --trial natural --save --json resultados.json --csv metricas.csv --compare archivo.json --episodes historias.md\nAñade --history-off para medir una ejecución equivalente sin archivo causal.");
+  if (values.help) return console.log("Pixel Eras Laboratory\nnode tools/laboratory.cjs --seed 42,43 --scenario continente --size pequeno --years 1000 --trial natural --save --json resultados.json --csv metricas.csv --compare archivo.json --episodes historias.md --dossier mundo.md\nAñade --history-off para medir una ejecución equivalente sin archivo causal.");
   const seeds = values.seed.split(",").map(Number), years = Number(values.years), trial = values.trial;
   if (values.seed.split(",").some(value => value.trim() === "") || seeds.some(n => !Number.isInteger(n) || n < 0 || n > 0xffffffff)
       || !Number.isInteger(years) || years < 1 || years > 10000 || !["natural", "no-resources", "hegemonia"].includes(trial)
         && !variants.has(trial) && !(trial.startsWith("demi:") && demi.has(trial.slice(5)))) throw new Error("Semilla, horizonte o ensayo inválido");
-  const configured = [values.json, values.csv, values.episodes].filter(Boolean);
+  const configured = [values.json, values.csv, values.episodes, values.dossier].filter(Boolean);
   if (configured.some((file, i) => fs.existsSync(file) || configured.findIndex(other => path.resolve(other) === path.resolve(file)) !== i)
       || values.json && path.extname(values.json).toLowerCase() !== ".json"
       || values.csv && path.extname(values.csv).toLowerCase() !== ".csv"
-      || values.episodes && path.extname(values.episodes).toLowerCase() !== ".md") throw new Error("Elige rutas nuevas con extensión .json, .csv o .md");
+      || [values.episodes, values.dossier].some(file => file && path.extname(file).toLowerCase() !== ".md")) throw new Error("Elige rutas nuevas con extensión .json, .csv o .md");
   const reference = values.compare ? JSON.parse(fs.readFileSync(values.compare, "utf8").replace(/^\uFEFF/, "")) : null;
   const runs = [];
   for (const seed of seeds) {
     const result = await run({ seed, scenario: values.scenario, size: values.size, years, trial, save: values.save || false,
-      history: !values["history-off"], episodes: !!values.episodes });
+      history: !values["history-off"], episodes: !!values.episodes, dossier: !!values.dossier });
     if (reference) result.comparison = compare(result, reference);
     runs.push(result);
   }
@@ -255,6 +257,7 @@ function csv(runs) {
   if (values.json) fs.writeFileSync(values.json, json, { flag: "wx" }); else process.stdout.write(json);
   if (values.csv) fs.writeFileSync(values.csv, csv(runs), { flag: "wx" });
   if (values.episodes) fs.writeFileSync(values.episodes, history.markdown(runs), { flag: "wx" });
+  if (values.dossier) fs.writeFileSync(values.dossier, history.dossierMarkdown(runs), { flag: "wx" });
   if (runs.some(r => r.failure || r.errors.length || r.persistence.error || r.persistence.sameDigest === false || r.persistence.sameNextYear === false
       || r.persistence.sameHistory === false || r.history.orderErrors)) process.exitCode = 1;
 })().catch(error => { console.error(error.stack || error); process.exitCode = 1; });

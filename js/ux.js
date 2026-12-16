@@ -23,28 +23,29 @@
   if (db && D) {
     db.innerHTML = '<span class="sw"><i></i></span> <span class="lbl">Director</span>';
     const paint = () => {
-      const on = db.classList.contains('on');
-      db.title = on ? 'Director ACTIVO: la cámara vuela a los grandes momentos y pausa en los decisivos. Pulsa (V) para pasar a simulación libre.' : 'Simulación libre: el mundo corre sin interrupciones. Pulsa (V) para activar el director.';
-      db.querySelector('.lbl').textContent = on ? 'Director' : 'Libre';
+      const mode = D.mode || (D.on ? 'cinema' : 'free');
+      db.title = mode === 'cinema' ? 'Modo cinematográfico · cámara y pausas según tus opciones'
+        : mode === 'featured' ? 'Historias destacadas · tarjetas sin movimiento de cámara' : 'Observación libre · pulsa V para activar las historias destacadas';
+      db.querySelector('.lbl').textContent = mode === 'cinema' ? 'Director' : mode === 'featured' ? 'Historias' : 'Libre';
     };
-    paint(); new MutationObserver(paint).observe(db, { attributes: true, attributeFilter: ['class'] });
+    paint(); new MutationObserver(paint).observe(db, { attributes: true, attributeFilter: ['class', 'data-mode'] });
   }
-  const setDirector = on => { if (D && !!D.on !== !!on && db) db.click(); };
 
   // ═════════ modo de juego al crear un mundo
   const opts = $('#modal .opts');
   if (opts) {
     const pick = document.createElement('div'); pick.className = 'mode-pick';
     pick.innerHTML = '<div class="mp-t">Cómo quieres verlo</div>' +
-      '<button data-m="dir"><b>🎬 Con director</b><span>La cámara te lleva a las grandes batallas, bodas y caídas de reinos, y pausa en los momentos decisivos para que los leas.</span></button>' +
-      '<button data-m="libre"><b>🌍 Simulación libre</b><span>El mundo corre solo, sin cámara ni pausas. Tú decides dónde mirar. Puedes cambiar en cualquier momento con <kbd>V</kbd>.</span></button>';
+      '<button data-m="free"><b>Observación libre</b><span>Tú eliges dónde mirar y cuándo pausar.</span></button>' +
+      '<button data-m="featured"><b>Historias destacadas</b><span>Recibe tarjetas y enlaces mientras conservas la cámara.</span></button>' +
+      '<button data-m="cinema"><b>Cinematográfico</b><span>El Director encuadra grandes momentos y respeta tus opciones de pausa.</span></button>';
     opts.before(pick);
-    let mode = D && D.on ? 'dir' : 'libre';
+    let mode = D?.mode || 'free';
     const paint = () => pick.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
     paint();
     pick.addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) { mode = b.dataset.m; paint(); } });
-    $('#btn-new').addEventListener('click', () => { mode = D && D.on ? 'dir' : 'libre'; paint(); });
-    $('#opt-start').addEventListener('click', () => { setDirector(mode === 'dir'); setTimeout(welcome, 400); });
+    $('#btn-new').addEventListener('click', () => { mode = D?.mode || 'free'; paint(); });
+    $('#opt-start').addEventListener('click', () => { D?.setMode(mode); setTimeout(welcome, 400); });
   }
 
   // ═════════ índice de secciones en las fichas
@@ -92,9 +93,9 @@
       <div class="wl-grid">
         <div><b>👁 Mira</b><span>Elige cuánto tiempo pasa por segundo (1–7): una semana, un mes, un año, un lustro, una década o un siglo. Espacio pausa.</span></div>
         <div><b>📖 Lee</b><span>Haz clic en cualquier ciudad, reino o persona del mapa o de la crónica: cada ficha cuenta su historia.</span></div>
-        <div><b>🎬 Director</b><span>Si está activo, la cámara vuela a los grandes momentos y pausa en los decisivos. <kbd>V</kbd> lo enciende y apaga.</span></div>
+        <div><b>🎬 Director</b><span>Activa historias destacadas con <kbd>V</kbd>. Elige cámara y pausas en el modo cinematográfico.</span></div>
         <div><b>✦ Destino</b><span>Ganas puntos con los siglos. Gástalos desde las fichas: una buena cosecha, un genio, un semidiós…</span></div>
-        <div><b>📜 Cronista</b><span>Apuesta qué reino dominará el mundo, colecciona logros y lee la portada de cada siglo (<kbd>C</kbd>).</span></div>
+        <div><b>📜 Cronista</b><span>Abre el anuario, compara dos épocas o lee la portada de un siglo (<kbd>C</kbd>).</span></div>
         <div><b>☆ Sigue</b><span>Sigue a un reino, una casa o un personaje para no perderte nada de su historia.</span></div>
       </div><div class="modal-actions"><button class="accent big" id="wl-go">Que empiece la historia</button></div></div>`;
     document.body.appendChild(m);

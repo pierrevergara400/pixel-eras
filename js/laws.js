@@ -320,7 +320,7 @@
   const insBefore = (h, mark, b) => { const i = h.indexOf(mark); return i >= 0 ? h.slice(0, i) + b + h.slice(i) : null; };
   if (U) {
     U.lawHTML = function (f) {
-      const s = this.sim, L = f.law; if (!L) return '';
+      const s = this.sim, L = f.law; if (!L) return '<h3>ORDEN LEGAL</h3><p class="muted">El Estado aún carece de un orden legal registrado.</p>';
       let h = '<h3>ORDEN LEGAL</h3>';
       if (L.cons && L.lim >= 2) h += `<div class="banner">Se rige por ${esc(L.cons.n)}</div>`;
       else if (L.susp) h += `<div class="banner" style="color:#e8964a">${esc(cap1(L.susp.n))}, suspendida desde ${fy(L.susp.y)}</div>`;
@@ -341,7 +341,7 @@
     const _pf = U.pFaction;
     U.pFaction = function (f) {
       const h = _pf.call(this, f); if (!f || !f.alive) return h;
-      try { if (!f.law) this.sim.lawOf(f); const b = this.lawHTML(f); if (!b) return h; return insBefore(h, '<h3>SABER', b) || insBefore(h, '<h3>CIUDADES', b) || h + b; } catch (e) { console.error(e); return h; }
+      try { const b = this.lawHTML(f); return insBefore(h, '<h3>SABER', b) || insBefore(h, '<h3>CIUDADES', b) || h + b; } catch (e) { console.error(e); return h; }
     };
     const _pc = U.pCity;
     U.pCity = function (c) {

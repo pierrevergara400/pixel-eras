@@ -1,0 +1,612 @@
+{
+  "laboratory": "Pixel Eras",
+  "node": "v24.24.0",
+  "runs": [
+    {
+      "configuration": {
+        "seed": 42,
+        "scenario": "continente",
+        "size": "grande",
+        "years": 1000,
+        "trial": "natural",
+        "save": true,
+        "history": true,
+        "episodes": false,
+        "dossier": false
+      },
+      "version": {
+        "format": 2,
+        "rules": 2
+      },
+      "final": {
+        "year": 1000,
+        "rng": -1533808839,
+        "digest": "e1a2b7536d2edec2e7627bdf2b3cb7215fd45903690986c2933ce026debd3691",
+        "population": 103101.56169073354,
+        "populationByState": [
+          {
+            "id": 0,
+            "name": "Reino de Nichae",
+            "cities": 45,
+            "population": 16579.74068609648,
+            "era": 2,
+            "controlledTiles": 687
+          },
+          {
+            "id": 1,
+            "name": "Reino de Khe",
+            "cities": 50,
+            "population": 16562.729340670747,
+            "era": 3,
+            "controlledTiles": 732
+          },
+          {
+            "id": 2,
+            "name": "Imperio de Phaimaa",
+            "cities": 23,
+            "population": 9806.423667171724,
+            "era": 3,
+            "controlledTiles": 379
+          },
+          {
+            "id": 3,
+            "name": "Reino Unido de Ruusul y Seihum",
+            "cities": 19,
+            "population": 7687.513376161393,
+            "era": 2,
+            "controlledTiles": 275
+          },
+          {
+            "id": 4,
+            "name": "Reino Solar de Kaigrul",
+            "cities": 18,
+            "population": 9545.43743227684,
+            "era": 2,
+            "controlledTiles": 360
+          },
+          {
+            "id": 6,
+            "name": "Reino de Lombau",
+            "cities": 13,
+            "population": 4490.989126648419,
+            "era": 2,
+            "controlledTiles": 198
+          },
+          {
+            "id": 8,
+            "name": "Reino de Juuhpolis",
+            "cities": 6,
+            "population": 970.9566974451869,
+            "era": 2,
+            "controlledTiles": 66
+          },
+          {
+            "id": 14,
+            "name": "Reino de Phaphis",
+            "cities": 17,
+            "population": 6549.7459526641305,
+            "era": 2,
+            "controlledTiles": 297
+          },
+          {
+            "id": 16,
+            "name": "Ducado de Zaimbund",
+            "cities": 3,
+            "population": 466.4314255761716,
+            "era": 2,
+            "controlledTiles": 39
+          },
+          {
+            "id": 20,
+            "name": "Ducado de Aeph",
+            "cities": 3,
+            "population": 299.4619772307549,
+            "era": 2,
+            "controlledTiles": 37
+          },
+          {
+            "id": 22,
+            "name": "Ducado de Vau",
+            "cities": 10,
+            "population": 5537.362478876916,
+            "era": 2,
+            "controlledTiles": 204
+          },
+          {
+            "id": 26,
+            "name": "Ducado de Dra",
+            "cities": 3,
+            "population": 732.5048783764308,
+            "era": 2,
+            "controlledTiles": 34
+          },
+          {
+            "id": 28,
+            "name": "Reino de Chaibos-Traabos",
+            "cities": 17,
+            "population": 2994.6563905331423,
+            "era": 2,
+            "controlledTiles": 171
+          },
+          {
+            "id": 33,
+            "name": "Ducado de Leelis",
+            "cities": 3,
+            "population": 945.3054782078336,
+            "era": 2,
+            "controlledTiles": 55
+          },
+          {
+            "id": 41,
+            "name": "Ducado de Quuskuuj",
+            "cities": 3,
+            "population": 234.673327068748,
+            "era": 2,
+            "controlledTiles": 27
+          },
+          {
+            "id": 44,
+            "name": "Ducado de Math",
+            "cities": 4,
+            "population": 842.7685347125579,
+            "era": 3,
+            "controlledTiles": 62
+          },
+          {
+            "id": 45,
+            "name": "Ducado de Triabar",
+            "cities": 8,
+            "population": 2592.858687763182,
+            "era": 3,
+            "controlledTiles": 126
+          },
+          {
+            "id": 46,
+            "name": "Ducado de Breur",
+            "cities": 4,
+            "population": 382.58389625472995,
+            "era": 2,
+            "controlledTiles": 79
+          },
+          {
+            "id": 47,
+            "name": "Ducado de Uchaatlan",
+            "cities": 3,
+            "population": 1882.5785639214305,
+            "era": 2,
+            "controlledTiles": 63
+          },
+          {
+            "id": 48,
+            "name": "Ducado de Grul",
+            "cities": 5,
+            "population": 1208.0688749203025,
+            "era": 2,
+            "controlledTiles": 98
+          },
+          {
+            "id": 49,
+            "name": "Ducado de Quodrepolis",
+            "cities": 1,
+            "population": 47.54561191163713,
+            "era": 2,
+            "controlledTiles": 9
+          },
+          {
+            "id": 52,
+            "name": "Reino de Traikh",
+            "cities": 16,
+            "population": 12458.464177913376,
+            "era": 3,
+            "controlledTiles": 344
+          },
+          {
+            "id": 54,
+            "name": "Ducado de Reokis",
+            "cities": 3,
+            "population": 211.32318685319078,
+            "era": 2,
+            "controlledTiles": 31
+          },
+          {
+            "id": 55,
+            "name": "Ducado de Yoach",
+            "cities": 3,
+            "population": 71.43792147819644,
+            "era": 2,
+            "controlledTiles": 13
+          }
+        ],
+        "cities": [
+          280,
+          280
+        ],
+        "states": [
+          24,
+          57
+        ],
+        "concentrationCities": 0.17857142857142858,
+        "concentrationTiles": 0.16689466484268126,
+        "concentrationPopulation": 0.1608097919586277,
+        "wars": [
+          2,
+          26
+        ],
+        "warDuration": {
+          "completed": 24,
+          "mean": 7.5,
+          "max": 23
+        },
+        "cultures": [
+          9,
+          13
+        ],
+        "religions": [
+          14,
+          21
+        ],
+        "characters": [
+          470,
+          4969
+        ],
+        "houses": 491,
+        "populationInTransit": 0,
+        "institutions": {
+          "merchantHouses": [
+            4,
+            4
+          ],
+          "schools": 0,
+          "banks": 10,
+          "museums": 0,
+          "urbanHistoricalRecords": 0
+        },
+        "era": [
+          3,
+          3
+        ],
+        "eventSerial": 3161,
+        "chronicle": 3161,
+        "eventAnchors": 592,
+        "mythic": {
+          "natural": [],
+          "directed": []
+        },
+        "state": "active"
+      },
+      "checkpoints": [
+        {
+          "year": 100,
+          "rng": 1074601020,
+          "digest": "597a871132a6d5c114fc8e5dda6bb683523b15faff48064daef4c5b3868802dc",
+          "population": 296.4787821628606,
+          "cities": [
+            5,
+            5
+          ],
+          "states": [
+            5,
+            5
+          ],
+          "concentrationCities": 0.2,
+          "concentrationTiles": 0.2,
+          "concentrationPopulation": 0.20913745897536967,
+          "wars": [
+            0,
+            0
+          ],
+          "warDuration": {
+            "completed": 0,
+            "mean": null,
+            "max": 0
+          },
+          "cultures": [
+            5,
+            5
+          ],
+          "religions": [
+            5,
+            5
+          ],
+          "characters": [
+            142,
+            293
+          ],
+          "houses": 40,
+          "populationInTransit": 0,
+          "institutions": {
+            "merchantHouses": [
+              0,
+              0
+            ],
+            "schools": 0,
+            "banks": 0,
+            "museums": 0,
+            "urbanHistoricalRecords": 0
+          },
+          "era": [
+            0,
+            0
+          ],
+          "eventSerial": 75,
+          "chronicle": 75,
+          "eventAnchors": 13,
+          "mythic": {
+            "natural": [],
+            "directed": []
+          },
+          "state": "active"
+        },
+        {
+          "year": 500,
+          "rng": -27848277,
+          "digest": "a21ad6235647e7972f72b47d1e1af2323906354fbe0044d63a19a5566b1bc0e3",
+          "population": 10354.098610227154,
+          "cities": [
+            49,
+            49
+          ],
+          "states": [
+            7,
+            7
+          ],
+          "concentrationCities": 0.2857142857142857,
+          "concentrationTiles": 0.21885521885521886,
+          "concentrationPopulation": 0.2272320768568669,
+          "wars": [
+            0,
+            0
+          ],
+          "warDuration": {
+            "completed": 0,
+            "mean": null,
+            "max": 0
+          },
+          "cultures": [
+            5,
+            5
+          ],
+          "religions": [
+            5,
+            6
+          ],
+          "characters": [
+            93,
+            1378
+          ],
+          "houses": 157,
+          "populationInTransit": 0,
+          "institutions": {
+            "merchantHouses": [
+              2,
+              2
+            ],
+            "schools": 0,
+            "banks": 0,
+            "museums": 0,
+            "urbanHistoricalRecords": 0
+          },
+          "era": [
+            1,
+            1
+          ],
+          "eventSerial": 591,
+          "chronicle": 591,
+          "eventAnchors": 118,
+          "mythic": {
+            "natural": [],
+            "directed": []
+          },
+          "state": "active"
+        }
+      ],
+      "elapsedMs": 11544.068,
+      "phases": {
+        "territorio": {
+          "count": 999,
+          "totalMs": 2693.556,
+          "p50Ms": 2.541,
+          "p95Ms": 5.745,
+          "maxMs": 9.515
+        },
+        "ciudades": {
+          "count": 999,
+          "totalMs": 863.708,
+          "p50Ms": 0.638,
+          "p95Ms": 2.373,
+          "maxMs": 6.323
+        },
+        "estados": {
+          "count": 999,
+          "totalMs": 971.988,
+          "p50Ms": 0.751,
+          "p95Ms": 2.282,
+          "maxMs": 4.55
+        },
+        "personajes": {
+          "count": 999,
+          "totalMs": 1498.488,
+          "p50Ms": 1.236,
+          "p95Ms": 3.414,
+          "maxMs": 7.006
+        },
+        "vecinos": {
+          "count": 999,
+          "totalMs": 153.003,
+          "p50Ms": 0.001,
+          "p95Ms": 1.372,
+          "maxMs": 3.054
+        },
+        "diplomacia": {
+          "count": 999,
+          "totalMs": 122.433,
+          "p50Ms": 0.055,
+          "p95Ms": 0.387,
+          "maxMs": 1.622
+        },
+        "guerras": {
+          "count": 999,
+          "totalMs": 164.262,
+          "p50Ms": 0.004,
+          "p95Ms": 0.541,
+          "maxMs": 25.408
+        },
+        "ejercitos": {
+          "count": 999,
+          "totalMs": 115.927,
+          "p50Ms": 0.012,
+          "p95Ms": 0.496,
+          "maxMs": 2.948
+        },
+        "rutas": {
+          "count": 999,
+          "totalMs": 437.056,
+          "p50Ms": 0.001,
+          "p95Ms": 3.582,
+          "maxMs": 12.788
+        },
+        "comercio": {
+          "count": 999,
+          "totalMs": 171.31,
+          "p50Ms": 0.143,
+          "p95Ms": 0.412,
+          "maxMs": 1.447
+        },
+        "paisaje": {
+          "count": 999,
+          "totalMs": 1018.955,
+          "p50Ms": 0.004,
+          "p95Ms": 8.461,
+          "maxMs": 19.322
+        },
+        "saga": {
+          "count": 999,
+          "totalMs": 3039.098,
+          "p50Ms": 2.367,
+          "p95Ms": 7.989,
+          "maxMs": 34.81
+        },
+        "cierre": {
+          "count": 999,
+          "totalMs": 87.653,
+          "p50Ms": 0.066,
+          "p95Ms": 0.187,
+          "maxMs": 4.616
+        }
+      },
+      "rss": {
+        "endMiB": 307.66,
+        "sampledPeakMiB": 192.465,
+        "processPeakKiB": 335676
+      },
+      "history": {
+        "enabled": true,
+        "since": 1,
+        "records": 561,
+        "anchors": 592,
+        "edges": 86,
+        "valid": 86,
+        "absent": 0,
+        "retracted": 0,
+        "orderErrors": 0,
+        "maximumDepth": 1,
+        "withEffects": 26,
+        "entities": 712,
+        "legacies": 0,
+        "metadataBytes": 257197,
+        "summaries": 0,
+        "summarizedEvents": 0,
+        "coverage": {
+          "fundacion": {
+            "active": 275,
+            "structured": 0,
+            "summarized": 0
+          },
+          "cultura": {
+            "active": 333,
+            "structured": 1,
+            "summarized": 0
+          },
+          "dinastia": {
+            "active": 1752,
+            "structured": 439,
+            "summarized": 0
+          },
+          "tecnologia": {
+            "active": 133,
+            "structured": 0,
+            "summarized": 0
+          },
+          "politica": {
+            "active": 202,
+            "structured": 0,
+            "summarized": 0
+          },
+          "desastre": {
+            "active": 61,
+            "structured": 0,
+            "summarized": 0
+          },
+          "religion": {
+            "active": 53,
+            "structured": 0,
+            "summarized": 0
+          },
+          "diplomacia": {
+            "active": 137,
+            "structured": 0,
+            "summarized": 0
+          },
+          "guerra": {
+            "active": 215,
+            "structured": 121,
+            "summarized": 0
+          }
+        },
+        "pathLengths": {
+          "0": 475,
+          "1": 86
+        },
+        "query": {
+          "count": 400,
+          "lookupMs": 0.221,
+          "expandColdMs": 1.135,
+          "expandWarmMs": 0.682
+        },
+        "operations": {
+          "confirm": {
+            "count": 368,
+            "totalMs": 3.523,
+            "p50Ms": 0.008,
+            "p95Ms": 0.018,
+            "maxMs": 0.067
+          }
+        }
+      },
+      "anomalyCounts": {},
+      "anomalyExamples": {},
+      "populationChecks": {
+        "moves": 36,
+        "conurbations": 0,
+        "nomadPulses": 999
+      },
+      "errors": [],
+      "directedIntervention": null,
+      "persistence": {
+        "bytes": 1405282,
+        "saveMs": 663.634,
+        "encodeMs": 467.364,
+        "gzipMs": 196.123,
+        "loadMs": 430.698,
+        "sameDigest": true,
+        "sameHistory": true,
+        "sameNextYear": true
+      },
+      "omittedScripts": [
+        "js/main.js",
+        "js/director.js",
+        "js/ux.js"
+      ]
+    }
+  ]
+}
