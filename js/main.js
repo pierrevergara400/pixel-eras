@@ -24,21 +24,31 @@
   $('#opt-size').innerHTML = Object.entries(PX.SIZES).map(([k, s]) => `<option value="${k}"${k === 'mediano' ? ' selected' : ''}>${s.n}</option>`).join('');
   const randSeed = () => String(Math.floor(Math.random() * 1e8));
   $('#opt-seed').value = randSeed();
+  const detail = $('#opt-detail');
+  const mapDetail = localStorage.getItem('px-map-detail');
+  detail.value = ['full', 'balanced', 'fast'].includes(mapDetail) ? mapDetail : 'balanced';
+  rend.detail = detail.value;
+  detail.onchange = () => { rend.detail = detail.value; localStorage.setItem('px-map-detail', detail.value); };
+  $('#opt-complete').onclick = () => {
+    for (const id of ['strategy', 'institutions', 'environment', 'works', 'mythology']) $('#opt-' + id).value = 'active';
+  };
   $('#opt-dice').onclick = () => { $('#opt-seed').value = randSeed(); };
   $('#btn-new').onclick = () => { G.prevSpeed = G.speed; setSpeed(0); $('#opt-cancel').classList.remove('hidden'); $('#modal').classList.remove('hidden'); };
   $('#opt-cancel').onclick = () => { $('#modal').classList.add('hidden'); setSpeed(G.prevSpeed || DEFAULT_SPEED); };
   $('#opt-start').onclick = () => {
     const seedTxt = $('#opt-seed').value.trim() || randSeed();
     const seed = /^\d+$/.test(seedTxt) ? (+seedTxt >>> 0) : PX.hashStr(seedTxt);
-    start(G.scKey, seed, $('#opt-size').value, +$('#opt-years').value, $('#opt-strategy')?.value, $('#opt-institutions')?.value, $('#opt-environment')?.value);
+    start(G.scKey, seed, $('#opt-size').value, +$('#opt-years').value, $('#opt-strategy')?.value, $('#opt-institutions')?.value, $('#opt-environment')?.value, $('#opt-works')?.value, $('#opt-mythology')?.value);
     $('#modal').classList.add('hidden');
   };
 
-  function start(scKey, seed, size, limit, strategy = 'off', institutions = 'off', environment = 'off') {
-    const sim = PX.createSimulation(scKey, seed, size);
+  function start(scKey, seed, size, limit, strategy = 'off', institutions = 'off', environment = 'off', works = 'off', mythology = 'active') {
+    const sim = PX.createSimulation(scKey, seed, size, { partII: true });
     sim.setStrategyMode?.(strategy);
     sim.setInstitutionMode?.(institutions, PX.Institutions.families);
     sim.setEnvironmentMode?.(environment);
+    sim.setGreatWorksMode?.(works);
+    sim.setMythologyMode?.(mythology);
     G.sim = sim; G.limit = limit; G.acc = 0; G.lastYearUI = -1; G.lastAuto = sim.year;
     G.phase = null; G.recovery = null;
     rend.attach(sim);

@@ -25,8 +25,8 @@
     const out = [];
     for (let i = this.chron.length - 1; i >= 0; i--) {
       const e = this.chron[i]; if (e.y < y0) break;
-      if (e.y > y1 || e.imp < 3) continue;
-      const t = txt(e); let sc = e.imp * 3;
+      if (e.y > y1 || e.imp < 3 && !e.heritageRecognition) continue;
+      const t = txt(e); let sc = e.imp * 3 + (e.supernaturalFact ? 5 : e.heritageRecognition ? 4 : 0);
       for (const [re, v] of SCORE) if (re.test(t)) { sc += v; break; }
       out.push({ e, sc });
     }
@@ -135,7 +135,7 @@
 .ach.on .ic-t { filter: none; }
 .ach:not(.on) b { color: #8a8070; }
 .ach .muted { font-size: 12px; }
-#cr-toast { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); z-index: 22; background: linear-gradient(#2a2112, #17120a); border: 2px solid var(--gold); outline: 2px solid #000;
+#cr-toast { position: absolute; right: 12px; bottom: 42px; pointer-events: none; z-index: 3; background: linear-gradient(#2a2112, #17120a); border: 2px solid var(--gold); outline: 2px solid #000;
   box-shadow: 4px 6px 0 #000a; padding: 8px 16px; display: flex; gap: 10px; align-items: center; pointer-events: none; animation: crIn .4s; }
 #cr-toast .t1 { color: var(--gold); font-size: 12px; letter-spacing: 2px; }
 @keyframes crIn { from { opacity: 0; transform: translate(-50%, -12px); } }

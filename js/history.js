@@ -25,19 +25,27 @@ var PX = globalThis.PX || (globalThis.PX = {});
     out.push(prev, run);
     const names = {};
     for (let i = 0; i < out.length; i += 2) if (out[i] >= 0 && !names[out[i]]) names[out[i]] = this.factions[out[i]].name;
-    this.mapHist.push({ y: this.year, rle: Int32Array.from(out), names });
+    const map = { y: this.year, rle: Int32Array.from(out), names };
+    if (this.renaissanceII) {
+      map.urban = this.cities.filter(c => c.alive).map(c => ({ id: c.id, faction: c.faction, level: c.level,
+        era: this.factions[c.faction].era, capital: this.factions[c.faction].capital === c.id, culture: c.culture,
+        religion: c.religion, language: PX.tongueName?.(this.cultures[c.culture]) ?? null }));
+      map.institutions = (this.institutions?.rows || []).filter(r => r.status === 'active').map(r => [r.id, r.seat, r.type]);
+      map.works = (this.greatWorks?.rows || []).filter(p => p.status !== 'destroyed').map(p => [p.id, p.city, p.status]);
+    }
+    this.mapHist.push(map);
   };
   P.mapAt = function (y) {
     const H = this.mapHist; if (!H || !H.length) return null;
     let best = H[0]; for (const m of H) if (m.y <= y) best = m; else break;
     if (best._keys) return best;
-    const keys = new Int16Array(this.cityOf.length);
+    const keys = new Int32Array(this.cityOf.length);
     let t = 0; const r = best.rle;
     for (let i = 0; i < r.length; i += 2) { keys.fill(r[i], t, t + r[i + 1]); t += r[i + 1]; }
-    best._keys = keys;
+    Object.defineProperty(best, '_keys', { value: keys, configurable: true });
     // sólo guardamos descomprimidos los dos últimos mapas consultados
     this._mapCache = (this._mapCache || []).filter(m => m !== best).concat([best]);
-    while (this._mapCache.length > 2) delete this._mapCache.shift()._keys;
+    while (this._mapCache.length > 2) { const old = this._mapCache.shift(); delete old._keys; delete old._urban; }
     return best;
   };
   P.recordPowers = function () {

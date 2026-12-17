@@ -217,6 +217,17 @@
     for (const l of h.loans.slice()) {
       if (h.loans.indexOf(l) < 0) continue;
       const f = this.factions[l.f];
+      if (l.project != null) {
+        if (!f?.alive) { closeWorkLoan(l, y, 'extinción del deudor'); rm(l); continue; }
+        const due = Math.min(l.amt, l.principal / 6);
+        const paid = Math.min(due, Math.max(0, f.gold - 30));
+        f.gold -= paid; h.wealth += paid; l.paid += paid; l.amt = Math.max(0, l.amt - paid);
+        if (l.amt < 1e-8) { l.amt = 0; closeWorkLoan(l, y, 'amortizado'); rm(l); continue; }
+        l.missed = paid + 1e-8 < due ? l.missed + 1 : 0;
+        if (l.missed === 2 && !l.extended) { l.extended = y; l.missed = 0; }
+        else if (l.missed >= 2 && l.extended) { closeWorkLoan(l, y, 'impago'); rm(l); f.noCredit = Math.max(f.noCredit || 0, y + 20); }
+        continue;
+      }
       if (!f || !f.alive) { rm(l); continue; }
       const ru = this.chars[f.ruler], sponsored = ru && ru.sponsor === h.id;
       const due = l.amt * 0.2 + (l.arr || 0);
@@ -327,6 +338,30 @@
     }
   };
 
+  function closeWorkLoan(loan, year, result) {
+    loan.status = result;
+    loan.ended = year;
+    loan.loss = loan.amt;
+  }
+  P.workCredit = function (work, state, city, shortage, purpose) {
+    if (!this.renaissanceII || !(shortage > 0) || shortage > 24 || state.brokeUntil > this.year ||
+      state.noCredit > this.year || work.contracts?.some(loan => loan.status === 'vigente')) return false;
+    const debt = this.debtOf(state);
+    if (debt.tot + shortage > Math.max(35, state.income * 8)) return false;
+    const house = H2(this).find(h => h.alive && h.wealth >= 65 + shortage && h.wealth * 0.15 >= shortage &&
+      (!h.banned[state.id] || this.year - h.banned[state.id] >= 80) &&
+      (h.seat === city.id || h.branches.includes(city.id)));
+    if (!house || this.institutionCredit?.(house, state, shortage, debt)) return false;
+    const loan = { id: work.contracts?.length || 0, f: state.id, amt: shortage, y: this.year,
+      project: work.id, lender: house.id, principal: shortage, paid: 0, purpose, missed: 0, status: 'vigente' };
+    house.wealth -= shortage;
+    state.gold += shortage;
+    house.loans.push(loan);
+    (work.contracts ||= []).push(loan);
+    this.institutionCreditGranted?.(house, state, shortage);
+    return true;
+  };
+
   P.houseLend = function (h) {
     const y = this.year, r = this.rng, sf = seatF(this, h);
     const cands = [];
@@ -413,6 +448,7 @@
     const take = h.wealth * 0.6;
     f.gold += take; h.wealth -= take; h.rep = Math.max(0, h.rep - 20); h.infl = Math.max(0, h.infl - 15);
     h.banned[f.id] = y;
+    for (const l of h.loans) if (l.f === f.id && l.project != null) closeWorkLoan(l, y, 'expropiado');
     h.loans = h.loans.filter(l => l.f !== f.id);
     note(h, `${ru.name} la expropia`, y);
     const head = this.chars[h.head];
@@ -429,6 +465,7 @@
     a.wealth += Math.max(0, b.wealth) * 0.9;
     for (const id of b.branches) if (!has(a.branches, id)) a.branches.push(id);
     for (const id of b.ports) if (!has(a.ports, id)) a.ports.push(id);
+    for (const loan of b.loans) if (loan.project != null) loan.lender = a.id;
     a.loans = a.loans.concat(b.loans);
     a.army = Math.min(8, a.army + Math.floor(b.army / 2));
     a.rep = Math.max(a.rep, b.rep * 0.8);
@@ -443,6 +480,7 @@
 
   P.closeHouse = function (h, how, loud) {
     const y = this.year;
+    for (const l of h.loans) if (l.project != null) closeWorkLoan(l, y, 'cierre del acreedor');
     h.alive = false; h.endY = y; h.endHow = how; h.loans = []; h.ports = [];
     this.institutionHouseClosed?.(h);
     note(h, `La casa ${how}`, y);
@@ -458,6 +496,7 @@
     const hit = new Set([...debtors, ...abroad]); hit.delete(home);
     const N = hit.size;
     const biggest = h.peak >= 400 && H.every(o => o === h || o.peak <= h.peak);
+    for (const l of h.loans) if (l.project != null) closeWorkLoan(l, y, 'quiebra del acreedor');
     h.alive = false; h.endY = y; h.endHow = 'quiebra'; h.loans = []; h.ports = []; h.wealth = 0;
     this.institutionHouseClosed?.(h);
     note(h, 'Quiebra', y);
@@ -476,6 +515,7 @@
     const y = this.year, r = this.rng;
     const ls = h.loans.filter(l => l.f === f.id); if (!ls.length) return;
     const amt = ls.reduce((a, l) => a + l.amt, 0);
+    for (const l of ls) if (l.project != null) closeWorkLoan(l, y, 'impago soberano');
     h.loans = h.loans.filter(l => l.f !== f.id);
     f.sovDefault = y; f.noCredit = y + 25; h.banned[f.id] = y;
     f.decay = Math.min(1, (f.decay || 0) + 0.02);
@@ -565,7 +605,10 @@
             const l = h.loans[i]; if (l.f !== A.id) continue;
             const paid = Math.min(A.gold * 0.5, l.amt); if (paid <= 0) continue;
             A.gold -= paid; h.wealth += paid; l.amt -= paid; got += paid;
-            if (l.amt < 5) h.loans.splice(i, 1);
+            if (l.project != null) {
+              l.paid += paid;
+              if (l.amt < 1e-8) { l.amt = 0; closeWorkLoan(l, this.year, 'amortizado'); h.loans.splice(i, 1); }
+            } else if (l.amt < 5) h.loans.splice(i, 1);
           }
           if (got > 0) { h.banned[A.id] = this.year; if (got >= 200 && this.hgap('call', 30)) this.hlog(1, 'diplomacia', [...this.ah2(h, true), ' reclama de golpe sus deudas ', AF(this, A), this.rf(A), ', que ataca a su ciudad: ', fmt(got), ' monedas.']); }
         }

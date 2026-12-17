@@ -15,6 +15,9 @@ const screenshotPrefix = process.argv[3] && !process.argv[3].startsWith("--") ? 
 const onlyStrategy = process.argv.includes("--strategy-screenshots");
 const onlyInstitutions = process.argv.includes("--institution-screenshots");
 const onlyEnvironment = process.argv.includes("--environment-screenshots");
+const onlyWorks = process.argv.includes("--works-screenshots");
+const onlyRenaissance = process.argv.includes("--renaissance-screenshots");
+const onlyPartII = process.argv.includes("--part-ii-screenshots");
 
 function page() {
   return `<!doctype html><meta charset="utf-8"><style>html,body,iframe{width:100%;height:100%;margin:0;border:0;display:block;overflow:hidden}</style><iframe src="/index.html" onload="check(this.contentWindow)"></iframe>
@@ -34,7 +37,8 @@ async function check(w) {
   let observerTimings;
   const screenshot = async name => {
     if (!${Boolean(screenshotPrefix)} || ${onlyStrategy} && !["estrategia", "decision-estrategica"].includes(name) ||
-        ${onlyInstitutions} && !name.startsWith("institucion-") || ${onlyEnvironment} && !name.startsWith("ambiente-")) return;
+        ${onlyInstitutions} && !name.startsWith("institucion-") || ${onlyEnvironment} && !name.startsWith("ambiente-") ||
+        ${onlyWorks} && !name.startsWith("obras-") || ${onlyRenaissance} && !name.startsWith("renaissance-") || ${onlyPartII} && !name.startsWith("part-ii-")) return;
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     const response = await fetch("/capture/" + name);
     if (!response.ok) throw new Error("Captura " + name + ": " + await response.text());
@@ -44,7 +48,7 @@ async function check(w) {
     ok(g.sim.year === 1 && g.speed === 0, "El mundo de fondo arranca pausado");
     w.localStorage.setItem("px-welcome", "1");
     const seed = Number(doc.querySelector("#opt-seed").value);
-    const reference = px.createSimulation("isla", seed, "mediano");
+    const reference = px.createSimulation("isla", seed, "mediano", px.RENAISSANCE_II_RULES_VERSION ? { partII: true } : {});
     const projection = world => JSON.stringify([world.rng.s,world.cities,world.factions,world.chars,world.chron]);
     ok(projection(g.sim) === projection(reference), "El fondo usa las extensiones completas");
     doc.querySelector("#opt-start").click();
@@ -396,6 +400,177 @@ async function check(w) {
       g.rend.mode = beforeMode;
       ui.attach(before, g.rend);
       g.recovery = checkpoint;
+    }
+    if (px.GreatWorks) {
+      const before = g.sim, checkpoint = g.recovery, ui = g.ui;
+      const sim = px.createSimulation("continente", 42, "pequeno");
+      sim.year = 220;
+      sim.initLand();
+      sim.setEnvironmentMode("active");
+      sim.setGreatWorksMode("active", ["irrigation"]);
+      const city = sim.cities[0], state = sim.factions[city.faction], r = sim.environmentAt(city.x, city.y);
+      city.level = 3; city.pop = 900; city.fields = [city.i, city.i + 1, city.i + sim.w.W];
+      state.gold = 600; state.era = 3; state.invs = { riego: { y: 205 } };
+      city.eco = { p: [600, 60, 42, 0, 0], n: [800, 15, 12, 0, 0], sat: [0.75, 1, 1, 1, 1] };
+      const project = sim.greatWorksProposal("irrigation", city, state, { region: r.id, fields: 3, need: 0.2 });
+      sim.greatWorksMarket(new w.Map([[state.id, [city]]]));
+      g.sim = sim; g.rend.attach(sim); ui.attach(sim, g.rend);
+      const begin = w.performance.now();
+      ui.inspect({ k: "c", id: city.id });
+      inspector.querySelector('[data-k="j"]').click();
+      observerTimings.worksCardMs = w.performance.now() - begin;
+      ok(ui.cur.k === "j" && inspector.textContent.includes("CONSTRUCCION Y SERVICIO"), "Una ciudad enlaza el progreso y las cuentas de su obra");
+      doc.querySelector('#tab-inspector [data-act="follow"]').click();
+      ok(ui.isFollowed(ui.cur) && px.Observer.lookup(sim, project.name).some(row => row.k === "j" && row.id === project.id), "Buscador y favoritos conservan la identidad de la obra");
+      inspector.querySelector('[data-work-map]').click();
+      const draw = w.performance.now();
+      g.rend.draw(sim.year, draw);
+      observerTimings.worksMapMs = w.performance.now() - draw;
+      ok(g.rend.workPresence.id === project.id, "La ficha muestra la presencia de la obra bajo demanda");
+      inspector.scrollTop = 0;
+      await screenshot("obras-ficha");
+      ui.inspect({ k: "e", id: project.events[0] });
+      ok(inspector.querySelector('[data-k="j"]') && inspector.textContent.includes("INFRAESTRUCTURA"), "La crónica enlaza la decisión y la obra");
+      await screenshot("obras-cronica");
+      const loaded = await px.loadBlob(await px.saveBlob(sim, { observer: ui.observerPreferences() }));
+      ok(loaded.rulesVersion === 6 && loaded.sim.greatWork(project.id).paid === project.paid && loaded.meta.observer.favorites.includes("j:" + project.id), "V2 conserva la obra en construcción y su favorito");
+      g.sim = before; g.rend.attach(before); ui.attach(before, g.rend); g.recovery = checkpoint;
+    }
+    if (px.Mythology) {
+      const before = g.sim, checkpoint = g.recovery, ui = g.ui;
+      const sim = px.createSimulation("continente", 42, "pequeno");
+      sim.year = 1700;
+      const [city, other] = sim.cities;
+      city.level = 3; city.pop = 2100; city.owners.push(other.faction); city.wonders.push({ n: "Monumento", y: 900 });
+      sim.setMythologyMode("active");
+      sim.mythReviewCity(city);
+      const legend = sim.legendOf(0);
+      g.sim = sim; g.rend.attach(sim); ui.attach(sim, g.rend);
+      ui.inspect({ k: "c", id: city.id });
+      inspector.querySelector('[data-k="b"]').click();
+      ok(ui.cur.k === "b" && inspector.textContent.includes("EVIDENCIAS DEL MOTOR"), "Una ciudad enlaza su tradición y sus evidencias");
+      inspector.querySelector('[data-act="follow"]').click();
+      ok(ui.isFollowed(ui.cur) && px.Observer.lookup(sim, "Ciudad Eterna").some(row => row.k === "b" && row.id === legend.id), "El Observador busca y guarda la tradición por ID");
+      await screenshot("mitologia-ficha");
+      ui.inspect({ k: "e", id: legend.event });
+      ok(inspector.querySelector('[data-k="b"]'), "El archivo causal enlaza la tradición reconocida");
+      const loaded = await px.loadBlob(await px.saveBlob(sim, { observer: ui.observerPreferences() }));
+      ok(loaded.rulesVersion === 7 && loaded.sim.legendOf(0).city === city.id && loaded.meta.observer.favorites.includes("b:0"), "La partida y las preferencias recuperan la misma leyenda");
+      g.sim = before; g.rend.attach(before); ui.attach(before, g.rend); g.recovery = checkpoint;
+    }
+    if (px.emperorEligibleWorld) {
+      const before = g.sim, checkpoint = g.recovery, detail = g.rend.detail;
+      const local = px.createSimulation("continente", 42, "pequeno", { renaissance: true });
+      local.year = 201;
+      const city = local.cities[0], faction = local.factions[city.faction];
+      city.level = 4; city.pop = 6500; city.walls = true; city.school = { n: "Academia", y: 200 };
+      faction.era = 4; local.chars[faction.ruler].born = 165;
+      local.rebuildFactions(); local.updateTerritory(); local.buildGrid();
+      local.notePassage('refugee', local.cities[1], city, 150);
+      local.notePassage('migration', local.cities[2], city, 40);
+      g.sim = local; g.rend.attach(local); g.ui.attach(local, g.rend);
+      g.ui.inspect({ k: "c", id: city.id });
+      ok(inspector.textContent.includes("DESPLAZAMIENTOS OBSERVADOS") && inspector.textContent.includes("Refugiados de guerra"),
+        "La ficha urbana enlaza origen y destino de los desplazamientos");
+      const beforeDraw = [local.nextEid, local.rng.s, local.worldPop()].join("/");
+      const samples = mode => {
+        g.rend.detail = mode;
+        const times = [];
+        for (let i = 0; i < 12; i++) {
+          const now = w.performance.now();
+          g.rend.draw(local.year, now);
+          times.push(w.performance.now() - now);
+        }
+        return times.sort((a, b) => a - b);
+      };
+      g.rend.cam.x = (city.x + 0.5) * px.T;
+      g.rend.cam.y = (city.y + 0.5) * px.T;
+      g.rend.cam.z = 4;
+      observerTimings.renaissanceFullMs = samples("full");
+      await screenshot("renaissance-ciudad-completa");
+      observerTimings.renaissanceFastMs = samples("fast");
+      await screenshot("renaissance-ciudad-rapida");
+      g.rend.detail = "full";
+      faction.era = 8;
+      g.rend.draw(local.year, w.performance.now());
+      await screenshot("renaissance-ciudad-moderna");
+      ok(beforeDraw === [local.nextEid, local.rng.s, local.worldPop()].join("/"), "El detalle gráfico no modifica azar, serial ni población");
+      const { rulesVersion } = await px.loadBlob(await px.saveBlob(local));
+      ok(rulesVersion === 8 && local.passages.length === 2, "Las reglas Renaissance y los traslados observados se conservan");
+      g.sim = before; g.rend.detail = detail; g.rend.attach(before); g.ui.attach(before, g.rend); g.recovery = checkpoint;
+    }
+    if (px.RenaissanceAtlas) {
+      const before = g.sim, checkpoint = g.recovery, ui = g.ui;
+      const sim = px.createSimulation("continente", 42, "pequeno", { partII: true });
+      sim.year = 251;
+      const center = sim.cities[0], state = sim.factions[center.faction], rival = sim.factions[sim.cities[1].faction];
+      state.era = 3; state.tp = 0;
+      center.level = 4; center.pop = 6500; center.walls = true;
+      const points = [];
+      for (let y = center.y - 10; y <= center.y + 10; y++) for (let x = center.x - 12; x <= center.x + 12; x++) {
+        if (x < 0 || y < 0 || x >= sim.w.W || y >= sim.w.H || sim.w.biome[y*sim.w.W+x] <= px.B.SHALLOW) continue;
+        if (Math.hypot(x - center.x, y - center.y) < 6 || points.some(([xx, yy]) => Math.hypot(xx - x, yy - y) < 7)) continue;
+        points.push([x,y]);
+      }
+      for (const [i, [x,y]] of points.slice(0,4).entries()) {
+        const faction = i % 2 ? rival : state;
+        const c = sim.foundCity(x, y, faction, 850 + i * 3100, sim.cultures[faction.culture], sim.religions[faction.religion]);
+        c.level = 2 + i; c.radius = 3 + i;
+      }
+      sim.rebuildFactions(); sim.updateTerritory(); sim.buildGrid();
+      const landArmy = { id: 1, f: state.id, depart: 250, arrive: 252, str: 55, era: 3,
+        track: sim.lineTrack(center.x - 5, center.y + 4, center.x + 7, center.y + 4), sea: false };
+      sim.armies.push(landArmy);
+      sim.notePassage("migration", sim.cities[1], center, 70);
+      sim.notePassage("refugee", sim.cities[2], center, 110);
+      g.sim = sim; g.rend.attach(sim); ui.attach(sim, g.rend);
+      ui.inspect({ k: "f", id: state.id });
+      ok(inspector.textContent.includes("Saber por debajo del umbral") && !inspector.textContent.includes("-117%"),
+        "La ficha separa un déficit tecnológico del avance hacia la siguiente era");
+      ok(inspector.scrollWidth <= inspector.clientWidth + 1, "La ficha visible no requiere desplazamiento horizontal");
+      const frame = (zoom, mode, era) => {
+        g.rend.cam.x = (center.x + 0.5) * px.T;
+        g.rend.cam.y = (center.y + 0.5) * px.T;
+        g.rend.cam.z = zoom; g.rend.detail = mode; state.era = era;
+        landArmy.era = era; g.rend.draw(sim.year, w.performance.now());
+      };
+      const serial = sim.nextEid, rng = sim.rng.s;
+      frame(3.5, "full", 1); await screenshot("part-ii-antigua-cercana");
+      frame(2.3, "balanced", 3); await screenshot("part-ii-medieval-media");
+      frame(3.5, "full", 7); await screenshot("part-ii-industrial-cercana");
+      frame(0.75, "fast", 8); await screenshot("part-ii-moderna-lejana");
+      const coastal = sim.cities.find(c => c.coastal && c.port >= 0);
+      if (coastal) {
+        const x = coastal.port % sim.w.W, y = (coastal.port / sim.w.W) | 0;
+        sim.armies.push({ id: 2, f: coastal.faction, depart: 250, arrive: 252, str: 50, sea: true, era: 7,
+          track: sim.lineTrack(x, y, x + 0.005, y) });
+        g.rend.cam.x = (x + 0.5) * px.T; g.rend.cam.y = (y + 0.5) * px.T; g.rend.cam.z = 4;
+        g.rend.detail = "full"; g.rend.draw(sim.year, w.performance.now());
+        await screenshot("part-ii-flota-costera");
+      }
+      ok(sim.nextEid === serial && sim.rng.s === rng, "Los tres perfiles renderizan sin alterar serial ni azar");
+      const nearby = sim.cities.at(-1), host = sim.factions[nearby.faction];
+      nearby.religion = center.religion; host.gold = 250; state.gold = 500; state.era = 4;
+      state.invs = { riego: { y: 200 } };
+      sim.initLand();
+      center.eco = { p: [100, 50, 30, 0, 0], n: [50, 5, 5, 0, 0], sat: [1, 1, 1, 1, 1], prosp: 0.75 };
+      const road = { a: center.id, b: nearby.id, key: center.id * 100000 + nearby.id, since: 210, v: 9,
+        track: sim.lineTrack(center.x, center.y, nearby.x, nearby.y) };
+      sim.routes = [road]; sim.pilgrimJourney(sim.religions[center.religion], center, 40, [road]);
+      sim.setGreatWorksMode("active", ["irrigation"]);
+      const work = sim.greatWorksProposal("irrigation", center, state, { region: 0, fields: 3 });
+      ok(work?.completed == null && work != null, "La muestra de obra usa un proyecto real en construcción");
+      g.rend.workPresence = { world: sim, id: work.id };
+      frame(4, "full", 4); g.rend.mode = "comercio"; g.rend.draw(sim.year + 0.4, w.performance.now());
+      await screenshot("part-ii-obra-y-peregrinos");
+      for (let i = 0; i < 3; i++) sim.setUse(center.i + 2 + i, px.USE.RUIN, -1);
+      const figure = sim.spawnDemigod(center, "destino", "sabio");
+      if (figure) figure.demigod.phase = "reina";
+      sim.spawnEmperor(nearby, "destino", "errante");
+      g.rend.mode = "politica"; g.rend.workPresence = null;
+      frame(3.5, "full", 4); await screenshot("part-ii-ruinas-y-sobrenatural");
+
+      g.sim = before; g.rend.detail = "balanced"; g.rend.attach(before); ui.attach(before, g.rend); g.recovery = checkpoint;
     }
     const originalDraw = g.rend.draw;
     g.rend.draw = function () { g.rend.draw = originalDraw; throw new Error("Prueba de render"); };

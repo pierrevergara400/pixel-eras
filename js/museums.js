@@ -17,8 +17,8 @@
   };
   // los objetos recuerdan de dónde salieron
   const _new = P.newArtifact;
-  P.newArtifact = function (k, name, f, maker, desc, legend, city, rel) {
-    const a = _new.call(this, k, name, f, maker, desc, legend, city, rel);
+  P.newArtifact = function (...args) {
+    const a = _new.apply(this, args);
     if (a) a.home = a.city;
     return a;
   };
@@ -62,7 +62,7 @@
     for (const c of this.cities) if (c.alive && c.museum) {
       const ex = arts(this, c);
       for (const a of ex) a.museum = true;
-      c.museum.visitors += Math.round(c.pop * 0.02 * (1 + ex.length));
+      c.museum.visitors += Math.round(c.pop * 0.02 * (1 + ex.length)) + (this.mythMuseumVisitors?.(c) || 0);
       // el robo del siglo
       if (ex.length >= 2 && this.factions[c.faction].era >= 7 && r.chance(0.004)) {
         const a = r.pick(ex.filter(a => a.rel == null) .concat([]));
@@ -87,8 +87,9 @@
     }
     // devoluciones: el pueblo de origen reclama lo suyo
     if (y % 10 === 2) for (const a of A) {
-      if (a.lost || a.rel != null || a.f === a.f0) continue;
-      const home = this.factions[a.f0], hold = this.factions[a.f];
+      const owner = a.manuscriptOwner ?? a.f0;
+      if (a.lost || a.loan || a.rel != null || a.f === owner) continue;
+      const home = this.factions[owner], hold = this.factions[a.f];
       if (!home || !home.alive || !hold || !hold.alive || home.era < 7 || hold.era < 7 || !r.chance(0.04)) continue;
       const rl = this.getRel(home.id, hold.id);
       if (rl.st === 'guerra') continue;

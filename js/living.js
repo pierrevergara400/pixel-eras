@@ -314,6 +314,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
           conditions: [{ name: 'año de la pérdida', value: a.lostY }],
           effects: [{ name: 'custodia recuperada', ref: { k: 'a', id: a.id }, to: capC.id, custodian: f.id }],
           legacy: { id: a.maker, kind: a.k === 'instrumento' ? 'científico' : 'cultural', artifact: a.id } });
+        this.mythArtifactFound?.(a, capC, event);
         continue;
       }
       const c = this.cities[a.city];
@@ -328,21 +329,25 @@ var PX = globalThis.PX || (globalThis.PX = {});
         const taker = this.factions[c.faction];
         if (r.chance(0.25)) { this.loseArtifact(a, c, 'saqueo'); continue; }
         a.f = taker.id; a.city = taker.capital;
+        if (a.manuscript != null && a.loan) {
+          a.hist.push({ y, t: 'Préstamo interrumpido por captura' });
+          delete a.loan;
+        }
         a.hist.push({ y, t: `Botín de ${taker.name} al tomar ${c.name}.` });
         taker.prestige += 15;
         const event = this.log(2, 'guerra', [this.rf(taker), ' se lleva ', this.artArt(a), this.ra(a), ' como botín tras tomar ', this.rc(c), '.'], owner ? `Para ${owner.baseName} fue una humillación peor que la derrota.` : undefined);
         this.historyRecord?.(event, { rule: 'artifactStep.botin', primary: [{ k: 'f', id: taker.id }, { k: 'a', id: a.id }],
           effects: [{ name: 'custodia y ubicación', ref: { k: 'a', id: a.id }, from: c.id, to: a.city, previousCustodian: owner?.id, custodian: taker.id }] });
-      } else if (owner && owner.alive && a.city !== owner.capital && this.cities[owner.capital]) a.city = owner.capital;
+      } else if (a.manuscript == null && owner && owner.alive && a.city !== owner.capital && this.cities[owner.capital]) a.city = owner.capital;
     }
   };
-  P.newArtifact = function (k, name, f, maker, desc, legend, city, rel) {
+  P.newArtifact = function (k, name, f, maker, desc, legend, city, rel, copy = false) {
     const c = city || this.cities[f.capital]; if (!c) return null;
     if (this.artifacts.some(x => x.name === name)) name = (k === 'corona' ? 'Nueva ' : '') + name + (k === 'corona' ? '' : ' II');
     const a = { id: this.artifacts.length, k, name, desc, legend, y: this.year, maker: maker ? maker.id : -1, f: f.id, f0: f.id, city: c.id, rel: rel != null ? rel : null, lost: false, hist: [{ y: this.year, t: 'Creado.' }] };
     this.artifacts.push(a);
-    f.prestige += 10;
-    if (maker) maker.deeds.push(`Mandó hacer ${name} (año ${this.year}).`);
+    if (!copy) f.prestige += 10;
+    if (maker && !copy) maker.deeds.push(`Mandó hacer ${name} (año ${this.year}).`);
     const art = this.artArt(a);
     const parts = k === 'libro' ? ['Los discípulos de ', this.rp(maker), ' ponen por escrito sus enseñanzas: nace ', art, this.ra(a), '.']
       : k === 'reliquia' ? [this.rc(c), ' guarda desde hoy ', art, this.ra(a), '.']
@@ -352,7 +357,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
       : k === 'codice' ? [this.rc(c), ' graba sus leyes en piedra: ', art, this.ra(a), '.']
       : !maker ? [this.rc(c), ' guarda desde hoy ', art, this.ra(a), '.']
       : k === 'espada' ? [this.rp(maker), ' empuña ', this.ra(a), '.'] : [this.rp(maker), ' manda hacer ', art, this.ra(a), '.'];
-    if (!this._artQuiet) this.log(k === 'corona' || k === 'espada' ? 2 : 1, 'cultura', parts, legend);
+    if (!this._artQuiet && !copy) this.log(k === 'corona' || k === 'espada' ? 2 : 1, 'cultura', parts, legend);
     return a;
   };
   P.loseArtifact = function (a, c, how) {

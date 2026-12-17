@@ -214,7 +214,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
         ['Dinastía', this.lh(house)],
         ['Capital', this.lc(cap)],
         ['Población', fmtNum(f.pop)],
-        ['Ciudades', String(f.cities.length) + ` <span class="muted">(máx. ${f.peakCities})</span>`],
+        ['Ciudades', String(f.cities.length) + ` <span class="muted">(máx. observado ${Math.max(f.peakCities || 0, f.cities.length)})</span>`],
         ['Poder militar', fmtNum(f.mil)],
         ['Tesoro', `${fmtNum(f.gold)} <span class="muted">(${f.income >= 0 ? '+' : ''}${f.income.toFixed(1)}/año)</span>`],
         ['Prestigio', fmtNum(f.prestige)],
@@ -228,8 +228,13 @@ var PX = globalThis.PX || (globalThis.PX = {});
         vassals.length && ['Vasallos', vassals.map(v => this.lf(v)).join('<br>')],
         f.golden > 0 && ['Edad de Oro', `${f.golden} años restantes`],
       ]);
-      const pct = Math.min(1, (f.tp - era.tp) / (((PX.ERAS[f.era + 1] || era).tp - era.tp) || 1));
-      if (PX.ERAS[f.era + 1]) h += `<div class="sub" style="margin-top:6px">Hacia ${PX.eraName(f.era + 1, 'a').replace(/^a la /, 'la ').replace(/^al /, 'el ')}: ${Math.round(pct * 100)}%</div><div class="bar"><i style="width:${pct * 100}%;background:var(--blue)"></i></div>`;
+      const nextEra = PX.ERAS[f.era + 1];
+      if (f.tp < era.tp) {
+        h += `<p class="sub">Saber por debajo del umbral de su era · faltan ${fmtNum(Math.ceil(era.tp - f.tp))} puntos para recuperarlo.</p>`;
+      } else if (nextEra) {
+        const progress = Math.min(1, (f.tp - era.tp) / (nextEra.tp - era.tp));
+        h += `<p class="sub">Hacia ${PX.eraName(f.era + 1, 'a').replace(/^a la /, 'la ').replace(/^al /, 'el ')} · ${Math.round(progress * 100)} %</p><progress class="era-progress" max="1" value="${progress}"></progress>`;
+      }
       if (f.alive) {
         const wars = s.wars.filter(w => w.active && (w.att.includes(f.id) || w.def.includes(f.id)));
         if (wars.length) h += '<h3>GUERRAS ACTIVAS</h3>' + wars.map(w => `<div class="row"><span class="grow">${this.lw(w)}</span><span class="num">desde ${w.start}</span></div>`).join('');
@@ -249,7 +254,8 @@ var PX = globalThis.PX || (globalThis.PX = {});
             h += `<div class="row"><span class="grow">${this.lf(o)}</span><span class="st ${st}">${lbl}</span><span class="num" style="color:${col};width:36px;text-align:right">${r.op > 0 ? '+' : ''}${Math.round(r.op)}</span></div>`;
           }
         }
-        const court = s.courtOf(f).filter(c => c.id !== f.ruler).sort((a, b) => a.born - b.born);
+        const local = s.personIndex && !s.phaseStatus ? (s.personIndex().court.get(f.id) || []).map(id => s.chars[id]) : s.courtOf(f);
+        const court = local.filter(c => c.id !== f.ruler).sort((a, b) => a.born - b.born);
         if (court.length) {
           h += '<h3>CORTE Y FAMILIA</h3>';
           h += court.slice(0, 16).map(c => `<div class="row"><span class="grow">${this.lpp(c)}${c.house !== f.house && c.house >= 0 ? ` <span class="muted">(${esc(s.houses[c.house].name)})</span>` : ''}</span><span class="num">${s.age(c)} años</span></div>`).join('');

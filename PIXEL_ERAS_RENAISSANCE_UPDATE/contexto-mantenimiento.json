@@ -1,0 +1,453 @@
+{
+  "seed": 42,
+  "horizon": 10000,
+  "contexts": {
+    "estabilidad sin guerra": {
+      "pulses": 17575,
+      "operating": 2646,
+      "paid": 2462,
+      "reasons": {
+        "bancarrota": 1084,
+        "fondos": 175,
+        "metal": 4824,
+        "madera": 12794,
+        "conectividad": 778
+      }
+    },
+    "guerra": {
+      "pulses": 12502,
+      "operating": 2326,
+      "paid": 1530,
+      "reasons": {
+        "bancarrota": 2236,
+        "guerra": 2183,
+        "inestabilidad": 2183,
+        "fondos": 282,
+        "metal": 2996,
+        "madera": 8150,
+        "conectividad": 410
+      }
+    },
+    "otras condiciones": {
+      "pulses": 3451,
+      "operating": 1294,
+      "paid": 1274,
+      "reasons": {
+        "fondos": 145,
+        "bancarrota": 435,
+        "metal": 399,
+        "madera": 1652,
+        "tecnología": 43,
+        "conectividad": 25
+      }
+    }
+  },
+  "service": [
+    {
+      "id": 1,
+      "serviceYears": 55,
+      "closedYears": 2950,
+      "upkeepPerServiceYear": 4.581818181818182,
+      "family": "irrigation",
+      "finalBenefits": {
+        "grain": 887.6733160915082,
+        "soil": 0,
+        "forest": 0,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    },
+    {
+      "id": 2,
+      "serviceYears": 800,
+      "closedYears": 7385,
+      "upkeepPerServiceYear": 2.865,
+      "family": "irrigation",
+      "finalBenefits": {
+        "grain": 9662.54347934944,
+        "soil": 0,
+        "forest": 0,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    },
+    {
+      "id": 3,
+      "serviceYears": 2865,
+      "closedYears": 5525,
+      "upkeepPerServiceYear": 2.412565445026178,
+      "family": "irrigation",
+      "finalBenefits": {
+        "grain": 33149.27485854146,
+        "soil": 0,
+        "forest": 0,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    },
+    {
+      "id": 4,
+      "serviceYears": 2295,
+      "closedYears": 6045,
+      "upkeepPerServiceYear": 2.243137254901961,
+      "family": "irrigation",
+      "finalBenefits": {
+        "grain": 31872.301671775414,
+        "soil": 0,
+        "forest": 0,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    },
+    {
+      "id": 5,
+      "serviceYears": 465,
+      "closedYears": 7670,
+      "upkeepPerServiceYear": 2.3913978494623658,
+      "family": "restoration",
+      "finalBenefits": {
+        "grain": 0,
+        "soil": 1.423045518827376,
+        "forest": 0,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    },
+    {
+      "id": 6,
+      "serviceYears": 2015,
+      "closedYears": 5740,
+      "upkeepPerServiceYear": 1.6238213399503723,
+      "family": "restoration",
+      "finalBenefits": {
+        "grain": 0,
+        "soil": 6.102799289053067,
+        "forest": 0.01682296921304187,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    },
+    {
+      "id": 7,
+      "serviceYears": 1855,
+      "closedYears": 6390,
+      "upkeepPerServiceYear": 2.393530997304582,
+      "family": "irrigation",
+      "finalBenefits": {
+        "grain": 12360.732819089373,
+        "soil": 0,
+        "forest": 0,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    },
+    {
+      "id": 8,
+      "serviceYears": 1895,
+      "closedYears": 6520,
+      "upkeepPerServiceYear": 2.4949868073878627,
+      "family": "irrigation",
+      "finalBenefits": {
+        "grain": 6388.2599265660765,
+        "soil": 0,
+        "forest": 0,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    },
+    {
+      "id": 9,
+      "serviceYears": 1400,
+      "closedYears": 1330,
+      "upkeepPerServiceYear": 2.888571428571429,
+      "family": "irrigation",
+      "finalBenefits": {
+        "grain": 18657.381331279877,
+        "soil": 0,
+        "forest": 0,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    },
+    {
+      "id": 10,
+      "serviceYears": 850,
+      "closedYears": 6820,
+      "upkeepPerServiceYear": 2.64,
+      "family": "irrigation",
+      "finalBenefits": {
+        "grain": 21598.21219786246,
+        "soil": 0,
+        "forest": 0,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    },
+    {
+      "id": 11,
+      "serviceYears": 1190,
+      "closedYears": 6635,
+      "upkeepPerServiceYear": 2.430252100840336,
+      "family": "irrigation",
+      "finalBenefits": {
+        "grain": 22541.129521439965,
+        "soil": 0,
+        "forest": 0,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    },
+    {
+      "id": 12,
+      "serviceYears": 1240,
+      "closedYears": 6530,
+      "upkeepPerServiceYear": 1.6387096774193548,
+      "family": "restoration",
+      "finalBenefits": {
+        "grain": 0,
+        "soil": 4.0134087907756975,
+        "forest": 0.003802095120559401,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    },
+    {
+      "id": 13,
+      "serviceYears": 1490,
+      "closedYears": 6260,
+      "upkeepPerServiceYear": 2.1100671140939595,
+      "family": "irrigation",
+      "finalBenefits": {
+        "grain": 16615.271828953762,
+        "soil": 0,
+        "forest": 0,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    },
+    {
+      "id": 14,
+      "serviceYears": 1230,
+      "closedYears": 150,
+      "upkeepPerServiceYear": 1.4829268292682927,
+      "family": "restoration",
+      "finalBenefits": {
+        "grain": 0,
+        "soil": 3.9332552930309794,
+        "forest": 0.007724080605148377,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    },
+    {
+      "id": 16,
+      "serviceYears": 1160,
+      "closedYears": 150,
+      "upkeepPerServiceYear": 2.2241379310344827,
+      "family": "irrigation",
+      "finalBenefits": {
+        "grain": 29120.658696422244,
+        "soil": 0,
+        "forest": 0,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    },
+    {
+      "id": 17,
+      "serviceYears": 20,
+      "closedYears": 6200,
+      "upkeepPerServiceYear": 0.6,
+      "family": "irrigation",
+      "finalBenefits": {
+        "grain": 1446.9786430918193,
+        "soil": 0,
+        "forest": 0,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    },
+    {
+      "id": 19,
+      "serviceYears": 715,
+      "closedYears": 0,
+      "upkeepPerServiceYear": 1.8797202797202797,
+      "family": "irrigation",
+      "finalBenefits": {
+        "grain": 18719.391430305535,
+        "soil": 0,
+        "forest": 0,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    },
+    {
+      "id": 20,
+      "serviceYears": 220,
+      "closedYears": 5015,
+      "upkeepPerServiceYear": 3.9454545454545453,
+      "family": "transport",
+      "finalBenefits": {
+        "grain": 0,
+        "soil": 0,
+        "forest": 0,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    },
+    {
+      "id": 21,
+      "serviceYears": 85,
+      "closedYears": 6000,
+      "upkeepPerServiceYear": 1.8352941176470587,
+      "family": "irrigation",
+      "finalBenefits": {
+        "grain": 4317.6705851654815,
+        "soil": 0,
+        "forest": 0,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    },
+    {
+      "id": 22,
+      "serviceYears": 35,
+      "closedYears": 5995,
+      "upkeepPerServiceYear": 0.6857142857142857,
+      "family": "restoration",
+      "finalBenefits": {
+        "grain": 0,
+        "soil": 0.11869276632281016,
+        "forest": 0,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    },
+    {
+      "id": 23,
+      "serviceYears": 200,
+      "closedYears": 5325,
+      "upkeepPerServiceYear": 2.46,
+      "family": "irrigation",
+      "finalBenefits": {
+        "grain": 20713.435201147473,
+        "soil": 0,
+        "forest": 0,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    },
+    {
+      "id": 24,
+      "serviceYears": 200,
+      "closedYears": 5165,
+      "upkeepPerServiceYear": 5.52,
+      "family": "irrigation",
+      "finalBenefits": {
+        "grain": 17275.009464834184,
+        "soil": 0,
+        "forest": 0,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    },
+    {
+      "id": 25,
+      "serviceYears": 55,
+      "closedYears": 5275,
+      "upkeepPerServiceYear": 2.1818181818181817,
+      "family": "irrigation",
+      "finalBenefits": {
+        "grain": 5056.75403389294,
+        "soil": 0,
+        "forest": 0,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    },
+    {
+      "id": 27,
+      "serviceYears": 5215,
+      "closedYears": 40,
+      "upkeepPerServiceYear": 2.1652924256951103,
+      "family": "irrigation",
+      "finalBenefits": {
+        "grain": 648507.7982849294,
+        "soil": 0,
+        "forest": 0,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    },
+    {
+      "id": 28,
+      "serviceYears": 90,
+      "closedYears": 5190,
+      "upkeepPerServiceYear": 4.666666666666667,
+      "family": "irrigation",
+      "finalBenefits": {
+        "grain": 4830.083666743246,
+        "soil": 0,
+        "forest": 0,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    },
+    {
+      "id": 29,
+      "serviceYears": 165,
+      "closedYears": 3370,
+      "upkeepPerServiceYear": 2.909090909090909,
+      "family": "irrigation",
+      "finalBenefits": {
+        "grain": 22019.247446745874,
+        "soil": 0,
+        "forest": 0,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    },
+    {
+      "id": 30,
+      "serviceYears": 20,
+      "closedYears": 5235,
+      "upkeepPerServiceYear": 2.4,
+      "family": "irrigation",
+      "finalBenefits": {
+        "grain": 1392.948799419623,
+        "soil": 0,
+        "forest": 0,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    },
+    {
+      "id": 31,
+      "serviceYears": 190,
+      "closedYears": 4210,
+      "upkeepPerServiceYear": 2.2736842105263158,
+      "family": "irrigation",
+      "finalBenefits": {
+        "grain": 24791.946161214564,
+        "soil": 0,
+        "forest": 0,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    },
+    {
+      "id": 32,
+      "serviceYears": 1985,
+      "closedYears": 1660,
+      "upkeepPerServiceYear": 2.8141057934508815,
+      "family": "transport",
+      "finalBenefits": {
+        "grain": 0,
+        "soil": 0,
+        "forest": 0,
+        "scienceFactor": 0,
+        "tradeFactor": 1
+      }
+    }
+  ]
+}

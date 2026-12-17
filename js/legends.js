@@ -262,8 +262,16 @@
         for (let i = 0; i < gods.length; i++) for (let j = i + 1; j < gods.length; j++) {
           const a = gods[i], b = gods[j], ca = spot(a), cb = spot(b), key = a.id + '-' + b.id;
           if (!ca || !cb || Math.hypot(ca.x - cb.x, ca.y - cb.y) > 35 || (s._meet || (s._meet = {}))[key]) continue;
+          const route = s.mythology && s.mythology.mode !== 'off' && ca.id !== cb.id && s.routes.find(rt => !rt.blocked && !rt.dead && rt.v >= 1 &&
+            (rt.a === ca.id && rt.b === cb.id || rt.b === ca.id && rt.a === cb.id));
+          const contact = ca.id === cb.id || !!route;
+          if (!contact && (s.mythology?.mode === 'active' || s.mythology?.mode === 'shadow')) s.mythRejectEncounter?.(key, ca);
+          if (s.mythology?.mode === 'active' && !contact) continue;
+          s.rareExposure?.('encuentro', 'eligiblePair');
           s._meet[key] = s.year; a.fame = (a.fame || 0) + 3; b.fame = (b.fame || 0) + 3;
-          s.rareLog('encuentro', [s.rp(a), ' y ', s.rp(b), ', dos semidioses vivos, se encuentran frente a frente en ', s.rc(ca), '.'], 'Los sacerdotes de las dos fes contuvieron el aliento: nunca el mundo había alojado a dos dioses a la vez, y nadie sabía qué esperar.');
+          const event = s.rareLog('encuentro', [s.rp(a), ' y ', s.rp(b), ', dos semidioses vivos, se encuentran frente a frente en ', s.rc(ca), '.'], 'Los sacerdotes de las dos fes contuvieron el aliento: nunca el mundo había alojado a dos dioses a la vez, y nadie sabía qué esperar.');
+          if (contact) s.mythSupernatural?.('encounter', key, ca, event, [{ k: 'p', id: a.id }, { k: 'p', id: b.id }, { k: 'c', id: cb.id }],
+            'rareStep.encuentro', [], { otherCity: cb.id, route: route?.key ?? null, famePerPerson: 3 });
           return;
         }
       } },
@@ -284,6 +292,7 @@
   // ═════════ registrar y rotular un suceso raro
   P.markRare = function (e, k) {
     const d = BY[k], tier = d.tier;
+    this.rareExposure?.(k, d.tag ? 'tagged' : 'natural');
     e.rare = tier; e.rareK = k;
     if (tier !== 'raro') e.great = true;
     if (tier === 'legendario' || tier === 'mitico') { e.rareBig = true; if (e.imp < 4) { e.imp = 4; if (this.toastQ.indexOf(e) < 0) this.toastQ.push(e); } }
@@ -341,11 +350,17 @@
       if (d.tag || d.ext) continue;
       if (d.once && cool[d.k] != null) continue;
       if (cool[d.k] != null && y - cool[d.k] < (d.cool != null ? d.cool : COOL[d.tier])) continue;
-      if (d.det) { if (y % d.every === d.at && this.rareOk(d.tier)) d.det(this, X); continue; }
+      if (d.det) {
+        if (y % d.every === d.at && this.rareOk(d.tier)) { this.rareExposure?.(d.k, 'pulse'); d.det(this, X); }
+        continue;
+      }
       if (d.tier === 'raro' && y - (this.rareLast || -99) < 6) continue;
       if (!this.rareOk(d.tier)) continue;
+      this.rareExposure?.(d.k, 'gate');
       if (!r.chance(TI[d.tier].p * (d.s || 1) * Math.pow(0.5, Math.floor(((this.rareN || {})[d.k] || 0) / 3)))) continue;
+      this.rareExposure?.(d.k, 'rollHit');
       const o = d.pre(this, X); if (!o) continue;
+      this.rareExposure?.(d.k, 'eligibleAfterRoll');
       d.run(this, X, o);
     }
   };
@@ -549,8 +564,32 @@
     }
     // profecías de fantasmas
     for (const p of this.ghostProphs || []) {
-      if (p.done || y < p.y + 40) continue; p.done = true;
+      if (p.deadline != null || p.done || y < p.y + 40) continue; p.done = true;
       const c = this.cities[p.c]; if (c && c.alive && c.faction !== p.f) this.log(3, 'religion', ['Se cumple la profecía del fantasma: ', this.rc(c), ' ha cambiado de manos.'], p.t);
+    }
+  };
+
+  P.ghostProphecyStep = function () {
+    for (const p of this.ghostProphs || []) {
+      if (p.done || p.deadline == null) continue;
+      const c = this.cities[p.c];
+      const owners = c?.owners || [];
+      if (this.year <= p.deadline) {
+        for (let i = p.ownerCursor; i < owners.length; i++) {
+          if (owners[i] !== p.f) { p.transfer = { year: this.year, owner: owners[i] }; break; }
+        }
+        p.ownerCursor = owners.length;
+      }
+      if (!p.transfer && this.year < p.deadline) continue;
+      p.done = true;
+      p.result = p.transfer ? 'cumplida' : !c ? 'indeterminada' : 'incumplida';
+      p.resolved = this.year;
+      if (p.transfer) {
+        const event = this.log(3, 'religion', ['Se cumple la profecía del fantasma: ', this.rc(c), ' ha cambiado de manos.'], p.t);
+        p.resolutionEvent = event.id;
+        this.historyRecord?.(event, { rule: 'ghostProphecyStep', primary: [{ k: 'c', id: p.c }, { k: 'p', id: p.author }],
+          causes: [p.sourceEvent], conditions: [{ name: 'transferencia observada dentro del plazo', value: p.transfer }] });
+      }
     }
   };
 
@@ -558,7 +597,10 @@
   P.ghostStep = function () {
     const r = this.rng, y = this.year;
     this.ghosts = (this.ghosts || []).filter(gh => y <= gh.y1);
-    if (y - (this._ghostY || -999) < 300 || !this.rareOk('legendario') || !(this.myths || []).length || !r.chance(0.04)) return;
+    if (y - (this._ghostY || -999) < 300 || !this.rareOk('legendario') || !(this.myths || []).length) return;
+    this.rareExposure?.('fantasma', 'gate');
+    if (!r.chance(0.04)) return;
+    this.rareExposure?.('fantasma', 'rollHit');
     const X = this.renownCtx ? this.renownCtx() : null, c0 = [];
     for (const m of this.myths) {
       if (m.sk !== 'p' || m.revealed != null || m.ghost || y - m.y < 120) continue;
@@ -573,7 +615,9 @@
     this._ghostY = y; m.revealed = y; m.ghost = { y, c: c.id };
     m.versions.push({ who: 'pueblo', by: c.faction, y, txt: `El fantasma de ${ch.name} contó en la plaza lo que de verdad ocurrió.` });
     (this.ghosts || (this.ghosts = [])).push({ ch: ch.id, c: c.id, y0: y, y1: y + 6 });
-    this.rareLog('fantasma', ['Una noche de niebla, el fantasma de ', this.rp(ch), ' recorre las calles de ', this.rc(c), ' y cuenta a los vivos cómo murió de verdad.'], m.real);
+    const event = this.rareLog('fantasma', ['Una noche de niebla, el fantasma de ', this.rp(ch), ' recorre las calles de ', this.rc(c), ' y cuenta a los vivos cómo murió de verdad.'], m.real);
+    this.mythSupernatural?.('ghost', m.id, c, event, [{ k: 'p', id: ch.id }], 'ghostStep', [m.ev],
+      { priorMyth: m.id, apparitionUntil: y + 6 });
     for (const v of m.versions) {
       if (v.who !== 'oficial') continue;
       const f = this.factions[v.by]; if (!f || !f.alive) continue;
@@ -587,7 +631,16 @@
       else { const rel = this.religions[f.religion], cap = capOf(this, f); if (r.chance(0.2) && rel && !rel.folk && cap && this.newSect) this.newSect(rel, cap, 'hereje'); }
       break;
     }
-    if (r.chance(0.25)) { const t = 'Esta ciudad cambiará de manos antes de que pasen cuarenta años.'; (this.ghostProphs || (this.ghostProphs = [])).push({ y, c: c.id, f: c.faction, t, done: false }); m.cons.push(`Antes de desvanecerse, el espectro anunció: «${t}»`); }
+    if (r.chance(0.25)) {
+      const t = 'Esta ciudad cambiará de manos antes de que pasen cuarenta años.';
+      const prediction = { y, c: c.id, f: c.faction, t, done: false };
+      if (this.renaissance) {
+        Object.assign(prediction, { deadline: y + 39, ownerCursor: c.owners.length, author: ch.id, sourceEvent: event.id, culture: c.culture, religion: c.religion });
+        this.pinEvent(event.id);
+      }
+      (this.ghostProphs ||= []).push(prediction);
+      m.cons.push(`Antes de desvanecerse, el espectro anunció: «${t}»`);
+    }
   };
 
   // ═════════ el gancho anual
@@ -721,7 +774,9 @@
       ctx2.fillRect(x0 + 2 * px, y0 + 3 * px, px, px); ctx2.fillRect(x0 + 6 * px, y0 + 3 * px, px, px);
       if (zc >= 0.45) {
         ctx2.globalAlpha = 0.8; ctx2.font = 'italic 14px "VT323", monospace'; ctx2.lineWidth = 3; ctx2.strokeStyle = 'rgba(10,12,24,0.85)';
-        const label = ch.name; ctx2.strokeText(label, x0 + 4.5 * px, y0 - 8); ctx2.fillStyle = '#cfe0ff'; ctx2.fillText(label, x0 + 4.5 * px, y0 - 8);
+        const label = ch.name;
+        const at = this.placeMapLabel(ctx2, label, x0 + 4.5 * px, y0 - 8, sy + 23);
+        if (at) { ctx2.strokeText(label, ...at); ctx2.fillStyle = '#cfe0ff'; ctx2.fillText(label, ...at); }
       }
     }
     } finally { ctx2.restore(); }

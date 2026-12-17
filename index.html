@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Pixel Eras — Simulador de civilizaciones</title>
+<title>Pixel Eras 1.8.6 — Renaissance Part II</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -118,6 +118,10 @@
       <label>Estrategia nacional <select id="opt-strategy"><option value="active" selected>Activa</option><option value="shadow">En sombra</option><option value="off">Desactivada</option></select></label>
       <label>Autonomía institucional <select id="opt-institutions"><option value="shadow" selected>En sombra</option><option value="active">Activa</option><option value="off">Desactivada</option></select></label>
       <label>Simulación ambiental <select id="opt-environment"><option value="shadow" selected>En sombra</option><option value="active">Activa</option><option value="off">Desactivada</option></select></label>
+      <label>Grandes obras <select id="opt-works"><option value="shadow" selected>En sombra</option><option value="active">Activas</option><option value="off">Desactivadas</option></select></label>
+      <label>Mitología histórica <select id="opt-mythology"><option value="active" selected>Activa</option><option value="shadow">En sombra</option><option value="off">Desactivada</option></select></label>
+      <button type="button" id="opt-complete">Seleccionar Historia completa</button>
+      <label>Detalle del mapa <select id="opt-detail"><option value="full">Máximo detalle</option><option value="balanced" selected>Equilibrado</option><option value="fast">Alto rendimiento</option></select></label>
       <label>Duración <select id="opt-years">
         <option value="1000">1.000 años</option>
         <option value="2000">2.000 años</option>
@@ -202,11 +206,18 @@
 <script src="js/national-strategy.js"></script>
 <script src="js/institutions.js"></script>
 <script src="js/environment.js"></script>
+<script src="js/great-works.js"></script>
+<script src="js/mythology.js"></script>
 <script src="js/observer-index.js"></script>
 <script src="js/observer-stories.js"></script>
 <script src="js/observer-ui.js"></script>
 <script src="js/national-strategy-ui.js"></script>
 <script src="js/institutions-ui.js"></script>
 <script src="js/environment-ui.js"></script>
+<script src="js/great-works-ui.js"></script>
+<script src="js/mythology-ui.js"></script>
+<script src="js/renaissance-map.js"></script>
+<script src="js/renaissance-ii.js"></script>
+<script src="js/renaissance-atlas.js"></script>
 </body>
 </html>

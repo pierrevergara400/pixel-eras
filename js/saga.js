@@ -114,7 +114,11 @@ var PX = globalThis.PX || (globalThis.PX = {});
 
   P.learn = function (f, d, from, by) {
     if (!f.invs) f.invs = {};
-    f.invs[d.k] = { y: this.year, from: from == null ? -1 : from, by: by == null ? -1 : by };
+    const entry = f.invs[d.k] = { y: this.year, from: from == null ? -1 : from, by: by == null ? -1 : by };
+    if (this.renaissanceII) {
+      entry.origin = f.lostInv?.[d.k] || this.kno?.lost?.[d.k] && !this.kno.lost[d.k].back ? 'redescubrimiento'
+        : entry.from >= 0 ? 'difusión' : this.firstInv?.[d.k] ? 'descubrimiento independiente' : 'primer descubrimiento registrado';
+    }
     this.invFx(f);
   };
 

@@ -91,6 +91,8 @@
       ? ['En ', this.rc(c), ' aparece ', this.rp(ch), '. Los fieles de ', this.relArt(rel0), this.rr(rel0), ' gritan por las calles: es ', this.rp(back), ', que ha vuelto como prometió.']
       : ['En ', this.rc(c), isl ? ', en la isla,' : '', ' aparece ', this.rp(ch), `, a quien sus fieles llaman ${fem ? 'hija' : 'hijo'} de los dioses: ${A.rol[fem ? 1 : 0].toLowerCase()}.`], back ? `Tiene su misma mirada, dicen, y recuerda cosas que solo ${back.name} podía saber.` : legend);
     e.great = true; e.dios = true;
+    this.rareExposure?.('demigod', !by || by === 'azar' ? 'natural' : 'directed');
+    this.mythSupernatural?.('demigod', ch.id, c, e, [{ k: 'p', id: ch.id }], 'spawnDemigod', [], { variant: arq, origin: by || 'azar', claimedReturnOf: back?.id });
     return ch;
   };
 
@@ -278,7 +280,9 @@
     }
     // aparición natural, muy rara
     const living = (this.demigods || []).filter(id => alive(this.chars[id])).length;
+    if (this.maxEra >= 1 && this.maxEra <= 7 && living < 2) this.rareExposure?.('demigod', 'gate');
     if (this.maxEra >= 1 && this.maxEra <= 7 && living < 2 && r.chance(1 / 1300)) {
+      this.rareExposure?.('demigod', 'rollHit');
       const cs = this.cities.filter(c => c.alive && c.level >= 1);
       const c = r.weighted(cs, c => (1.3 - c.stability) * (onIsle(this, c) ? 3 : 1) * (this.religions[c.religion] && this.religions[c.religion].awaits != null ? 3 : 1));
       if (c) this.spawnDemigod(c, 'azar');
@@ -445,7 +449,8 @@
       ctx.globalAlpha = 1;
       if (zc < 0.45) continue;
       const t = `${(AR[ch.demigod.arq] || AR.guerra).ico} ${ch.name.toUpperCase()}`;
-      ctx.font = '15px "VT323", monospace'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(10,8,6,0.9)'; ctx.strokeText(t, sx, sy - 40 * sc); ctx.fillStyle = '#ffe08a'; ctx.fillText(t, sx, sy - 40 * sc);
+      ctx.font = '15px "VT323", monospace'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(10,8,6,0.9)'; const at = this.placeMapLabel(ctx, t, sx, sy - 40 * sc, sy + 34 * sc);
+      if (at) { ctx.strokeText(t, ...at); ctx.fillStyle = '#ffe08a'; ctx.fillText(t, ...at); }
     }
     ctx.restore();
   };

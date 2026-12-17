@@ -158,7 +158,11 @@ var PX = globalThis.PX || (globalThis.PX = {});
 
   P.figAct = function (ch, c, f) {
     const r = this.rng, y = this.year, k = ch.fig.k;
-    const work = (n, kind, fame) => { ch.fig.works.push({ y, n, k: kind }); ch.fame += fame; ch.fig.last = y; };
+    const work = (n, kind, fame) => {
+      const written = { y, n, k: kind };
+      ch.fig.works.push(written); ch.fame += fame; ch.fig.last = y;
+      if (kind === 'libro' && this.renaissanceII) this.registerManuscript?.(written, ch, c, f);
+    };
     if (k === 'sabio') {
       const n = this.figWork(ch, k, c, f);
       work(n, 'libro', 2);
@@ -336,8 +340,12 @@ var PX = globalThis.PX || (globalThis.PX = {});
   const _et = P.ethosTech;
   P.ethosTech = function (f) {
     let t = _et ? _et.call(this, f) : 0;
-    let sch = 0; for (const id of f.cities) { const c = this.cities[id]; if (c.school && c.culture === f.culture) sch++; }
-    t += Math.min(0.25, sch * 0.08);
+    let sch = 0, libraries = 0;
+    for (const id of f.cities) {
+      const c = this.cities[id];
+      if (c.school && c.culture === f.culture) { sch++; libraries += (this.greatWorksAcademic?.(c) || 0) + (this.strategyResearchBonus?.(c, f) || 0); }
+    }
+    t += Math.min(0.25, sch * 0.08) + Math.min(0.09, libraries);
     if (f.reforms && f.reforms.escuela) t += 0.1;
     return t;
   };

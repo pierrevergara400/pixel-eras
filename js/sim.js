@@ -9,6 +9,8 @@ var PX = globalThis.PX || (globalThis.PX = {});
   const LEVEL_NAME = ['Campamento', 'Aldea', 'Pueblo', 'Ciudad', 'Gran ciudad', 'Metrópolis'];
   const LEVEL_R = [2, 3, 3, 4, 5, 6];
   const CELL = 16;
+  const territoryFootprints = new WeakMap();
+  const pathDependencies = new WeakMap();
   const TRAIT_KEYS = Object.keys(TR);
   const RANK_GOV = ['tribu', 'jefatura', 'principado', 'reino', 'imperio'];
   PX.LEVEL_NAME = LEVEL_NAME;
@@ -20,7 +22,9 @@ var PX = globalThis.PX || (globalThis.PX = {});
   const PARENT_KINDS = ['biologico', 'adoptivo', 'legitimado', 'mitico'];
 
   class Sim {
-    constructor(world, scKey, seed, { minParentAge = PX.MIN_PARENT_AGE } = {}) {
+    constructor(world, scKey, seed, { minParentAge = PX.MIN_PARENT_AGE, renaissance = false, partII = false } = {}) {
+      if (renaissance || partII) this.renaissance = true;
+      if (partII) this.renaissanceII = true;
       this.w = world; this.scKey = scKey; this.sc = PX.SCENARIOS[scKey];
       if (!Number.isInteger(minParentAge) || minParentAge < 1) throw new Error('Edad mínima de progenitores inválida');
       this.minParentAge = minParentAge;
@@ -486,6 +490,8 @@ var PX = globalThis.PX || (globalThis.PX = {});
           this.updateTheocracies();
           this.randomEvents();
           this.reconcileCityOwners();
+          if (this.renaissance) this.ghostProphecyStep?.();
+          if (this.renaissanceII) this.manuscriptStep?.();
           if (this.year % 10 === 0) this.recordStats();
           this.fx = this.fx.filter(e => this.year - e.yr < 2);
           this.version++;
@@ -494,38 +500,59 @@ var PX = globalThis.PX || (globalThis.PX = {});
     }
 
     // ───────────────────────── territorio (Dijkstra por ciudad con coste de terreno)
+    // El relieve base es inmutable. El ambiente modifica rendimiento, no conectividad.
+    invalidateTerritoryFootprints() { territoryFootprints.delete(this); }
+
+    territoryFootprint(c, R2) {
+      const { W, H, biome: bio } = this.w, ct = this.costTable;
+      const seen = this._seen, cost = this._cost;
+      const stamp = ++this._stamp;
+      const buckets = []; for (let k = 0; k <= R2; k++) buckets.push([]);
+      buckets[0].push(c.i); seen[c.i] = stamp; cost[c.i] = 0;
+      const tiles = [], costs = [];
+      for (let k = 0; k <= R2; k++) {
+        const bk = buckets[k];
+        for (let j = 0; j < bk.length; j++) {
+          const t = bk[j];
+          if (cost[t] !== k) continue;
+          tiles.push(t); costs.push(k);
+          const x = t % W, y = (t / W) | 0;
+          for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+            if (!dx && !dy) continue;
+            const nx = x + dx, ny = y + dy;
+            if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+            const nt = ny * W + nx, bc = ct[bio[nt]];
+            if (!bc) continue;
+            const nc = k + (dx && dy ? Math.round(bc * 1.4) : bc);
+            if (nc > R2) continue;
+            if (seen[nt] === stamp && cost[nt] <= nc) continue;
+            seen[nt] = stamp; cost[nt] = nc; buckets[nc].push(nt);
+          }
+        }
+      }
+      return { center: c.i, radius: R2, tiles: Uint32Array.from(tiles), costs: Uint16Array.from(costs) };
+    }
+
     updateTerritory() {
       const w = this.w, W = w.W, H = w.H, N = W * H;
       if (!this._best) { this._best = new Float32Array(N); this._seen = new Int32Array(N); this._cost = new Uint16Array(N); this._stamp = 0; }
-      const best = this._best, seen = this._seen, cost = this._cost, own = this.cityOf, bio = w.biome, ct = this.costTable;
+      let footprints = territoryFootprints.get(this);
+      if (!footprints) territoryFootprints.set(this, footprints = new Map());
+      const best = this._best, own = this.cityOf, bio = w.biome;
       best.fill(1e9); own.fill(-1);
       for (const c of this.cities) {
-        if (!c.alive) continue;
+        if (!c.alive) { footprints.delete(c.id); continue; }
         c.tiles = 0; c.food = 0; c.res = [];
-        const R2 = c.radius * 2, stamp = ++this._stamp;
-        const buckets = []; for (let k = 0; k <= R2; k++) buckets.push([]);
-        buckets[0].push(c.i); seen[c.i] = stamp; cost[c.i] = 0;
+        const R2 = c.radius * 2;
+        let footprint = footprints.get(c.id);
+        if (footprint?.center !== c.i || footprint?.radius !== R2) {
+          footprint = this.territoryFootprint(c, R2);
+          footprints.set(c.id, footprint);
+        }
         const tie = -Math.min(c.pop, 1e6) * 1e-9;
-        for (let k = 0; k <= R2; k++) {
-          const bk = buckets[k];
-          for (let j = 0; j < bk.length; j++) {
-            const t = bk[j];
-            if (cost[t] !== k) continue;
-            const sc = (k + 1) / (R2 + 2) + tie;
-            if (sc < best[t]) { best[t] = sc; own[t] = c.id; }
-            const x = t % W, y = (t / W) | 0;
-            for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-              if (!dx && !dy) continue;
-              const nx = x + dx, ny = y + dy;
-              if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
-              const nt = ny * W + nx, bc = ct[bio[nt]];
-              if (!bc) continue;
-              const nc = k + (dx && dy ? Math.round(bc * 1.4) : bc);
-              if (nc > R2) continue;
-              if (seen[nt] === stamp && cost[nt] <= nc) continue;
-              seen[nt] = stamp; cost[nt] = nc; buckets[nc].push(nt);
-            }
-          }
+        for (let j = 0; j < footprint.tiles.length; j++) {
+          const t = footprint.tiles[j], score = (footprint.costs[j] + 1) / (R2 + 2) + tie;
+          if (score < best[t]) { best[t] = score; own[t] = c.id; }
         }
       }
       const res = w.res;
@@ -538,6 +565,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
         for (const c of this.citiesNear({ x, y, id: -1 }, 5)) { if (!c.coastal) continue; const d = Math.hypot(c.x - x, c.y - y); if (d < bd) { bd = d; best = c; } }
         if (best) best.res.push(res[t]);
       }
+      this.greatWorksTerritoryChanged?.();
     }
 
     markCityOwnershipChanged() {
@@ -555,6 +583,12 @@ var PX = globalThis.PX || (globalThis.PX = {});
         const f = this.factions[c.faction];
         if (!f?.alive) throw new Error(`Ciudad ${c.id} sin propietario activo (${c.faction})`);
         f.cities.push(c.id); f.pop += c.pop;
+      }
+      if (this.renaissanceII) for (const f of this.factions) {
+        if (!f.alive || !f.cities.length || f.peakCities) continue;
+        f.peakCities = f.cities.length;
+        f.peakPop = f.pop;
+        f.peakY = this.year;
       }
       this.aliveCities = n;
       this.cityOwnersDirty = false;
@@ -676,21 +710,64 @@ var PX = globalThis.PX || (globalThis.PX = {});
       return R;
     }
     // camino (cacheado) entre dos casillas: 'sea' o 'land'
+    invalidateLandPaths(tiles) {
+      const dependencies = pathDependencies.get(this), profile = this.pathProfile;
+      if (profile) { profile.invalidations++; profile.changedRoadTiles += tiles?.length || 0; }
+      const dirty = tiles && new Set(tiles.map(i => this.pather.regions[i]));
+      for (const key of this.pathCache.keys()) {
+        if (!key.startsWith('land')) continue;
+        const regions = dependencies?.get(key);
+        if (dirty && regions && !regions.some(id => dirty.has(id))) continue;
+        this.pathCache.delete(key);
+        if (regions) dependencies.delete(key);
+        if (profile) profile.invalidatedEntries++;
+      }
+    }
+    pathMetrics() {
+      if (!this.pathProfile) return null;
+      let payloadBytes = 0, dependencyBytes = 0;
+      for (const track of this.pathCache.values()) if (track?.cum) payloadBytes += track.xs.byteLength + track.ys.byteLength + track.cum.byteLength;
+      for (const regions of pathDependencies.get(this)?.values() || []) dependencyBytes += regions.byteLength;
+      return { ...this.pathProfile, entries: this.pathCache.size, payloadBytes, dependencyBytes };
+    }
     pathBetween(a, b, mode, maxNodes) {
-      const key = mode + a + ':' + b;
-      if (this.pathCache.has(key)) return this.pathCache.get(key);
+      const key = mode + a + ':' + b + (this.renaissance ? ':' + (maxNodes || 60000) : '');
+      const profile = this.pathProfile;
+      if (profile) profile.queries++;
+      if (this.pathCache.has(key)) {
+        if (profile) profile.hits++;
+        return this.pathCache.get(key);
+      }
+      const regional = this.renaissance && mode === 'land' && !this.fullPathInvalidation;
+      let dependencies = pathDependencies.get(this);
+      if (regional && !dependencies) pathDependencies.set(this, dependencies = new Map());
+      const regions = regional ? [] : null;
+      const started = profile ? performance.now() : 0;
       this.pather.land = this.land;
-      const p = this.pather.find(a, b, mode, maxNodes);
+      this.pather.workRoad = mode === 'land' ? this.greatWorksRoadTiles?.() : null;
+      const p = this.pather.find(a, b, mode, maxNodes, regions);
+      if (profile) {
+        profile.searches++;
+        profile.expanded += this.pather.expanded;
+        if (!p) profile.discarded++;
+        if (this.pather.exhaustedBudget) profile.budgetExhausted++;
+        profile.searchMs += performance.now() - started;
+      }
       const tr = p ? PX.mkTrack(this.w, p) : null;
-      if (this.pathCache.size > 4000) this.pathCache.clear();
+      if (this.pathCache.size > 4000) {
+        if (profile) profile.evicted += this.pathCache.size;
+        this.pathCache.clear();
+        dependencies?.clear();
+      }
       this.pathCache.set(key, tr);
+      if (regions) dependencies.set(key, Uint16Array.from(regions));
       return tr;
     }
     // ruta marítima de una ciudad costera a un punto de costa
     seaTrack(c, tx, ty) {
       const w = this.w;
       const port2 = PX.portOf(w, tx, ty);
-      if (c.port < 0 || port2 < 0) return null;
+      if (c.port < 0 || port2 < 0) { if (this.pathProfile) this.pathProfile.portMissing++; return null; }
       const sea = this.pathBetween(c.port, port2, 'sea', 50000);
       if (!sea) return null;
       // une puerto de origen, travesía y desembarco

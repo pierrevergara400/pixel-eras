@@ -16,11 +16,15 @@ var PX = globalThis.PX || (globalThis.PX = {});
       this.closed = new Int32Array(N);
       this.cur = 0;
       this.heap = []; this.hf = [];
+      const across = Math.ceil(w.W / 8), down = Math.ceil(w.H / 8);
+      this.regions = new Uint16Array(N);
+      for (let i = 0; i < N; i++) this.regions[i] = (i % w.W >> 3) + (((i / w.W) | 0) >> 3) * across;
+      this.regionSeen = new Uint32Array(across * down);
     }
     push(i, f) {
       const h = this.heap, hf = this.hf; h.push(i); hf.push(f);
       let k = h.length - 1;
-      while (k > 0) { const p = (k - 1) >> 1; if (hf[p] <= hf[k]) break; [h[p], h[k]] = [h[k], h[p]]; [hf[p], hf[k]] = [hf[k], hf[p]]; k = p; }
+      while (k > 0) { const p = (k - 1) >> 1; if (hf[p] <= hf[k]) break; const id = h[p], score = hf[p]; h[p] = h[k]; hf[p] = hf[k]; h[k] = id; hf[k] = score; k = p; }
     }
     pop() {
       const h = this.heap, hf = this.hf; const top = h[0];
@@ -32,7 +36,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
           if (a < h.length && hf[a] < hf[m]) m = a;
           if (b < h.length && hf[b] < hf[m]) m = b;
           if (m === k) break;
-          [h[m], h[k]] = [h[k], h[m]]; [hf[m], hf[k]] = [hf[k], hf[m]]; k = m;
+          const id = h[m], score = hf[m]; h[m] = h[k]; hf[m] = hf[k]; h[k] = id; hf[k] = score; k = m;
         }
       }
       return top;
@@ -47,14 +51,14 @@ var PX = globalThis.PX || (globalThis.PX = {});
         for (let s = 0; s <= n; s++) out.push(Math.round(y0 + (y1 - y0) * s / (n || 1)) * W + Math.round(x0 + (x1 - x0) * s / (n || 1)));
         return out;
       };
-      const evalSeg = tiles => { let c = 0, r = 0; for (let k = 1; k < tiles.length; k++) { const cc = cost(tiles[k]); if (cc <= 0) return null; const a = tiles[k - 1], b = tiles[k]; c += cc * ((a % W !== b % W) && (a - a % W !== b - b % W) ? 1.414 : 1); if (rv[b] >= 0) r++; } return [c, r]; };
+      const evalSeg = (tiles, from = 0, to = tiles.length - 1) => { let c = 0, r = 0; for (let k = from + 1; k <= to; k++) { const cc = cost(tiles[k]); if (cc <= 0) return null; const a = tiles[k - 1], b = tiles[k]; c += cc * ((a % W !== b % W) && (a - a % W !== b - b % W) ? 1.414 : 1); if (rv[b] >= 0) r++; } return [c, r]; };
       const out = [p[0]];
       let i = 0;
       while (i < p.length - 1) {
         let best = i + 1, bestTiles = null;
         for (let j = Math.min(p.length - 1, i + 48); j > i + 1; j--) {
           const L = line(p[i], p[j]); const e = evalSeg(L); if (!e) continue;
-          const o = evalSeg(p.slice(i, j + 1));
+          const o = evalSeg(p, i, j);
           if (e[0] <= o[0] * 1.06 + 0.3 && e[1] <= o[1]) { best = j; bestTiles = L; break; }
         }
         if (bestTiles) for (let k = 1; k < bestTiles.length; k++) out.push(bestTiles[k]);
@@ -64,21 +68,29 @@ var PX = globalThis.PX || (globalThis.PX = {});
       return out;
     }
     // mode: 'sea' | 'land'
-    find(start, goal, mode, maxNodes) {
+    find(start, goal, mode, maxNodes, regions) {
       const w = this.w, W = w.W, H = w.H, bio = w.biome;
       maxNodes = maxNodes || 60000;
       const st = ++this.cur;
+      this.expanded = 0;
+      this.exhaustedBudget = false;
       this.heap.length = 0; this.hf.length = 0;
       const gx = goal % W, gy = (goal / W) | 0;
       const road = mode === 'land' && this.land ? this.land.road : null;
+      const works = mode === 'land' ? this.workRoad : null;
       const cost = i => {
         const b = bio[i];
         if (mode === 'sea') return b === B.DEEP ? 1.15 : b === B.OCEAN ? 1.05 : b === B.SHALLOW ? 1 : (i === goal ? 1 : 0);
         if (i === goal) return 1;
         // el río se cruza (puente) pero no se recorre: los caminos van por la orilla; los caminos ya hechos atraen el tráfico
         let c0 = LAND_COST[b]; if (!c0) return 0;
+        if (regions) {
+          const id = this.regions[i];
+          if (this.regionSeen[id] !== st) { this.regionSeen[id] = st; regions.push(id); }
+        }
         if (w.river[i] >= 0) c0 += 2.2;
-        if (road && road[i]) c0 *= road[i] >= 3 ? 0.5 : 0.65;
+        if (works?.has(i)) c0 *= 0.42;
+        else if (road && road[i]) c0 *= road[i] >= 3 ? 0.5 : 0.65;
         return c0;
       };
       this.g[start] = 0; this.stamp[start] = st; this.from[start] = -1;
@@ -94,7 +106,8 @@ var PX = globalThis.PX || (globalThis.PX = {});
         }
         if (this.closed[c] === st) continue;
         this.closed[c] = st;
-        if (++n > maxNodes) return null;
+        this.expanded = ++n;
+        if (n > maxNodes) { this.exhaustedBudget = true; return null; }
         const x = c % W, y = (c / W) | 0, gc = this.g[c];
         for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
           if (!dx && !dy) continue;

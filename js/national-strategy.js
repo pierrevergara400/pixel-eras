@@ -3,9 +3,9 @@
   'use strict';
   const P = PX.Sim.prototype;
   const modeNames = ['off', 'shadow', 'active'];
-  const doctrines = { survival: 'Consolidación defensiva', recovery: 'Recuperación y contención', trade: 'Diversificación mercantil' };
+  const doctrines = { survival: 'Consolidación defensiva', recovery: 'Recuperación y contención', trade: 'Diversificación mercantil', science: 'Patrocinio de la ciencia' };
   const actions = { survival: 'Reducir agresión o buscar una paz sostenible', recovery: 'Priorizar la reclamación por la vía diplomática existente',
-    trade: 'Priorizar rutas viables con un socio alternativo' };
+    trade: 'Priorizar rutas viables con un socio alternativo', science: 'Financiar actividad de una escuela existente y comprobar sus publicaciones' };
   const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
   const ref = (k, id) => ({ k, id });
   const goalKey = p => p.family + '/' + (p.city ?? p.target ?? '-');
@@ -143,6 +143,16 @@
         urgency: clamp(d.share * 0.7 + d.leverage * 0.4), alignment: sim.cultures[f.culture]?.traditions.includes('mercaderes') ? 0.95 : 0.64,
         risk: d.wars ? 0.4 : 0.2, cost: 0.16, baseline: { share: rounded(d.share), weight: rounded(d.total), debt: rounded(d.debt) } }));
     }
+    if (sim.renaissanceII && f.era >= 4 && d.wars < 2 && f.gold >= 95) {
+      const city = f.cities.map(id => sim.cities[id]).find(c => c.alive && c.school && c.culture === f.culture &&
+        sim.institutionOf?.(c.school)?.status === 'active');
+      if (city) {
+        const school = sim.institutionOf(city.school);
+        out.push(score('science', { city: city.id, value: 0.84, feasible: 0.88, urgency: 0.58,
+          alignment: traits.includes('sabio') ? 0.9 : 0.5, risk: d.wars * 0.22, cost: 0.16,
+          baseline: { school: school.id, published: school.publications ?? 0 } }));
+      }
+    }
     return out;
   }
 
@@ -155,6 +165,17 @@
   }
 
   function evaluate(sim, f, plan, d, next) {
+    if (plan.family === 'science') {
+      const school = sim.institutionOfId(plan.baseline.school), city = sim.cities[plan.city];
+      if (!city?.alive || city.faction !== f.id || school?.status === 'extinct') return { status: 'abandoned', reason: 'escuela o jurisdicción perdida' };
+      if (school?.status !== 'active' || school.seat !== city.id || city.school !== school.source || d.wars >= 2) {
+        return { status: 'suspended', reason: 'enseñanza suspendida o movilización fiscal' };
+      }
+      if (plan.grant != null && (school.publications || 0) > plan.baseline.published) {
+        return { status: 'completed', reason: 'la escuela publicó una obra durante el trayecto financiado' };
+      }
+      return { status: 'active', reason: 'escuela apta para financiación y publicación' };
+    }
     if (plan.family === 'recovery') {
       const city = sim.cities[plan.city], other = sim.factions[plan.target];
       if (city?.alive && city.faction === f.id) return { status: 'completed', reason: 'ciudad recuperada' };
@@ -298,8 +319,23 @@
     const indexes = profile(this, 'flujos y deuda', () => market(this));
     for (const f of due) {
       if (!data.states.has(f.id)) data.states.set(f.id, createState());
-      profile(this, 'revisión', () => review(this, f, data.states.get(f.id), indexes));
+      const state = data.states.get(f.id);
+      profile(this, 'revisión', () => review(this, f, state, indexes));
+      if (mode(this) !== 'active' || !this.renaissanceII) continue;
+      const plan = state.plans.find(p => p.family === 'science' && p.status === 'active' && p.grant == null);
+      if (!plan || f.gold < 95) continue;
+      const school = this.institutionOfId(plan.baseline.school);
+      f.gold -= 15;
+      plan.grant = this.year;
+      school.researchGrant = { from: this.year, until: this.year + 15, state: f.id, paid: 15 };
+      school.researchFunding = (school.researchFunding || 0) + 15;
+      count(this, 'influenced', 'scienceGrant');
     }
+  };
+  P.strategyResearchBonus = function (city, faction) {
+    const school = this.renaissanceII && this.strategyMode() === 'active' && this.institutionOf(city.school);
+    const grant = school?.researchGrant;
+    return grant && school.status === 'active' && school.seat === city.id && grant.state === faction.id && grant.until > this.year ? 0.035 : 0;
   };
   P.strategyOf = function (id) { return this.national?.states.get(id); };
   P.strategyChangedFor = function (id, reason) {

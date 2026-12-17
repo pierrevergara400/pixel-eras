@@ -1,0 +1,11 @@
+# Visual y Observador
+
+El mapa original usa casillas de 8 píxeles, Canvas a escala del dispositivo y sprites procedimentales almacenados por era, nivel y estilo cultural. Renaissance añade un atlas compartido de símbolos originales de 7×7 píxeles. Para acercamientos distingue murallas, escuela o museo y puerto, con datos urbanos actuales. La presencia de una gran obra utiliza siluetas de cimiento, biblioteca, obra hidráulica, corredor, restauración o ruina, acompañadas por el estado de su ficha. La separación de símbolos de refugiados y migración evita solaparlos cuando llegan al mismo asentamiento. Los peregrinos siguen rutas válidas; los traslados civiles inmediatos muestran señal en destino.
+
+El selector de detalle se guarda en el navegador. Alto rendimiento omite los símbolos de detalle y atenúa pequeños flujos comerciales. Las unidades de simulación, sus resultados y las capas originales conservan la misma autoridad. Se verificó igual población, RNG y serial tras trazar la misma escena en ambos modos.
+
+El Observador añade años de continuidad por ciudad, soberanías distintas, tesoros contribuyentes y servicio verificado. Los expedientes enlazan ascensos de categoría urbana, desenlace del Heredero Imposible y predicción con plazo. La ficha de ciudad muestra desplazamientos, cantidades y enlaces a sus extremos. Se preservan los enlaces, filtros, cámaras y preferencias previos.
+
+La [prueba de navegador](navegador-final.json) mide casos pequeños, medianos y grandes, apertura causal, búsquedas, Atlas, genealogía, carga y guardado. Las escenas de ciudad son dirigidas. Se comparan [detalle completo](detalle-renaissance-ciudad-completa.png), [alto rendimiento](detalle-renaissance-ciudad-rapida.png) y [era contemporánea](detalle-renaissance-ciudad-moderna.png). Esta batería comprueba interfaz y renderizador sin concluir que el rendimiento gráfico sea constante en todos los mapas a 10.000 años.
+
+Quedan la renovación completa de ejércitos, flotas, caravanas y figuras extraordinarias, escenas adicionales de cada estado urbano, leyendas cartográficas nuevas y una historia por capas con resolución temporal demostrable. Se conservaron los sprites y animaciones que ya representaban esas entidades.

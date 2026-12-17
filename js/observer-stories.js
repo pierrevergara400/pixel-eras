@@ -65,6 +65,11 @@
       consider(observed('Mayor número de ciudades', f.peakCities, 'ciudades', 'f', f.id, f.peakY, f.peakY, 'Pico de ciudades del Estado'));
       if (f.died != null) consider(observed('Estado desaparecido más longevo', f.died - f.founded, 'años', 'f', f.id, f.founded, f.died, 'Fundación y desaparición registradas'));
     }
+    for (const city of s.cities) {
+      const end = city.destroyed ?? s.year;
+      consider(observed('Mayor continuidad urbana observada', end - city.founded, 'años', 'c', city.id, city.founded, end, 'Identidad del mismo asentamiento hasta su desaparición o el presente.'));
+      consider(observed('Ciudad con más soberanías registradas', new Set(city.owners).size, 'Estados', 'c', city.id, city.founded, end, 'Administraciones distintas del mismo identificador urbano.'));
+    }
     for (const ch of s.chars) {
       if (ch.reignEnd != null && ch.reignStart != null) consider(observed('Reinado concluido más largo', ch.reignEnd - ch.reignStart, 'años', 'p', ch.id, ch.reignStart, ch.reignEnd, 'Último reinado conservado por personaje'));
       const children = (ch.children || []).filter(id => s.chars[id]?.father === ch.id || s.chars[id]?.mother === ch.id);
@@ -108,6 +113,23 @@
     ]) for (const item of rows) {
       const last = k === 'm' ? item[end] ?? s.year : s.year;
       consider(observed(label, last - item[start], k === 'm' ? 'años activos' : 'años desde fundación', k, item.id, item[start], last, 'Fechas conservadas por entidad'));
+    }
+    for (const p of s.greatWorks?.rows || []) {
+      consider(observed('Gran obra más antigua registrada', s.year - p.start, 'años desde inicio', 'j', p.id, p.start, s.year, 'Año de aprobación registrado.'));
+      consider(observed('Mayor coste de una obra registrado', p.paid + p.upkeepPaid, 'monedas', 'j', p.id, p.start, s.year, 'Construcción, mantenimiento y reparación.'));
+      const ledger = s.mythology?.service?.[p.id], sponsors = Object.keys(ledger?.contributors || {});
+      if (sponsors.length) consider(observed('Más tesoros pagadores verificados', sponsors.length, 'Estados', 'j', p.id,
+        s.mythology.since, s.year, 'Pagos desde que se habilitó la contabilidad mitológica.'));
+      if (ledger?.years > 0) consider(observed('Mayor servicio verificado de una obra', ledger.years, 'años', 'j', p.id,
+        s.mythology.since, ledger.lastPulse, 'Intervalos operativos contiguos observados por el registro de obras.'));
+      if (p.completed != null) consider(observed('Mayor duración de construcción concluida', p.completed - p.start, 'años', 'j', p.id, p.start, p.completed, 'Incluye interrupciones.'));
+      if (p.status === 'operational' && p.activeYears) consider(observed('Obra operativa con más años de servicio', p.activeYears, 'años de servicio muestreados', 'j', p.id, p.completed, s.year, 'Cuenta pulsos con servicio, excluye cierres.'));
+      const changes = p.sovereigntyChanges ?? p.owners.length;
+      if (changes) consider(observed('Mayor continuidad de una obra entre soberanías', changes, 'cambios documentados', 'j', p.id, p.start, s.year, 'Cambios registrados en los pulsos de administración.'));
+      if (p.restorations) consider(observed('Más reaperturas de infraestructura', p.restorations, 'reaperturas', 'j', p.id, p.completed, s.year, 'Cruces de capacidad tras reparaciones.'));
+      if (p.type === 'transport' && p.completed != null) consider(observed('Mayor corredor construido', p.location.tiles.length, 'casillas de trazado', 'j', p.id, p.start, p.completed, 'Corredor territorial realmente construido.'));
+      if (p.recoveredGrain > 0) consider(observed('Mayor recuperación agrícola registrada', p.recoveredGrain, 'unidades de grano recuperadas', 'j', p.id, p.completed, s.year, 'Efecto acumulado del riego por encima de la adaptación ordinaria.'));
+      if (p.recoveredForest > 0) consider(observed('Mayor restauración forestal registrada', p.recoveredForest * 100, 'puntos porcentuales acumulados', 'j', p.id, p.completed, s.year, 'Incrementos de cobertura aplicados por la obra a lo largo de su servicio.'));
     }
     const result = [...best.values()];
     recordCache.set(index, result);
@@ -224,7 +246,10 @@
       return { requested, map, states: powers?.d.length, cities: powers?.tot,
         population: century?.pop ?? powers?.d.reduce((sum, row) => sum + row[2], 0),
         populationSource: century?.pop == null ? 'suma de Estados muestreados' : 'población mundial de cierre',
-        era: century?.era, cultures: century?.cultures, religions: century?.religions,
+        era: century?.era, cultures: map.urban ? new Set(map.urban.map(c => c.culture)).size : century?.cultures,
+        religions: map.urban ? new Set(map.urban.map(c => c.religion)).size : century?.religions,
+        layers: map.urban ? { capitals: map.urban.filter(c => c.capital).length, languages: new Set(map.urban.map(c => c.language).filter(Boolean)).size,
+          institutions: map.institutions.length, works: map.works.length } : null,
         leader: leader && { id: leader[0], share: powers.tot ? leader[1] / powers.tot : null } };
     };
     return [pick(first), pick(second)];

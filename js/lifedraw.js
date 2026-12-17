@@ -278,7 +278,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
     if (zc < 1.9) return;
     ctx.font = '13px "VT323", monospace';
     ctx.textAlign = 'center';
-    const placed = (this._placed || []).slice();
+    const placed = this._placed ||= [];
     for (const h of this._figHits) {
       const ch = s.chars[h.id]; if (!ch) continue;
       const txt = h.ruler ? s.charName(ch) : `${ch.name} · ${ch.role}`;

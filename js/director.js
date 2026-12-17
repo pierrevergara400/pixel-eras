@@ -28,12 +28,15 @@
     { k: 'regente', n: 'LA REGENCIA', re: /regente se niega|se corona en/, s: 8, cat: 'dinastia' },
     { k: 'conjura', n: 'CONJURA', re: /muere asesinado\. Todos señalan|conjura contra/, s: 7, cat: 'dinastia' },
     { k: 'pretend', n: 'EL PRETENDIENTE', re: /para sentar en el trono|es coronad[oa] en/, s: 7, cat: 'dinastia' },
+    { k: 'hecho-sobrenatural', n: 'FENÓMENO SOBRENATURAL', flag: 'supernaturalFact', s: 12, cat: 'epico' },
+    { k: 'hazana', n: 'HAZAÑA HISTÓRICA', flag: 'heritageRecognition', s: 6, cat: 'epico' },
     { k: 'dios', n: 'LEYENDA', flag: 'dios', s: 9, cat: 'epico' },
     { k: 'raro', n: 'ACONTECIMIENTO LEGENDARIO', flag: 'rareBig', s: 10, cat: 'epico' }, // Fase 17: legendarios y míticos (legends.js)
     { k: 'hambre', n: 'HAMBRUNA', re: /^Hambruna|gran hambre/i, s: 5, cat: 'desastre' },
   ];
   const CATS = { epico: 'Momentos decisivos: coronas, grandes batallas, reinos que caen', dinastia: 'Bodas, tronos y coronas', guerra: 'Guerras', caida: 'Caídas e independencias', fe: 'Nuevas fes', desastre: 'Plagas y hambrunas', era: 'Nuevas eras', mio: 'Lo que sigo', siglo: 'Portada de cada siglo' };
   const classify = (s, e) => {
+    if (e.heritageRecognition && !G.ui.followHit?.(e)) return null;
     const t = txt(e);
     let best = null;
     for (const K of KINDS) if ((!K.type || K.type === e.type) && (!K.great || e.great) && (K.flag ? e[K.flag] : K.re.test(t)) && (!best || K.s > best.s)) best = K;

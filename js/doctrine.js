@@ -361,9 +361,36 @@
   };
 
   // ═════════ peregrinaciones
+  P.pilgrimJourney = function (rel, city, limit, routes) {
+    const target = this.factions[city.faction];
+    if (!target?.alive) return;
+    let remaining = limit, visitors = 0;
+    for (const route of routes || []) {
+      const other = this.cities[route.a === city.id ? route.b : route.a];
+      if (!other?.alive || other.religion !== rel.id || route.blocked || route.dead || route.v < 1) continue;
+      const source = this.factions[other.faction];
+      if (!source?.alive || this.peekRel(source.id, target.id)?.st === 'guerra') continue;
+      const people = Math.min(remaining, other.pop * 0.02, Math.max(0, source.gold - 30) / 0.6);
+      if (!(people >= 1)) continue;
+      const fee = people * 0.6;
+      if (source !== target) { source.gold -= fee; target.gold += fee; }
+      remaining -= people; visitors += people;
+      this.notePassage?.('pilgrim', other, city, people, route.key, rel.id);
+      if (this.renaissanceII && people >= 4) this.mythPilgrimage?.(other, city, rel, route, people);
+      if (remaining < 1) break;
+    }
+    if (visitors > 0) city.pilg = (city.pilg || 0) + visitors * 0.6;
+    return visitors;
+  };
+
   P.pilgrimStep = function () {
     const y = this.year, r = this.rng;
     if (y % 25 !== 11) return;
+    const routes = new Map();
+    if (this.renaissance) for (const route of this.routes) for (const city of [route.a, route.b]) {
+      if (!routes.has(city)) routes.set(city, []);
+      routes.get(city).push(route);
+    }
     for (const rel of this.religions) {
       if (!rel.alive || rel.folk) continue;
       const d = this.docOf(rel);
@@ -373,14 +400,20 @@
       for (const sh of this.shrines || []) if (sh.rel === rel.id && this.cities[sh.city] && this.cities[sh.city].alive) dests.push(this.cities[sh.city]);
       if (!dests.length) continue;
       const flow = Math.sqrt(rel.followers || rel.cities * 200) * (has(rel.tenets, 'peregrinaje') ? 1.6 : 1);
-      for (const c of dests.slice(0, 4)) {
+      let holyVisitors = 0;
+      for (const c of (this.renaissance ? [...new Set(dests)] : dests).slice(0, 4)) {
+        if (this.renaissance) {
+          const n = this.pilgrimJourney(rel, c, flow / dests.length, routes.get(c.id));
+          if (c === holy) holyVisitors = n;
+          continue;
+        }
         const f = this.factions[c.faction]; if (!f) continue;
         const g = flow / dests.length * 0.6;
         f.gold = (f.gold || 0) + g;
         c.pop += flow / dests.length * 0.05;
         c.pilg = (c.pilg || 0) + g;
       }
-      if (holy && holy.alive && (rel.followers || 0) > 3000 && r.chance(0.12) && gap(this, 'jubileo', 90)) {
+      if ((!this.renaissance || holyVisitors > 0) && holy && holy.alive && (rel.followers || 0) > 3000 && r.chance(0.12) && gap(this, 'jubileo', 90)) {
         const hf = this.factions[holy.faction];
         this.log(2, 'religion', ['Gran jubileo en ', this.rc(holy), ': peregrinos de todas las tierras ', this.relArt(rel) === 'la ' ? 'de la ' : this.relArt(rel) === 'el ' ? 'del ' : 'de los ', this.rr(rel), ' llenan la ciudad santa', hf && hf.religion !== rel.id ? [', aunque ahora la gobierne ', this.art(hf), this.rf(hf), ', de otra fe'] : '', '.'], 'Las posadas no daban abasto: dormían en las plazas, en los portales y en los tejados.');
       }

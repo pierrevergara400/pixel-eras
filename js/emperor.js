@@ -105,6 +105,8 @@
     const h = this.newHouse(f, cul, ch); ch.house = h.id; h.members.push(ch.id); h.imperial = true;
     const e = this.log(3, 'politica', ['En ', this.rc(c), ' aparece ', this.rp(ch), ', que dice haber caminado entre los hombres desde el principio de los tiempos y se proclama ', g(ch, 'Emperador', 'Emperatriz'), ' de la Humanidad.'], legend);
     e.great = true; e.dios = true; e.emperor = true;
+    this.rareExposure?.('emperor', by === 'azar' || !by ? 'natural' : 'directed');
+    this.mythSupernatural?.('emperor', ch.id, c, e, [{ k: 'p', id: ch.id }], 'spawnEmperor', [], { variant: v, origin: by || 'azar' });
     if (v === 'errante') this.empVisit(ch, c, true);
     return ch;
   };
@@ -365,11 +367,28 @@
   };
 
   // ───────── cada año
+  const worldGate = Math.floor(0.005 * 2 ** 32) / 2 ** 32;
+  const eligibleWorld = seed => PX.hash2(seed, 0x72656e, 0x65b) < worldGate;
+  PX.emperorEligibleWorld = eligibleWorld;
   P.emperorStep = function () {
     const r = this.rng, y = this.year;
     // aparición natural: rarísima y una sola vez. Se decide con un hash fijo para no tocar el azar del resto de la historia.
     if (this.emperor == null) {
+      if (this.renaissance) {
+        if (!eligibleWorld(this.w.seed)) return;
+        const due = 301 + Math.floor(PX.hash2(this.w.seed, 0x2a7, 0x335) * 1500);
+        if (y < due || this.maxEra < 2) return;
+        this.rareExposure?.('emperor', 'context');
+        const seats = this.cities.filter(c => c.alive && c.level >= 1);
+        if (seats.length) {
+          const seat = Math.floor(PX.hash2(this.w.seed, y, 0x26a) * seats.length);
+          this.spawnEmperor(seats[seat], 'azar');
+        }
+        return;
+      }
+      if (this.maxEra >= 2 && y > 300) this.rareExposure?.('emperor', 'gate');
       if (this.maxEra >= 2 && y > 300 && PX.hash2(y & 0xffff, (this.nextEid || 0) & 0xffff, 0x1e3) < 1 / 10000) {
+        this.rareExposure?.('emperor', 'hashHit');
         const cs = this.cities.filter(c => c.alive && c.level >= 1);
         if (cs.length) { const c = cs[Math.floor(PX.hash2(y & 0xffff, cs.length, 0x2a7) * cs.length) % cs.length]; this.spawnEmperor(c, 'azar'); }
       }
@@ -556,7 +575,10 @@
     if (zc >= 0.4) {
       const t = `${V[E.v].ico} ${ch.name.toUpperCase()}, ${g(ch, 'EMPERADOR', 'EMPERATRIZ')} DE LA HUMANIDAD`;
       ctx.font = '16px "VT323", monospace'; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(10,8,6,0.9)';
-      ctx.strokeText(t, sx, sy - 46 * sc); ctx.fillStyle = dark ? '#ff8a7a' : '#ffe9a0'; ctx.fillText(t, sx, sy - 46 * sc);
+      const at = this.placeMapLabel(ctx, t, sx, sy - 46 * sc, sy + 39 * sc);
+      if (at) {
+        ctx.strokeText(t, ...at); ctx.fillStyle = dark ? '#ff8a7a' : '#ffe9a0'; ctx.fillText(t, ...at);
+      }
     }
     ctx.restore();
   };

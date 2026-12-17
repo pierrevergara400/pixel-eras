@@ -10,21 +10,31 @@ var PX = globalThis.PX || (globalThis.PX = {});
   PX.STRATEGY_RULES_VERSION = 3;
   PX.INSTITUTION_RULES_VERSION = 4;
   PX.ENVIRONMENT_RULES_VERSION = 5;
-  PX.rulesFor = sim => sim.environment?.activated ? PX.ENVIRONMENT_RULES_VERSION
+  PX.WORKS_RULES_VERSION = 6;
+  PX.MYTHS_RULES_VERSION = 7;
+  PX.RENAISSANCE_RULES_VERSION = 8;
+  PX.RENAISSANCE_II_RULES_VERSION = 9;
+  PX.rulesFor = sim => sim.renaissanceII ? PX.RENAISSANCE_II_RULES_VERSION
+    : sim.renaissance ? PX.RENAISSANCE_RULES_VERSION
+    : sim.mythology?.activated ? PX.MYTHS_RULES_VERSION
+    : sim.greatWorks?.activated ? PX.WORKS_RULES_VERSION
+    : sim.environment?.activated ? PX.ENVIRONMENT_RULES_VERSION
     : sim.institutions?.activated ? PX.INSTITUTION_RULES_VERSION
     : sim.national?.activated ? PX.STRATEGY_RULES_VERSION : PX.RULES_VERSION;
   // lo que se puede reconstruir no se guarda
-  const SKIP = new Set(['pather', 'pathCache', '_best', '_seen', '_cost', 'toastQ', 'grid', '_gcx', '_gcy', 'phaseStatus', 'yearFailure', 'phaseProfile', 'historyProfile', 'historyDisabled', 'strategyProfile', 'institutionProfile']);
+  const SKIP = new Set(['pather', 'pathCache', '_best', '_seen', '_cost', 'toastQ', 'grid', '_gcx', '_gcy', '_mapCache', 'phaseStatus', 'yearFailure', 'phaseProfile', 'pathProfile', 'fullPathInvalidation', 'workAudit', 'historyProfile', 'historyDisabled', 'strategyProfile', 'institutionProfile']);
   const CLASSES = () => ({ Rand: PX.Rand });
   const TYPED = { Int32Array, Uint8Array, Float32Array, Int16Array, Uint16Array, Int8Array, Uint32Array, Float64Array, Uint8ClampedArray };
 
   function b64(view) {
     const u8 = new Uint8Array(view.buffer, view.byteOffset, view.byteLength);
+    if (typeof u8.toBase64 === 'function') return u8.toBase64();
     let s = ''; const CH = 0x8000;
     for (let i = 0; i < u8.length; i += CH) s += String.fromCharCode.apply(null, u8.subarray(i, i + CH));
     return btoa(s);
   }
   function unb64(type, d) {
+    if (typeof Uint8Array.fromBase64 === 'function') return new TYPED[type](Uint8Array.fromBase64(d).buffer);
     const bin = atob(d), u8 = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
     return new TYPED[type](u8.buffer);
@@ -41,7 +51,11 @@ var PX = globalThis.PX || (globalThis.PX = {});
       if (ArrayBuffer.isView(v)) continue;
       if (v instanceof Map) { for (const [k, x] of v) st.push(k, x); continue; }
       if (v instanceof Set) { for (const x of v) st.push(x); continue; }
-      for (const k in v) { if (v === root && SKIP.has(k)) continue; st.push(v[k]); }
+      for (const k of Object.keys(v)) {
+        if (v === root && SKIP.has(k)) continue;
+        const x = v[k];
+        if (x !== null && typeof x === 'object') st.push(x);
+      }
     }
     // 2.ª pasada: los objetos compartidos llevan un número; las demás apariciones lo citan
     const ids = new Map(); let next = 0;
@@ -68,7 +82,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
         if (shared) out.$i = id;
         const cn = v.constructor && v.constructor.name;
         if (cn && cn !== 'Object' && v !== root) out.$c = cn;
-        for (const k in v) {
+        for (const k of Object.keys(v)) {
           if (v === root && SKIP.has(k)) continue;
           const x = v[k];
           if (typeof x === 'function' || x === undefined) continue;
@@ -111,7 +125,9 @@ var PX = globalThis.PX || (globalThis.PX = {});
       if (v.$i !== undefined) register(v.$i, out);
       for (const k of Object.keys(v)) {
         if (k === '$i' || k === '$c') continue;
-        Object.defineProperty(out, k, { value: dec(v[k]), writable: true, configurable: true, enumerable: true });
+        const value = dec(v[k]);
+        if (isRoot || K || k === '__proto__') Object.defineProperty(out, k, { value, writable: true, configurable: true, enumerable: true });
+        else out[k] = value;
       }
       return out;
     };
@@ -133,22 +149,38 @@ var PX = globalThis.PX || (globalThis.PX = {});
     if (sim.phaseStatus || sim.yearFailure) throw new Error('Solo se pueden guardar años completos sin errores');
     const start = profile ? performance.now() : 0;
     sim.reconcileCityOwners();
+    const snapshot = profile ? performance.now() : 0;
     const data = { v: VERSION, rules: PX.rulesFor(sim), meta, sim: encode(sim) };
+    const graph = profile ? performance.now() : 0;
     const text = JSON.stringify(data);
-    if (profile) profile.encodeMs = performance.now() - start;
+    if (profile) {
+      profile.snapshotMs = snapshot - start;
+      profile.graphMs = graph - snapshot;
+      profile.stringifyMs = performance.now() - graph;
+      profile.encodeMs = performance.now() - start;
+    }
     const compressed = await gzip(text);
     if (profile) profile.gzipMs = performance.now() - start - profile.encodeMs;
     return compressed;
   };
-  PX.loadBlob = async function (blob) {
+  PX.loadBlob = async function (blob, profile) {
     let data;
-    try { data = JSON.parse(await gunzip(blob)); }
+    const start = profile ? performance.now() : 0;
+    try {
+      const text = await gunzip(blob);
+      const decompressed = profile ? performance.now() : 0;
+      data = JSON.parse(text);
+      if (profile) { profile.gunzipMs = decompressed - start; profile.parseMs = performance.now() - decompressed; }
+    }
     catch (error) { throw new Error('Partida truncada o dañada', { cause: error }); }
     if (!Number.isInteger(data?.v)) throw new Error('La partida no declara una versión de formato válida');
     if (data.v !== 1 && data.v !== VERSION) throw new Error(`Versión de partida no compatible: ${data.v}`);
     if (!data.sim || typeof data.sim !== 'object') throw new Error('La partida no contiene un estado válido');
     try {
+      const startDecode = profile ? performance.now() : 0;
       const sim = decode(data.sim, PX.Sim.prototype);
+      const decoded = profile ? performance.now() : 0;
+      if (profile) profile.decodeMs = decoded - startDecode;
       const width = sim.w?.W, height = sim.w?.H;
       if (!Number.isInteger(sim.year) || sim.year < 1 || !Number.isSafeInteger(width * height) || width <= 0 || height <= 0
           || sim.w.biome?.length !== width * height || sim.cityOf?.length !== width * height
@@ -160,6 +192,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
       sim.pathCache = new Map();
       sim.grid = new Map();
       sim.toastQ = [];
+      for (const map of sim.mapHist || []) if (Object.hasOwn(map, '_keys')) delete map._keys;
       if (data.v === 1) sim.reconcileCityOwners(true);
       if (!sim.eventAnchors) {
         for (const century of sim.centuries || []) for (const id of century.hitos || []) sim.pinEvent(id);
@@ -167,6 +200,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
       }
       sim.buildGrid();
       if (!sim.historyArchive) sim.historyStart?.();
+      if (profile) profile.rebuildMs = performance.now() - decoded;
       return { sim, meta: data.meta || {}, formatVersion: data.v, rulesVersion: data.rules ?? 1 };
     } catch (error) {
       throw new Error('El estado guardado está dañado o incompleto', { cause: error });

@@ -25,7 +25,7 @@
     ? `Año ${e.y} · ${O.eventText(e).slice(0, 190)}` : `#${status.id} · ${status.status}`);
   const uiState = ui => ui.observer ||= { atlas: { k: 'e', page: 0 }, causal: new Map() };
   const preferenceKey = sim => 'px-observer-1/' + [sim.scKey, sim.w.sizeKey, sim.w.seed].join('/');
-  const favoriteKinds = new Set(['f', 'c', 'p', 'h', 'u', 'r', 'm', 'z', 'v', 'i', 'a', 'w', 'e']);
+  const favoriteKinds = new Set(['f', 'c', 'p', 'h', 'u', 'r', 'm', 'z', 'v', 'j', 'b', 'i', 'a', 'w', 'e']);
   const atlasSections = { catalog: 'Enciclopedia', stories: 'Descubrir', pantheon: 'Panteón', records: 'Récords' };
 
   function atlasButton(ui, bar) {
@@ -52,7 +52,7 @@
     if (quick) quick.hidden = active;
     if (!active) return renderAtlas.call(this);
     const a = uiState(this).atlas, panel = $('atlas-list'), s = this.sim;
-    const stamp = [Math.floor(s.year / 10), JSON.stringify(a)].join('/');
+    const stamp = [Math.floor(s.year / 10), s.mythology?.rows.length, JSON.stringify(a)].join('/');
     if (panel.dataset.observerStamp === stamp && panel.querySelector('[data-ob-form="atlas"]')) return;
     panel.dataset.observerStamp = stamp;
     const navigation = '<nav class="observer-pages" aria-label="Secciones del archivo">' +
@@ -281,7 +281,7 @@
     let local;
     try { local = JSON.parse(localStorage.getItem(preferenceKey(sim))); } catch (e) { /* preferencias ausentes */ }
     const pref = local || saved;
-    this.follow = new Set((Array.isArray(pref?.favorites) ? pref.favorites : []).filter(key => typeof key === 'string' && /^[afchirupwmenzv]:\d+$/.test(key)));
+    this.follow = new Set((Array.isArray(pref?.favorites) ? pref.favorites : []).filter(key => typeof key === 'string' && /^[abfchirupwmenzvj]:\d+$/.test(key)));
     this.autoPause = pref?.autoPause === true;
     this.observerDescendants = pref?.descendants === true;
     this.observerNotifications = ['all', 'changes', 'quiet', 'off'].includes(pref?.notifications) ? pref.notifications : 'all';
@@ -363,7 +363,8 @@
     const frames = O.epochs(s, b.first, b.second);
     const facts = snapshot => !snapshot.map ? empty('Sin captura al año solicitado.') :
       `<b>Año ${snapshot.map.y}</b><canvas data-epoch aria-label="Mapa político del año ${snapshot.map.y}"></canvas>
-       <p>${snapshot.states ?? 'Cantidad desconocida de'} Estados · ${snapshot.cities ?? 'cantidad desconocida de'} ciudades</p>
+       <p>${snapshot.states ?? 'Cantidad desconocida de'} Estados · ${snapshot.cities ?? snapshot.map.urban?.length ?? 'cantidad desconocida de'} ciudades</p>
+       ${snapshot.layers ? `<p>${snapshot.layers.capitals} capitales · ${snapshot.cultures} culturas · ${snapshot.religions} religiones · ${snapshot.layers.languages} lenguas · ${snapshot.layers.institutions} instituciones · ${snapshot.layers.works} obras</p>` : ''}
        <p>${snapshot.population == null ? 'Población sin muestra coincidente' : PX.fmtNum(snapshot.population) + ' habitantes · ' + esc(snapshot.populationSource)}</p>
        <p>${snapshot.era == null ? 'Era sin registro coincidente' : esc(PX.ERAS[snapshot.era]?.n || 'Era desconocida')}${snapshot.leader ? ' · ' + ref(ui, 'f', snapshot.leader.id) + ' · ' + Math.round(snapshot.leader.share * 100) + '% de ciudades' : ''}</p>`;
     panel.innerHTML = `<div class="observer-yearbook"><h3>ANUARIO</h3>
@@ -375,7 +376,7 @@
       ${list(report.rows.map(e => event(ui, e)))}${pages('book-page', report.retained, b.page, 20)}
       <h3>COMPARAR ÉPOCAS</h3>
       <form data-book="compare" class="observer-form">${range('Año A', 'first', b.first)}${range('Año B', 'second', b.second)}<button>Comparar</button></form>
-      <p class="muted small">Se usa la captura previa más cercana. Los mismos colores identifican Estados en ambos mapas. Gris oscuro indica casillas sin soberanía registrada. Culturas y religiones carecen de una capa histórica equivalente.</p>
+      <p class="muted small">Se usa la captura previa más cercana. Los mismos colores identifican Estados en ambos mapas. Gris oscuro indica casillas sin soberanía registrada. Los recuentos culturales, religiosos e institucionales proceden de la captura cuando está disponible.</p>
       <div class="observer-epochs">${frames.map(frame => '<section>' + facts(frame) + '</section>').join('')}</div></div>`;
     [...panel.querySelectorAll('.observer-epochs section')].forEach((el, i) => {
       const canvas = el.querySelector('canvas');

@@ -1,0 +1,7 @@
+# Interfaz, mapas y récords
+
+El Atlas abre el catálogo de Grandes obras y permite inspeccionar una ficha con estado, fechas, responsables, aportes, condición y cronología. También hay accesos desde las fichas de ciudad, Estado e institución cuando existe una asociación. El buscador y los favoritos usan la referencia estable de la obra. La ficha permite enfocar la sede en el mapa. Para una calzada, el trazo sigue el corredor almacenado y su aspecto refleja el estado de servicio.
+
+La vista de récords consulta obras persistidas y compara antigüedad, servicio operativo, duración, coste, sucesiones de jurisdicción, reaperturas y longitud de corredores. También compara el grano recuperado por encima de la adaptación ordinaria y los incrementos de cobertura forestal aplicados por cada obra. La ficha separa años de servicio y tiempo abandonado. El Cronista utiliza eventos del archivo existente, y los eventos de obras remiten a la ficha y a la sede. Los elementos cartográficos de una ficha se dibujan bajo demanda y pueden mantenerse abiertos con la simulación en pausa.
+
+El informe de Brave midió 8,5 ms para navegar desde la ciudad a la ficha y 7,0 ms para dibujar el mapa local. Son muestras de una ejecución de integración. Las capturas muestran el caso dirigido de riego de Nichae. [Informe de navegador](brave.json) · [Ficha](fase-ix-obras-ficha.png) · [Cronista](fase-ix-obras-cronica.png)

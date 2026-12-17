@@ -201,7 +201,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
     }
     for (const c of this.cities) if (c.alive && c.link) this.addTraffic(c.link, 1 + c.level * 0.6, this.factions[c.faction].era);
     for (const rt of this.routes) {
-      if (rt.blocked || rt.river) continue; // las barcazas no abren caminos
+      if (rt.blocked || rt.river || this.renaissance && rt.dead) continue; // las barcazas no abren caminos
       const a = this.cities[rt.a], b = this.cities[rt.b];
       const era = Math.max(this.factions[a.faction].era, this.factions[b.faction].era);
       this.addTraffic(rt.track, rt.v * (rt.sea ? 0.6 : 1.2), era);
@@ -210,6 +210,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
     const tr = L.traffic, road = L.road, re = L.roadEra;
     // umbrales de tráfico (régimen estable ≈ 12× el tráfico de cada quinquenio)
     const TH = [0, 7, 24, 60, 75, 48];
+    const changedCosts = this.renaissance ? [] : null;
     for (let t = 0; t < tr.length; t++) {
       if (tr[t] < 0.05 && !road[t]) continue;
       tr[t] *= 0.92;
@@ -224,12 +225,17 @@ var PX = globalThis.PX || (globalThis.PX = {});
       const cur = road[t];
       if (lv < cur && v > TH[cur] * 0.4 && !(cur === 3 && e >= 8)) lv = cur;
       if (lv !== cur) {
+        if (changedCosts && (!cur || !lv || (cur >= 3) !== (lv >= 3))) changedCosts.push(t);
         road[t] = lv;
         L.dirty.add(t);
         const W = w.W, x = t % W, y = (t / W) | 0;
         for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const nx = x + dx, ny = y + dy; if (nx >= 0 && ny >= 0 && nx < W && ny < w.H) L.dirty.add(ny * W + nx); }
         if (lv >= 3 && lv > cur) this.noteRoad(t, lv);
       }
+    }
+    if (changedCosts?.length) {
+      if (this.fullPathInvalidation && this.pathProfile) this.pathProfile.changedRoadTiles += changedCosts.length;
+      this.invalidateLandPaths(this.fullPathInvalidation ? undefined : changedCosts);
     }
   };
 

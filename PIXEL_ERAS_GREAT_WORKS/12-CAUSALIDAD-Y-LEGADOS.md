@@ -1,0 +1,7 @@
+# Causalidad y legados
+
+Cada proyecto obtiene una referencia estable de tipo `j`. El productor `greatWorks.*` publica hitos de fundación, suspensión, abandono, reanudación, puesta en servicio, adopción, cierre, reapertura y destrucción. Cada hito puede citar como antecedente el último hito de la misma obra. Las referencias de ciudad, Estado, institución y persona son las que ya usa el archivo causal. El balance material y las contribuciones se consultan en la ficha de la obra.
+
+El archivo distingue fundación personal, continuidad administrativa y jurisdicción. Una sucesión actualiza el registro administrativo y la ficha puede mostrar a la persona fundadora, al responsable actual y a los financiadores registrados. El proyecto puede atravesar varias sucesiones entre dos hitos del archivo. La serie administrativa conserva contribuciones y cambios recientes dentro de un límite, además de los totales acumulados. El archivo histórico conserva los hitos según sus reglas de retención habituales.
+
+Los identificadores y relaciones permiten contar que una obra heredada sigue en servicio y qué hitos sustentan esa afirmación. Un cambio de frontera contemporáneo o una variación en el rendimiento mundial necesita evidencia adicional para atribuirse a esa obra. Los nuevos hitos pueden cambiar los identificadores posteriores del archivo en modo activo. Los modos apagado y sombra conservan la misma secuencia de eventos y RNG en las corridas comparadas. [Cadenas naturales](17-HISTORIAS-DE-GRANDES-OBRAS.md)

@@ -75,18 +75,27 @@
     const before = { fertility: round(r.fertility), cover: round(r.cover), water: round(r.water) };
     climate(s, r);
     const f = s.environment.families;
+    const restoration = s.environmentActive('soil') || s.environmentActive('forest') ? s.greatWorksRestoration?.(r) || 0 : 0;
+    let forestGain = 0, soilGain = 0;
     if (f.includes('forest')) {
       const target = Math.max(0, (r.naturalForest - r.cleared) / r.land);
       r.cover += clamp(target - r.cover, -0.038, 0.019 * clamp(r.water, 0.7, 1.15));
+      if (restoration && s.environmentActive('forest')) {
+        forestGain = Math.min(Math.max(0, target - r.cover), 0.022 * restoration * clamp(r.water, 0.7, 1.15));
+        r.cover += forestGain;
+      }
     }
     if (f.includes('soil')) {
       const natural = r.naturalForest / r.land;
       const erosion = Math.max(0, r.field / r.land - 0.055) * (0.26 + Math.max(0, 0.98 - r.water) * 0.68);
       const runoff = Math.max(0, natural - r.cover) * 0.035;
       const recovery = (0.012 + r.fallow / r.land * 0.20 + r.cover * 0.025) * clamp(r.water, 0.75, 1.1);
-      r.degradation = clamp(r.degradation + erosion + runoff - recovery, 0, 0.62);
+      const next = clamp(r.degradation + erosion + runoff - recovery, 0, 0.62);
+      soilGain = restoration && s.environmentActive('soil') ? Math.min(next, 0.018 * restoration * clamp(r.water, 0.65, 1.1)) : 0;
+      r.degradation = next - soilGain;
       r.fertility = 1 - r.degradation;
     }
+    if (soilGain || forestGain) s.greatWorksRestorationEffect(r, soilGain, forestGain);
     r.updated = s.year;
     if ((s.year + r.id) % 50 === 0) push(r.series, { y: s.year, f: Math.round(r.fertility * 1000), w: Math.round(r.water * 1000), b: Math.round(r.cover * 1000) }, 16);
     const stress = r.water < 0.81 || r.fertility < 0.76;
@@ -184,9 +193,10 @@
     const technique = has('adaptation') && (state.invs?.riego != null || state.invs?.arado != null);
     const prior = e.recentCities.get(city.id);
     let works = prior?.works;
+    const irrigation = this.greatWorksIrrigation?.(city, r) || 0;
     const cost = 32 + city.level * 4;
     if (technique && this.environmentActive('adaptation') && soilUsed * climateUsed <= 0.92 && city.pop >= 160 && city.fields?.length &&
-      (!works || works.until < this.year) && state.gold >= cost + 65) {
+      irrigation === 0 && (!works || works.until < this.year) && state.gold >= cost + 65) {
       state.gold -= cost;
       works = { paid: this.year, until: this.year + 30, method: state.invs?.riego != null ? 'riego' : 'arado', cost, state: state.id };
       tally(this, 'investments'); tally(this, 'investmentCost', cost);
@@ -203,7 +213,9 @@
     }
     const mitigation = technique ? Math.min(0.08, pressure * (state.invs?.riego != null ? 0.4 : 0.24)) : 0;
     const mitigated = this.environmentActive('adaptation') && works?.until >= this.year && soilUsed * climateUsed < 1 ? mitigation : 0;
-    const multiplier = soilUsed * climateUsed + mitigated;
+    const supplied = Math.min(Math.max(0, 1 - soilUsed * climateUsed), irrigation);
+    const multiplier = soilUsed * climateUsed + Math.max(mitigated, supplied);
+    if (supplied > mitigated) this.greatWorksCropEffect?.(city, grain * (supplied - mitigated));
     const next = { year: this.year, state: state.id, region: r.id, natural: grain, candidate: grain * (soil * climate + mitigation),
       actual: grain * multiplier, factor: multiplier, loss: Math.max(0, 1 - multiplier), lastMove: prior?.lastMove,
       lastAdaptation: prior?.lastAdaptation, works, food: null };
@@ -220,6 +232,38 @@
     tally(this, 'grainObserved', next.actual);
     return next.actual;
   };
+  P.secondaryForestStep = function () {
+    if (!this.environmentActive('forest') || !this.land) return;
+    const stands = this.secondaryForest ||= new Map();
+    const land = this.land, year = this.year;
+    for (const [tile, stand] of stands) {
+      if (land.use[tile] !== USE.CLEARED || this.cityOf[tile] !== stand.city || !this.cities[stand.city]?.alive) {
+        stands.delete(tile);
+        continue;
+      }
+      if (year < stand.mature) continue;
+      const city = this.cities[stand.city], region = this.environmentAt(city.x, city.y);
+      if (!region || region.water < 0.72) continue;
+      this.setUse(tile, USE.WILD, city.id);
+      stands.delete(tile);
+      tally(this, 'secondaryForestMature');
+    }
+    for (const city of this.cities) {
+      if (!city.alive || city.level < 2 || (Math.floor(year / 5) + city.id) % 5) continue;
+      const state = this.factions[city.faction], region = this.environmentAt(city.x, city.y);
+      if (state.era < 2 || state.gold < 105 || !region || region.water < 0.78 || !city.eco || city.eco.sat[0] < 0.95) continue;
+      // Solo parcelas forestales taladas; ninguna parcela agrícola activa se convierte.
+      for (let dy = -3, done = false; dy <= 3 && !done; dy++) for (let dx = -3; dx <= 3; dx++) {
+        const x = city.x + dx, y = city.y + dy, tile = y * this.w.W + x;
+        if (x < 0 || x >= this.w.W || y < 0 || y >= this.w.H || this.cityOf[tile] !== city.id ||
+            land.use[tile] !== USE.CLEARED || !forests.has(this.w.biome[tile]) || stands.has(tile)) continue;
+        state.gold -= 5;
+        stands.set(tile, { city: city.id, planter: state.id, year, mature: year + 30 });
+        tally(this, 'secondaryForestPlanted'); done = true; break;
+      }
+    }
+  };
+
   P.environmentWood = function (city) {
     if (!this.environmentActive('forest')) return 1;
     const r = this.environmentAt(city.x, city.y), natural = r.naturalForest / Math.max(1, r.land);
@@ -248,6 +292,7 @@
       const people = this.movePeople(c, target, null, null, Math.min(140, c.pop * 0.06, target.cap * 0.85 - target.pop));
       if (!(people > 0)) continue;
       row.lastMove = this.year;
+      this.notePassage?.('migration', c, target, people);
       tally(this, 'migrations'); tally(this, 'migrants', people);
       const causes = r.crisis && r.crisisEvent != null && this.year - r.crisis <= 30 ? [r.crisisEvent] : [];
       const data = { y: this.year, region: r.id, action: 'migration', from: c.id, to: target.id, state: c.faction,

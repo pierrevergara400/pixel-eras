@@ -2,7 +2,7 @@
   'use strict';
   const U = PX.UI.prototype, NS = PX.NationalStrategy;
   const escape = value => String(value ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const names = { survival: 'Seguridad y consolidación', recovery: 'Recuperación territorial', trade: 'Diversificación económica' };
+  const names = { survival: 'Seguridad y consolidación', recovery: 'Recuperación territorial', trade: 'Diversificación económica', science: 'Patrocinio científico' };
   const statuses = { active: 'Activo', suspended: 'Suspendido', abandoned: 'Abandonado', completed: 'Completado', failed: 'Fracasado' };
   const projectNumber = (state, goal) => state * 1000000 + goal;
   const pvalue = n => typeof n === 'number' ? new Intl.NumberFormat('es', { maximumFractionDigits: 3 }).format(n) : n ?? 'desconocido';

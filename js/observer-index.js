@@ -5,7 +5,7 @@
   const textCache = new WeakMap();
   const names = { f: 'Estados', c: 'Ciudades', p: 'Personajes', h: 'Dinastías', u: 'Culturas', r: 'Religiones',
     l: 'Lenguas', w: 'Guerras', treaty: 'Tratados', i: 'Títulos', m: 'Instituciones', a: 'Artefactos',
-    z: 'Organizaciones', v: 'Regiones ambientales', g: 'Lugares', e: 'Acontecimientos', myth: 'Entidades míticas' };
+    z: 'Organizaciones', v: 'Regiones ambientales', j: 'Grandes obras', b: 'Mitos y leyendas', g: 'Lugares', e: 'Acontecimientos', myth: 'Entidades míticas' };
   const tables = { f: 'factions', c: 'cities', p: 'chars', h: 'houses', u: 'cultures', r: 'religions',
     l: 'cultures', w: 'wars', treaty: 'wars', i: 'titles', m: 'sites', a: 'artifacts', g: 'geo' };
   const normal = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -40,7 +40,7 @@
   function indexed(s) {
     const old = cache.get(s);
     if ((s.phaseStatus || s.yearFailure) && old) return old;
-    const stamp = [s.year, s.nextEid, s.chron.length, s.eventAnchors?.size, s.historyArchive?.records.size, s.myths?.length, s.institutions?.rows.length].join('/');
+    const stamp = [s.year, s.nextEid, s.chron.length, s.eventAnchors?.size, s.historyArchive?.records.size, s.myths?.length, s.institutions?.rows.length, s.mythology?.rows.length].join('/');
     if (old?.stamp === stamp) return old;
     const delta = old ? s.nextEid - old.serial : -1;
     const changed = (s.historyArchive?.records.size || 0) - (old?.structured || 0);
@@ -74,10 +74,15 @@
     cache.set(s, value);
     return value;
   }
-  const get = (s, k, id) => k === 'v' ? s.environment?.regions[id] : k === 'z' ? s.institutionOfId(id) : k === 'e' ? s.getEvent(id) : k === 'myth'
+  const get = (s, k, id) => k === 'b' ? s.legendOf(id) : k === 'j' ? s.greatWork(id) : k === 'v' ? s.environment?.regions[id] : k === 'z' ? s.institutionOfId(id) : k === 'e' ? s.getEvent(id) : k === 'myth'
     ? (s.myths || []).find(item => item.id === id) : s[tables[k]]?.[id];
   function describe(s, k, object) {
     const id = object.id;
+    if (k === 'b') return { k, id, label: object.name, first: object.origin, last: object.state === 'tradición olvidada' ? object.updated : null,
+      status: object.state === 'tradición olvidada' ? 'perdido' : 'activo', type: object.family,
+      culture: object.versions[0]?.culture, religion: object.versions[0]?.religion };
+    if (k === 'j') return { k, id, label: object.name, first: object.start, last: object.status === 'destroyed' ? object.lastPulse : null,
+      status: object.status === 'destroyed' ? 'histórico' : 'activo', type: object.type };
     if (k === 'v') return { k, id, label: s.environmentRef(object).n, first: s.environment.since, last: null, status: 'activo', type: object.crisis ? 'crisis' : 'región' };
     if (k === 'z') {
       const city = s.cities[object.seat], source = object.source;
@@ -103,7 +108,7 @@
   function catalog(s, k) {
     const index = indexed(s);
     if (index.catalog.has(k)) return index.catalog.get(k);
-    const source = k === 'e' ? index.events : k === 'myth' ? s.myths : k === 'z' ? s.institutions?.rows : k === 'v' ? s.environment?.regions.filter(r => r.land) : s[tables[k]];
+    const source = k === 'e' ? index.events : k === 'myth' ? s.myths : k === 'b' ? s.mythology?.rows : k === 'j' ? s.greatWorks?.rows : k === 'z' ? s.institutions?.rows : k === 'v' ? s.environment?.regions.filter(r => r.land) : s[tables[k]];
     const rows = [];
     for (const object of source || []) {
       if (k === 'treaty' && !object.peace || k === 'g' && !object.name) continue;

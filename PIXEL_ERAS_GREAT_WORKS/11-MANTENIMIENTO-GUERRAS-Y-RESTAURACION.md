@@ -1,0 +1,9 @@
+# Mantenimiento, guerras y restauración
+
+La construcción, el mantenimiento y la reparación tienen costes y efectos distintos. La obra en servicio pide recursos en los mismos pulsos quinquenales que la economía. Cuando no puede pagarlos o la sede deja de poder operar con normalidad, pierde condición. El deterioro ordinario es de 0,16 por pulso sin atención y el umbral de cierre es 0,34. El cierre suspende el beneficio. Recuperar la condición requiere otro desembolso y capacidad de trabajo. La obra conserva su identidad y deja un hito de reapertura.
+
+La guerra afecta al proyecto cuando se combina con inestabilidad local o una conquista reciente. El cambio de jurisdicción puede quitar 0,22 de condición, transfiere la responsabilidad al Estado de la sede y exige revisar la continuidad territorial del corredor. Una obra en construcción puede suspenderse y quedar abandonada después de 35 años sin avance. Puede recuperarse cuando vuelven las condiciones necesarias y pasa el período de espera. Si desaparece el asentamiento que la sostenía, el proyecto termina como destruido.
+
+En una calzada, la pérdida de servicio quita el efecto cartográfico y económico e invalida los itinerarios terrestres afectados. El riego vuelve a las reglas agrícolas ordinarias. La restauración deja de aplicar trabajo adicional al suelo y al bosque, que evolucionan a partir de su estado físico al cierre.
+
+El [laboratorio continental de 5.000 años](activa-5000.json) registró 53 suspensiones, 20 abandonos, 218 cierres, 193 reaperturas y tres destrucciones. Son transiciones acumuladas, que pueden repetirse en un mismo proyecto. El registro conserva el motivo de cada hito significativo. La [suite dirigida](../test/great-works.test.cjs) verifica la suspensión, el abandono, el deterioro, la reparación y las restricciones de jurisdicción.

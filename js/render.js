@@ -717,6 +717,22 @@ var PX = globalThis.PX || (globalThis.PX = {});
       return s;
     }
 
+    placeMapLabel(ctx, label, sx, preferredY, alternativeY, height = 16) {
+      const width = ctx.measureText(label).width + 6, half = width / 2;
+      const w = this.cv.clientWidth, h = this.cv.clientHeight;
+      if (width + 12 >= w || sx < 0 || sx > w) return null;
+      const x = clamp(sx, half + 6, w - half - 6);
+      const occupied = this._placed ||= [];
+      for (const y of [preferredY, alternativeY]) {
+        if (y - height / 2 < 45 || y + height / 2 > h - 35) continue;
+        const box = { x0: x - half, x1: x + half, y0: y - height / 2, y1: y + height / 2 };
+        if (occupied.some(other => !(box.x1 < other.x0 || box.x0 > other.x1 || box.y1 < other.y0 || box.y0 > other.y1))) continue;
+        occupied.push(box);
+        return [x, y];
+      }
+      return null;
+    }
+
     draw(simTime, now) {
       const s = this.sim; if (!s) return;
       const ctx = this.ctx, cv = this.cv, dpr = this.dpr;
@@ -821,7 +837,8 @@ var PX = globalThis.PX || (globalThis.PX = {});
         // mercantes y caravanas
         const lanes = new Set();
         for (const rt of s.routes) {
-          if (rt.blocked) continue;
+          if (rt.blocked || rt.dead || !rt.track || !s.cities[rt.a]?.alive || !s.cities[rt.b]?.alive) continue;
+          if (this.detail === 'fast' && rt.v < 5) continue;
           const a = s.cities[rt.a], fa = s.factions[a.faction];
           const tr = rt.track;
           // con intención: de lejos solo las grandes rutas; un solo convoy por ruta, y nunca dos por el mismo camino
@@ -869,6 +886,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
         else drawSp(boatSprite(f.era <= 3 ? 'ox' : 'wagon', ((tNow * 5) | 0) % 2, f.css, p.dx < 0), wx, wy, kk * 0.75);
         if (zc >= 1.2) { ctx.fillStyle = 'rgba(255,240,200,0.9)'; ctx.fillRect(wx - 0.5 * kk, wy - 12 * kk, 1 * kk, 1 * kk); }
       }
+      if (this.detail !== 'fast' && zc >= 1.1) this.drawPassages?.(ctx, simTime, vis, k);
       } // fin del presente
       // monasterios
       if (s.sites && zc >= 0.6) for (const m of s.sites) {
@@ -887,32 +905,41 @@ var PX = globalThis.PX || (globalThis.PX = {});
       // ciudades
       const cityDraw = [];
       const pY = past ? past.y : 0;
-      const ownerOf = c => past ? (past._keys[c.i] >= 0 ? past._keys[c.i] : c.faction) : c.faction;
+      if (past?.urban && !past._urban) Object.defineProperty(past, '_urban', { value: new Map(past.urban.map(row => [row.id, row])), configurable: true });
+      const urban = past?._urban;
+      const ownerOf = c => past && !urban ? past._keys[c.i] : c.faction;
       for (const c of s.cities) {
-        if (past ? !(c.founded <= pY && (c.alive || (c.destroyed || 0) > pY)) : !c.alive) continue;
+        if (urban && !urban.has(c.id)) continue;
+        if (!urban && (past ? !(c.founded <= pY && (c.alive || (c.destroyed || 0) > pY)) : !c.alive)) continue;
         const wx = c.x * T + T / 2, wy = c.y * T + T / 2;
         if (!vis(wx, wy, 40)) continue;
-        cityDraw.push(c);
+        const snapshot = urban?.get(c.id);
+        cityDraw.push(snapshot ? { ...c, ...snapshot, wonders: [], urban: null } : c);
       }
       cityDraw.sort((a, b) => a.y - b.y);
       for (const c of cityDraw) {
         const f = s.factions[ownerOf(c)];
-        if (f.capital !== c.id && ((zc < 0.75 && c.level < 2) || (zc < 0.5 && c.level < 3) || (zc < 0.32 && c.level < 4))) { // vista lejana: aldeas como puntos, o nada
+        if (!f) continue;
+        const isCap = urban ? c.capital : f.capital === c.id;
+        if (!isCap && ((zc < 0.75 && c.level < 2) || (zc < 0.5 && c.level < 3) || (zc < 0.32 && c.level < 4))) { // vista lejana: aldeas como puntos, o nada
           if (zc < 0.45 && c.level < 2) continue;
           ctx.fillStyle = '#1b140f'; ctx.fillRect(c.x * T + 2, c.y * T + 2, 4, 4);
           ctx.fillStyle = c.level >= 3 ? '#f4eee0' : '#b8ae9a'; ctx.fillRect(c.x * T + 3, c.y * T + 3, 2, 2);
           continue;
         }
         // los rascacielos, solo en las grandes; los pueblos siguen siendo pueblos
-        let st = PX.ERAS[f.era].style;
+        let st = PX.ERAS[urban ? c.era : f.era].style;
         if (st >= 6 && c.level <= 2) st = 5;
         if (st === 5 && c.level <= 1) st = 4;
-        const sp = this.sprite(st, c.level, c.id % 3, (s.cultures[c.culture] || {}).style);
+        const style = s.cultures[c.culture]?.style;
+        const sp = this.detail !== 'fast' && zc >= 0.85 && PX.RenaissanceAtlas
+          ? PX.RenaissanceAtlas.city(st, c.level, c.id % 3, style)
+          : this.sprite(st, c.level, c.id % 3, style);
         const w = sp.width * k, h = sp.height * k;
         const wx = c.x * T + T / 2 - w / 2, wy = c.y * T + T / 2 - h + 3 * k;
         ctx.drawImage(sp, wx, wy, w, h);
+        if (!past && this.detail !== 'fast' && zc >= (this.detail === 'full' ? 1.05 : 1.4)) this.drawCityDetails?.(ctx, c, f, k);
         // estandarte
-        const isCap = f.capital === c.id;
         const fx = wx + w - 2 * k, fy = wy - (isCap ? 5 : 3) * k;
         ctx.fillStyle = '#2a2018'; ctx.fillRect(fx, fy, 0.7 * k, (isCap ? 6 : 4) * k);
         ctx.fillStyle = f.css; ctx.fillRect(fx + 0.7 * k, fy, (isCap ? 4 : 3) * k, (isCap ? 3 : 2) * k);
@@ -962,15 +989,22 @@ var PX = globalThis.PX || (globalThis.PX = {});
         for (let q = 1; q < tr.xs.length; q++) if (tr.cum[q] > dist) ctx.lineTo(tr.xs[q] * T + T / 2, tr.ys[q] * T + T / 2);
         ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
         if (a.sea && isWater(p.x, p.y)) {
-          const sp = boatSprite('b', PX.boatTier(a.era != null ? a.era : f.era), f.css, p.dx < 0);
+          const tier = PX.boatTier(a.era ?? f.era);
+          const sp = this.detail !== 'fast' && PX.RenaissanceAtlas
+            ? PX.RenaissanceAtlas.fleet(tier, f.css, p.dx < 0) : boatSprite('b', tier, f.css, p.dx < 0);
           drawSp(sp, wx, wy + Math.sin(tNow * 2.5 + a.id) * 0.5, Math.max(1, kk * 0.9));
           drawSp(sp, wx + 5 * kk, wy + 3 * kk, Math.max(1, kk * 0.75));
         } else {
           // la columna: de uno a cinco soldados según su fuerza, con el estandarte delante
-          const nS = a.siege ? 3 : clamp(Math.round(Math.sqrt(a.str) / 2.2), 1, 5);
+          const nS = this.detail === 'fast' ? 1 : a.siege ? 3 : clamp(Math.round(Math.sqrt(a.str) / 2.2), 1, 5);
           const back = Math.atan2(-(p.dy || 0), -(p.dx || 1));
           for (let q = nS - 1; q >= 0; q--) {
             const sx = wx + Math.cos(back) * q * 3.2 * kk + (q % 2 ? 1.2 : -1.2) * kk, sy = wy + Math.sin(back) * q * 2.4 * kk + Math.abs(Math.sin(tNow * 8 + q + a.id)) * -0.6 * kk;
+            if (this.detail !== 'fast' && PX.RenaissanceAtlas) {
+              const soldier = PX.RenaissanceAtlas.army(a.era ?? f.era, f.css, p.dx < 0);
+              drawSp(soldier, sx, sy, kk * 0.76);
+              continue;
+            }
             ctx.fillStyle = '#1b140f'; ctx.fillRect(sx - 2.5 * kk, sy - 5.5 * kk, 5 * kk, 8 * kk);
             ctx.fillStyle = '#e9c39a'; ctx.fillRect(sx - 1.5 * kk, sy - 4.5 * kk, 2 * kk, 2 * kk);
             ctx.fillStyle = f.css; ctx.fillRect(sx - 2 * kk, sy - 2.5 * kk, 3 * kk, 3 * kk);
@@ -1000,6 +1034,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const toS = (wx, wy) => [(wx - this.cam.x) * zc + cw / 2, (wy - this.cam.y) * zc + chh / 2];
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+      this._placed = [];
       if (zc < 2.2) {
         const sorted = this.labels.slice().sort((a, b) => b.size - a.size);
         const placed = [];
@@ -1030,7 +1065,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
       // nombres geográficos: mares y océanos sobre el agua; montes, ríos y regiones en el terreno o de cerca
       if (s.geo && zc < 3) {
         const terr = this.mode === 'terreno';
-        const placedG = zc < 2.2 && this._placed ? this._placed.slice() : []; // no tapar los nombres de los reinos
+        const placedG = this._placed; // no tapar los nombres de los reinos
         for (const g of s.geo) {
           if (!g.name) continue;
           const water = g.k === 'oceano' || g.k === 'mar' || g.k === 'golfo' || g.k === 'lago';
@@ -1055,24 +1090,30 @@ var PX = globalThis.PX || (globalThis.PX = {});
       if (zc >= 0.7) {
         // jerarquía: de lejos solo las metrópolis y las capitales grandes; nunca tapan el nombre de un reino
         ctx.font = `${zc >= 2.5 ? 16 : zc < 1.1 ? 13 : 14}px "VT323", monospace`;
-        const placedC = zc < 2.2 && this._placed ? this._placed.slice() : [];
+        const placedC = this._placed;
         const order = cityDraw.slice().sort((a, b) => b.level - a.level || b.pop - a.pop);
         for (const c of order) {
           const f = s.factions[ownerOf(c)];
-          const isCap = f.capital === c.id;
+          if (!f) continue;
+          const isCap = urban ? c.capital : f.capital === c.id;
           if (zc < 1.1 && !(c.level >= 5 || (isCap && c.level >= 4))) continue;
           if (zc < 2.4 && !isCap && c.level < 3) continue;
           if (zc < 1.6 && !isCap && c.level < 5) continue;
           const [sx, sy] = toS(c.x * T + T / 2, c.y * T + T + 4 * k);
           const label = (isCap ? '★ ' : '') + c.name;
           const tw = ctx.measureText(label).width, box = { x0: sx - tw / 2, x1: sx + tw / 2, y0: sy - 4, y1: sy + 12 };
-          if (zc < 2.4 && placedC.some(p => !(box.x1 < p.x0 || box.x0 > p.x1 || box.y1 < p.y0 || box.y0 > p.y1))) continue;
+          if (placedC.some(p => !(box.x1 < p.x0 || box.x0 > p.x1 || box.y1 < p.y0 || box.y0 > p.y1))) continue;
           placedC.push(box);
           ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(10,8,6,0.9)'; ctx.strokeText(label, sx, sy + 4);
           ctx.fillStyle = isCap ? '#ffe9a8' : '#f4eee0'; ctx.fillText(label, sx, sy + 4);
         }
       }
       if (!past && this.drawLifeLabels) this.drawLifeLabels(ctx, toS, zc);
+      if (!past && this.workPresence?.world === s) {
+        ctx.save(); ctx.setTransform(z, 0, 0, z, ox, oy);
+        this.drawGreatWork?.(ctx, zc);
+        ctx.restore();
+      }
       if (!past && this.institutionPresence?.world === s) {
         ctx.save();
         ctx.setTransform(z, 0, 0, z, ox, oy);

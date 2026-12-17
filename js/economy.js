@@ -14,6 +14,15 @@
     { k: 'manuf', n: 'Manufacturas', c: '#e08a50', w: 0.25 },
   ];
   const NG = GOODS.length;
+  const buffers = new WeakMap();
+  const ring = (radius, exact) => {
+    const points = [];
+    for (let r = 1; r <= radius; r++) for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) {
+      if (!exact || Math.max(Math.abs(x), Math.abs(y)) === r) points.push([x, y]);
+    }
+    return points;
+  };
+  const forestRing = ring(6, true), quarryRing = ring(5, false);
   const FOREST = new Set([B.FOREST, B.JUNGLE, B.TAIGA]), ROCK = new Set([B.HILLS, B.MOUNTAIN]);
 
   // ───────── cosechas: un campo de clima que cambia cada lustro; las sequías vienen por regiones
@@ -46,9 +55,22 @@
     if (this.ashfall) this.ashfall = this.ashfall.filter(event => event.until > this.year - 4);
     const s = this, W = s.w.W, own = s.cityOf, use = s.land ? s.land.use : null, Uu = PX.USE;
     const n = s.cities.length;
-    const forest = new Float32Array(n), rock = new Float32Array(n), mines = new Float32Array(n), lux = new Float32Array(n);
+    let work = buffers.get(s);
+    if (!work || work.forest.length < n) {
+      const size = Math.max(32, n, (work?.forest.length || 0) * 2);
+      work = { forest: new Float32Array(size), rock: new Float32Array(size), mines: new Float32Array(size),
+        lux: new Float32Array(size), measuredMetal: new Float64Array(size) };
+      buffers.set(s, work);
+    }
+    const { forest, rock, mines, lux, measuredMetal } = work;
+    forest.fill(0, 0, n); rock.fill(0, 0, n); mines.fill(0, 0, n); lux.fill(0, 0, n);
     const environment = s.environment && s.environment.mode !== 'off';
-    const measuredMetal = environment ? new Float64Array(n) : null;
+    if (environment) measuredMetal.fill(0, 0, n);
+    let segment = started;
+    const sample = profile ? name => {
+      const now = performance.now(), list = profile.get(name) || [];
+      list.push(now - segment); profile.set(name, list); segment = now;
+    } : null;
     for (let t = 0; t < own.length; t++) {
       const o = own[t]; if (o < 0) continue;
       const b = s.w.biome[t], u = use ? use[t] : 0;
@@ -63,6 +85,7 @@
       if (R?.lux) lux[o] += R.lux;
       if (R?.k === 'madera') forest[o] += 4;
     }
+    sample?.('economía / recursos');
     // producción y necesidad por ciudad
     const byF = new Map();
     for (const c of s.cities) {
@@ -85,8 +108,25 @@
       }
       p[3] = lux[c.id] * 5 * (1 + era * 0.1); nd[3] = era >= 1 ? pp * 0.006 : 0;
       p[4] = 0; nd[4] = era >= 5 ? pp * 0.02 * (era - 4) : 0;
+      if (s.renaissanceII) {
+        const workforce = Math.floor(pop * 0.48);
+        const constructionReserve = Math.min(workforce, 10, Math.floor(Math.sqrt(pop) / 5));
+        let remaining = workforce - constructionReserve;
+        const labor = { year: s.year, workforce, constructionReserve, construction: 0 };
+        const weights = [['agriculture', 0.45], ['mining', p[2] > 0 ? 0.10 : 0], ['industry', era >= 5 ? 0.16 : 0.02],
+          ['trade', 0.08], ['administration', 0.06], ['scholarship', c.school ? 0.04 : 0]];
+        for (const [name, weight] of weights) {
+          const workers = Math.floor((workforce - constructionReserve) * weight);
+          labor[name] = workers; remaining -= workers;
+        }
+        labor.services = remaining;
+        c.labor = labor;
+      }
       let L = byF.get(f.id); if (!L) byF.set(f.id, L = []); L.push(c);
     }
+    sample?.('economía / producción');
+    if (s.greatWorks?.mode && s.greatWorks.mode !== 'off') s.greatWorksMarket(byF);
+    sample?.('economía / obras');
     // mercado interior: el excedente viaja por los caminos con pérdidas; luego, el comercio exterior con los socios
     const pool = new Map(); // f.id -> {sur:[], def:[]}
     for (const [fid, cs] of byF) {
@@ -111,13 +151,14 @@
         }
       }
     }
+    sample?.('economía / intercambio');
     // satisfacción por ciudad, manufacturas, prosperidad y sus efectos
     const famines = [];
     for (const [fid, A] of pool) {
       const f = s.factions[fid];
       const fill = new Array(NG).fill(0);
       for (let g = 0; g < 4; g++) fill[g] = A.def[g] > 0 ? Math.min(1, (A.sur[g] + A.imp[g]) / A.def[g]) : 1;
-      let tP = 0, tN = 0;
+      let tP = 0, tN = 0, coalFactor;
       for (const c of A.cs) {
         const e = c.eco;
         for (let g = 0; g < 4; g++) {
@@ -126,7 +167,7 @@
           e.sat[g] = clamp((own + gap * fill[g]) / e.n[g], 0, 1);
         }
         // la industria transforma metal y madera en manufacturas
-        if (e.n[4] > 0) { const inp = Math.min(e.sat[1], e.sat[2]); e.p[4] = e.n[4] * (0.5 + 0.9 * inp) * (s.hasRes(f, 'carbon') ? 1.25 : 1) * (c.level >= 3 ? 1.15 : 0.8); tP += e.p[4]; tN += e.n[4]; }
+        if (e.n[4] > 0) { const inp = Math.min(e.sat[1], e.sat[2]); e.p[4] = e.n[4] * (0.5 + 0.9 * inp) * (coalFactor ??= (s.hasRes(f, 'carbon') ? 1.25 : 1)) * (c.level >= 3 ? 1.15 : 0.8); tP += e.p[4]; tN += e.n[4]; }
       }
       const mfill = tN > 0 ? Math.min(1, tP / tN) : 1;
       // las manufacturas que sobran se venden: ingresos
@@ -153,11 +194,15 @@
     // registrar flujos para la interfaz
     s.econFlows = {};
     for (const [fid, A] of pool) s.econFlows[fid] = { from: A.from.map(x => [x[0], x[1], Math.round(x[2])]), to: A.to.map(x => [x[0], x[1], Math.round(x[2])]), def: A.def.map((d, g) => Math.max(0, Math.round(d - A.sur[g] - A.imp[g]))) };
+    sample?.('economía / satisfacción');
     this.famineReport(famines);
     if (environment) this.environmentAfterMarket();
     this.boomStep(byF);
+    sample?.('economía / demografía');
     this.landscapeStep();
+    if (this.renaissanceII) this.secondaryForestStep?.();
     this.bankruptStep();
+    sample?.('economía / paisaje y deuda');
     if (profile) {
       if (!profile.has('economía (en saga)')) profile.set('economía (en saga)', []);
       profile.get('economía (en saga)').push(performance.now() - started);
@@ -215,8 +260,8 @@
       const e = c.eco;
       if (e.sat[1] < 0.75 && c.level >= 2) {
         let cut = c.level >= 4 ? 3 : 2;
-        for (let r = 1; r <= 6 && cut > 0; r++) for (let dy = -r; dy <= r && cut > 0; dy++) for (let dx = -r; dx <= r && cut > 0; dx++) {
-          if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+        for (const [dx, dy] of forestRing) {
+          if (cut <= 0) break;
           const x = c.x + dx, y = c.y + dy; if (x < 0 || y < 0 || x >= W || y >= H) continue;
           const t = y * W + x; if (this.cityOf[t] !== c.id || L.use[t] !== Uu.WILD || !FOREST.has(this.w.biome[t])) continue;
           this.setUse(t, Uu.CLEARED, c.id); cut--; c.cut = (c.cut || 0) + 1;
@@ -224,14 +269,10 @@
         if (c.cut >= 12 && !c.cutLogged) { c.cutLogged = this.year; this.log(1, 'cultura', ['Los bosques en torno a ', this.rc(c), ' han desaparecido: la ciudad tiene que traer la madera de lejos.']); }
       }
       if (e.sat[2] < 0.7 && f.era >= 3 && (!c.lastQuarry || this.year - c.lastQuarry >= 40)) {
-        for (let r = 1; r <= 5; r++) {
-          let done = false;
-          for (let dy = -r; dy <= r && !done; dy++) for (let dx = -r; dx <= r && !done; dx++) {
-            const x = c.x + dx, y = c.y + dy; if (x < 0 || y < 0 || x >= W || y >= H) continue;
-            const t = y * W + x; if (this.cityOf[t] !== c.id || L.use[t] !== Uu.WILD || !ROCK.has(this.w.biome[t])) continue;
-            this.setUse(t, Uu.MINE, c.id); c.lastQuarry = this.year; done = true;
-          }
-          if (done) break;
+        for (const [dx, dy] of quarryRing) {
+          const x = c.x + dx, y = c.y + dy; if (x < 0 || y < 0 || x >= W || y >= H) continue;
+          const t = y * W + x; if (this.cityOf[t] !== c.id || L.use[t] !== Uu.WILD || !ROCK.has(this.w.biome[t])) continue;
+          this.setUse(t, Uu.MINE, c.id); c.lastQuarry = this.year; break;
         }
       }
     }
@@ -371,7 +412,7 @@
   PX.PROSP = PROSP;
   const R = PX.Renderer.prototype, _ok = R.overlayColorKey;
   R.overlayColorKey = function (c) {
-    if (this.mode === 'comercio' && c.eco) { const b = clamp(Math.floor((c.eco.prosp - 0.45) / 0.11), 0, 4); return [9e6 + b, PROSP[b]]; }
+    if (this.mode === 'comercio' && Number.isFinite(c.eco?.prosp)) { const b = clamp(Math.floor((c.eco.prosp - 0.45) / 0.11), 0, 4); return [9e6 + b, PROSP[b]]; }
     return _ok.call(this, c);
   };
   const _lg = U.renderLegend;

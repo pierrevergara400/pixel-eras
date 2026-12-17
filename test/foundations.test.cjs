@@ -362,7 +362,7 @@ test("F-06 conurbación preserva escuelas, patrimonio y procedencia sin duplicar
 
 test("F-11 las extensiones migradas preservan orden, contexto y huella", () => {
   const { PX, create, errors } = loadEngine(), sim = create();
-  assert.deepEqual(Array.from(PX.sagaHookOrder()), ["museos", "cronista"]);
+  assert.deepEqual(Array.from(PX.sagaHookOrder()), ["museos", "cronista", "mythology"]);
   assert.throws(() => PX.extendSaga("museos", () => {}), /Contrato/);
   const { digest } = require("../tools/engine.cjs");
   while (sim.year < 250) sim.step();

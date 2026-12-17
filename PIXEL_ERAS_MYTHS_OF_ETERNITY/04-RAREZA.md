@@ -1,0 +1,30 @@
+# Exposición y rareza
+
+El laboratorio cuenta compuertas, éxitos de tirada, candidatos observados después de la tirada y apariciones. Los cortes de exposición excluyen el propio año límite. Una ventana superior al horizonte de la corrida contiene observación parcial. Algunos informes iniciales incluyen el año posrecarga en ventanas superiores al corte ejecutado. Para la comparación se usa la columna del horizonte ejecutado. Una medición dirigida va en su propia categoría. Las apariciones etiquetadas desde el texto tienen contador distinto.
+
+| Fenómeno | Unidad y configuración | Condiciones que cambian la probabilidad efectiva |
+|--|--|--|
+| Emperador | Un hash global al año elegible. Corte 0,01 % nominal. | Año >300, era máxima ≥2, único por mundo. El hash usa 16 bits de año y de `nextEid`, y sal fija `0x1e3`. La ciudad viva con nivel ≥1 se busca después del acierto. La entrada al catálogo no elige un segundo Emperador, incluso tras su muerte. |
+| Semidiós | Una tirada global de 1/1.300 al año elegible, aproximadamente 0,0769 %. | Era máxima 1–7, menos de dos vivos al evaluar y al menos una ciudad apta. El peso de las ciudades depende de estabilidad, isla y culto expectante. Leyendas y guerras divinas pueden registrarse después por sus propios productores. |
+| Fantasma | Pulso global cada siete años, resto 2, con 4 % si pasa la compuerta. | Enfriamiento de 300 años, límite de rareza, al menos un mito previo. Solo después de la tirada se comprueba antigüedad del mito, muerte, sede viva, renombre y versión sin revelar. |
+| Encuentro | Pulso cada cinco años, resto 3, sin tirada propia. | Ventana de rareza, enfriamiento de categoría, pareja inédita y apta. En activo se verifica contacto. Dos semidioses vivos constituyen una posibilidad, no un éxito por sí solos. |
+| Catálogo previo | Probabilidad de tipo por pulso global antes de condiciones. Raro 1 %, excepcional 0,1 %, legendario 0,01 %, mítico 0,001 %. | Cada definición puede aplicar multiplicador y espaciamiento. La probabilidad se reduce a la mitad por cada tres apariciones del mismo tipo. Los objetos etiquetados, deterministas o externos carecen de tirada propia en este catálogo. Las fichas de tipos y sus exposiciones están en `rarity.catalog` y `rarity.exposure` de los informes. |
+| Otros productores | Fundación religiosa por Estado candidato, hallazgo arqueológico por objeto perdido elegible, cometa y desastres en los productores de Mundo Vivo y crisis modernas en Modern. | Se conservan sus tasas. Por ejemplo, arqueología tira 2 % tras al menos 150 años perdido, era ≥6 y ubicación bajo una ciudad viva. La etiqueta rara de un hallazgo o eclipse no constituye una segunda aparición. |
+
+La elegibilidad cronológica del Emperador es cero a 100 años. Para una comparación matemática hipotética, con exposición anual independiente y constante desde el año 301, la probabilidad acumulada sería 0 %, 6,76 %, 37,50 %, 62,09 % y 86,06 % en 100, 1.000, 5.000, 10.000 y 20.000 años. Esas cifras usan 700, 4.700, 9.700 y 19.700 oportunidades, sin considerar retraso tecnológico ni ausencia de ciudades. El algoritmo efectivo usa una trayectoria determinista del serial de noticias y deja de exponerse cuando aparece la figura. Por eso la variante matemática sirve para dimensionar el riesgo de confundir probabilidad anual con probabilidad mundial.
+
+| Muestra natural activa | Comp. Emperador / aparición | Comp. semidiós / aparición | Comp. fantasma / aparición | Pulsos de encuentro / aparición |
+|--|--|--|--|--|
+| 1.000, continente pequeño, 42, 43 y 44 | 1.178 / 0 | Una aparición (44, año 338) | Consultar exposición por semilla | Consultar exposición por semilla |
+| 5.000, continente pequeño, 42 | 3.899 / 1 | 3.937 / 2 | 325 / 3 | 576 / 0 |
+| 5.000, archipiélago pequeño, 808 | 4.441 / 0 | 4.239 / 1 | 317 / 3 | 590 / 0 |
+
+En la muestra de 1.000 años, las tres semillas pequeñas y dos ensayos de tamaño dan 0/5 mundos con Emperador. A 5.000 años se observó 1/2. A modo de escala de incertidumbre, intervalos descriptivos de Wilson de 95 % para esas proporciones son aproximadamente 0–43,4 % y 9,5–90,5 %, respectivamente. Las configuraciones son heterogéneas y reutilizan semillas. Tales intervalos ilustran la imprecisión de la muestra, sin constituir inferencia poblacional ni recomendación de cambiar la tasa. La observaci�n continental de 10.000 contin�a la trayectoria de 5.000. La aparici�n en 4551 cerr� la compuerta de unicidad y sus 3.899 oportunidades quedaron fijas. Se excluyen las apariciones dirigidas. La ventana de 20.000 años es analítica y quedó sin corrida completa. [Semillas cortas](activo-1000.json) · [Continente](continente-5000.json) · [Archipiélago](archipielago-5000.json)
+
+## Clasificación
+
+Una hazaña histórica destacada exige fecha, identidad y condiciones observadas. Legendario añade continuidad, transmisión o dificultad de servicio. Excepcional corresponde a los raros condicionados de alcance alto. Mítico incluye hechos sobrenaturales confirmados con restricciones fuertes de elegibilidad. Trascendental queda reservado como descripción de un fenómeno único con consecuencias verificadas. El Emperador es único y puede fracasar o dejar un legado local. La aparición por sí sola no implica un resultado trascendental. Las etiquetas del catálogo anterior siguen cumpliendo su función en la interfaz.
+
+## Emperador y legado
+
+El indicador `sim.emperor` es la autoridad de unicidad. El proyecto de Cruzada puede consolidarse o abandonarse, y la Guerra de la Traición usa el historial de guerras y descendientes. Razón confronta instituciones religiosas y puede terminar venerado, Tirano provoca coaliciones y puede ser asesinado, y Errante actúa sin tomar el trono y puede dejar un culto. La ficha consulta el desenlace real de su saga. Los epítetos preexistentes se mantienen en el personaje. Los reconocimientos de ciudades y obras añaden acontecimientos antes de años posteriores, por lo que pueden cambiar el serial que entra al hash. Esto puede cambiar aparición, arquetipo y trayectoria a igual semilla cuando se cambia de modo.

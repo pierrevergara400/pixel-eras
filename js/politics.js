@@ -45,7 +45,8 @@ var PX = globalThis.PX || (globalThis.PX = {});
         let v = 1 + comp + Math.sqrt(Math.min(c.pop, o.pop)) / 25;
         if (o.faction === c.faction) v *= 0.6;
         if (sea) v *= 1.3;
-        const base = v / (1 + d / (sea ? 60 : 30)) * (sea ? 1.6 : 1);
+        const access = this.greatWorksTradeFactor?.(key, sea) ?? 1;
+        const base = v / (1 + d / (sea ? 60 : 30)) * (sea ? 1.6 : 1) * access;
         const strategy = this.national?.mode === 'active' ? this.strategyRouteScore(f, g, base) : null;
         cands.push({ o, d, sea, key, v, s: strategy?.after ?? base, base, strategy });
       }
@@ -94,10 +95,15 @@ var PX = globalThis.PX || (globalThis.PX = {});
     for (const f of this.factions) if (f.alive) { f.income = 0; f.partners = new Set(); f._imp = new Set(); }
     for (const rt of this.routes) {
       const a = this.cities[rt.a], b = this.cities[rt.b];
-      if (!a.alive || !b.alive) { rt.dead = true; continue; }
+      if (!a?.alive || !b?.alive || this.renaissance && rt.sea && !rt.river && (a.port < 0 || b.port < 0)) {
+        rt.dead = true;
+        continue;
+      }
+      if (this.renaissance && rt.dead) continue;
       const fa = this.factions[a.faction], fb = this.factions[b.faction];
       if (fa.id !== fb.id) { const rl = this.peekRel(fa.id, fb.id); if (rl && rl.st === 'guerra') { rt.blocked = true; continue; } }
       rt.blocked = false;
+      const service = this.greatWorksTradeFactor?.(rt.key, rt.sea || rt.river) ?? 1;
       for (const [f, mine, other] of [[fa, a, b], [fb, b, a]]) {
         const cul = this.cultures[f.culture];
         let m = 1;
@@ -106,7 +112,9 @@ var PX = globalThis.PX || (globalThis.PX = {});
         if (f.golden > 0) m *= 1.2;
         if (rt.sea) m *= 1.15;
         m *= Math.max(0.5, 1 + (f.invTrade || 0) + this.ethosTrade(f));
-        f.income += rt.v * m * 0.5;
+        const gross = rt.v * m * 0.5;
+        f.income += gross * service;
+        if (service > 1) this.greatWorksTradeEffect(gross * (service - 1));
         if (other.faction !== f.id) { f.partners.add(other.faction); for (const k of other.res) f._imp.add(k); }
       }
       if (fa.id !== fb.id) { const rl = this.getRel(fa.id, fb.id); rl.trade = (rl.trade || 0) + 1; }

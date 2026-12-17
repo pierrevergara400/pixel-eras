@@ -181,6 +181,7 @@
       const dst = this.haven(c, r0.cul, null, 30, c.faction) || this.haven(c, null, r0.rel, 22, c.faction); if (!dst) continue;
       const n = this.movePeople(c, dst, r0.cul, null, c.pop * this.shareOf(c, r0.cul) * 0.15);
       if (n > 0) {
+        this.notePassage?.('refugee', c, dst, n);
         const k = r0.cul + '>' + dst.faction, t = tot.get(k) || { n: 0, cul: r0.cul, dst, src: c };
         t.n += n;
         if (!this.historyDisabled) (t.flows ||= []).push({ n, from: c.id, to: dst.id, cause: origins?.get(r0) });
@@ -268,8 +269,11 @@
         }
         if (host) {
           const ex = { id: X(this).exiles.length, fid: f.id, name: f.name, base: f.baseName, gov: f.gov, art: this.art(f), head: ru.id, host: host.id, y: this.year, cul: f.culture, rel: f.religion, cap: cap ? cap.id : -1, alive: true };
+          if (this.renaissance) ex.originRuler = ru.id;
           X(this).exiles.push(ex); ru.exile = ex.id; ru.court = host.id;
-          if (gap(this, 'exile', 30)) this.log(2, 'politica', [this.rp(ru), ', ' + (ru.female ? 'última soberana' : 'último soberano') + ' ', f.art === 'la ' || this.art(f) === 'la ' ? 'de la ' : 'del ', this.rf(f), ', huye a la corte ', this.art(host) === 'la ' ? 'de la ' : 'del ', this.rf(host), ': allí mantiene un gobierno en el exilio.'], 'Llevaba consigo el sello real, unos pocos fieles y la certeza de que volvería.');
+          if (gap(this, 'exile', 30)) { const event = this.log(2, 'politica', [this.rp(ru), ', ' + (ru.female ? 'última soberana' : 'último soberano') + ' ', f.art === 'la ' || this.art(f) === 'la ' ? 'de la ' : 'del ', this.rf(f), ', huye a la corte ', this.art(host) === 'la ' ? 'de la ' : 'del ', this.rf(host), ': allí mantiene un gobierno en el exilio.'], 'Llevaba consigo el sello real, unos pocos fieles y la certeza de que volvería.');
+            if (this.renaissance) { ex.departure = event.id; if (this.mythology?.mode === 'active') this.pinEvent(event.id); }
+          }
         }
       }
     } catch (e) { console.error(e); }
@@ -282,16 +286,17 @@
       let h = this.chars[ex.head];
       if (!h || h.died != null) {
         const kid = h && (h.children || []).map(id => this.chars[id]).find(k => k && k.died == null && this.age(k) >= 16 && !this.factions.some(g => g.alive && g.ruler === k.id));
-        if (kid) { ex.head = kid.id; kid.exile = ex.id; kid.court = ex.host; h = kid; } else { ex.alive = false; ex.end = y; continue; }
+        if (kid) { ex.head = kid.id; kid.exile = ex.id; kid.court = ex.host; h = kid; } else { ex.alive = false; ex.end = y; this.mythHeirOutcome?.(ex, 'rama sin sucesor'); continue; }
       }
-      if (y - ex.y > 180) { ex.alive = false; ex.end = y; continue; }
-      const host = this.factions[ex.host]; if (!host || !host.alive) { ex.alive = false; ex.end = y; continue; }
+      if (y - ex.y > 180) { ex.alive = false; ex.end = y; this.mythHeirOutcome?.(ex, 'pretensión expirada'); continue; }
+      const host = this.factions[ex.host]; if (!host || !host.alive) { ex.alive = false; ex.end = y; this.mythHeirOutcome?.(ex, 'pérdida de la corte de acogida'); continue; }
       if (this.factions.some(g => g.alive && g.ruler === h.id)) { ex.alive = false; continue; }
       const cap = this.cities[ex.cap]; if (!cap || !cap.alive) continue;
       const own = this.factions[cap.faction]; if (!own || !own.alive || own.cities.length < 2) continue;
       const rl = this.peekRel(host.id, own.id);
       if (y - ex.y < 15) continue;
       const chance = own.id === host.id ? 0.05 : (rl && rl.st === 'guerra' ? 0.12 : 0) + (cap.stability < 0.35 ? 0.08 : 0) + (this.shareOf(cap, ex.cul) > 0.5 && own.culture !== ex.cul ? 0.04 : 0);
+      this.mythHeirClaim?.(ex, h, cap, chance);
       if (!r.chance(chance)) continue;
       const group = [cap, ...this.citiesNear(cap, 8).filter(o => o.alive && o.faction === own.id && o.id !== cap.id && this.shareOf(o, ex.cul) >= 0.4).slice(0, 2)];
       if (group.length >= own.cities.length) continue;
@@ -303,6 +308,7 @@
       if (own.id !== host.id) { const rr = this.getRel(nf.id, host.id); rr.op = Math.min(100, rr.op + 40); }
       const eX = this.log(3, 'politica', ['Tras ' + (y - ex.y) + ' años de exilio, ', this.rp(h), ' regresa a ', this.rc(cap), ' y restaura ', this.art(nf), this.rf(nf), '.'], own.id === host.id ? `La corte que le dio asilo le devolvió también el trono: ${own.name} prefería un aliado agradecido a una provincia rebelde.` : `Los suyos nunca habían dejado de esperarlo, y ${own.name} no pudo retener la ciudad.`);
       if (eX) eX.great = true;
+      this.mythHeirOutcome?.(ex, 'restauración', eX);
     }
   };
 
