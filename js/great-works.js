@@ -292,9 +292,11 @@
   }
   function maintain(s, p, city, state, labor) {
     const spec = definitions[p.type], original = p.condition;
+    // Reglas 12: una instalación en servicio puede mantenerse con práctica viva aunque su técnica se haya olvidado; no puede ampliarse ni construirse otra.
+    const known = tech(state, spec) || !!spec.practice?.(s, p, state);
     const repair = p.condition < 0.5;
     const cost = repair ? spec.upkeep * 2 : spec.upkeep;
-    if (s.renaissanceII && labor >= 1 && !(state.brokeUntil > s.year) && tech(state, spec) &&
+    if (s.renaissanceII && labor >= 1 && !(state.brokeUntil > s.year) && known &&
       (!spec.valid || spec.valid(s, p, state)) && !(state.wars > 0 && city.stability < 0.52)) {
       // Una obra sana espera mientras el desgaste de este pulso preserve servicio.
       if (p.condition >= 0.82 && (!state.wars || state.gold < 120)) {
@@ -311,7 +313,8 @@
     }
     const tolerance = s.renaissanceII ? 1e-9 : 0;
     if (labor >= 1 && !(state.brokeUntil > s.year) && state.gold + tolerance >= cost + 50 && surplus(city, 1) + tolerance >= 0.7 && surplus(city, 2) + tolerance >= 0.25 &&
-      tech(state, spec) && (!spec.valid || spec.valid(s, p, state)) && !(state.wars > 0 && city.stability < 0.52)) {
+      known && (!spec.valid || spec.valid(s, p, state)) && !(state.wars > 0 && city.stability < 0.52)) {
+      if (!tech(state, spec)) { p.practiceMaintenance = (p.practiceMaintenance || 0) + 1; count(s, 'maintenance/practice'); }
       debit(s, p, city, state, cost, 0.7, 0.25, 1);
       s.mythWorkPaid?.(p, state, cost, 'maintenance');
       p.upkeepPaid += cost; count(s, 'maintenance', cost);
@@ -348,6 +351,8 @@
       const priority = p => {
         const f = this.factions[this.cities[p.city]?.faction], plan = f && this.strategyMode?.() === 'active' && this.strategyOf(f.id)?.plans[0];
         if (plan?.status !== 'active') return 0;
+        if (this.humanAge && plan.family === 'development' && plan.baseline.project === p.id) return 2;
+        if (this.agePower && PX.POWER_PLANS?.includes(plan.family) && plan.baseline.project === p.id) return 2;
         if (plan.family === 'survival' && (p.type === 'irrigation' || p.type === 'restoration')) return 2;
         return plan.family === 'trade' && p.type === 'transport' ? 1 : 0;
       };
@@ -369,7 +374,7 @@
           if (this.workAudit) finishAudit(this, auditAttempt(this, p, city, state, null, 'mercado ausente'), p, city, 0);
           continue;
         }
-        const labor = capacity.get(city.id) ?? Math.min(10, Math.floor(Math.sqrt(city.pop) / 5));
+        const labor = capacity.get(city.id) ?? (this.humanAge ? city.labor.constructionReserve : Math.min(10, Math.floor(Math.sqrt(city.pop) / 5)));
         const transferred = p.owner !== state.id;
         counsel(this, p, city, state);
         const attempt = this.workAudit && auditAttempt(this, p, city, state, labor);

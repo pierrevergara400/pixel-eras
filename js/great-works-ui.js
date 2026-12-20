@@ -43,7 +43,7 @@
     const stage = p.completed != null ? 'Terminada en ' + p.completed : p.progress < Math.ceil(p.required * 0.25) ? 'Preparación' :
       p.progress < Math.ceil(p.required * 0.75) ? 'Estructura principal' : 'Acabados';
     return `<div class="insp-head"><div><h2>${esc(p.name)}</h2><div class="sub">${status[p.status]} · Desde ${p.start}</div></div></div>
-      <p>${purpose[p.type]}</p>
+      <p>${purpose[p.type] || PX.GreatWorks.purpose?.[p.type] || ''}</p>
       <p>${this.lc(site)}${target ? ' ↔ ' + this.lc(target) : ''}${region ? ' · ' + link('v', region.id, s.environmentRef(region).n) : ''}</p>
       <button type="button" data-work-map="${p.id}">${on ? 'Ocultar obra en el mapa' : 'Mostrar obra en el mapa'}</button>
       <h3>CONSTRUCCIÓN Y SERVICIO</h3><p>${stage} · ${p.progress} de ${p.required} unidades de trabajo.</p>

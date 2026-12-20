@@ -18,6 +18,8 @@ const onlyEnvironment = process.argv.includes("--environment-screenshots");
 const onlyWorks = process.argv.includes("--works-screenshots");
 const onlyRenaissance = process.argv.includes("--renaissance-screenshots");
 const onlyPartII = process.argv.includes("--part-ii-screenshots");
+const onlyHumanAge = process.argv.includes("--human-age-screenshots");
+const onlyFinalFoundations = process.argv.includes("--final-foundations-screenshots");
 
 function page() {
   return `<!doctype html><meta charset="utf-8"><style>html,body,iframe{width:100%;height:100%;margin:0;border:0;display:block;overflow:hidden}</style><iframe src="/index.html" onload="check(this.contentWindow)"></iframe>
@@ -38,7 +40,9 @@ async function check(w) {
   const screenshot = async name => {
     if (!${Boolean(screenshotPrefix)} || ${onlyStrategy} && !["estrategia", "decision-estrategica"].includes(name) ||
         ${onlyInstitutions} && !name.startsWith("institucion-") || ${onlyEnvironment} && !name.startsWith("ambiente-") ||
-        ${onlyWorks} && !name.startsWith("obras-") || ${onlyRenaissance} && !name.startsWith("renaissance-") || ${onlyPartII} && !name.startsWith("part-ii-")) return;
+        ${onlyWorks} && !name.startsWith("obras-") || ${onlyRenaissance} && !name.startsWith("renaissance-") || ${onlyPartII} && !name.startsWith("part-ii-") ||
+        ${onlyHumanAge} && !name.startsWith("human-age-") ||
+        ${onlyFinalFoundations} && !name.startsWith("foundations-")) return;
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     const response = await fetch("/capture/" + name);
     if (!response.ok) throw new Error("Captura " + name + ": " + await response.text());
@@ -48,12 +52,51 @@ async function check(w) {
     ok(g.sim.year === 1 && g.speed === 0, "El mundo de fondo arranca pausado");
     w.localStorage.setItem("px-welcome", "1");
     const seed = Number(doc.querySelector("#opt-seed").value);
-    const reference = px.createSimulation("isla", seed, "mediano", px.RENAISSANCE_II_RULES_VERSION ? { partII: true } : {});
+    const reference = px.createSimulation("isla", seed, "mediano", px.FINAL_FOUNDATIONS_RULES_VERSION ? { finalFoundations: true } : {});
     const projection = world => JSON.stringify([world.rng.s,world.cities,world.factions,world.chars,world.chron]);
     ok(projection(g.sim) === projection(reference), "El fondo usa las extensiones completas");
     doc.querySelector("#opt-start").click();
     g.setSpeed(0);
     ok(projection(g.sim) === projection(reference), "El modal funda el mismo mundo con la misma semilla");
+    if (g.sim.humanAge) {
+      const city = g.sim.cities[0], state = g.sim.factions[city.faction];
+      const inspector = doc.querySelector("#tab-inspector");
+      g.ui.inspect({ k: "f", id: state.id });
+      ok(inspector.textContent.includes("Era estatal") && inspector.textContent.includes("Era mundial"),
+        "La ficha identifica por separado las eras estatal y mundial");
+      const draw = g.rend.ctx;
+      draw.save();
+      draw.font = '14px monospace';
+      const prior = g.rend._placed;
+      g.rend._placed = [];
+      const first = g.rend.placeMapLabel(draw, city.name, 200, 130, 160);
+      const second = g.rend.placeMapLabel(draw, city.name, 200, 130, 160);
+      const third = g.rend.placeMapLabel(draw, city.name, 200, 130, 160);
+      ok(first && second && third && new Set([first[1], second[1], third[1]]).size === 3,
+        "Las etiquetas próximas usan tres posiciones disponibles sin solapamiento");
+      g.rend._placed = prior;
+      draw.restore();
+      await screenshot("human-age-eras");
+    }
+    if (g.sim.finalFoundations) {
+      const previous = g.sim, probe = px.createSimulation("isla", seed, "mediano", { finalFoundations: true });
+      const city = probe.cities[0], state = probe.factions[city.faction];
+      state.era = 6; city.level = 4; city.pop = city.peak = 4200; state.invs = { vapor: {} };
+      city.eco = { p: [70, 40, 10, 0, 0], n: [60, 15, 5, 0, 35], sat: [1, 1, 1, 1, 1], year: probe.year };
+      probe.allocateLabor(city, state); probe.industryEnergy(city, state, 3);
+      g.sim = probe; g.rend.attach(probe); g.ui.attach(probe, g.rend);
+      g.ui.inspect({ k: "c", id: city.id });
+      const inspector = doc.querySelector("#tab-inspector");
+      ok(inspector.textContent.includes("Estimación laboral") && inspector.textContent.includes("Energía industrial"),
+        "La ciudad presenta capacidad laboral estimada y consumo energético industrial");
+      g.rend.cam.x = (city.x + 0.5) * px.T;
+      g.rend.cam.y = (city.y + 0.5) * px.T;
+      g.rend.cam.z = 3;
+      const industry = [...inspector.querySelectorAll("p")].find(p => p.textContent.startsWith("Energía industrial"));
+      industry?.scrollIntoView({ block: "center" });
+      await screenshot("foundations-ciudad");
+      g.sim = previous; g.rend.attach(previous); g.ui.attach(previous, g.rend);
+    }
     const initial = await px.saveBlob(g.sim, { name: "Laboratory smoke" });
     await px.saves.put("laboratory-smoke", { meta: { name: "Laboratory smoke" }, blob: initial });
     ok((await px.saves.list()).some(s => s.slot === "laboratory-smoke"), "IndexedDB escribe y enumera la ranura aislada");
@@ -547,6 +590,22 @@ async function check(w) {
         g.rend.cam.x = (x + 0.5) * px.T; g.rend.cam.y = (y + 0.5) * px.T; g.rend.cam.z = 4;
         g.rend.detail = "full"; g.rend.draw(sim.year, w.performance.now());
         await screenshot("part-ii-flota-costera");
+        sim.humanAge = true;
+        const coastalState = sim.factions[coastal.faction], oldEra = coastalState.era;
+        coastalState.era = 7;
+        coastal.level = Math.max(3, coastal.level);
+        const atlas = g.rend.drawCityDetails, seenPorts = new Set();
+        g.rend.drawCityDetails = function (ctx, city, faction, scale) {
+          if (city.port === coastal.port) seenPorts.add(city.id);
+          return atlas.call(this, ctx, city, faction, scale);
+        };
+        g.rend.draw(sim.year, w.performance.now());
+        ok(seenPorts.has(coastal.id), "La flota y su puerto se dibujan en la misma vista costera");
+        ui.inspect({ k: "c", id: coastal.id });
+        await screenshot("human-age-puerto");
+        g.rend.drawCityDetails = atlas;
+        coastalState.era = oldEra;
+        delete sim.humanAge;
       }
       ok(sim.nextEid === serial && sim.rng.s === rng, "Los tres perfiles renderizan sin alterar serial ni azar");
       const nearby = sim.cities.at(-1), host = sim.factions[nearby.faction];

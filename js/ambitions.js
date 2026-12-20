@@ -201,7 +201,7 @@
   const WIN_CAUSE = ['asesinato', 'ejecutado', 'batalla', 'duelo'];
   P.checkAmbition = function (ch, a, X) {
     const y = this.year, ruler = this.isRulerCh(ch), f = homeF(this, ch);
-    if (y - a.y > 45) return -1;
+    if (!(this.humanAge && a.exile != null) && y - a.y > 45) return -1;
     switch (a.k) {
       case 'conquistar': {
         const F = this.factions[a.tgt]; if (!F) return -1;
@@ -262,6 +262,11 @@
       }
       case 'patria': {
         const F = this.factions[a.tgt]; if (!F) return -1;
+        if (this.humanAge && a.exile != null) {
+          const claim = this.ppl?.exiles[a.exile];
+          if (!claim || claim.fid !== F.id || claim.head !== ch.id) return -1;
+          return claim.back != null && this.factions[claim.back]?.ruler === ch.id ? 1 : claim.alive ? 0 : -1;
+        }
         if (ruler && (f.id === F.id || (this.cities[F.capital] && this.cities[F.capital].faction === f.id))) return 1;
         if (ch.pretender === F.id && !F.alive) return -1;
         return 0;

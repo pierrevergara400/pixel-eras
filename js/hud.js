@@ -79,7 +79,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
     const age = ages[ages.length - 1];
     let nr = 0; for (const r of s.religions) if (r.alive) nr++;
     const wars = s.wars.filter(w => w.active);
-    let h = `<div class="hero"><div class="hero-y">${fmtYear(s.year)} · ${esc(PX.century(s.year))}</div><div class="hero-n">${esc(age ? age.n : 'Los comienzos')}</div><div class="muted">${esc(PX.ERAS[s.leadingEra()].n)}${age && age.y0 > 1 ? ` · desde el ${fmtYear(age.y0)}` : ''}</div></div>`;
+    let h = `<div class="hero"><div class="hero-y">${fmtYear(s.year)} · ${esc(PX.century(s.year))}</div><div class="hero-n">${esc(age ? age.n : 'Los comienzos')}</div><div class="muted">${esc(PX.ERAS[s.humanAge ? s.kno?.worldEra ?? s.leadingEra() : s.leadingEra()].n)}${age && age.y0 > 1 ? ` · desde el ${fmtYear(age.y0)}` : ''}</div></div>`;
     let nl = 0, nd = 0; for (const u of s.cultures) if (u.alive && u.cities > 0) { if (u.dialect) nd++; else nl++; }
     const T = (ico, v, l, cls) => `<div class="${cls || ''}"><i>${ico}</i><b>${v}</b><span>${l}</span></div>`;
     h += `<div class="tiles">${T('☺', fmtNum(pop), 'habitantes')}${T('⚑', alive.length, 'Estados')}${T('⌂', s.aliveCities, 'ciudades')}${T('⚔', wars.length, 'guerras', wars.length ? 'hot' : '')}${T('✝', nr, 'religiones')}${T('✎', nl + (nd ? `<small>+${nd}</small>` : ''), nd ? 'lenguas +dial.' : 'lenguas')}</div>`;

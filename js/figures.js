@@ -128,6 +128,8 @@ var PX = globalThis.PX || (globalThis.PX = {});
       const of = this.factions[c.faction];
       const age = this.age(ch);
       if (age < 22 || age > 78 || (y + ch.id) % 3) continue;
+      if (this.humanAge && ['sabio', 'filosofo'].includes(ch.fig.k) && c.school &&
+          c.labor && c.labor.scholarship === 0) continue;
       const busy = ch.fig.works.length;
       if (!r.chance(busy ? 0.09 : 0.16)) continue;
       this.figAct(ch, c, of && of.alive ? of : f);

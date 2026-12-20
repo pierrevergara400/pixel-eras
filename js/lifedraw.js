@@ -279,19 +279,26 @@ var PX = globalThis.PX || (globalThis.PX = {});
     ctx.font = '13px "VT323", monospace';
     ctx.textAlign = 'center';
     const placed = this._placed ||= [];
-    for (const h of this._figHits) {
+    const figures = s.humanAge ? [...this._figHits].sort((a, b) => Number(!!b.ruler) - Number(!!a.ruler)) : this._figHits;
+    for (const h of figures) {
       const ch = s.chars[h.id]; if (!ch) continue;
       const txt = h.ruler ? s.charName(ch) : `${ch.name} · ${ch.role}`;
       const y = h.sy - 9 * zc * 0.55 - 6;
-      const tw = ctx.measureText(txt).width;
-      const box = { x0: h.sx - tw / 2, x1: h.sx + tw / 2, y0: y - 7, y1: y + 7 };
-      if (placed.some(p => !(box.x1 < p.x0 || box.x0 > p.x1 || box.y1 < p.y0 || box.y0 > p.y1))) continue;
-      placed.push(box);
-      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(10,8,6,0.85)'; ctx.strokeText(txt, h.sx, y);
+      let at = [h.sx, y];
+      if (s.humanAge) {
+        at = this.placeMapLabel(ctx, txt, h.sx, y, h.sy + 10 * zc, 14);
+        if (!at) continue;
+      } else {
+        const tw = ctx.measureText(txt).width;
+        const box = { x0: h.sx - tw / 2, x1: h.sx + tw / 2, y0: y - 7, y1: y + 7 };
+        if (placed.some(p => !(box.x1 < p.x0 || box.x0 > p.x1 || box.y1 < p.y0 || box.y0 > p.y1))) continue;
+        placed.push(box);
+      }
+      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(10,8,6,0.85)'; ctx.strokeText(txt, ...at);
       ctx.fillStyle = h.ruler ? '#ffe9a8' : ch.fig ? FIGC[ch.fig.k][1] === '#e8e8e8' ? '#e8e8e8' : '#cfe6ff' : '#fff';
       if (ch.fig && ch.fig.k === 'santo') ctx.fillStyle = '#fff2b0';
       if (ch.fig && ch.fig.k === 'artista') ctx.fillStyle = '#ffc0cc';
-      ctx.fillText(txt, h.sx, y);
+      ctx.fillText(txt, ...at);
     }
   };
   // ¿hay un personaje bajo el ratón? (coordenadas de pantalla)

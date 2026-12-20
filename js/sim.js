@@ -22,9 +22,12 @@ var PX = globalThis.PX || (globalThis.PX = {});
   const PARENT_KINDS = ['biologico', 'adoptivo', 'legitimado', 'mitico'];
 
   class Sim {
-    constructor(world, scKey, seed, { minParentAge = PX.MIN_PARENT_AGE, renaissance = false, partII = false } = {}) {
-      if (renaissance || partII) this.renaissance = true;
-      if (partII) this.renaissanceII = true;
+    constructor(world, scKey, seed, { minParentAge = PX.MIN_PARENT_AGE, renaissance = false, partII = false, humanAge = false, finalFoundations = false, agePower = false } = {}) {
+      if (agePower) { this.agePower = true; finalFoundations = true; }
+      if (finalFoundations) { this.finalFoundations = true; humanAge = true; }
+      if (renaissance || partII || humanAge) this.renaissance = true;
+      if (partII || humanAge) this.renaissanceII = true;
+      if (humanAge) this.humanAge = true;
       this.w = world; this.scKey = scKey; this.sc = PX.SCENARIOS[scKey];
       if (!Number.isInteger(minParentAge) || minParentAge < 1) throw new Error('Edad mínima de progenitores inválida');
       this.minParentAge = minParentAge;
@@ -362,6 +365,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
       };
       c.port = c.coastal ? PX.portOf(w, x, y) : -1;
       this.cities.push(c); this.markNear(c, 1); this.markCityOwnershipChanged();
+      if (this.finalFoundations && this.year > 1) this.populationChange('asentamiento', pop);
       if (this.makeLegend) c.legend = this.makeLegend(c, f, parent);
       return c;
     }
@@ -492,6 +496,8 @@ var PX = globalThis.PX || (globalThis.PX = {});
           this.reconcileCityOwners();
           if (this.renaissance) this.ghostProphecyStep?.();
           if (this.renaissanceII) this.manuscriptStep?.();
+          if (this.humanAge) this.humanAgeStep();
+          if (this.finalFoundations) this.foundationsStep();
           if (this.year % 10 === 0) this.recordStats();
           this.fx = this.fx.filter(e => this.year - e.yr < 2);
           this.version++;
@@ -585,10 +591,9 @@ var PX = globalThis.PX || (globalThis.PX = {});
         f.cities.push(c.id); f.pop += c.pop;
       }
       if (this.renaissanceII) for (const f of this.factions) {
-        if (!f.alive || !f.cities.length || f.peakCities) continue;
-        f.peakCities = f.cities.length;
-        f.peakPop = f.pop;
-        f.peakY = this.year;
+        if (!f.alive || !f.cities.length || !this.humanAge && f.peakCities) continue;
+        if (f.cities.length > f.peakCities) { f.peakCities = f.cities.length; f.peakY = this.year; }
+        f.peakPop = Math.max(f.peakPop, f.pop);
       }
       this.aliveCities = n;
       this.cityOwnersDirty = false;
@@ -662,12 +667,23 @@ var PX = globalThis.PX || (globalThis.PX = {});
         if (f.era >= 8 && this.hasRes(f, 'petroleo')) mult *= 1.15;
         c.cap = Math.max(12, c.food * mult * (1 + (f.invFood || 0)));
         const g = era.growth * (0.5 + 0.8 * c.stability) * (f.golden > 0 ? 1.4 : 1);
-        c.pop += c.pop * g * (1 - c.pop / c.cap);
-        c.pop *= 1 + (r.next() - 0.5) * 0.01;
+        if (this.agePower) {
+          // Reglas 12: nacimientos, defunciones y envejecimiento sustituyen al crecimiento neto. El mismo sorteo modula la natalidad anual.
+          this.demographyStep(c, f, r.next() - 0.5);
+        } else {
+          const opening = c.pop;
+          c.pop += c.pop * g * (1 - c.pop / c.cap);
+          if (this.finalFoundations) this.populationChange('crecimientoNeto', c.pop - opening);
+          const beforeVariation = c.pop;
+          c.pop *= 1 + (r.next() - 0.5) * 0.01;
+          if (this.finalFoundations) this.populationChange('variación', c.pop - beforeVariation);
+        }
         if (c.plague > 0) {
           infected++;
           const loss = c.pop * r.range(0.05, 0.11) * (this.plague ? this.plague.sev || 1 : 1) * (1 - (f.invMed || 0));
+          if (this.agePower) this.ageLoss(c, loss, 'epidemias');
           c.pop -= loss; if (this.plague) this.plague.deaths += loss;
+          if (this.finalFoundations) this.populationChange('epidemias', -loss);
           c.plague--; if (c.plague === 0) c.immune = this.year + 50;
           if (r.chance(0.45 * (this.plague ? this.plague.sev || 1 : 1))) {
             const nb = this.citiesNear(c, 14);
@@ -691,6 +707,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
     }
 
     abandonCity(c, why) {
+      if (this.finalFoundations && c.alive) this.populationChange('abandono', -c.pop);
       c.alive = false; c.destroyed = this.year; c.pop = 0;
       this.markNear(c, -1);
       const f = this.factions[c.faction];
@@ -718,6 +735,8 @@ var PX = globalThis.PX || (globalThis.PX = {});
         if (!key.startsWith('land')) continue;
         const regions = dependencies?.get(key);
         if (dirty && regions && !regions.some(id => dirty.has(id))) continue;
+        // Dependencia exacta: la búsqueda sólo leyó el coste de estas casillas.
+        if (dirty && regions?.tiles && !tiles.some(t => regions.tiles.includes(t))) continue;
         this.pathCache.delete(key);
         if (regions) dependencies.delete(key);
         if (profile) profile.invalidatedEntries++;
@@ -727,7 +746,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
       if (!this.pathProfile) return null;
       let payloadBytes = 0, dependencyBytes = 0;
       for (const track of this.pathCache.values()) if (track?.cum) payloadBytes += track.xs.byteLength + track.ys.byteLength + track.cum.byteLength;
-      for (const regions of pathDependencies.get(this)?.values() || []) dependencyBytes += regions.byteLength;
+      for (const regions of pathDependencies.get(this)?.values() || []) dependencyBytes += regions.byteLength + (regions.tiles?.byteLength || 0);
       return { ...this.pathProfile, entries: this.pathCache.size, payloadBytes, dependencyBytes };
     }
     pathBetween(a, b, mode, maxNodes) {
@@ -742,6 +761,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
       let dependencies = pathDependencies.get(this);
       if (regional && !dependencies) pathDependencies.set(this, dependencies = new Map());
       const regions = regional ? [] : null;
+      if (regions && !this.coarsePathDependencies) regions.tiles = [];
       const started = profile ? performance.now() : 0;
       this.pather.land = this.land;
       this.pather.workRoad = mode === 'land' ? this.greatWorksRoadTiles?.() : null;
@@ -760,7 +780,11 @@ var PX = globalThis.PX || (globalThis.PX = {});
         dependencies?.clear();
       }
       this.pathCache.set(key, tr);
-      if (regions) dependencies.set(key, Uint16Array.from(regions));
+      if (regions) {
+        const list = Uint16Array.from(regions);
+        if (regions.tiles) list.tiles = Int32Array.from(regions.tiles);
+        dependencies.set(key, list);
+      }
       return tr;
     }
     // ruta marítima de una ciudad costera a un punto de costa
@@ -818,6 +842,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
       else track = this.lineTrack(c.x, c.y, best.x, best.y);
       const settlers = Math.max(8, Math.round(c.pop * 0.2));
       c.pop -= settlers;
+      if (this.finalFoundations) this.populationChange('salida de colonos', -settlers);
       const speed = best.sea ? 5 + f.era * 2.2 : 3 + f.era * 0.8;
       const v = { id: this.nextArmyId++, kind: 'colonos', f: f.id, from: c.id, x: best.x, y: best.y, sea: best.sea, track, depart: this.year, arrive: this.year + Math.max(1, Math.ceil(track.len / speed)), settlers, era: f.era };
       // reserva el lugar
@@ -842,7 +867,10 @@ var PX = globalThis.PX || (globalThis.PX = {});
       const own = this.cityOf[i];
       const lost = !f.alive || this.near[i] > 0 || (own >= 0 && this.cities[own].faction !== f.id && this.cities[own].faction !== c.faction);
       if (lost) {
-        if (c.alive) c.pop += v.settlers * 0.5;
+        if (c.alive) {
+          c.pop += v.settlers * 0.5;
+          if (this.finalFoundations) this.populationChange('regreso de colonos', v.settlers * 0.5);
+        }
         if (v.sea && r.chance(0.3)) this.log(1, 'desastre', ['La expedición de colonos de ', this.rc(c), ' no encuentra dónde asentarse y regresa diezmada.']);
         return;
       }
@@ -1183,6 +1211,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
         this.onReignEnd(f, ch);
         this.succession(f, ch);
       }
+      if (this.finalFoundations) this.resolveSecondarySuccessions(ch, f);
     }
 
     giveEpithet(ch) {
@@ -1766,6 +1795,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
           const ra = this.chars[A.ruler], rd = this.chars[D.ruler];
           if (ra && has(ra.traits, 'diplomatico')) p += 0.02;
           if (rd && has(rd.traits, 'diplomatico')) p += 0.02;
+          if (this.humanAge && this.mediateWar(war, A, D)) continue;
           const peace = this.national?.mode === 'active' ? this.strategyPeaceRoll(war, A, D, p) : { pass: r.chance(p) };
           if (peace.pass) this.endWar(war, war.score > 25 ? 'A' : war.score < -25 ? 'D' : 'white', peace.trace);
         }
@@ -1848,6 +1878,8 @@ var PX = globalThis.PX || (globalThis.PX = {});
         if (atk > def) {
           const wasCap = city.id === df.capital;
           const priorQueue = this.ppl?.refs?.at(-1);
+          if (this.finalFoundations) this.populationChange('conflicto', city.pop * (0.82 - 1));
+          if (this.agePower) this.ageLoss(city, city.pop * 0.18, 'conflicto');
           city.pop *= 0.82;
           this.transferCity(city, f);
           war.captured++;
@@ -1863,6 +1895,8 @@ var PX = globalThis.PX || (globalThis.PX = {});
           this.warEvent(war, e.parts);
           if (genOk && gen.id !== f.ruler && r.chance(0.03)) this.kill(gen, 'batalla');
         } else {
+          if (this.finalFoundations) this.populationChange('conflicto', city.pop * (0.96 - 1));
+          if (this.agePower) this.ageLoss(city, city.pop * 0.04, 'conflicto');
           city.pop *= 0.96;
           war.score += side === 'A' ? -v / 3 : v / 3;
           if (side === 'A') war.exA += 0.04; else war.exD += 0.04;
@@ -1944,7 +1978,11 @@ var PX = globalThis.PX || (globalThis.PX = {});
           if (r.chance(p)) this.buildWonder(f, cap, ruler);
         }
         if (f.era >= 1 && r.chance(0.0005)) { // las hambrunas con causa las lleva la economía (economy.js); esta es la rara plaga de langosta o helada
-          for (const id of f.cities) this.cities[id].pop *= r.range(0.8, 0.92);
+          for (const id of f.cities) {
+            const city = this.cities[id], before = city.pop;
+            city.pop *= r.range(0.8, 0.92);
+            if (this.finalFoundations) this.populationChange('hambruna ambiental', city.pop - before);
+          }
           f.lastFamine = this.year;
           this.log(2, 'desastre', ['Una gran hambruna asola ', this.art(f), this.rf(f), '.']);
         }
@@ -1968,7 +2006,9 @@ var PX = globalThis.PX || (globalThis.PX = {});
         if (cs.length) {
           const c = r.pick(cs);
           const kind = r.pick(['Un terremoto sacude', 'Un gran incendio arrasa', 'Una inundación anega']);
+          const before = c.pop;
           c.pop *= r.range(0.75, 0.9);
+          if (this.finalFoundations) this.populationChange('desastre ambiental', c.pop - before);
           this.log(2, 'desastre', [kind + ' ', this.rc(c), '.']);
         }
       }

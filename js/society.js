@@ -63,6 +63,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
     const f = this.factions[big.faction];
     const before = big.pop;
     const incoming = this.mixOf(small).map(m => ({ cul: m.cul, rel: m.rel, n: m.p * small.pop }));
+    if (this.finalFoundations) this.populationTransfer('conurbación', small.pop);
     big.pop += small.pop; if (big.pop > big.peak) big.peak = big.pop;
     this.receiveCohorts(big, incoming, before);
     (big.barrios || (big.barrios = [])).push(small.name, ...(small.barrios || []));

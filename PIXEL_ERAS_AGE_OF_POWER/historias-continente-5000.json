@@ -1,0 +1,1562 @@
+{
+ "scenario": "continente",
+ "years": 5000,
+ "counts": {
+  "atiende a unas": 18,
+  "amplía su capacidad": 21,
+  "abastecimiento de": 173,
+  "transición demográfica": 44,
+  "yacimiento": 1,
+  "red eléctrica": 1
+ },
+ "events": [
+  {
+   "year": 1571,
+   "text": "Hospital de Jum atiende a unas 396 personas de Jum.",
+   "why": "El servicio comprobado reduce la mortalidad de la población cubierta en proporción a su capacidad, personal y conocimiento médico.",
+   "id": 10353
+  },
+  {
+   "year": 1586,
+   "text": "Hospital de Nyiqis atiende a unas 540 personas de Nyiqis.",
+   "why": "El servicio comprobado reduce la mortalidad de la población cubierta en proporción a su capacidad, personal y conocimiento médico.",
+   "id": 10566
+  },
+  {
+   "year": 1616,
+   "text": "Hospital de Cheqis atiende a unas 540 personas de Cheqis.",
+   "why": "El servicio comprobado reduce la mortalidad de la población cubierta en proporción a su capacidad, personal y conocimiento médico.",
+   "id": 10872
+  },
+  {
+   "year": 1621,
+   "text": "Hospital de Quaheim atiende a unas 372 personas de Quaheim.",
+   "why": "El servicio comprobado reduce la mortalidad de la población cubierta en proporción a su capacidad, personal y conocimiento médico.",
+   "id": 10922
+  },
+  {
+   "year": 1626,
+   "text": "Hospital de Chis atiende a unas 191 personas de Chis.",
+   "why": "El servicio comprobado reduce la mortalidad de la población cubierta en proporción a su capacidad, personal y conocimiento médico.",
+   "id": 10970
+  },
+  {
+   "year": 1626,
+   "text": "Hospital de Nis atiende a unas 372 personas de Nis.",
+   "why": "El servicio comprobado reduce la mortalidad de la población cubierta en proporción a su capacidad, personal y conocimiento médico.",
+   "id": 10971
+  },
+  {
+   "year": 1656,
+   "text": "Hospital de Nyiqis amplía su capacidad en Nyiqis.",
+   "why": "La instalación operaba cerca de su límite y hubo fondos, materiales y conocimiento.",
+   "id": 11471
+  },
+  {
+   "year": 1656,
+   "text": "Hospital de Sormum atiende a unas 393 personas de Sormum.",
+   "why": "El servicio comprobado reduce la mortalidad de la población cubierta en proporción a su capacidad, personal y conocimiento médico.",
+   "id": 11472
+  },
+  {
+   "year": 1676,
+   "text": "Hospital de Akoopolis atiende a unas 528 personas de Akoopolis.",
+   "why": "El servicio comprobado reduce la mortalidad de la población cubierta en proporción a su capacidad, personal y conocimiento médico.",
+   "id": 11756
+  },
+  {
+   "year": 1856,
+   "text": "Hospital de Quuhoe atiende a unas 418 personas de Quuhoe.",
+   "why": "El servicio comprobado reduce la mortalidad de la población cubierta en proporción a su capacidad, personal y conocimiento médico.",
+   "id": 14178
+  },
+  {
+   "year": 1961,
+   "text": "Hospital de Quequvaunka atiende a unas 372 personas de Quequvaunka.",
+   "why": "El servicio comprobado reduce la mortalidad de la población cubierta en proporción a su capacidad, personal y conocimiento médico.",
+   "id": 15647
+  },
+  {
+   "year": 2481,
+   "text": "Hospital de Driydreohei atiende a unas 540 personas de Driydreohei.",
+   "why": "El servicio comprobado reduce la mortalidad de la población cubierta en proporción a su capacidad, personal y conocimiento médico.",
+   "id": 20782
+  },
+  {
+   "year": 2731,
+   "text": "Hospital de Cheqis amplía su capacidad en Cheqis.",
+   "why": "La instalación operaba cerca de su límite y hubo fondos, materiales y conocimiento.",
+   "id": 22889
+  },
+  {
+   "year": 2731,
+   "text": "Hospital de Sormum amplía su capacidad en Sormum.",
+   "why": "La instalación operaba cerca de su límite y hubo fondos, materiales y conocimiento.",
+   "id": 22890
+  },
+  {
+   "year": 2811,
+   "text": "Hospital de Nis amplía su capacidad en Nis.",
+   "why": "La instalación operaba cerca de su límite y hubo fondos, materiales y conocimiento.",
+   "id": 23512
+  },
+  {
+   "year": 2886,
+   "text": "Hospital de Aichefar atiende a unas 404 personas de Aichefar.",
+   "why": "El servicio comprobado reduce la mortalidad de la población cubierta en proporción a su capacidad, personal y conocimiento médico.",
+   "id": 24178
+  },
+  {
+   "year": 3546,
+   "text": "Hospital de Jum amplía su capacidad en Jum.",
+   "why": "La instalación operaba cerca de su límite y hubo fondos, materiales y conocimiento.",
+   "id": 29806
+  },
+  {
+   "year": 3581,
+   "text": "Mina de carbón de Reiskeih amplía su capacidad en Reiskeih.",
+   "why": "La instalación operaba cerca de su límite y hubo fondos, materiales y conocimiento.",
+   "id": 30140
+  },
+  {
+   "year": 3586,
+   "text": "Quoqu pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 30173
+  },
+  {
+   "year": 3616,
+   "text": "Quoqu pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 30450
+  },
+  {
+   "year": 3631,
+   "text": "Jeiropolis pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 30579
+  },
+  {
+   "year": 3661,
+   "text": "Quoqu pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 30782
+  },
+  {
+   "year": 3676,
+   "text": "Jeiropolis pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 30879
+  },
+  {
+   "year": 3701,
+   "text": "Jeiropolis pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 31116
+  },
+  {
+   "year": 3706,
+   "text": "Reiskeih pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 31157
+  },
+  {
+   "year": 3726,
+   "text": "Mina de carbón de Khath amplía su capacidad en Khath.",
+   "why": "La instalación operaba cerca de su límite y hubo fondos, materiales y conocimiento.",
+   "id": 31398
+  },
+  {
+   "year": 3726,
+   "text": "Hospital de Aichefar amplía su capacidad en Aichefar.",
+   "why": "La instalación operaba cerca de su límite y hubo fondos, materiales y conocimiento.",
+   "id": 31399
+  },
+  {
+   "year": 3731,
+   "text": "Hospital de Nyiqis amplía su capacidad en Nyiqis.",
+   "why": "La instalación operaba cerca de su límite y hubo fondos, materiales y conocimiento.",
+   "id": 31442
+  },
+  {
+   "year": 3741,
+   "text": "Hospital de Nis amplía su capacidad en Nis.",
+   "why": "La instalación operaba cerca de su límite y hubo fondos, materiales y conocimiento.",
+   "id": 31566
+  },
+  {
+   "year": 3741,
+   "text": "Hospital de Trath atiende a unas 520 personas de Trath.",
+   "why": "El servicio comprobado reduce la mortalidad de la población cubierta en proporción a su capacidad, personal y conocimiento médico.",
+   "id": 31567
+  },
+  {
+   "year": 3746,
+   "text": "Iachyphen pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 31616
+  },
+  {
+   "year": 3751,
+   "text": "Hospital de Khath atiende a unas 864 personas de Khath.",
+   "why": "El servicio comprobado reduce la mortalidad de la población cubierta en proporción a su capacidad, personal y conocimiento médico.",
+   "id": 31675
+  },
+  {
+   "year": 3756,
+   "text": "Byyfath pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 31742
+  },
+  {
+   "year": 3761,
+   "text": "Hospital de Quequvaunka amplía su capacidad en Quequvaunka.",
+   "why": "La instalación operaba cerca de su límite y hubo fondos, materiales y conocimiento.",
+   "id": 31820
+  },
+  {
+   "year": 3761,
+   "text": "Hospital de Khath amplía su capacidad en Khath.",
+   "why": "La instalación operaba cerca de su límite y hubo fondos, materiales y conocimiento.",
+   "id": 31821
+  },
+  {
+   "year": 3766,
+   "text": "Suupolis pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 31866
+  },
+  {
+   "year": 3766,
+   "text": "Iachyphen pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 31867
+  },
+  {
+   "year": 3771,
+   "text": "Hospital de Quuhoe amplía su capacidad en Quuhoe.",
+   "why": "La instalación operaba cerca de su límite y hubo fondos, materiales y conocimiento.",
+   "id": 31944
+  },
+  {
+   "year": 3776,
+   "text": "Byyfath pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 32005
+  },
+  {
+   "year": 3781,
+   "text": "Mina de carbón de Khath amplía su capacidad en Khath.",
+   "why": "La instalación operaba cerca de su límite y hubo fondos, materiales y conocimiento.",
+   "id": 32074
+  },
+  {
+   "year": 3796,
+   "text": "Suupolis pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 32228
+  },
+  {
+   "year": 3801,
+   "text": "Huujmei pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 32289
+  },
+  {
+   "year": 3816,
+   "text": "Dai pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 32465
+  },
+  {
+   "year": 3816,
+   "text": "Byyfath pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 32466
+  },
+  {
+   "year": 3831,
+   "text": "Iagath pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 32632
+  },
+  {
+   "year": 3836,
+   "text": "Mina de carbón de Nyequ amplía su capacidad en Nyequ.",
+   "why": "La instalación operaba cerca de su límite y hubo fondos, materiales y conocimiento.",
+   "id": 32695
+  },
+  {
+   "year": 3841,
+   "text": "Hospital de Nyequ atiende a unas 845 personas de Nyequ.",
+   "why": "El servicio comprobado reduce la mortalidad de la población cubierta en proporción a su capacidad, personal y conocimiento médico.",
+   "id": 32746
+  },
+  {
+   "year": 3846,
+   "text": "Dai pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 32798
+  },
+  {
+   "year": 3851,
+   "text": "Iagath pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 32838
+  },
+  {
+   "year": 3856,
+   "text": "Jeiropolis pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 32882
+  },
+  {
+   "year": 3866,
+   "text": "Iagath pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 32989
+  },
+  {
+   "year": 3871,
+   "text": "Huujmei pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 33035
+  },
+  {
+   "year": 3871,
+   "text": "Byyfath pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 33036
+  },
+  {
+   "year": 3871,
+   "text": "Hospital de Reiskeih atiende a unas 845 personas de Reiskeih.",
+   "why": "El servicio comprobado reduce la mortalidad de la población cubierta en proporción a su capacidad, personal y conocimiento médico.",
+   "id": 33043
+  },
+  {
+   "year": 3876,
+   "text": "Vum pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 33087
+  },
+  {
+   "year": 3876,
+   "text": "Jeiropolis pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 33088
+  },
+  {
+   "year": 3886,
+   "text": "Raopha pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 33209
+  },
+  {
+   "year": 3891,
+   "text": "Vum pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 33275
+  },
+  {
+   "year": 3891,
+   "text": "Phyeheim pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 33276
+  },
+  {
+   "year": 3896,
+   "text": "Dai pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 33343
+  },
+  {
+   "year": 3896,
+   "text": "Kaadry pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 33344
+  },
+  {
+   "year": 3906,
+   "text": "Vum pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 33472
+  },
+  {
+   "year": 3906,
+   "text": "Huujmei pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 33473
+  },
+  {
+   "year": 3906,
+   "text": "Ris pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 33474
+  },
+  {
+   "year": 3911,
+   "text": "Bafath pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 33530
+  },
+  {
+   "year": 3916,
+   "text": "Jeiropolis pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 33585
+  },
+  {
+   "year": 3921,
+   "text": "Dyachia pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 33646
+  },
+  {
+   "year": 3946,
+   "text": "Bafath pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 33958
+  },
+  {
+   "year": 3946,
+   "text": "Skau pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 33959
+  },
+  {
+   "year": 3946,
+   "text": "Dris pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 33960
+  },
+  {
+   "year": 3951,
+   "text": "Byyfath pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 34043
+  },
+  {
+   "year": 3951,
+   "text": "Mina de carbón de Suupolis amplía su capacidad en Suupolis.",
+   "why": "La instalación operaba cerca de su límite y hubo fondos, materiales y conocimiento.",
+   "id": 34053
+  },
+  {
+   "year": 3971,
+   "text": "Choachyy pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 34368
+  },
+  {
+   "year": 3976,
+   "text": "Dai pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 34443
+  },
+  {
+   "year": 3976,
+   "text": "Ruuqusoh pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 34444
+  },
+  {
+   "year": 3991,
+   "text": "Quequvaunka pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 34654
+  },
+  {
+   "year": 4001,
+   "text": "Bafath pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 34818
+  },
+  {
+   "year": 4021,
+   "text": "Quoqu pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 35126
+  },
+  {
+   "year": 4036,
+   "text": "Dai pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 35415
+  },
+  {
+   "year": 4041,
+   "text": "Sauqunum pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 35515
+  },
+  {
+   "year": 4046,
+   "text": "Bafath pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 35584
+  },
+  {
+   "year": 4051,
+   "text": "Skoo pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 35632
+  },
+  {
+   "year": 4056,
+   "text": "Sauqunum pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 35736
+  },
+  {
+   "year": 4061,
+   "text": "Dai pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 35787
+  },
+  {
+   "year": 4066,
+   "text": "Skoo pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 35867
+  },
+  {
+   "year": 4066,
+   "text": "Hospital de Nyequ amplía su capacidad en Nyequ.",
+   "why": "La instalación operaba cerca de su límite y hubo fondos, materiales y conocimiento.",
+   "id": 35878
+  },
+  {
+   "year": 4071,
+   "text": "Quoqu pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 35925
+  },
+  {
+   "year": 4076,
+   "text": "Dai pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 36018
+  },
+  {
+   "year": 4076,
+   "text": "Phedrii pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 36019
+  },
+  {
+   "year": 4086,
+   "text": "Quoqu pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 36157
+  },
+  {
+   "year": 4096,
+   "text": "Skoo pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 36317
+  },
+  {
+   "year": 4101,
+   "text": "Quoqu pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 36386
+  },
+  {
+   "year": 4121,
+   "text": "Quoqu pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 36700
+  },
+  {
+   "year": 4141,
+   "text": "Skoo pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 36948
+  },
+  {
+   "year": 4151,
+   "text": "Dai pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 37056
+  },
+  {
+   "year": 4156,
+   "text": "Ochao pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 37119
+  },
+  {
+   "year": 4161,
+   "text": "Raopha pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 37179
+  },
+  {
+   "year": 4161,
+   "text": "Quoqu pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 37180
+  },
+  {
+   "year": 4166,
+   "text": "Skoo pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 37230
+  },
+  {
+   "year": 4171,
+   "text": "Nyyphya pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 37292
+  },
+  {
+   "year": 4176,
+   "text": "Dai pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 37340
+  },
+  {
+   "year": 4176,
+   "text": "Quoqu pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 37341
+  },
+  {
+   "year": 4176,
+   "text": "Choachyy pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 37342
+  },
+  {
+   "year": 4181,
+   "text": "Suumb pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 37416
+  },
+  {
+   "year": 4186,
+   "text": "Kaadry pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 37457
+  },
+  {
+   "year": 4191,
+   "text": "Choachyy pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 37501
+  },
+  {
+   "year": 4196,
+   "text": "Dai pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 37544
+  },
+  {
+   "year": 4201,
+   "text": "Quoqu pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 37580
+  },
+  {
+   "year": 4206,
+   "text": "Skoo pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 37630
+  },
+  {
+   "year": 4206,
+   "text": "Choachyy pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 37631
+  },
+  {
+   "year": 4211,
+   "text": "Suumb pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 37741
+  },
+  {
+   "year": 4216,
+   "text": "Trath pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 37809
+  },
+  {
+   "year": 4216,
+   "text": "Teikhul pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 37810
+  },
+  {
+   "year": 4226,
+   "text": "Num pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 37936
+  },
+  {
+   "year": 4236,
+   "text": "Sauqunum pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 38055
+  },
+  {
+   "year": 4236,
+   "text": "Mina de carbón de Reiskeih amplía su capacidad en Reiskeih.",
+   "why": "La instalación operaba cerca de su límite y hubo fondos, materiales y conocimiento.",
+   "id": 38063
+  },
+  {
+   "year": 4241,
+   "text": "Teikhul pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 38098
+  },
+  {
+   "year": 4246,
+   "text": "Nis pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 38142
+  },
+  {
+   "year": 4256,
+   "text": "Akoopolis pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 38242
+  },
+  {
+   "year": 4256,
+   "text": "Bafath pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 38243
+  },
+  {
+   "year": 4261,
+   "text": "Byyfath pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 38288
+  },
+  {
+   "year": 4261,
+   "text": "Num pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 38289
+  },
+  {
+   "year": 4281,
+   "text": "Phedrii pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 38487
+  },
+  {
+   "year": 4281,
+   "text": "Raopha pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 38488
+  },
+  {
+   "year": 4286,
+   "text": "Rainheim pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 38546
+  },
+  {
+   "year": 4291,
+   "text": "Teikhul pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 38610
+  },
+  {
+   "year": 4296,
+   "text": "Ruuqusoh pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 38680
+  },
+  {
+   "year": 4296,
+   "text": "Dai pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 38681
+  },
+  {
+   "year": 4301,
+   "text": "Sauqunum pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 38723
+  },
+  {
+   "year": 4311,
+   "text": "Skoo pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 38851
+  },
+  {
+   "year": 4316,
+   "text": "Suumb pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 38950
+  },
+  {
+   "year": 4321,
+   "text": "Byyfath pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 39030
+  },
+  {
+   "year": 4346,
+   "text": "Num pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 39309
+  },
+  {
+   "year": 4361,
+   "text": "Hospital de Suupolis atiende a unas 864 personas de Suupolis.",
+   "why": "El servicio comprobado reduce la mortalidad de la población cubierta en proporción a su capacidad, personal y conocimiento médico.",
+   "id": 39468
+  },
+  {
+   "year": 4366,
+   "text": "Byyfath pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 39505
+  },
+  {
+   "year": 4366,
+   "text": "Quoqu pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 39506
+  },
+  {
+   "year": 4366,
+   "text": "Teikhul pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 39507
+  },
+  {
+   "year": 4371,
+   "text": "Aichefar pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 39554
+  },
+  {
+   "year": 4371,
+   "text": "Skoo pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 39555
+  },
+  {
+   "year": 4376,
+   "text": "Ruuqusoh pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 39603
+  },
+  {
+   "year": 4381,
+   "text": "Iadmy pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 39661
+  },
+  {
+   "year": 4386,
+   "text": "Mina de carbón de Suupolis amplía su capacidad en Suupolis.",
+   "why": "La instalación operaba cerca de su límite y hubo fondos, materiales y conocimiento.",
+   "id": 39723
+  },
+  {
+   "year": 4391,
+   "text": "Aichefar pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 39765
+  },
+  {
+   "year": 4391,
+   "text": "Vum pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 39766
+  },
+  {
+   "year": 4391,
+   "text": "Hospital de Nyequ amplía su capacidad en Nyequ.",
+   "why": "La instalación operaba cerca de su límite y hubo fondos, materiales y conocimiento.",
+   "id": 39773
+  },
+  {
+   "year": 4401,
+   "text": "Suumb pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 39863
+  },
+  {
+   "year": 4406,
+   "text": "Teikhul pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 39914
+  },
+  {
+   "year": 4406,
+   "text": "Ruuqusoh pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 39915
+  },
+  {
+   "year": 4416,
+   "text": "Suumb pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 40064
+  },
+  {
+   "year": 4421,
+   "text": "Abaif pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 40154
+  },
+  {
+   "year": 4426,
+   "text": "Sath pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 40257
+  },
+  {
+   "year": 4426,
+   "text": "Khollau pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 40258
+  },
+  {
+   "year": 4431,
+   "text": "República de Skoo completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.0 hijos por mujer con una supervivencia hasta los cinco años del 90 %.",
+   "id": 40378
+  },
+  {
+   "year": 4436,
+   "text": "Akoopolis pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 40435
+  },
+  {
+   "year": 4436,
+   "text": "Abaif pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 40436
+  },
+  {
+   "year": 4441,
+   "text": "Suumb pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 40495
+  },
+  {
+   "year": 4441,
+   "text": "República de Deaphath completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.1 hijos por mujer con una supervivencia hasta los cinco años del 91 %.",
+   "id": 40497
+  },
+  {
+   "year": 4446,
+   "text": "Quequvaunka pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 40536
+  },
+  {
+   "year": 4446,
+   "text": "Ruuqusoh pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 40537
+  },
+  {
+   "year": 4451,
+   "text": "Sath pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 40612
+  },
+  {
+   "year": 4451,
+   "text": "Iagath pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 40613
+  },
+  {
+   "year": 4476,
+   "text": "Abaif pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 40992
+  },
+  {
+   "year": 4476,
+   "text": "Monarquía de Veaatr completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 2.9 hijos por mujer con una supervivencia hasta los cinco años del 91 %.",
+   "id": 41001
+  },
+  {
+   "year": 4481,
+   "text": "Sath pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 41110
+  },
+  {
+   "year": 4496,
+   "text": "Taunum pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 41324
+  },
+  {
+   "year": 4506,
+   "text": "Maunka pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 41422
+  },
+  {
+   "year": 4511,
+   "text": "Vum pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 41531
+  },
+  {
+   "year": 4516,
+   "text": "Monluumb pierde el abastecimiento de petróleo que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 41616
+  },
+  {
+   "year": 4536,
+   "text": "Sath pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 41854
+  },
+  {
+   "year": 4536,
+   "text": "Maunka pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 41855
+  },
+  {
+   "year": 4541,
+   "text": "Khath pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 41926
+  },
+  {
+   "year": 4541,
+   "text": "Abaif pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 41927
+  },
+  {
+   "year": 4541,
+   "text": "República de Sormum completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.1 hijos por mujer con una supervivencia hasta los cinco años del 92 %.",
+   "id": 41941
+  },
+  {
+   "year": 4551,
+   "text": "Sath pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 42040
+  },
+  {
+   "year": 4551,
+   "text": "Taunum pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 42041
+  },
+  {
+   "year": 4551,
+   "text": "Hospital de Suupolis amplía su capacidad en Suupolis.",
+   "why": "La instalación operaba cerca de su límite y hubo fondos, materiales y conocimiento.",
+   "id": 42050
+  },
+  {
+   "year": 4556,
+   "text": "Quequvaunka pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 42104
+  },
+  {
+   "year": 4561,
+   "text": "Khath pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 42168
+  },
+  {
+   "year": 4566,
+   "text": "Serenísima República de Choachyy completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.2 hijos por mujer con una supervivencia hasta los cinco años del 90 %.",
+   "id": 42261
+  },
+  {
+   "year": 4571,
+   "text": "Heiskuu pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "La guerra bloqueó el corredor por el que llegaba el combustible.",
+   "id": 42380
+  },
+  {
+   "year": 4571,
+   "text": "República de Vum completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.1 hijos por mujer con una supervivencia hasta los cinco años del 90 %.",
+   "id": 42418
+  },
+  {
+   "year": 4576,
+   "text": "Federación de Chul completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.0 hijos por mujer con una supervivencia hasta los cinco años del 91 %.",
+   "id": 42513
+  },
+  {
+   "year": 4576,
+   "text": "República de Skoo completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.0 hijos por mujer con una supervivencia hasta los cinco años del 92 %.",
+   "id": 42514
+  },
+  {
+   "year": 4581,
+   "text": "Kadris pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 42580
+  },
+  {
+   "year": 4581,
+   "text": "Sauqunum pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 42581
+  },
+  {
+   "year": 4581,
+   "text": "Ducado de Kaigrul completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.0 hijos por mujer con una supervivencia hasta los cinco años del 92 %.",
+   "id": 42586
+  },
+  {
+   "year": 4586,
+   "text": "Monluumb pierde el abastecimiento de petróleo que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 42651
+  },
+  {
+   "year": 4596,
+   "text": "Sath pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 42780
+  },
+  {
+   "year": 4596,
+   "text": "Yaris pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 42781
+  },
+  {
+   "year": 4596,
+   "text": "Reino de Nei completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.1 hijos por mujer con una supervivencia hasta los cinco años del 93 %.",
+   "id": 42794
+  },
+  {
+   "year": 4596,
+   "text": "República de Embevis completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.1 hijos por mujer con una supervivencia hasta los cinco años del 92 %.",
+   "id": 42795
+  },
+  {
+   "year": 4601,
+   "text": "Aphaphath pierde el abastecimiento de petróleo que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 42864
+  },
+  {
+   "year": 4601,
+   "text": "República de Nyyphya completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.1 hijos por mujer con una supervivencia hasta los cinco años del 94 %.",
+   "id": 42873
+  },
+  {
+   "year": 4611,
+   "text": "Kadris pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 43035
+  },
+  {
+   "year": 4616,
+   "text": "Sath pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 43112
+  },
+  {
+   "year": 4616,
+   "text": "Skoo pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 43113
+  },
+  {
+   "year": 4616,
+   "text": "Vaulleika pierde el abastecimiento de petróleo que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 43114
+  },
+  {
+   "year": 4621,
+   "text": "Vum pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 43164
+  },
+  {
+   "year": 4621,
+   "text": "Junta Militar de Khe completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.0 hijos por mujer con una supervivencia hasta los cinco años del 90 %.",
+   "id": 43167
+  },
+  {
+   "year": 4641,
+   "text": "República de Phaeheim completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.1 hijos por mujer con una supervivencia hasta los cinco años del 90 %.",
+   "id": 43364
+  },
+  {
+   "year": 4641,
+   "text": "Principado de Quoqu completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 2.8 hijos por mujer con una supervivencia hasta los cinco años del 93 %.",
+   "id": 43365
+  },
+  {
+   "year": 4651,
+   "text": "Ruuqusoh pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 43496
+  },
+  {
+   "year": 4651,
+   "text": "Monarquía de Sauqunum completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.2 hijos por mujer con una supervivencia hasta los cinco años del 91 %.",
+   "id": 43499
+  },
+  {
+   "year": 4661,
+   "text": "Reino de Veaatr completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 2.8 hijos por mujer con una supervivencia hasta los cinco años del 93 %.",
+   "id": 43631
+  },
+  {
+   "year": 4666,
+   "text": "Khollau pierde el abastecimiento de petróleo que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 43688
+  },
+  {
+   "year": 4666,
+   "text": "Principado de Jum completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.1 hijos por mujer con una supervivencia hasta los cinco años del 92 %.",
+   "id": 43702
+  },
+  {
+   "year": 4681,
+   "text": "Quopolis pierde el abastecimiento de petróleo que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 43872
+  },
+  {
+   "year": 4686,
+   "text": "Chacha pierde el abastecimiento de petróleo que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 43944
+  },
+  {
+   "year": 4686,
+   "text": "República de Raopho completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.1 hijos por mujer con una supervivencia hasta los cinco años del 93 %.",
+   "id": 43957
+  },
+  {
+   "year": 4686,
+   "text": "Reino Solar de Aachubrira completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.0 hijos por mujer con una supervivencia hasta los cinco años del 92 %.",
+   "id": 43958
+  },
+  {
+   "year": 4691,
+   "text": "Suupolis pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 44017
+  },
+  {
+   "year": 4691,
+   "text": "Num pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 44018
+  },
+  {
+   "year": 4701,
+   "text": "Maunka pierde el abastecimiento de petróleo que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 44109
+  },
+  {
+   "year": 4701,
+   "text": "Quequvaunka pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 44110
+  },
+  {
+   "year": 4706,
+   "text": "Suupolis pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 44171
+  },
+  {
+   "year": 4706,
+   "text": "Federación de Naa-Ydrio completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.1 hijos por mujer con una supervivencia hasta los cinco años del 90 %.",
+   "id": 44181
+  },
+  {
+   "year": 4716,
+   "text": "Tootul pierde el abastecimiento de petróleo que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 44316
+  },
+  {
+   "year": 4716,
+   "text": "Quopolis pierde el abastecimiento de petróleo que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 44317
+  },
+  {
+   "year": 4716,
+   "text": "Principado de Vuuvopolis completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.0 hijos por mujer con una supervivencia hasta los cinco años del 93 %.",
+   "id": 44331
+  },
+  {
+   "year": 4721,
+   "text": "Chova pierde el abastecimiento de petróleo que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 44411
+  },
+  {
+   "year": 4726,
+   "text": "Abaif pierde el abastecimiento de petróleo que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 44467
+  },
+  {
+   "year": 4726,
+   "text": "Sath pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 44468
+  },
+  {
+   "year": 4726,
+   "text": "Aichefar pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 44469
+  },
+  {
+   "year": 4731,
+   "text": "Se agota un yacimiento de carbón explotado por Khath.",
+   "why": "La extracción acumulada alcanzó el potencial geológico del depósito.",
+   "id": 44529
+  },
+  {
+   "year": 4731,
+   "text": "Reino de Veaatr completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 2.9 hijos por mujer con una supervivencia hasta los cinco años del 91 %.",
+   "id": 44543
+  },
+  {
+   "year": 4736,
+   "text": "Principado de Cheqis completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 2.9 hijos por mujer con una supervivencia hasta los cinco años del 93 %.",
+   "id": 44630
+  },
+  {
+   "year": 4751,
+   "text": "República de Yanheim completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.1 hijos por mujer con una supervivencia hasta los cinco años del 93 %.",
+   "id": 44762
+  },
+  {
+   "year": 4756,
+   "text": "Chacha pierde el abastecimiento de petróleo que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 44818
+  },
+  {
+   "year": 4756,
+   "text": "Hospital de Oydris atiende a unas 672 personas de Oydris.",
+   "why": "El servicio comprobado reduce la mortalidad de la población cubierta en proporción a su capacidad, personal y conocimiento médico.",
+   "id": 44832
+  },
+  {
+   "year": 4761,
+   "text": "Maunka pierde el abastecimiento de petróleo que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 44888
+  },
+  {
+   "year": 4776,
+   "text": "Principado de Phaeheim completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.0 hijos por mujer con una supervivencia hasta los cinco años del 93 %.",
+   "id": 45054
+  },
+  {
+   "year": 4786,
+   "text": "Reino de Uuchis completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 2.9 hijos por mujer con una supervivencia hasta los cinco años del 92 %.",
+   "id": 45158
+  },
+  {
+   "year": 4786,
+   "text": "Monarquía de Sormum completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.1 hijos por mujer con una supervivencia hasta los cinco años del 93 %.",
+   "id": 45159
+  },
+  {
+   "year": 4791,
+   "text": "Abaif pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 45222
+  },
+  {
+   "year": 4791,
+   "text": "República de Raopha completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.0 hijos por mujer con una supervivencia hasta los cinco años del 92 %.",
+   "id": 45228
+  },
+  {
+   "year": 4796,
+   "text": "República de Chemar completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.1 hijos por mujer con una supervivencia hasta los cinco años del 92 %.",
+   "id": 45300
+  },
+  {
+   "year": 4801,
+   "text": "República de Ychoy completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.1 hijos por mujer con una supervivencia hasta los cinco años del 92 %.",
+   "id": 45366
+  },
+  {
+   "year": 4806,
+   "text": "Suupolis pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 45426
+  },
+  {
+   "year": 4806,
+   "text": "Quequvaunka pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 45427
+  },
+  {
+   "year": 4816,
+   "text": "Skoo pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 45578
+  },
+  {
+   "year": 4816,
+   "text": "Ducado de Kyirheim completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 2.7 hijos por mujer con una supervivencia hasta los cinco años del 93 %.",
+   "id": 45580
+  },
+  {
+   "year": 4816,
+   "text": "Principado de Cheeheim completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 2.9 hijos por mujer con una supervivencia hasta los cinco años del 93 %.",
+   "id": 45581
+  },
+  {
+   "year": 4821,
+   "text": "Abaif pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 45651
+  },
+  {
+   "year": 4831,
+   "text": "Chova pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 45759
+  },
+  {
+   "year": 4841,
+   "text": "Kaadry pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 45881
+  },
+  {
+   "year": 4846,
+   "text": "República de Veaatr completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.2 hijos por mujer con una supervivencia hasta los cinco años del 90 %.",
+   "id": 45950
+  },
+  {
+   "year": 4846,
+   "text": "República de Choachyy completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.0 hijos por mujer con una supervivencia hasta los cinco años del 90 %.",
+   "id": 45951
+  },
+  {
+   "year": 4851,
+   "text": "Reino de Roupolis completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.1 hijos por mujer con una supervivencia hasta los cinco años del 93 %.",
+   "id": 46030
+  },
+  {
+   "year": 4881,
+   "text": "Reino de Phypolis completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.2 hijos por mujer con una supervivencia hasta los cinco años del 93 %.",
+   "id": 46495
+  },
+  {
+   "year": 4891,
+   "text": "República de Uchaitlan completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.1 hijos por mujer con una supervivencia hasta los cinco años del 93 %.",
+   "id": 46625
+  },
+  {
+   "year": 4906,
+   "text": "Sauqunum pierde el abastecimiento de carbón que llegaba por una ruta comercial.",
+   "why": "El corredor que transportaba combustible dejó de operar.",
+   "id": 46781
+  },
+  {
+   "year": 4906,
+   "text": "Reino de Kaigraa completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.0 hijos por mujer con una supervivencia hasta los cinco años del 90 %.",
+   "id": 46784
+  },
+  {
+   "year": 4911,
+   "text": "Principado de Sormum completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 2.8 hijos por mujer con una supervivencia hasta los cinco años del 93 %.",
+   "id": 46877
+  },
+  {
+   "year": 4921,
+   "text": "Condado de Raopho completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 2.7 hijos por mujer con una supervivencia hasta los cinco años del 93 %.",
+   "id": 47012
+  },
+  {
+   "year": 4936,
+   "text": "Principado de Phaeheim completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 3.1 hijos por mujer con una supervivencia hasta los cinco años del 92 %.",
+   "id": 47187
+  },
+  {
+   "year": 4946,
+   "text": "La red eléctrica de Federación de Chul pierde generación tras el cierre de Central térmica de Oydris.",
+   "why": "Una central cerrada no puede seguir suministrando energía a las ciudades conectadas.",
+   "id": 47290
+  },
+  {
+   "year": 4946,
+   "text": "República de Khe completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 2.9 hijos por mujer con una supervivencia hasta los cinco años del 92 %.",
+   "id": 47294
+  },
+  {
+   "year": 4986,
+   "text": "Principado de Uchaitlan completa su transición demográfica: menos nacimientos y más supervivencia infantil.",
+   "why": "La fecundidad estimada bajó a 2.9 hijos por mujer con una supervivencia hasta los cinco años del 91 %.",
+   "id": 47734
+  }
+ ]
+}

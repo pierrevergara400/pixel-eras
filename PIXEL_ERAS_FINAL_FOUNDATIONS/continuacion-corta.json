@@ -1,0 +1,2014 @@
+{
+  "laboratory": "Pixel Eras",
+  "node": "v24.24.0",
+  "host": {
+    "platform": "win32",
+    "release": "10.0.19045",
+    "architecture": "x64",
+    "logicalCPUs": 12,
+    "cpu": "Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz",
+    "memoryBytes": 17043742720
+  },
+  "runs": [
+    {
+      "configuration": {
+        "seed": 42,
+        "scenario": "continente",
+        "size": "pequeno",
+        "years": 100,
+        "trial": "natural",
+        "save": true,
+        "resumeYears": 30,
+        "history": true,
+        "episodes": false,
+        "dossier": false,
+        "strategy": "off",
+        "strategyBytes": false,
+        "collections": [],
+        "institutions": "off",
+        "institutionFamilies": [
+          "house"
+        ],
+        "environment": "off",
+        "environmentFamilies": [
+          "soil",
+          "mines",
+          "forest",
+          "climate",
+          "migration",
+          "adaptation"
+        ],
+        "works": "off",
+        "workFamilies": [
+          "irrigation",
+          "transport",
+          "restoration",
+          "library"
+        ],
+        "mythology": "off",
+        "renaissance": false,
+        "partII": true,
+        "humanAge": true,
+        "finalFoundations": true,
+        "pathProfile": false,
+        "profileHuman": false,
+        "exposure": false,
+        "politicalAudit": false,
+        "fullPathInvalidation": false,
+        "auditInvariants": true
+      },
+      "version": {
+        "format": 2,
+        "rules": 11
+      },
+      "final": {
+        "year": 100,
+        "rng": -2077915736,
+        "digest": "9c2b1862b024c5d3b13a561870cbbb51cc510c968d44ca32d015a3f4b27be933",
+        "population": 298.72334092838014,
+        "populationByState": [
+          {
+            "id": 0,
+            "name": "Tribu de Nichae",
+            "cities": 1,
+            "population": 61.49382740156639,
+            "era": 0,
+            "controlledTiles": 12
+          },
+          {
+            "id": 1,
+            "name": "Tribu de Khe",
+            "cities": 1,
+            "population": 62.565360565235025,
+            "era": 0,
+            "controlledTiles": 13
+          },
+          {
+            "id": 2,
+            "name": "Tribu de Phaimaa",
+            "cities": 1,
+            "population": 60.42007332542763,
+            "era": 0,
+            "controlledTiles": 13
+          },
+          {
+            "id": 3,
+            "name": "Tribu de Ruusul",
+            "cities": 1,
+            "population": 60.95158018295262,
+            "era": 0,
+            "controlledTiles": 13
+          },
+          {
+            "id": 4,
+            "name": "Tribu de Kaigrul",
+            "cities": 1,
+            "population": 53.29249945319847,
+            "era": 0,
+            "controlledTiles": 13
+          }
+        ],
+        "cities": [
+          5,
+          5
+        ],
+        "states": [
+          5,
+          5
+        ],
+        "stateDuration": {
+          "completed": 0,
+          "mean": null,
+          "max": 0
+        },
+        "concentrationCities": 0.2,
+        "concentrationTiles": 0.203125,
+        "concentrationPopulation": 0.20944249073672241,
+        "wars": [
+          0,
+          0
+        ],
+        "warDuration": {
+          "completed": 0,
+          "mean": null,
+          "max": 0
+        },
+        "cultures": [
+          5,
+          5
+        ],
+        "religions": [
+          5,
+          5
+        ],
+        "characters": [
+          135,
+          301
+        ],
+        "houses": 38,
+        "populationInTransit": 0,
+        "institutions": {
+          "merchantHouses": [
+            0,
+            0
+          ],
+          "schools": 0,
+          "banks": 0,
+          "museums": 0,
+          "urbanHistoricalRecords": 0
+        },
+        "era": [
+          0,
+          0
+        ],
+        "eventSerial": 86,
+        "chronicle": 86,
+        "eventAnchors": 22,
+        "mythic": {
+          "natural": [],
+          "directed": []
+        },
+        "state": "active",
+        "producerDigest": "a0796f3dfe1e8c539d1f53842c06f337da558ea43a9133909577ef22fb610b6c",
+        "physicalDigest": "9cd54ac476c77fe5d0b24d26d5793b2444d9e0dcdddf902c0a1f200305ea282a"
+      },
+      "checkpoints": [],
+      "elapsedMs": 1644.425,
+      "phases": {
+        "territorio": {
+          "count": 99,
+          "totalMs": 59.06,
+          "p50Ms": 0.15,
+          "p95Ms": 2.146,
+          "p99Ms": 13.59,
+          "maxMs": 13.59
+        },
+        "ciudades": {
+          "count": 99,
+          "totalMs": 23.926,
+          "p50Ms": 0.117,
+          "p95Ms": 0.541,
+          "p99Ms": 5.234,
+          "maxMs": 5.234
+        },
+        "estados": {
+          "count": 99,
+          "totalMs": 85.615,
+          "p50Ms": 0.337,
+          "p95Ms": 3.597,
+          "p99Ms": 16.813,
+          "maxMs": 16.813
+        },
+        "personajes": {
+          "count": 99,
+          "totalMs": 322.653,
+          "p50Ms": 1.381,
+          "p95Ms": 6.524,
+          "p99Ms": 76.468,
+          "maxMs": 76.468
+        },
+        "vecinos": {
+          "count": 99,
+          "totalMs": 1.625,
+          "p50Ms": 0.002,
+          "p95Ms": 0.095,
+          "p99Ms": 0.158,
+          "maxMs": 0.158
+        },
+        "diplomacia": {
+          "count": 99,
+          "totalMs": 1.432,
+          "p50Ms": 0.006,
+          "p95Ms": 0.027,
+          "p99Ms": 0.544,
+          "maxMs": 0.544
+        },
+        "guerras": {
+          "count": 99,
+          "totalMs": 0.921,
+          "p50Ms": 0.003,
+          "p95Ms": 0.011,
+          "p99Ms": 0.327,
+          "maxMs": 0.327
+        },
+        "ejercitos": {
+          "count": 99,
+          "totalMs": 3.125,
+          "p50Ms": 0.013,
+          "p95Ms": 0.037,
+          "p99Ms": 1.329,
+          "maxMs": 1.329
+        },
+        "rutas": {
+          "count": 99,
+          "totalMs": 2.944,
+          "p50Ms": 0.001,
+          "p95Ms": 0.069,
+          "p99Ms": 1.793,
+          "maxMs": 1.793
+        },
+        "comercio": {
+          "count": 99,
+          "totalMs": 10.632,
+          "p50Ms": 0.061,
+          "p95Ms": 0.218,
+          "p99Ms": 1.613,
+          "maxMs": 1.613
+        },
+        "paisaje": {
+          "count": 99,
+          "totalMs": 63.777,
+          "p50Ms": 0.006,
+          "p95Ms": 1.46,
+          "p99Ms": 35.381,
+          "maxMs": 35.381
+        },
+        "saga": {
+          "count": 99,
+          "totalMs": 909.539,
+          "p50Ms": 2.458,
+          "p95Ms": 50.875,
+          "p99Ms": 147.366,
+          "maxMs": 147.366
+        },
+        "cierre": {
+          "count": 99,
+          "totalMs": 121.095,
+          "p50Ms": 0.095,
+          "p95Ms": 1.202,
+          "p99Ms": 83.783,
+          "maxMs": 83.783
+        },
+        "economía / recursos": {
+          "count": 19,
+          "totalMs": 32.371,
+          "p50Ms": 0.642,
+          "p95Ms": 12.481,
+          "p99Ms": 12.481,
+          "maxMs": 12.481
+        },
+        "economía / producción": {
+          "count": 19,
+          "totalMs": 2.529,
+          "p50Ms": 0.053,
+          "p95Ms": 0.716,
+          "p99Ms": 0.716,
+          "maxMs": 0.716
+        },
+        "economía / obras": {
+          "count": 19,
+          "totalMs": 0.086,
+          "p50Ms": 0.003,
+          "p95Ms": 0.019,
+          "p99Ms": 0.019,
+          "maxMs": 0.019
+        },
+        "economía / intercambio": {
+          "count": 19,
+          "totalMs": 2.044,
+          "p50Ms": 0.064,
+          "p95Ms": 0.416,
+          "p99Ms": 0.416,
+          "maxMs": 0.416
+        },
+        "economía / satisfacción": {
+          "count": 19,
+          "totalMs": 2.403,
+          "p50Ms": 0.086,
+          "p95Ms": 0.561,
+          "p99Ms": 0.561,
+          "maxMs": 0.561
+        },
+        "economía / demografía": {
+          "count": 19,
+          "totalMs": 1.205,
+          "p50Ms": 0.02,
+          "p95Ms": 0.786,
+          "p99Ms": 0.786,
+          "maxMs": 0.786
+        },
+        "economía / paisaje y deuda": {
+          "count": 19,
+          "totalMs": 1.344,
+          "p50Ms": 0.019,
+          "p95Ms": 0.878,
+          "p99Ms": 0.878,
+          "maxMs": 0.878
+        },
+        "economía (en saga)": {
+          "count": 19,
+          "totalMs": 42.035,
+          "p50Ms": 1.346,
+          "p95Ms": 13.266,
+          "p99Ms": 13.266,
+          "maxMs": 13.266
+        },
+        "año completo": {
+          "count": 99,
+          "totalMs": 1624.145,
+          "p50Ms": 6.229,
+          "p95Ms": 72.386,
+          "p99Ms": 180.723,
+          "maxMs": 180.723
+        }
+      },
+      "heap": {
+        "endMiB": 24.898,
+        "sampledPeakMiB": 32.736
+      },
+      "rss": {
+        "endMiB": 114.281,
+        "sampledPeakMiB": 102.527,
+        "processPeakKiB": 134432
+      },
+      "history": {
+        "enabled": true,
+        "since": 1,
+        "records": 22,
+        "anchors": 22,
+        "edges": 0,
+        "valid": 0,
+        "absent": 0,
+        "retracted": 0,
+        "orderErrors": 0,
+        "maximumDepth": 0,
+        "withEffects": 0,
+        "entities": 37,
+        "legacies": 0,
+        "metadataBytes": 9769,
+        "summaries": 0,
+        "summarizedEvents": 0,
+        "coverage": {
+          "fundacion": {
+            "active": 5,
+            "structured": 0,
+            "summarized": 0
+          },
+          "cultura": {
+            "active": 8,
+            "structured": 0,
+            "summarized": 0
+          },
+          "dinastia": {
+            "active": 65,
+            "structured": 22,
+            "summarized": 0
+          },
+          "tecnologia": {
+            "active": 3,
+            "structured": 0,
+            "summarized": 0
+          },
+          "desastre": {
+            "active": 5,
+            "structured": 0,
+            "summarized": 0
+          }
+        },
+        "pathLengths": {
+          "0": 22
+        },
+        "query": {
+          "count": 22,
+          "lookupMs": 0.088,
+          "expandColdMs": 1.301,
+          "expandWarmMs": 0.171
+        },
+        "operations": {
+          "confirm": {
+            "count": 19,
+            "totalMs": 0.337,
+            "p50Ms": 0.013,
+            "p95Ms": 0.049,
+            "p99Ms": 0.049,
+            "maxMs": 0.049
+          }
+        }
+      },
+      "strategy": {
+        "mode": "off",
+        "profile": {}
+      },
+      "institutions": {
+        "mode": "off"
+      },
+      "environment": {
+        "mode": "off"
+      },
+      "works": {
+        "mode": "off"
+      },
+      "routes": null,
+      "mythology": {
+        "mode": "off"
+      },
+      "civilization": {
+        "worksWritten": 0,
+        "copies": 0,
+        "copiesLost": 0,
+        "translations": 0,
+        "contracts": [],
+        "passages": 0,
+        "captures": 4,
+        "manuscriptSamples": []
+      },
+      "humanAge": {
+        "banks": 0,
+        "bankLoans": 0,
+        "bankLosses": 0,
+        "mentorships": 0,
+        "diasporas": 0,
+        "returned": 0,
+        "technicalManuscripts": 0,
+        "mediations": 0
+      },
+      "foundations": {
+        "flows": {},
+        "transfers": {},
+        "cumulative": {
+          "crecimientoNeto": 192.3805540614024,
+          "variación": 5.2259434152413995
+        },
+        "years": [
+          {
+            "year": 3,
+            "opening": 101.11684345173627,
+            "closing": 102.20697725618095,
+            "changes": {
+              "crecimientoNeto": 1.118731851344112,
+              "variación": -0.02859804689944312
+            },
+            "transfers": {}
+          },
+          {
+            "year": 4,
+            "opening": 102.20697725618095,
+            "closing": 103.18035198654127,
+            "changes": {
+              "crecimientoNeto": 1.15340997489308,
+              "variación": -0.18003524453276398
+            },
+            "transfers": {}
+          },
+          {
+            "year": 5,
+            "opening": 103.18035198654127,
+            "closing": 104.29979396978672,
+            "changes": {
+              "crecimientoNeto": 1.1824505093296303,
+              "variación": -0.06300852608416463
+            },
+            "transfers": {}
+          },
+          {
+            "year": 6,
+            "opening": 104.29979396978672,
+            "closing": 105.596050678311,
+            "changes": {
+              "crecimientoNeto": 1.2091899355714801,
+              "variación": 0.08706677295278809
+            },
+            "transfers": {}
+          },
+          {
+            "year": 7,
+            "opening": 105.596050678311,
+            "closing": 106.65844005264657,
+            "changes": {
+              "crecimientoNeto": 1.2459232311725756,
+              "variación": -0.18353385683700907
+            },
+            "transfers": {}
+          },
+          {
+            "year": 8,
+            "opening": 106.65844005264657,
+            "closing": 107.73796577384806,
+            "changes": {
+              "crecimientoNeto": 1.267068130791749,
+              "variación": -0.18754240959024315
+            },
+            "transfers": {}
+          },
+          {
+            "year": 9,
+            "opening": 107.73796577384806,
+            "closing": 109.03829209222275,
+            "changes": {
+              "crecimientoNeto": 1.2863541850800182,
+              "variación": 0.01397213329466851
+            },
+            "transfers": {}
+          },
+          {
+            "year": 10,
+            "opening": 109.03829209222275,
+            "closing": 110.15671747196501,
+            "changes": {
+              "crecimientoNeto": 1.3061760605857593,
+              "variación": -0.18775068084349655
+            },
+            "transfers": {}
+          },
+          {
+            "year": 11,
+            "opening": 110.15671747196501,
+            "closing": 111.47650935400299,
+            "changes": {
+              "crecimientoNeto": 1.3214243363093097,
+              "variación": -0.0016324542713412882
+            },
+            "transfers": {}
+          },
+          {
+            "year": 12,
+            "opening": 111.47650935400299,
+            "closing": 112.75078681454664,
+            "changes": {
+              "crecimientoNeto": 1.3413018383298159,
+              "variación": -0.06702437778615433
+            },
+            "transfers": {}
+          },
+          {
+            "year": 13,
+            "opening": 112.75078681454664,
+            "closing": 114.11470969178075,
+            "changes": {
+              "crecimientoNeto": 1.358363303884353,
+              "variación": 0.005559573349749769
+            },
+            "transfers": {}
+          },
+          {
+            "year": 14,
+            "opening": 114.11470969178075,
+            "closing": 115.41237674688989,
+            "changes": {
+              "crecimientoNeto": 1.375167941723035,
+              "variación": -0.07750088661388688
+            },
+            "transfers": {}
+          },
+          {
+            "year": 15,
+            "opening": 115.41237674688989,
+            "closing": 116.91566464423359,
+            "changes": {
+              "crecimientoNeto": 1.3913889066512333,
+              "variación": 0.11189899069245612
+            },
+            "transfers": {}
+          },
+          {
+            "year": 16,
+            "opening": 116.91566464423359,
+            "closing": 118.7571467072959,
+            "changes": {
+              "crecimientoNeto": 1.4082849007518412,
+              "variación": 0.43319716231048844
+            },
+            "transfers": {}
+          },
+          {
+            "year": 17,
+            "opening": 118.7571467072959,
+            "closing": 120.34756422000643,
+            "changes": {
+              "crecimientoNeto": 1.430587783937046,
+              "variación": 0.15982972877346313
+            },
+            "transfers": {}
+          },
+          {
+            "year": 18,
+            "opening": 120.34756422000643,
+            "closing": 122.08985904476526,
+            "changes": {
+              "crecimientoNeto": 1.447623170873701,
+              "variación": 0.2946716538851497
+            },
+            "transfers": {}
+          },
+          {
+            "year": 19,
+            "opening": 122.08985904476526,
+            "closing": 123.68846508467605,
+            "changes": {
+              "crecimientoNeto": 1.4670240554602643,
+              "variación": 0.13158198445051283
+            },
+            "transfers": {}
+          },
+          {
+            "year": 20,
+            "opening": 123.68846508467605,
+            "closing": 125.29221493860935,
+            "changes": {
+              "crecimientoNeto": 1.4836766917037068,
+              "variación": 0.12007316222958764
+            },
+            "transfers": {}
+          },
+          {
+            "year": 21,
+            "opening": 125.29221493860935,
+            "closing": 126.77447740412467,
+            "changes": {
+              "crecimientoNeto": 1.500203220124316,
+              "variación": -0.017940754608986254
+            },
+            "transfers": {}
+          },
+          {
+            "year": 22,
+            "opening": 126.77447740412467,
+            "closing": 128.14197763436164,
+            "changes": {
+              "crecimientoNeto": 1.5168531589999361,
+              "variación": -0.14935292876298334
+            },
+            "transfers": {}
+          },
+          {
+            "year": 23,
+            "opening": 128.14197763436164,
+            "closing": 129.67398183513535,
+            "changes": {
+              "crecimientoNeto": 1.5310438791757406,
+              "variación": 0.0009603215979652191
+            },
+            "transfers": {}
+          },
+          {
+            "year": 24,
+            "opening": 129.67398183513535,
+            "closing": 131.31134874748452,
+            "changes": {
+              "crecimientoNeto": 1.5464399233521782,
+              "variación": 0.0909269889970119
+            },
+            "transfers": {}
+          },
+          {
+            "year": 25,
+            "opening": 131.31134874748452,
+            "closing": 132.81751780279913,
+            "changes": {
+              "crecimientoNeto": 1.5624255507654219,
+              "variación": -0.05625649545080691
+            },
+            "transfers": {}
+          },
+          {
+            "year": 26,
+            "opening": 132.81751780279913,
+            "closing": 134.6682436813977,
+            "changes": {
+              "crecimientoNeto": 1.5772266682031493,
+              "variación": 0.2734992103954248
+            },
+            "transfers": {}
+          },
+          {
+            "year": 27,
+            "opening": 134.6682436813977,
+            "closing": 136.27847200045107,
+            "changes": {
+              "crecimientoNeto": 1.5959806634781728,
+              "variación": 0.014247655575193363
+            },
+            "transfers": {}
+          },
+          {
+            "year": 28,
+            "opening": 136.27847200045107,
+            "closing": 137.90106608444682,
+            "changes": {
+              "crecimientoNeto": 1.6112874352446518,
+              "variación": 0.011306648751087778
+            },
+            "transfers": {}
+          },
+          {
+            "year": 29,
+            "opening": 137.90106608444682,
+            "closing": 139.35415273943318,
+            "changes": {
+              "crecimientoNeto": 1.6266789829210282,
+              "variación": -0.17359232793468493
+            },
+            "transfers": {}
+          },
+          {
+            "year": 30,
+            "opening": 139.35415273943318,
+            "closing": 140.95067499773398,
+            "changes": {
+              "crecimientoNeto": 1.640421781045852,
+              "variación": -0.04389952274503983
+            },
+            "transfers": {}
+          },
+          {
+            "year": 31,
+            "opening": 140.95067499773398,
+            "closing": 142.52876736834878,
+            "changes": {
+              "crecimientoNeto": 1.6553815087162178,
+              "variación": -0.07728913810138494
+            },
+            "transfers": {}
+          },
+          {
+            "year": 32,
+            "opening": 142.52876736834878,
+            "closing": 144.3766830023754,
+            "changes": {
+              "crecimientoNeto": 1.6708023833658707,
+              "variación": 0.1771132506606996
+            },
+            "transfers": {}
+          },
+          {
+            "year": 33,
+            "opening": 144.3766830023754,
+            "closing": 145.9948367391373,
+            "changes": {
+              "crecimientoNeto": 1.687564439764948,
+              "variación": -0.06941070300301533
+            },
+            "transfers": {}
+          },
+          {
+            "year": 34,
+            "opening": 145.9948367391373,
+            "closing": 147.63063922993337,
+            "changes": {
+              "crecimientoNeto": 1.7025449434258455,
+              "variación": -0.06674245262977152
+            },
+            "transfers": {}
+          },
+          {
+            "year": 35,
+            "opening": 147.63063922993337,
+            "closing": 149.45435668081726,
+            "changes": {
+              "crecimientoNeto": 1.7171307613755538,
+              "variación": 0.1065866895083154
+            },
+            "transfers": {}
+          },
+          {
+            "year": 36,
+            "opening": 149.45435668081726,
+            "closing": 151.19689694697112,
+            "changes": {
+              "crecimientoNeto": 1.733439849936957,
+              "variación": 0.009100416216909935
+            },
+            "transfers": {}
+          },
+          {
+            "year": 37,
+            "opening": 151.19689694697112,
+            "closing": 152.55823148081186,
+            "changes": {
+              "crecimientoNeto": 1.7495795921415223,
+              "variación": -0.38824505830080014
+            },
+            "transfers": {}
+          },
+          {
+            "year": 38,
+            "opening": 152.55823148081186,
+            "closing": 154.4691452354468,
+            "changes": {
+              "crecimientoNeto": 1.7617837087063357,
+              "variación": 0.14913004592861157
+            },
+            "transfers": {}
+          },
+          {
+            "year": 39,
+            "opening": 154.4691452354468,
+            "closing": 156.44273982830055,
+            "changes": {
+              "crecimientoNeto": 1.7786288334075593,
+              "variación": 0.19496575944620886
+            },
+            "transfers": {}
+          },
+          {
+            "year": 40,
+            "opening": 156.44273982830055,
+            "closing": 158.21612956245633,
+            "changes": {
+              "crecimientoNeto": 1.795594169076459,
+              "variación": -0.022204434920702454
+            },
+            "transfers": {}
+          },
+          {
+            "year": 41,
+            "opening": 158.21612956245633,
+            "closing": 160.19766978017847,
+            "changes": {
+              "crecimientoNeto": 1.8107862343460042,
+              "variación": 0.17075398337616932
+            },
+            "transfers": {}
+          },
+          {
+            "year": 42,
+            "opening": 160.19766978017847,
+            "closing": 161.8641004478407,
+            "changes": {
+              "crecimientoNeto": 1.8281898099549707,
+              "variación": -0.16175914229273758
+            },
+            "transfers": {}
+          },
+          {
+            "year": 43,
+            "opening": 161.8641004478407,
+            "closing": 163.44981520215427,
+            "changes": {
+              "crecimientoNeto": 1.8423075172659047,
+              "variación": -0.25659276295234434
+            },
+            "transfers": {}
+          },
+          {
+            "year": 44,
+            "opening": 163.44981520215427,
+            "closing": 165.4672709431322,
+            "changes": {
+              "crecimientoNeto": 1.8559789721604538,
+              "variación": 0.16147676881748296
+            },
+            "transfers": {}
+          },
+          {
+            "year": 45,
+            "opening": 165.4672709431322,
+            "closing": 167.59769358750762,
+            "changes": {
+              "crecimientoNeto": 1.872737429779729,
+              "variación": 0.2576852145956501
+            },
+            "transfers": {}
+          },
+          {
+            "year": 46,
+            "opening": 167.59769358750762,
+            "closing": 169.59604718174114,
+            "changes": {
+              "crecimientoNeto": 1.8916215899663094,
+              "variación": 0.10673200426727192
+            },
+            "transfers": {}
+          },
+          {
+            "year": 47,
+            "opening": 169.59604718174114,
+            "closing": 171.34157355681677,
+            "changes": {
+              "crecimientoNeto": 1.908099053100237,
+              "variación": -0.16257267802465947
+            },
+            "transfers": {}
+          },
+          {
+            "year": 48,
+            "opening": 171.34157355681677,
+            "closing": 173.19418008882624,
+            "changes": {
+              "crecimientoNeto": 1.92235478802408,
+              "variación": -0.06974825601459145
+            },
+            "transfers": {}
+          },
+          {
+            "year": 49,
+            "opening": 173.19418008882624,
+            "closing": 175.15994057031207,
+            "changes": {
+              "crecimientoNeto": 1.937287933530044,
+              "variación": 0.028472547955765037
+            },
+            "transfers": {}
+          },
+          {
+            "year": 50,
+            "opening": 175.15994057031207,
+            "closing": 177.19399975893984,
+            "changes": {
+              "crecimientoNeto": 1.9528874647000052,
+              "variación": 0.08117172392779537
+            },
+            "transfers": {}
+          },
+          {
+            "year": 51,
+            "opening": 177.19399975893984,
+            "closing": 179.51371513069685,
+            "changes": {
+              "crecimientoNeto": 1.9692133736908204,
+              "variación": 0.35050199806617144
+            },
+            "transfers": {}
+          },
+          {
+            "year": 52,
+            "opening": 179.51371513069685,
+            "closing": 181.4824326006178,
+            "changes": {
+              "crecimientoNeto": 1.988057574129293,
+              "variación": -0.0193401042083039
+            },
+            "transfers": {}
+          },
+          {
+            "year": 53,
+            "opening": 181.4824326006178,
+            "closing": 183.66367429899935,
+            "changes": {
+              "crecimientoNeto": 2.0036265504637853,
+              "variación": 0.17761514791774147
+            },
+            "transfers": {}
+          },
+          {
+            "year": 54,
+            "opening": 183.66367429899935,
+            "closing": 185.59949292939146,
+            "changes": {
+              "crecimientoNeto": 2.020285341586174,
+              "variación": -0.08446671119408222
+            },
+            "transfers": {}
+          },
+          {
+            "year": 55,
+            "opening": 185.59949292939146,
+            "closing": 187.1340048218451,
+            "changes": {
+              "crecimientoNeto": 2.0351202605941907,
+              "variación": -0.5006083681405187
+            },
+            "transfers": {}
+          },
+          {
+            "year": 56,
+            "opening": 187.1340048218451,
+            "closing": 188.7226570751791,
+            "changes": {
+              "crecimientoNeto": 2.0466874162498954,
+              "variación": -0.4580351629159338
+            },
+            "transfers": {}
+          },
+          {
+            "year": 57,
+            "opening": 188.7226570751791,
+            "closing": 190.8533333193521,
+            "changes": {
+              "crecimientoNeto": 2.059008061611884,
+              "variación": 0.07166818256112606
+            },
+            "transfers": {}
+          },
+          {
+            "year": 58,
+            "opening": 190.8533333193521,
+            "closing": 192.70364041254714,
+            "changes": {
+              "crecimientoNeto": 2.075210876951793,
+              "variación": -0.22490378375675135
+            },
+            "transfers": {}
+          },
+          {
+            "year": 59,
+            "opening": 192.70364041254714,
+            "closing": 194.8262688953737,
+            "changes": {
+              "crecimientoNeto": 2.0889452083624462,
+              "variación": 0.03368327446410291
+            },
+            "transfers": {}
+          },
+          {
+            "year": 60,
+            "opening": 194.8262688953737,
+            "closing": 196.89846223108216,
+            "changes": {
+              "crecimientoNeto": 2.104546877112881,
+              "variación": -0.032353541404390285
+            },
+            "transfers": {}
+          },
+          {
+            "year": 61,
+            "opening": 196.89846223108216,
+            "closing": 198.92689299847564,
+            "changes": {
+              "crecimientoNeto": 2.119949218705692,
+              "variación": -0.09151845131219716
+            },
+            "transfers": {}
+          },
+          {
+            "year": 62,
+            "opening": 198.92689299847564,
+            "closing": 200.98102870747636,
+            "changes": {
+              "crecimientoNeto": 2.134578100103738,
+              "variación": -0.08044239110307672
+            },
+            "transfers": {}
+          },
+          {
+            "year": 63,
+            "opening": 200.98102870747636,
+            "closing": 203.52054497602182,
+            "changes": {
+              "crecimientoNeto": 2.148843848731353,
+              "variación": 0.3906724198141305
+            },
+            "transfers": {}
+          },
+          {
+            "year": 64,
+            "opening": 203.52054497602182,
+            "closing": 206.08574436354385,
+            "changes": {
+              "crecimientoNeto": 2.1662052598863966,
+              "variación": 0.39899412763565323
+            },
+            "transfers": {}
+          },
+          {
+            "year": 65,
+            "opening": 206.08574436354385,
+            "closing": 208.54842073649255,
+            "changes": {
+              "crecimientoNeto": 2.184169111224321,
+              "variación": 0.27850726172435714
+            },
+            "transfers": {}
+          },
+          {
+            "year": 66,
+            "opening": 208.54842073649255,
+            "closing": 211.46848460868588,
+            "changes": {
+              "crecimientoNeto": 2.2012847188582043,
+              "variación": 0.7187791533351131
+            },
+            "transfers": {}
+          },
+          {
+            "year": 67,
+            "opening": 211.46848460868588,
+            "closing": 213.2519673913376,
+            "changes": {
+              "crecimientoNeto": 2.221271014969112,
+              "variación": -0.43778823231739494
+            },
+            "transfers": {}
+          },
+          {
+            "year": 68,
+            "opening": 213.2519673913376,
+            "closing": 214.78207254978196,
+            "changes": {
+              "crecimientoNeto": 2.2333039034765747,
+              "variación": -0.7031987450322035
+            },
+            "transfers": {}
+          },
+          {
+            "year": 69,
+            "opening": 214.78207254978196,
+            "closing": 216.71699624932893,
+            "changes": {
+              "crecimientoNeto": 2.2436274115340495,
+              "variación": -0.3087037119870928
+            },
+            "transfers": {}
+          },
+          {
+            "year": 70,
+            "opening": 216.71699624932893,
+            "closing": 218.9276289417591,
+            "changes": {
+              "crecimientoNeto": 2.2566540287421546,
+              "variación": -0.04602133631194505
+            },
+            "transfers": {}
+          },
+          {
+            "year": 71,
+            "opening": 218.9276289417591,
+            "closing": 220.98361433087211,
+            "changes": {
+              "crecimientoNeto": 2.271209818313096,
+              "variación": -0.21522442920011287
+            },
+            "transfers": {}
+          },
+          {
+            "year": 72,
+            "opening": 220.98361433087211,
+            "closing": 223.48974965287417,
+            "changes": {
+              "crecimientoNeto": 2.2843302939363,
+              "variación": 0.2218050280657451
+            },
+            "transfers": {}
+          },
+          {
+            "year": 73,
+            "opening": 223.48974965287417,
+            "closing": 225.64374967963877,
+            "changes": {
+              "crecimientoNeto": 2.3002777787641193,
+              "variación": -0.14627775199949156
+            },
+            "transfers": {}
+          },
+          {
+            "year": 74,
+            "opening": 225.64374967963877,
+            "closing": 228.26959367568176,
+            "changes": {
+              "crecimientoNeto": 2.313701499838672,
+              "variación": 0.31214249620431644
+            },
+            "transfers": {}
+          },
+          {
+            "year": 75,
+            "opening": 228.26959367568176,
+            "closing": 230.95305577882937,
+            "changes": {
+              "crecimientoNeto": 2.3299835606130017,
+              "variación": 0.35347854253457456
+            },
+            "transfers": {}
+          },
+          {
+            "year": 76,
+            "opening": 230.95305577882937,
+            "closing": 233.5035420780496,
+            "changes": {
+              "crecimientoNeto": 2.345989387506634,
+              "variación": 0.20449691171361195
+            },
+            "transfers": {}
+          },
+          {
+            "year": 77,
+            "opening": 233.5035420780496,
+            "closing": 235.88269062532316,
+            "changes": {
+              "crecimientoNeto": 2.3611310909496765,
+              "variación": 0.018017456323903502
+            },
+            "transfers": {}
+          },
+          {
+            "year": 78,
+            "opening": 235.88269062532316,
+            "closing": 238.48594072531796,
+            "changes": {
+              "crecimientoNeto": 2.3749998147537568,
+              "variación": 0.22825028524106727
+            },
+            "transfers": {}
+          },
+          {
+            "year": 79,
+            "opening": 238.48594072531796,
+            "closing": 241.38159379267853,
+            "changes": {
+              "crecimientoNeto": 2.390245638403769,
+              "variación": 0.505407428956758
+            },
+            "transfers": {}
+          },
+          {
+            "year": 80,
+            "opening": 241.38159379267853,
+            "closing": 243.99751429041754,
+            "changes": {
+              "crecimientoNeto": 2.406952230697158,
+              "variación": 0.20896826704186822
+            },
+            "transfers": {}
+          },
+          {
+            "year": 81,
+            "opening": 243.99751429041754,
+            "closing": 246.34552196464995,
+            "changes": {
+              "crecimientoNeto": 2.4219981560622728,
+              "variación": -0.07399048182984558
+            },
+            "transfers": {}
+          },
+          {
+            "year": 82,
+            "opening": 246.34552196464995,
+            "closing": 248.8612816184667,
+            "changes": {
+              "crecimientoNeto": 2.441797093673358,
+              "variación": 0.07396256014337155
+            },
+            "transfers": {}
+          },
+          {
+            "year": 83,
+            "opening": 248.8612816184667,
+            "closing": 251.13454277087894,
+            "changes": {
+              "crecimientoNeto": 2.455708078910618,
+              "variación": -0.18244692649837901
+            },
+            "transfers": {}
+          },
+          {
+            "year": 84,
+            "opening": 251.13454277087894,
+            "closing": 253.71521612348107,
+            "changes": {
+              "crecimientoNeto": 2.468056150258299,
+              "variación": 0.11261720234382722
+            },
+            "transfers": {}
+          },
+          {
+            "year": 85,
+            "opening": 253.71521612348107,
+            "closing": 256.4156220201349,
+            "changes": {
+              "crecimientoNeto": 2.4818389691656506,
+              "variación": 0.21856692748817608
+            },
+            "transfers": {}
+          },
+          {
+            "year": 86,
+            "opening": 256.4156220201349,
+            "closing": 259.087933068898,
+            "changes": {
+              "crecimientoNeto": 2.496141631933341,
+              "variación": 0.17616941682976517
+            },
+            "transfers": {}
+          },
+          {
+            "year": 87,
+            "opening": 259.087933068898,
+            "closing": 261.9103311819597,
+            "changes": {
+              "crecimientoNeto": 2.5100869883385,
+              "variación": 0.31231112472315914
+            },
+            "transfers": {}
+          },
+          {
+            "year": 88,
+            "opening": 261.9103311819597,
+            "closing": 264.5144732615805,
+            "changes": {
+              "crecimientoNeto": 2.524563419870198,
+              "variación": 0.07957865975065914
+            },
+            "transfers": {}
+          },
+          {
+            "year": 89,
+            "opening": 264.5144732615805,
+            "closing": 267.83090890515354,
+            "changes": {
+              "crecimientoNeto": 2.538164692362649,
+              "variación": 0.7782709512103878
+            },
+            "transfers": {}
+          },
+          {
+            "year": 90,
+            "opening": 267.83090890515354,
+            "closing": 271.03110738197364,
+            "changes": {
+              "crecimientoNeto": 2.5545698377739257,
+              "variación": 0.6456286390461798
+            },
+            "transfers": {}
+          },
+          {
+            "year": 91,
+            "opening": 271.03110738197364,
+            "closing": 273.43273786429904,
+            "changes": {
+              "crecimientoNeto": 2.5700658226469812,
+              "variación": -0.1684353403216008
+            },
+            "transfers": {}
+          },
+          {
+            "year": 92,
+            "opening": 273.43273786429904,
+            "closing": 276.32809280420145,
+            "changes": {
+              "crecimientoNeto": 2.581567974528255,
+              "variación": 0.31378696537414896
+            },
+            "transfers": {}
+          },
+          {
+            "year": 93,
+            "opening": 276.32809280420145,
+            "closing": 278.78129535521293,
+            "changes": {
+              "crecimientoNeto": 2.594822433216521,
+              "variación": -0.14161988220502053
+            },
+            "transfers": {}
+          },
+          {
+            "year": 94,
+            "opening": 278.78129535521293,
+            "closing": 281.48527587753716,
+            "changes": {
+              "crecimientoNeto": 2.605987960592806,
+              "variación": 0.09799256173138815
+            },
+            "transfers": {}
+          },
+          {
+            "year": 95,
+            "opening": 281.48527587753716,
+            "closing": 284.57071252862784,
+            "changes": {
+              "crecimientoNeto": 2.6182049244071166,
+              "variación": 0.46723172668358615
+            },
+            "transfers": {}
+          },
+          {
+            "year": 96,
+            "opening": 284.57071252862784,
+            "closing": 286.35088324093283,
+            "changes": {
+              "crecimientoNeto": 2.631725638612906,
+              "variación": -0.8515549263078839
+            },
+            "transfers": {}
+          },
+          {
+            "year": 97,
+            "opening": 286.35088324093283,
+            "closing": 288.77160762808313,
+            "changes": {
+              "crecimientoNeto": 2.6394503420855955,
+              "variación": -0.21872595493532287
+            },
+            "transfers": {}
+          },
+          {
+            "year": 98,
+            "opening": 288.77160762808313,
+            "closing": 292.0367799193719,
+            "changes": {
+              "crecimientoNeto": 2.649960557459245,
+              "variación": 0.6152117338295113
+            },
+            "transfers": {}
+          },
+          {
+            "year": 99,
+            "opening": 292.0367799193719,
+            "closing": 295.24810536494357,
+            "changes": {
+              "crecimientoNeto": 2.663320515451268,
+              "variación": 0.548004930120392
+            },
+            "transfers": {}
+          },
+          {
+            "year": 100,
+            "opening": 295.24810536494357,
+            "closing": 298.72334092838014,
+            "changes": {
+              "crecimientoNeto": 2.6757045488438465,
+              "variación": 0.7995310145927377
+            },
+            "transfers": {}
+          }
+        ],
+        "languages": [],
+        "guarantees": [],
+        "distinctions": [],
+        "residents": 298.72334092838014
+      },
+      "observations": {
+        "yearsDifferentEras": 0,
+        "vacancies": 0,
+        "oldestOrdinary": {
+          "age": 77,
+          "person": 11,
+          "state": 2,
+          "year": 73,
+          "name": "Bo"
+        },
+        "oldestException": null,
+        "vacancyExamples": [],
+        "successionWithoutHeir": 0,
+        "successionExamples": []
+      },
+      "instrumentation": {
+        "timings": {},
+        "exposures": {}
+      },
+      "political": null,
+      "rarity": {
+        "exposure": {
+          "abdica/gate": {
+            "100": 70,
+            "1000": 71,
+            "5000": 71,
+            "10000": 71,
+            "20000": 71
+          },
+          "paz/pulse": {
+            "100": 70,
+            "1000": 71,
+            "5000": 71,
+            "10000": 71,
+            "20000": 71
+          },
+          "oro/gate": {
+            "100": 70,
+            "1000": 71,
+            "5000": 71,
+            "10000": 71,
+            "20000": 71
+          },
+          "inflac/gate": {
+            "100": 70,
+            "1000": 71,
+            "5000": 71,
+            "10000": 71,
+            "20000": 71
+          },
+          "genio/pulse": {
+            "100": 14,
+            "1000": 15,
+            "5000": 15,
+            "10000": 15,
+            "20000": 15
+          },
+          "lengua/gate": {
+            "100": 70,
+            "1000": 71,
+            "5000": 71,
+            "10000": 71,
+            "20000": 71
+          },
+          "biblio/gate": {
+            "100": 70,
+            "1000": 71,
+            "5000": 71,
+            "10000": 71,
+            "20000": 71
+          },
+          "olvidada/gate": {
+            "100": 70,
+            "1000": 71,
+            "5000": 71,
+            "10000": 71,
+            "20000": 71
+          },
+          "circun/gate": {
+            "100": 70,
+            "1000": 71,
+            "5000": 71,
+            "10000": 71,
+            "20000": 71
+          },
+          "sinverano/gate": {
+            "100": 70,
+            "1000": 71,
+            "5000": 71,
+            "10000": 71,
+            "20000": 71
+          },
+          "tsunami/gate": {
+            "100": 70,
+            "1000": 71,
+            "5000": 71,
+            "10000": 71,
+            "20000": 71
+          },
+          "meteoro/gate": {
+            "100": 70,
+            "1000": 71,
+            "5000": 71,
+            "10000": 71,
+            "20000": 71
+          },
+          "oraculo/gate": {
+            "100": 70,
+            "1000": 71,
+            "5000": 71,
+            "10000": 71,
+            "20000": 71
+          },
+          "prodigio/gate": {
+            "100": 70,
+            "1000": 71,
+            "5000": 71,
+            "10000": 71,
+            "20000": 71
+          },
+          "profecia/pulse": {
+            "100": 14,
+            "1000": 14,
+            "5000": 14,
+            "10000": 14,
+            "20000": 14
+          },
+          "unif/pulse": {
+            "100": 14,
+            "1000": 14,
+            "5000": 14,
+            "10000": 14,
+            "20000": 14
+          },
+          "hegem/pulse": {
+            "100": 14,
+            "1000": 14,
+            "5000": 14,
+            "10000": 14,
+            "20000": 14
+          },
+          "encuentro/pulse": {
+            "100": 14,
+            "1000": 14,
+            "5000": 14,
+            "10000": 14,
+            "20000": 14
+          },
+          "desint/pulse": {
+            "100": 14,
+            "1000": 14,
+            "5000": 14,
+            "10000": 14,
+            "20000": 14
+          },
+          "supereco/pulse": {
+            "100": 7,
+            "1000": 7,
+            "5000": 7,
+            "10000": 7,
+            "20000": 7
+          },
+          "mil/pulse": {
+            "100": 7,
+            "1000": 7,
+            "5000": 7,
+            "10000": 7,
+            "20000": 7
+          }
+        },
+        "catalog": [
+          {
+            "k": "unif",
+            "tier": "raro",
+            "probabilityBeforeDecay": null,
+            "cool": 300,
+            "every": 5,
+            "at": 2,
+            "tagged": false,
+            "external": false
+          },
+          {
+            "k": "abdica",
+            "tier": "excepcional",
+            "probabilityBeforeDecay": 0.002,
+            "tagged": false,
+            "external": false
+          },
+          {
+            "k": "mil",
+            "tier": "mitico",
+            "probabilityBeforeDecay": null,
+            "every": 10,
+            "at": 6,
+            "tagged": false,
+            "external": false
+          },
+          {
+            "k": "paz",
+            "tier": "legendario",
+            "probabilityBeforeDecay": null,
+            "cool": 600,
+            "every": 1,
+            "at": 0,
+            "tagged": false,
+            "external": false
+          },
+          {
+            "k": "hegem",
+            "tier": "legendario",
+            "probabilityBeforeDecay": null,
+            "every": 5,
+            "at": 3,
+            "tagged": false,
+            "external": false
+          },
+          {
+            "k": "desint",
+            "tier": "excepcional",
+            "probabilityBeforeDecay": null,
+            "every": 5,
+            "at": 4,
+            "tagged": false,
+            "external": false
+          },
+          {
+            "k": "unionpac",
+            "tier": "legendario",
+            "probabilityBeforeDecay": null,
+            "cool": 800,
+            "tagged": true,
+            "external": false
+          },
+          {
+            "k": "oro",
+            "tier": "raro",
+            "probabilityBeforeDecay": 0.004,
+            "cool": 80,
+            "tagged": false,
+            "external": false
+          },
+          {
+            "k": "supereco",
+            "tier": "excepcional",
+            "probabilityBeforeDecay": null,
+            "every": 10,
+            "at": 5,
+            "tagged": false,
+            "external": false
+          },
+          {
+            "k": "inflac",
+            "tier": "raro",
+            "probabilityBeforeDecay": 0.004,
+            "cool": 80,
+            "tagged": false,
+            "external": false
+          },
+          {
+            "k": "genio",
+            "tier": "excepcional",
+            "probabilityBeforeDecay": null,
+            "every": 5,
+            "at": 0,
+            "tagged": false,
+            "external": false
+          },
+          {
+            "k": "lengua",
+            "tier": "raro",
+            "probabilityBeforeDecay": 0.005,
+            "cool": 80,
+            "tagged": false,
+            "external": false
+          },
+          {
+            "k": "biblio",
+            "tier": "excepcional",
+            "probabilityBeforeDecay": 0.0012,
+            "tagged": false,
+            "external": false
+          },
+          {
+            "k": "olvidada",
+            "tier": "excepcional",
+            "probabilityBeforeDecay": 0.001,
+            "tagged": false,
+            "external": false
+          },
+          {
+            "k": "circun",
+            "tier": "legendario",
+            "probabilityBeforeDecay": 0.0015,
+            "once": true,
+            "tagged": false,
+            "external": false
+          },
+          {
+            "k": "sinverano",
+            "tier": "excepcional",
+            "probabilityBeforeDecay": 0.001,
+            "tagged": false,
+            "external": false
+          },
+          {
+            "k": "tsunami",
+            "tier": "raro",
+            "probabilityBeforeDecay": 0.004,
+            "cool": 80,
+            "tagged": false,
+            "external": false
+          },
+          {
+            "k": "meteoro",
+            "tier": "legendario",
+            "probabilityBeforeDecay": 0.0004,
+            "tagged": false,
+            "external": false
+          },
+          {
+            "k": "oraculo",
+            "tier": "raro",
+            "probabilityBeforeDecay": 0.002,
+            "cool": 150,
+            "tagged": false,
+            "external": false
+          },
+          {
+            "k": "profecia",
+            "tier": "legendario",
+            "probabilityBeforeDecay": null,
+            "every": 5,
+            "at": 1,
+            "tagged": false,
+            "external": false
+          },
+          {
+            "k": "prodigio",
+            "tier": "excepcional",
+            "probabilityBeforeDecay": 0.001,
+            "tagged": false,
+            "external": false
+          },
+          {
+            "k": "encuentro",
+            "tier": "mitico",
+            "probabilityBeforeDecay": null,
+            "every": 5,
+            "at": 3,
+            "tagged": false,
+            "external": false
+          },
+          {
+            "k": "fantasma",
+            "tier": "legendario",
+            "probabilityBeforeDecay": null,
+            "tagged": false,
+            "external": true
+          },
+          {
+            "k": "semidios",
+            "tier": "excepcional",
+            "probabilityBeforeDecay": null,
+            "tagged": true,
+            "external": false
+          },
+          {
+            "k": "reencarna",
+            "tier": "legendario",
+            "probabilityBeforeDecay": null,
+            "tagged": true,
+            "external": false
+          },
+          {
+            "k": "dioses",
+            "tier": "excepcional",
+            "probabilityBeforeDecay": null,
+            "tagged": true,
+            "external": false
+          },
+          {
+            "k": "artefacto",
+            "tier": "raro",
+            "probabilityBeforeDecay": null,
+            "tagged": true,
+            "external": false
+          },
+          {
+            "k": "eclipse",
+            "tier": "raro",
+            "probabilityBeforeDecay": null,
+            "tagged": true,
+            "external": false
+          },
+          {
+            "k": "volcan",
+            "tier": "raro",
+            "probabilityBeforeDecay": null,
+            "tagged": true,
+            "external": false
+          },
+          {
+            "k": "cometa",
+            "tier": "raro",
+            "probabilityBeforeDecay": null,
+            "tagged": true,
+            "external": false
+          },
+          {
+            "k": "monedaint",
+            "tier": "excepcional",
+            "probabilityBeforeDecay": null,
+            "tagged": false,
+            "external": true
+          },
+          {
+            "k": "burbuja",
+            "tier": "raro",
+            "probabilityBeforeDecay": null,
+            "tagged": false,
+            "external": true
+          },
+          {
+            "k": "abolint",
+            "tier": "legendario",
+            "probabilityBeforeDecay": null,
+            "tagged": false,
+            "external": true
+          },
+          {
+            "k": "milagro",
+            "tier": "legendario",
+            "probabilityBeforeDecay": null,
+            "tagged": false,
+            "external": true
+          },
+          {
+            "k": "renacefe",
+            "tier": "excepcional",
+            "probabilityBeforeDecay": null,
+            "tagged": false,
+            "external": true
+          },
+          {
+            "k": "deificado",
+            "tier": "raro",
+            "probabilityBeforeDecay": null,
+            "tagged": false,
+            "external": true
+          },
+          {
+            "k": "unionfe",
+            "tier": "excepcional",
+            "probabilityBeforeDecay": null,
+            "tagged": false,
+            "external": true
+          },
+          {
+            "k": "saberperdido",
+            "tier": "excepcional",
+            "probabilityBeforeDecay": null,
+            "tagged": false,
+            "external": true
+          },
+          {
+            "k": "continente",
+            "tier": "excepcional",
+            "probabilityBeforeDecay": null,
+            "tagged": false,
+            "external": true
+          },
+          {
+            "k": "nuevoarte",
+            "tier": "raro",
+            "probabilityBeforeDecay": null,
+            "tagged": false,
+            "external": true
+          }
+        ]
+      },
+      "anomalyCounts": {},
+      "anomalyExamples": {},
+      "populationChecks": {
+        "moves": 0,
+        "conurbations": 0,
+        "nomadPulses": 99
+      },
+      "errors": [],
+      "directedIntervention": null,
+      "persistence": {
+        "bytes": 203072,
+        "afterSave": {
+          "rss": 114114560,
+          "heapTotal": 61526016,
+          "heapUsed": 24292712,
+          "external": 6860230,
+          "arrayBuffers": 4274446
+        },
+        "saveMs": 295.853,
+        "encodeMs": 142.973,
+        "gzipMs": 152.581,
+        "timing": {
+          "snapshotMs": 0.004999999999654392,
+          "graphMs": 126.77199999999993,
+          "stringifyMs": 16.19210000000021,
+          "encodeMs": 142.97339999999986,
+          "gzipMs": 152.58050000000003,
+          "gunzipMs": 19.486699999999928,
+          "parseMs": 35.49980000000005,
+          "decodeMs": 70.54519999999957,
+          "rebuildMs": 7.775900000000092
+        },
+        "rulesVersion": 11,
+        "loadMs": 133.818,
+        "afterLoad": {
+          "rss": 120258560,
+          "heapTotal": 61526016,
+          "heapUsed": 29494296,
+          "external": 13659405,
+          "arrayBuffers": 8789609
+        },
+        "sameDigest": true,
+        "sameHistory": true,
+        "sameStrategy": true,
+        "sameInstitutionProducers": true,
+        "sameInstitutions": true,
+        "sameEnvironment": true,
+        "sameWorks": true,
+        "sameMythology": true,
+        "samePhysical": true,
+        "sameHumanAge": true,
+        "sameFoundations": true,
+        "sameNextYear": true,
+        "sameNextInstitutionProducers": true,
+        "sameNextInstitutions": true,
+        "sameNextEnvironment": true,
+        "sameNextWorks": true,
+        "sameNextMythology": true,
+        "sameNextPhysical": true,
+        "sameNextHumanAge": true,
+        "sameNextFoundations": true,
+        "continuation": {
+          "target": 130,
+          "year": 130,
+          "loadedYear": 130,
+          "same": true
+        }
+      },
+      "omittedScripts": [
+        "js/main.js",
+        "js/director.js",
+        "js/ux.js"
+      ]
+    }
+  ]
+}

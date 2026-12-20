@@ -289,7 +289,7 @@
         d.pop < d.cap * 0.85).sort((a, b) => Math.hypot(a.x - c.x, a.y - c.y) - Math.hypot(b.x - c.x, b.y - c.y) || a.id - b.id)[0];
       if (!target) continue;
       const before = c.pop;
-      const people = this.movePeople(c, target, null, null, Math.min(140, c.pop * 0.06, target.cap * 0.85 - target.pop));
+      const people = this.movePeople(c, target, null, null, Math.min(140, c.pop * 0.06, target.cap * 0.85 - target.pop), 'desplazamiento ambiental');
       if (!(people > 0)) continue;
       row.lastMove = this.year;
       this.notePassage?.('migration', c, target, people);

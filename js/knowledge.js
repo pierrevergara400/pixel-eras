@@ -133,13 +133,14 @@
     }
   };
   const _learn = P.learn;
-  P.learn = function (f, d, from, by) {
+  P.learn = function (f, d, from, by, manuscript) {
     const res = _learn.apply(this, arguments);
     try {
       const x = X(this), L = x.lost[d.k];
       if (L && !L.back) {
         L.back = this.year; L.bf = f.id;
-        const e = this.log(3, 'tecnologia', [cap1(this.art(f)), this.rf(f), ` redescubre ${d.t}, ${this.year - L.y} años después de que el mundo ${pron(d)} olvidara.`], this.renaissanceII ? 'El método de redescubrimiento queda sin documentar.' : 'Un erudito encontró en un manuscrito medio roído la descripción de un ingenio antiguo, y no paró hasta hacerlo funcionar.');
+        const e = this.log(3, 'tecnologia', [cap1(this.art(f)), this.rf(f), ` redescubre ${d.t}, ${this.year - L.y} años después de que el mundo ${pron(d)} olvidara.`], manuscript ? 'La escuela cotejó y estudió un ejemplar conservado del tratado técnico.' :
+          this.renaissanceII ? 'El método de redescubrimiento queda sin documentar.' : 'Un erudito encontró en un manuscrito medio roído la descripción de un ingenio antiguo, y no paró hasta hacerlo funcionar.');
         if (e) e.great = true;
       }
       if (f.lostInv && f.lostInv[d.k]) delete f.lostInv[d.k];

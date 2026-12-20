@@ -723,7 +723,9 @@ var PX = globalThis.PX || (globalThis.PX = {});
       if (width + 12 >= w || sx < 0 || sx > w) return null;
       const x = clamp(sx, half + 6, w - half - 6);
       const occupied = this._placed ||= [];
-      for (const y of [preferredY, alternativeY]) {
+      const positions = this.sim?.humanAge ? [preferredY, alternativeY, alternativeY + height + 4, preferredY - height - 4] :
+        [preferredY, alternativeY];
+      for (const y of positions) {
         if (y - height / 2 < 45 || y + height / 2 > h - 35) continue;
         const box = { x0: x - half, x1: x + half, y0: y - height / 2, y1: y + height / 2 };
         if (occupied.some(other => !(box.x1 < other.x0 || box.x0 > other.x1 || box.y1 < other.y0 || box.y0 > other.y1))) continue;
@@ -993,7 +995,17 @@ var PX = globalThis.PX || (globalThis.PX = {});
           const sp = this.detail !== 'fast' && PX.RenaissanceAtlas
             ? PX.RenaissanceAtlas.fleet(tier, f.css, p.dx < 0) : boatSprite('b', tier, f.css, p.dx < 0);
           drawSp(sp, wx, wy + Math.sin(tNow * 2.5 + a.id) * 0.5, Math.max(1, kk * 0.9));
-          drawSp(sp, wx + 5 * kk, wy + 3 * kk, Math.max(1, kk * 0.75));
+          if (s.humanAge) {
+            const trail = Math.atan2(-p.dy, -p.dx);
+            const sideX = -Math.sin(trail), sideY = Math.cos(trail);
+            for (const side of [1, -1]) {
+              const dx = (Math.cos(trail) * 10 + sideX * side * 6) * kk;
+              const dy = (Math.sin(trail) * 10 + sideY * side * 6) * kk;
+              if (!isWater(p.x + dx / T, p.y + dy / T)) continue;
+              drawSp(sp, wx + dx, wy + dy, Math.max(1, kk * 0.75));
+              break;
+            }
+          } else drawSp(sp, wx + 5 * kk, wy + 3 * kk, Math.max(1, kk * 0.75));
         } else {
           // la columna: de uno a cinco soldados según su fuerza, con el estandarte delante
           const nS = this.detail === 'fast' ? 1 : a.siege ? 3 : clamp(Math.round(Math.sqrt(a.str) / 2.2), 1, 5);
@@ -1101,6 +1113,13 @@ var PX = globalThis.PX || (globalThis.PX = {});
           if (zc < 1.6 && !isCap && c.level < 5) continue;
           const [sx, sy] = toS(c.x * T + T / 2, c.y * T + T + 4 * k);
           const label = (isCap ? '★ ' : '') + c.name;
+          if (s.humanAge) {
+            const at = this.placeMapLabel(ctx, label, sx, sy + 4, sy - 25);
+            if (!at) continue;
+            ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(10,8,6,0.9)'; ctx.strokeText(label, ...at);
+            ctx.fillStyle = isCap ? '#ffe9a8' : '#f4eee0'; ctx.fillText(label, ...at);
+            continue;
+          }
           const tw = ctx.measureText(label).width, box = { x0: sx - tw / 2, x1: sx + tw / 2, y0: sy - 4, y1: sy + 12 };
           if (placedC.some(p => !(box.x1 < p.x0 || box.x0 > p.x1 || box.y1 < p.y0 || box.y0 > p.y1))) continue;
           placedC.push(box);

@@ -181,6 +181,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
       : this.newChar({ f, female, born: this.year - r.int(25, 55), culture: cul, role: d.role[female ? 1 : 0], traits: [r.pick(['sabio', 'diligente', 'genio', 'sabio'])], boost: 'lea', city });
     this.learn(f, d, -1, inv.id);
     this.firstInv[d.k] = { f: f.id, y: this.year, by: inv.id, c: city.id };
+    if (this.humanAge) this.documentTechnique(inv, city, f, d);
     inv.deeds.push(`Inventó ${d.t} en ${city.name} (año ${this.year}).`);
     if (!inv.invs) inv.invs = [];
     inv.invs.push(d.k);

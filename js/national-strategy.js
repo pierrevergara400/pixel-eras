@@ -3,9 +3,22 @@
   'use strict';
   const P = PX.Sim.prototype;
   const modeNames = ['off', 'shadow', 'active'];
-  const doctrines = { survival: 'Consolidación defensiva', recovery: 'Recuperación y contención', trade: 'Diversificación mercantil', science: 'Patrocinio de la ciencia' };
+  const doctrines = { survival: 'Consolidación defensiva', recovery: 'Recuperación y contención', trade: 'Diversificación mercantil', science: 'Patrocinio de la ciencia', maritime: 'Proyección marítima', development: 'Desarrollo económico', religion: 'Pacificación religiosa', reform: 'Reforma institucional', restoration: 'Restauración constitucional',
+    energy: 'Seguridad energética', diversification: 'Diversificación de suministro', industry: 'Industrialización',
+    health: 'Desarrollo sanitario', training: 'Formación laboral', demography: 'Recuperación demográfica' };
   const actions = { survival: 'Reducir agresión o buscar una paz sostenible', recovery: 'Priorizar la reclamación por la vía diplomática existente',
-    trade: 'Priorizar rutas viables con un socio alternativo', science: 'Financiar actividad de una escuela existente y comprobar sus publicaciones' };
+    trade: 'Priorizar rutas viables con un socio alternativo', science: 'Financiar actividad de una escuela existente y comprobar sus publicaciones',
+    maritime: 'Financiar la búsqueda de rutas marítimas desde un puerto',
+    development: 'Priorizar una obra productiva en el mercado de materiales y trabajo',
+    religion: 'Financiar la promulgación de garantías religiosas',
+    reform: 'Financiar la deliberación sobre nuevos límites al poder',
+    restoration: 'Preparar la restitución de una constitución suspendida',
+    energy: 'Priorizar una instalación energética donde la industria carece de suministro',
+    diversification: 'Construir una fuente distinta de la dominante e importada',
+    industry: 'Priorizar una central de vapor o una fábrica con insumos y combustible',
+    health: 'Priorizar un hospital con personal y financiación',
+    training: 'Financiar formación técnica en una escuela con instalaciones sin personal suficiente',
+    demography: 'Priorizar servicios sanitarios y alimentarios donde la población cayó' };
   const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
   const ref = (k, id) => ({ k, id });
   const goalKey = p => p.family + '/' + (p.city ?? p.target ?? '-');
@@ -153,6 +166,39 @@
           baseline: { school: school.id, published: school.publications ?? 0 } }));
       }
     }
+    if (sim.humanAge && d.wars < 2 && f.gold >= 105) {
+      const law = f.law, capital = sim.cities[f.capital];
+      if (law && capital?.alive && f.era >= 3 && f.cities.length >= 3) {
+        const target = sim.lawTarget(f);
+        const mixed = f.cities.some(id => sim.cities[id].religion !== f.religion);
+        if (mixed && law.relf < target.relf) out.push(score('religion', { city: capital.id, value: 0.78,
+          feasible: 0.8, urgency: 0.58, alignment: traits.includes('diplomatico') ? 0.9 : 0.55,
+          risk: d.wars * 0.2, cost: 0.16, baseline: { level: law.relf } }));
+        if (law.susp && target.lim >= 2) out.push(score('restoration', { city: capital.id, value: 0.85,
+          feasible: 0.84, urgency: 0.59, alignment: 0.73, risk: d.wars * 0.2, cost: 0.19,
+          baseline: { suspended: law.susp.y, name: law.susp.n } }));
+        if (!law.susp && law.lim < target.lim) out.push(score('reform', { city: capital.id, value: 0.81,
+          feasible: 0.78, urgency: 0.52, alignment: traits.includes('justo') ? 0.91 : 0.57,
+          risk: d.wars * 0.18, cost: 0.18, baseline: { level: law.lim } }));
+      }
+      const ports = f.cities.map(id => sim.cities[id]).filter(c => c?.alive && c.coastal && c.port >= 0);
+      if (f.era >= 2 && ports.length && d.contacts.some(contact => sim.cities[sim.factions[contact.id]?.capital]?.land !== ports[0].land)) {
+        const city = ports[0];
+        out.push(score('maritime', { city: city.id, value: 0.82, feasible: 0.75, urgency: 0.52,
+          alignment: f.gov === 'mercante' ? 0.9 : 0.52, risk: d.wars * 0.2, cost: 0.16,
+          baseline: { routes: city.routesN || 0 } }));
+      }
+      if (sim.greatWorks?.mode === 'active') for (const id of f.cities) {
+        const project = sim.greatWorksAt(id).find(work => work.owner === f.id && work.completed == null &&
+          ['proposed', 'construction', 'suspended'].includes(work.status) && ['irrigation', 'transport'].includes(work.type));
+        if (!project) continue;
+        out.push(score('development', { city: id, value: 0.84, feasible: 0.76, urgency: 0.49,
+          alignment: traits.includes('constructor') ? 0.9 : 0.55, risk: d.wars * 0.15, cost: 0.23,
+          baseline: { project: project.id, paid: project.paid } }));
+        break;
+      }
+    }
+    sim.powerStrategyCandidates?.(f, d, score, out);
     return out;
   }
 
@@ -164,7 +210,38 @@
         distance: rounded(distance), opinion: rounded(opinion), sampleYear, source: 'vecindad y relación observadas; fuerza estimada' })) };
   }
 
+  const civic = new Set(['religion', 'reform', 'restoration']);
   function evaluate(sim, f, plan, d, next) {
+    if (PX.POWER_PLANS?.includes(plan.family)) return sim.powerStrategyEvaluate(f, plan, d);
+    if (civic.has(plan.family)) {
+      const law = f.law, city = sim.cities[plan.city];
+      if (!law || !city?.alive || city.faction !== f.id) return { status: 'abandoned', reason: 'sede o jurisdicción perdida' };
+      if (plan.applied != null) return { status: 'completed', reason: 'decisión registrada en el orden legal' };
+      if (plan.family === 'restoration' && law.susp?.y !== plan.baseline.suspended) {
+        return { status: 'abandoned', reason: 'la suspensión original dejó de estar vigente' };
+      }
+      if (d.wars >= 2 || d.leverage >= 1) return { status: 'suspended', reason: 'movilización o presión fiscal' };
+      return { status: 'active', reason: 'pendiente de una decisión en el orden legal' };
+    }
+    if (plan.family === 'maritime' || plan.family === 'development') {
+      const city = sim.cities[plan.city];
+      if (!city?.alive || city.faction !== f.id) return { status: 'abandoned', reason: 'se perdió la sede' };
+      if (d.wars >= 2 || d.leverage >= 1) return { status: 'suspended', reason: 'presión militar o fiscal' };
+      if (plan.family === 'maritime') {
+        if (city.port < 0) return { status: 'suspended', reason: 'puerto inoperante' };
+        const linked = plan.grant != null && sim.routes.some(route => route.portPlan?.state === f.id &&
+          route.portPlan.year === plan.grant && !route.blocked && !route.dead && route.since >= plan.grant &&
+          (route.a === city.id || route.b === city.id));
+        return linked ? { status: 'completed', reason: 'nueva ruta navegable tras la financiación' }
+          : { status: 'active', reason: 'falta validar una ruta nueva desde el puerto' };
+      }
+      const work = sim.greatWorks?.rows[plan.baseline.project];
+      if (!work || work.owner !== f.id || work.status === 'destroyed') return { status: 'abandoned', reason: 'obra perdida' };
+      if (work.status === 'operational' && work.paid > plan.baseline.paid) {
+        return { status: 'completed', reason: 'la obra entró en servicio tras desembolsos efectivos' };
+      }
+      return { status: 'active', reason: 'pendiente de desembolsos, trabajo y puesta en servicio' };
+    }
     if (plan.family === 'science') {
       const school = sim.institutionOfId(plan.baseline.school), city = sim.cities[plan.city];
       if (!city?.alive || city.faction !== f.id || school?.status === 'extinct') return { status: 'abandoned', reason: 'escuela o jurisdicción perdida' };
@@ -322,6 +399,18 @@
       const state = data.states.get(f.id);
       profile(this, 'revisión', () => review(this, f, state, indexes));
       if (mode(this) !== 'active' || !this.renaissanceII) continue;
+      const maritime = state.plans.find(p => p.family === 'maritime' && p.status === 'active' && p.grant == null);
+      if (maritime && f.gold >= 105) {
+        f.gold -= 12;
+        maritime.grant = this.year;
+        count(this, 'influenced', 'maritimeGrant');
+      }
+      const consultation = state.plans.find(p => civic.has(p.family) && p.status === 'active' && p.grant == null);
+      if (consultation && f.gold >= 105) {
+        f.gold -= 12;
+        consultation.grant = this.year;
+        count(this, 'influenced', consultation.family + 'Grant');
+      }
       const plan = state.plans.find(p => p.family === 'science' && p.status === 'active' && p.grant == null);
       if (!plan || f.gold < 95) continue;
       const school = this.institutionOfId(plan.baseline.school);
@@ -331,6 +420,11 @@
       school.researchFunding = (school.researchFunding || 0) + 15;
       count(this, 'influenced', 'scienceGrant');
     }
+  };
+  P.strategyLawPlan = function (state, family) {
+    if (!this.humanAge || mode(this) !== 'active') return;
+    return this.strategyOf(state.id)?.plans.find(plan => plan.family === family && plan.status === 'active' &&
+      plan.grant != null && plan.applied == null && this.year < plan.deadline && this.cities[plan.city]?.faction === state.id);
   };
   P.strategyResearchBonus = function (city, faction) {
     const school = this.renaissanceII && this.strategyMode() === 'active' && this.institutionOf(city.school);

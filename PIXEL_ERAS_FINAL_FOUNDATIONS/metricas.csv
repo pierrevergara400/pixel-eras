@@ -1,0 +1,12 @@
+informe,reglas,escenario,semilla,anio,segundos,personas_historicas,registros_causales,bancos_capitalizados,prestamos_bancarios,mentorias,manuscritos_tecnicos,mediaciones,vacancias,anomalias_de_invariantes,bytes_guardado,segundos_guardado,segundos_carga,continuacion_hasta,continuacion_igual
+perfil-reglas10-base,10,continente,42,1000,10.793243,3653,878,5,0,0,0,0,0,0,,,,,
+perfil-reglas10-indice,10,continente,42,1000,9.750103,3653,878,5,0,0,0,0,0,0,,,,,
+perfil-reglas10-instrumentado,10,continente,42,1000,10.651793,3653,878,5,0,0,0,0,0,0,,,,,
+diagnostico-reglas10-10000,10,continente,42,10000,584.5999810000001,45211,27344,148,1,1,0,1,2,0,,,,,
+semillas-final-1000,11,continente,17,1000,15.937373,4365,851,3,0,0,0,0,0,0,1049348,0.966853,0.337447,,
+semillas-final-1000,11,continente,42,1000,13.25625,3611,866,4,0,0,0,0,0,0,966626,0.9871340000000001,0.280539,,
+semillas-final-1000,11,continente,73,1000,12.054219999999999,3834,563,6,0,0,0,0,0,0,904153,0.830759,0.220361,,
+archipielago-5000,11,archipielago,17,5000,168.34440700000002,22037,7549,71,0,0,1,1,0,0,5675182,17.827874,5.664854999999999,,
+continente-5000,11,continente,73,5000,298.44812,22137,10643,99,0,0,2,0,0,0,7586729,9.354215,3.158255,,
+continente-10000,11,continente,42,10000,616.8303050000001,41505,25691,217,4,0,0,0,0,0,14355114,18.555571,7.545845,,
+continente-final-10000,11,continente,42,10000,504.546565,45227,24814,193,0,1,0,1,0,0,14515559,13.248006,4.835904,10030,true

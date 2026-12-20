@@ -14,6 +14,7 @@ const { values } = parseArgs({ options: {
   size: { type: "string", default: "pequeno" }, years: { type: "string", default: "100" },
   trial: { type: "string", default: "natural" }, json: { type: "string" }, csv: { type: "string" },
   compare: { type: "string" }, save: { type: "boolean" }, help: { type: "boolean" },
+  "resume-years": { type: "string", default: "1" },
   "history-off": { type: "boolean" }, episodes: { type: "string" },
   dossier: { type: "string" },
   strategy: { type: "string", default: "off" },
@@ -28,11 +29,18 @@ const { values } = parseArgs({ options: {
   mythology: { type: "string", default: "off" },
   renaissance: { type: "boolean" },
   "part-ii": { type: "boolean" },
+  "human-age": { type: "boolean" },
+  "final-foundations": { type: "boolean" },
+  "age-of-power": { type: "boolean" },
+  "coarse-paths": { type: "boolean" },
   "path-profile": { type: "boolean" },
   "full-path-invalidation": { type: "boolean" },
   "audit-invariants": { type: "boolean" },
+  "profile-human": { type: "boolean" },
+  "exposure": { type: "boolean" },
+  "political-audit": { type: "boolean" },
   "work-audit": { type: "string" },
-  "works-families": { type: "string", default: "irrigation,transport,restoration,library" },
+  "works-families": { type: "string" },
 } });
 const variants = new Set(["cruzada", "razon", "tirano", "errante"]);
 const demi = new Set(["guerra", "profeta", "mar", "libertador", "sabio"]);
@@ -130,6 +138,55 @@ function verifyReferences(sim, out) {
   for (const row of sim.institutions?.rows || []) if (row.status === "active" && row.seat != null && !sim.cities[row.seat]?.alive) {
     out("institutionSeat", { id: row.id, seat: row.seat, type: row.type });
   }
+  if (sim.humanAge) {
+    for (const city of sim.cities) if (city.alive && city.labor) {
+      const l = city.labor;
+      const assigned = sum(["agriculture", "mining", "industry", "trade", "services",
+        "administration", "scholarship", "constructionReserve"], sector => l[sector]);
+      if (assigned !== l.workforce || l.construction > l.constructionReserve) out("laborBalance", city.id);
+    }
+    for (const bank of sim.urbanBanks || []) {
+      const assets = bank.cash + bank.returned + sum(bank.loans, loan => loan.amt);
+      if (Math.abs(assets - bank.equity - bank.income + bank.losses - (bank.deposited || 0) + (bank.redeemed || 0)) > 1e-7) {
+        out("bankBalance", bank.id);
+      }
+      for (const deposit of bank.deposits || []) if (deposit.status !== "vigente" &&
+          Math.abs(deposit.principal - deposit.paid - deposit.loss) > 1e-7) out("depositBalance", bank.id);
+      for (const loan of bank.loans) if (sim.greatWorks?.rows[loan.project]?.contracts?.[loan.id] !== loan) out("loanIdentity", loan.project);
+    }
+  }
+  if (sim.finalFoundationsData) {
+    for (const row of sim.finalFoundationsData.guarantees) if (Math.abs(row.held + row.returned + row.losses - 2 * row.bond) > 1e-8) {
+      out("guaranteeBalance", row.id);
+    }
+    for (const city of sim.cities) if (city.alive && city.eco?.energy) {
+      const e = city.eco.energy;
+      if (Math.abs(e.production - e.loss - e.used - e.unused) > 1e-8 * Math.max(1, e.production) || e.used > e.demand * (1 + 1e-12) + 1e-12) out("energyBalance", city.id);
+    }
+    if (sim.agePower) {
+      for (const city of sim.cities) if (city.alive && city.ages) {
+        const total = sum(city.ages, n => n);
+        if (city.ages.some(n => !Number.isFinite(n) || n < -1e-9) || Math.abs(total - city.pop) > Math.max(1e-6, city.pop * 1e-9)) out("ageBalance", city.id);
+        const l = city.labor, f = l?.facility;
+        if (f && ["mining", "industry", "trade", "services"].some(k => f[k] > l[k])) out("facilityLabor", city.id);
+      }
+      const L = sim.powerData?.ledger;
+      if (L) {
+        let stock = 0;
+        for (const city of sim.cities) if (city.fuel) stock += city.fuel.coal + city.fuel.oil + city.fuel.gas;
+        const extracted = L.extracted.coal + L.extracted.oil + L.extracted.gas, consumed = L.consumed.coal + L.consumed.oil + L.consumed.gas;
+        if (Math.abs(extracted - consumed - L.transportLoss - L.flared - L.lostStock - stock) > 1e-6 * Math.max(1, extracted)) out("fuelBalance", sim.year);
+        if (Math.abs(L.generation - L.delivered - L.gridLoss) > 1e-6 * Math.max(1, L.generation)) out("gridBalance", sim.year);
+        for (const row of sim.powerData.deposits.values()) if (Math.abs(row.potential - row.left - row.extracted) > 1e-6 || row.left < -1e-9) out("depositBalance", row.tile);
+      }
+      for (const state of sim.factions) if (state.alive && state.powerGrid?.generated != null &&
+          Math.abs(state.powerGrid.generated - state.powerGrid.delivered - state.powerGrid.losses) > 1e-2) out("stateGridBalance", state.id);
+    }
+    const census = sim.finalFoundationsData.years.at(-1);
+    if (census && Math.abs(census.closing - census.opening - sum(Object.values(census.changes), n => n)) > 1e-7) {
+      out("settlementBalance", census.year);
+    }
+  }
   for (const p of sim.greatWorks?.rows || []) if (p.roadService && (p.status !== "operational" || !sim.cities[p.city]?.alive)) {
     out("workRoadService", { id: p.id, status: p.status, city: p.city });
   }
@@ -195,10 +252,11 @@ async function run(config) {
   const sim = engine.create({ ...config, noResources: config.trial === "no-resources" });
   sim.setStrategyMode(config.strategy);
   sim.setEnvironmentMode(config.environment, config.environmentFamilies);
-  sim.setGreatWorksMode(config.works, config.workFamilies);
+  sim.setGreatWorksMode(config.works, config.workFamilies || PX.GreatWorks.families);
   sim.setMythologyMode(config.mythology);
   sim.startRareExposure();
   if (config.fullPathInvalidation) sim.fullPathInvalidation = true;
+  if (config.coarsePaths) sim.coarsePathDependencies = true;
   if (config.pathProfile) sim.pathProfile = { queries: 0, searches: 0, hits: 0, invalidations: 0, invalidatedEntries: 0,
     changedRoadTiles: 0, expanded: 0, discarded: 0, budgetExhausted: 0, searchMs: 0, evicted: 0, portMissing: 0 };
 
@@ -214,6 +272,45 @@ async function run(config) {
     const examples = anomalyExamples[key] || (anomalyExamples[key] = []);
     if (examples.length < 4) examples.push({ year: sim.year, value });
   };
+  const observations = { yearsDifferentEras: 0, vacancies: 0, oldestOrdinary: null,
+    oldestException: null, vacancyExamples: [], successionWithoutHeir: 0, successionExamples: [] };
+  const succession = sim.succession;
+  sim.succession = function (state, predecessor) {
+    const noHeir = predecessor && !this.isElective(state) && !this.findHeir(state, predecessor);
+    const outcome = succession.call(this, state, predecessor);
+    if (noHeir) {
+      observations.successionWithoutHeir++;
+      if (observations.successionExamples.length < 8) observations.successionExamples.push({
+        year: this.year, state: state.id, predecessor: predecessor.id, successor: state.ruler, government: state.gov });
+    }
+    return outcome;
+  };
+  const observeHumanState = () => {
+    const worldEra = sim.leadingEra();
+    let differs = false;
+    for (const state of sim.factions) if (state.alive) {
+      differs ||= state.era !== worldEra;
+      const ruler = sim.chars[state.ruler];
+      if (ruler?.died != null || !ruler) {
+        observations.vacancies++;
+        if (observations.vacancyExamples.length < 12) observations.vacancyExamples.push({ year: sim.year,
+          state: state.id, government: state.gov, cities: state.cities.length, person: state.ruler,
+          death: ruler?.died ?? null, cause: ruler?.cause ?? null });
+      }
+      if (!ruler || ruler.died != null) continue;
+      const age = sim.year - ruler.born;
+      const exception = ruler.emperor || ruler.demigod || ruler.empSon != null;
+      const key = exception ? "oldestException" : "oldestOrdinary";
+      if ((observations[key]?.age ?? -1) < age) observations[key] = {
+        age, person: ruler.id, state: state.id, year: sim.year, name: ruler.name };
+      if (!exception && age > 105) record("ordinaryRulerOver105", { age, person: ruler.id, state: state.id });
+      if (state.peakCities < state.cities.length || state.peakPop + 1e-6 < state.pop) record("statePeak", state.id);
+    }
+    if (differs) observations.yearsDifferentEras++;
+  };
+  const auditTools = require("./foundations-audit.cjs");
+  const instrumentation = auditTools.instrument(sim, config);
+  const political = config.politicalAudit ? auditTools.politicalRecorder(sim) : null;
   const conservation = observePopulation(sim, record);
   const attempts = { total: 0, outcomes: {}, blockers: {}, projects: {} };
   const tail = [];
@@ -259,6 +356,8 @@ async function run(config) {
       yearsMs.push(performance.now() - yearStarted);
       if (!injected && config.trial !== "natural" && sim.year >= 100) injected = intervene(sim, config.trial);
       verifyYear(sim, record);
+      if (config.auditInvariants) observeHumanState();
+      political?.year(sim.year % 25 === 0);
       if (config.auditInvariants && sim.year % 25 === 0) verifyReferences(sim, record);
       if (sim.year % 25 === 0) {
         rssPeakSample = Math.max(rssPeakSample, measuredRssMiB());
@@ -277,6 +376,26 @@ async function run(config) {
   const final = metrics(sim, { failure });
   final.producerDigest = producerDigest(sim);
   final.physicalDigest = physicalDigest(sim);
+  const humanAge = config.humanAge ? {
+    banks: sim.urbanBanks?.length || 0,
+    bankLoans: sum(sim.urbanBanks || [], bank => bank.loans.length),
+    bankLosses: sum(sim.urbanBanks || [], bank => bank.losses),
+    mentorships: sim.chars.filter(person => person.mentor).length,
+    diasporas: sum(sim.cities, city => city.diasporas?.length || 0),
+    returned: sum(sim.cities, city => sum(city.diasporas || [], row => row.returned)),
+    technicalManuscripts: sim.manuscripts?.filter(work => work.technique).length || 0,
+    mediations: sim.wars.filter(war => war.mediation).length,
+  } : undefined;
+  const foundationsState = world => JSON.stringify(world.finalFoundationsData,
+    (_key, value) => value && Object.prototype.toString.call(value) === "[object Map]" ? [...value] : value);
+  const foundations = config.finalFoundations && sim.finalFoundationsData ? JSON.parse(foundationsState(sim)) : undefined;
+  const humanState = world => JSON.stringify({ banks: world.urbanBanks, labor: world.cities.map(city => city.labor),
+    diasporas: world.cities.map(city => city.diasporas), mentors: world.chars.flatMap(person => person.mentor ? [person.mentor] : []),
+    manuscripts: world.manuscripts, mediations: world.wars.flatMap(war => war.mediation ? [war.mediation] : []) });
+  const power = config.agePower ? sim.powerMetrics() : undefined;
+  const powerState = world => JSON.stringify({ power: world.powerData, ages: world.cities.map(c => c.ages), fuel: world.cities.map(c => c.fuel),
+    health: world.cities.map(c => c.health), states: world.factions.map(f => [f.power, f.powerGrid]) },
+    (_key, value) => value && Object.prototype.toString.call(value) === "[object Map]" ? [...value] : value);
   const institutions = sim.institutionMetrics?.();
   const environment = sim.environmentMetrics?.();
   const works = sim.greatWorksMetrics?.();
@@ -322,6 +441,7 @@ async function run(config) {
       persistence.rulesVersion = rulesVersion;
       another.historyDisabled = sim.historyDisabled;
       if (config.fullPathInvalidation) another.fullPathInvalidation = true;
+      if (config.coarsePaths) another.coarsePathDependencies = true;
       persistence.loadMs = rounded(performance.now() - load);
       persistence.afterLoad = process.memoryUsage();
       persistence.sameDigest = digest(another) === final.digest;
@@ -337,6 +457,9 @@ async function run(config) {
       persistence.sameWorks = JSON.stringify(sim.greatWorks) === JSON.stringify(another.greatWorks);
       persistence.sameMythology = JSON.stringify(sim.mythology) === JSON.stringify(another.mythology);
       persistence.samePhysical = physicalDigest(another) === final.physicalDigest;
+      if (config.humanAge) persistence.sameHumanAge = humanState(sim) === humanState(another);
+      if (config.finalFoundations) persistence.sameFoundations = foundationsState(sim) === foundationsState(another);
+      if (config.agePower) persistence.samePower = powerState(sim) === powerState(another);
       if (config.strategyBytes && another.national) {
         // Copia aislada del mundo recargado. Medir el mismo grafo sin el registro lateral.
         const savedStrategy = another.national;
@@ -373,12 +496,23 @@ async function run(config) {
         persistence.sameNextWorks = JSON.stringify(sim.greatWorks) === JSON.stringify(another.greatWorks);
         persistence.sameNextMythology = JSON.stringify(sim.mythology) === JSON.stringify(another.mythology);
         persistence.sameNextPhysical = physicalDigest(another) === physicalDigest(sim);
+        if (config.humanAge) persistence.sameNextHumanAge = humanState(sim) === humanState(another);
+        if (config.finalFoundations) persistence.sameNextFoundations = foundationsState(sim) === foundationsState(another);
+        if (config.agePower) persistence.sameNextPower = powerState(sim) === powerState(another);
+        if (config.resumeYears > 1) {
+          const lastYear = final.year + config.resumeYears;
+          while (sim.year < lastYear && !sim.pending && !another.pending) { sim.step(); another.step(); }
+          persistence.continuation = { target: lastYear, year: sim.year, loadedYear: another.year,
+            same: sim.year === lastYear && another.year === lastYear && digest(sim) === digest(another) &&
+              producerDigest(sim) === producerDigest(another) && physicalDigest(sim) === physicalDigest(another) &&
+              foundationsState(sim) === foundationsState(another) && (!config.agePower || powerState(sim) === powerState(another)) };
+        }
       }
     } catch (error) { persistence.error = error.stack; }
   }
   return { configuration: config, version: { format: PX.SAVE_FORMAT, rules: PX.rulesFor(sim) },
     final, checkpoints, elapsedMs, phases, heap, rss: { endMiB: rounded(measuredRssMiB()), sampledPeakMiB: rounded(rssPeakSample), processPeakKiB: process.resourceUsage().maxRSS },
-    history: historical, strategy, institutions, environment, works, routes, workAudit: config.workAudit ? attempts : undefined, mythology, civilization, rarity, episodes, dossier, anomalyCounts, anomalyExamples, populationChecks, errors: engine.errors, failure, directedIntervention: injected, persistence, omittedScripts: engine.omittedScripts };
+    history: historical, strategy, institutions, environment, works, routes, workAudit: config.workAudit ? attempts : undefined, mythology, civilization, humanAge, foundations, power, observations, instrumentation, political, rarity, episodes, dossier, anomalyCounts, anomalyExamples, populationChecks, errors: engine.errors, failure, directedIntervention: injected, persistence, omittedScripts: engine.omittedScripts };
 }
 
 function compare(run, prior) {
@@ -422,6 +556,9 @@ function csv(runs) {
 (async () => {
   if (values.help) return console.log("Pixel Eras Laboratory\nnode tools/laboratory.cjs --seed 42,43 --years 1000 --strategy active --institutions active --environment active --works active --mythology shadow --renaissance --work-audit obras.ndjson --save --json resultados.json --csv metricas.csv\nModos: off, shadow, active. --works-families irrigation,transport,restoration,library selecciona los pilotos. Usa --save --collection-bytes environment,institutions,greatWorks para medir tamaños marginales. --history-off mide la simulación sin archivo causal.");
   const seeds = values.seed.split(",").map(Number), years = Number(values.years), trial = values.trial;
+  const resumeYears = Number(values["resume-years"]);
+  if (!Number.isInteger(resumeYears) || resumeYears < 1 || resumeYears > 1000 ||
+      resumeYears > 1 && !values.save) throw new Error("Horizonte de continuación inválido");
   if (values.seed.split(",").some(value => value.trim() === "") || seeds.some(n => !Number.isInteger(n) || n < 0 || n > 0xffffffff)
       || !Number.isInteger(years) || years < 1 || years > 20000 || !["natural", "no-resources", "hegemonia"].includes(trial)
         && !variants.has(trial) && !(trial.startsWith("demi:") && demi.has(trial.slice(5)))) throw new Error("Semilla, horizonte o ensayo inválido");
@@ -429,7 +566,8 @@ function csv(runs) {
   const collections = values["collection-bytes"]?.split(",") || [];
   const institutionFamilies = values["institution-families"].split(",");
   const environmentFamilies = values["environment-families"].split(",");
-  const workFamilies = values["works-families"].split(",");
+  const workFamilies = values["works-families"] === "all" || !values["works-families"] && values["age-of-power"]
+    ? null : (values["works-families"] || "irrigation,transport,restoration,library").split(",");
   if (collections.some(key => !["national", "historyArchive", "eventAnchors", "houses2", "institutions", "chars", "cities", "wars", "environment", "greatWorks", "mythology"].includes(key))) {
     throw new Error("Colección no disponible para la medición marginal");
   }
@@ -442,10 +580,11 @@ function csv(runs) {
   if (values["work-audit"]) fs.writeFileSync(values["work-audit"], "", { flag: "wx" });
   const runs = [];
   for (const seed of seeds) {
-    const result = await run({ seed, scenario: values.scenario, size: values.size, years, trial, save: values.save || false,
+    const result = await run({ seed, scenario: values.scenario, size: values.size, years, trial, save: values.save || false, resumeYears,
       history: !values["history-off"], episodes: !!values.episodes, dossier: !!values.dossier, strategy: values.strategy,
       strategyBytes: !!values["strategy-bytes"], collections, institutions: values.institutions, institutionFamilies,
-      environment: values.environment, environmentFamilies, works: values.works, workFamilies, mythology: values.mythology, renaissance: !!values.renaissance || !!values["part-ii"], partII: !!values["part-ii"], pathProfile: !!values["path-profile"],
+      environment: values.environment, environmentFamilies, works: values.works, workFamilies, mythology: values.mythology, renaissance: !!values.renaissance || !!values["part-ii"] || !!values["human-age"] || !!values["age-of-power"], partII: !!values["part-ii"] || !!values["human-age"] || !!values["final-foundations"] || !!values["age-of-power"], humanAge: !!values["human-age"] || !!values["final-foundations"] || !!values["age-of-power"], finalFoundations: !!values["final-foundations"] || !!values["age-of-power"], agePower: !!values["age-of-power"], coarsePaths: !!values["coarse-paths"], pathProfile: !!values["path-profile"],
+      profileHuman: !!values["profile-human"], exposure: !!values.exposure, politicalAudit: !!values["political-audit"],
       fullPathInvalidation: !!values["full-path-invalidation"], auditInvariants: !!values["audit-invariants"], workAudit: values["work-audit"] });
     if (reference) result.comparison = compare(result, reference);
     runs.push(result);
@@ -461,5 +600,6 @@ function csv(runs) {
   if (values["strategy-stories"]) fs.writeFileSync(values["strategy-stories"], national.stories(runs), { flag: "wx" });
   if (runs.some(r => r.failure || r.errors.length || r.persistence.error || r.persistence.sameDigest === false || r.persistence.sameNextYear === false
       || r.persistence.sameMythology === false || r.persistence.sameNextMythology === false
-      || r.persistence.sameHistory === false || r.persistence.sameStrategy === false || r.history.orderErrors)) process.exitCode = 1;
+      || r.persistence.sameHistory === false || r.persistence.sameStrategy === false || r.persistence.samePower === false
+      || r.persistence.sameNextPower === false || r.history.orderErrors)) process.exitCode = 1;
 })().catch(error => { console.error(error.stack || error); process.exitCode = 1; });

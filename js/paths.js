@@ -20,6 +20,8 @@ var PX = globalThis.PX || (globalThis.PX = {});
       this.regions = new Uint16Array(N);
       for (let i = 0; i < N; i++) this.regions[i] = (i % w.W >> 3) + (((i / w.W) | 0) >> 3) * across;
       this.regionSeen = new Uint32Array(across * down);
+      // Reglas 12: dependencia exacta. Una búsqueda sólo depende del coste de las casillas que evaluó.
+      this.tileSeen = new Int32Array(N);
     }
     push(i, f) {
       const h = this.heap, hf = this.hf; h.push(i); hf.push(f);
@@ -52,14 +54,28 @@ var PX = globalThis.PX || (globalThis.PX = {});
         return out;
       };
       const evalSeg = (tiles, from = 0, to = tiles.length - 1) => { let c = 0, r = 0; for (let k = from + 1; k <= to; k++) { const cc = cost(tiles[k]); if (cc <= 0) return null; const a = tiles[k - 1], b = tiles[k]; c += cc * ((a % W !== b % W) && (a - a % W !== b - b % W) ? 1.414 : 1); if (rv[b] >= 0) r++; } return [c, r]; };
+      // Misma recta y mismo orden de suma que line + evalSeg, sin crear la lista para los intentos rechazados.
+      const evalLine = (a, b) => {
+        const x0 = a % W, y0 = (a / W) | 0, x1 = b % W, y1 = (b / W) | 0;
+        const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)), d = n || 1;
+        let c = 0, r = 0, prev = Math.round(y0 + (y1 - y0) * 0 / d) * W + Math.round(x0 + (x1 - x0) * 0 / d);
+        for (let s = 1; s <= n; s++) {
+          const t = Math.round(y0 + (y1 - y0) * s / d) * W + Math.round(x0 + (x1 - x0) * s / d);
+          const cc = cost(t); if (cc <= 0) return null;
+          c += cc * ((prev % W !== t % W) && (prev - prev % W !== t - t % W) ? 1.414 : 1);
+          if (rv[t] >= 0) r++;
+          prev = t;
+        }
+        return [c, r];
+      };
       const out = [p[0]];
       let i = 0;
       while (i < p.length - 1) {
         let best = i + 1, bestTiles = null;
         for (let j = Math.min(p.length - 1, i + 48); j > i + 1; j--) {
-          const L = line(p[i], p[j]); const e = evalSeg(L); if (!e) continue;
+          const e = evalLine(p[i], p[j]); if (!e) continue;
           const o = evalSeg(p, i, j);
-          if (e[0] <= o[0] * 1.06 + 0.3 && e[1] <= o[1]) { best = j; bestTiles = L; break; }
+          if (e[0] <= o[0] * 1.06 + 0.3 && e[1] <= o[1]) { best = j; bestTiles = line(p[i], p[j]); break; }
         }
         if (bestTiles) for (let k = 1; k < bestTiles.length; k++) out.push(bestTiles[k]);
         else out.push(p[best]);
@@ -78,6 +94,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
       const gx = goal % W, gy = (goal / W) | 0;
       const road = mode === 'land' && this.land ? this.land.road : null;
       const works = mode === 'land' ? this.workRoad : null;
+      const exact = regions?.tiles || null;
       const cost = i => {
         const b = bio[i];
         if (mode === 'sea') return b === B.DEEP ? 1.15 : b === B.OCEAN ? 1.05 : b === B.SHALLOW ? 1 : (i === goal ? 1 : 0);
@@ -87,6 +104,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
         if (regions) {
           const id = this.regions[i];
           if (this.regionSeen[id] !== st) { this.regionSeen[id] = st; regions.push(id); }
+          if (exact && this.tileSeen[i] !== st) { this.tileSeen[i] = st; exact.push(i); }
         }
         if (w.river[i] >= 0) c0 += 2.2;
         if (works?.has(i)) c0 *= 0.42;

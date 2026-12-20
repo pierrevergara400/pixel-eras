@@ -43,7 +43,7 @@
   };
 
   function start(scKey, seed, size, limit, strategy = 'off', institutions = 'off', environment = 'off', works = 'off', mythology = 'active') {
-    const sim = PX.createSimulation(scKey, seed, size, { partII: true });
+    const sim = PX.createSimulation(scKey, seed, size, { agePower: true });
     sim.setStrategyMode?.(strategy);
     sim.setInstitutionMode?.(institutions, PX.Institutions.families);
     sim.setEnvironmentMode?.(environment);
@@ -455,7 +455,9 @@
         G.lastYearUI = s.year;
         $('#yr').textContent = 'Año ' + fmtNum(s.year);
         const era = PX.ERAS[s.leadingEra()].n;
-        $('#era').textContent = era;
+        const worldTechnology = s.humanAge ? PX.ERAS[s.kno?.worldEra ?? s.leadingEra()].n : era;
+        $('#era').textContent = s.humanAge ? 'Era mundial: ' + worldTechnology : era;
+        if (s.humanAge) $('#era').title = 'Mediana poblacional · Frontera tecnológica: ' + era;
         $('#progress-bar').style.width = Math.min(100, s.year / G.limit * 100) + '%';
         let nr = 0; for (const r of s.religions) if (r.alive) nr++;
         const ages = s.worldAges(); const age = ages[ages.length - 1];

@@ -9,6 +9,8 @@
     walls: ['1010101','1111111','1111111','1100011','1100011','1100011','1111111'],
     school: ['0001000','0011100','0111110','1111111','0101010','0101010','1111111'],
     port: ['0001000','0001000','0011100','0001000','1001001','1101011','0111110'],
+    quay: ['0000000','0101000','0111110','0101010','0100010','0111110','0100010'],
+    neighborhood: ['0100100','1111110','1011010','1111110','0000100','1111111','0101010'],
     foundation: ['0000000','1000010','1100110','1011010','1111111','0100010','1111111'],
     library: ['0011100','0111110','1111111','1010101','1010101','1010101','1111111'],
     waterwork: ['0000000','1111111','1001001','1001001','1111111','0101010','0101010'],
@@ -17,7 +19,7 @@
     ruin: ['0000000','1000010','1100010','1100110','1001011','1101010','1111111'],
   };
   const palette = { migration: '#a5e5cd', refugee: '#f4a88c', pilgrim: '#f2d679', walls: '#b4afb0',
-    school: '#ebca9c', port: '#a3c6e9', foundation: '#d99d61', library: '#e9ceb2',
+    school: '#ebca9c', port: '#a3c6e9', foundation: '#d99d61', library: '#e9ceb2', quay: '#c3b899', neighborhood: '#dbb37a',
     waterwork: '#86d7e8', roadwork: '#dbc6a0', forestwork: '#a8d590', ruin: '#b2a5a2' };
   function draw(ctx, name, x, y, size) {
     let sprite = atlas.get(name);
@@ -44,7 +46,14 @@
     const x = (city.x + 0.5) * PX.T, y = (city.y + 0.5) * PX.T;
     if (city.walls) draw(ctx, 'walls', x - 5 * k, y + 2 * k, 6 * k);
     if (city.school || city.museum) draw(ctx, 'school', x + 5 * k, y + 2 * k, 6 * k);
-    if (city.port >= 0 && state.era >= 1 && city.level >= 2) draw(ctx, 'port', x, y + 5 * k, 6 * k);
+    if (this.sim.humanAge && city.barrios?.length) draw(ctx, 'neighborhood', x - 6 * k, y + 7 * k, 7 * k);
+    if (city.port < 0 || state.era < 1 || city.level < 2) return;
+    if (this.sim.humanAge) {
+      const px = (city.port % this.sim.w.W + 0.5) * PX.T;
+      const py = (Math.floor(city.port / this.sim.w.W) + 0.5) * PX.T;
+      draw(ctx, 'quay', px, py, 8 * k);
+      draw(ctx, 'port', x + 6 * k, y + 7 * k, 5 * k);
+    } else draw(ctx, 'port', x, y + 5 * k, 6 * k);
   };
   R.drawPassages = function (ctx, time, visible, k) {
     const sim = this.sim;

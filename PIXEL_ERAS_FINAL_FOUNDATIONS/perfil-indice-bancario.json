@@ -1,0 +1,63 @@
+{
+  "kind": "directed microbenchmark",
+  "banks": 1500,
+  "states": 150,
+  "calls": 45000,
+  "entries": [
+    {
+      "scan": {
+        "elapsedMs": 171.40740000000005,
+        "total": 2848200
+      },
+      "index": {
+        "elapsedMs": 41.70859999999993,
+        "total": 2848200
+      }
+    },
+    {
+      "index": {
+        "elapsedMs": 42.53059999999982,
+        "total": 2848200
+      },
+      "scan": {
+        "elapsedMs": 175.32219999999984,
+        "total": 2848200
+      }
+    },
+    {
+      "scan": {
+        "elapsedMs": 186.43700000000013,
+        "total": 2848200
+      },
+      "index": {
+        "elapsedMs": 41.725000000000364,
+        "total": 2848200
+      }
+    },
+    {
+      "index": {
+        "elapsedMs": 40.2501000000002,
+        "total": 2848200
+      },
+      "scan": {
+        "elapsedMs": 197.2152000000001,
+        "total": 2848200
+      }
+    },
+    {
+      "scan": {
+        "elapsedMs": 222.53790000000026,
+        "total": 2848200
+      },
+      "index": {
+        "elapsedMs": 58.60530000000017,
+        "total": 2848200
+      }
+    }
+  ],
+  "medianMs": {
+    "scan": 186.43700000000013,
+    "index": 41.725000000000364
+  },
+  "sameBalance": true
+}

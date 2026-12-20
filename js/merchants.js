@@ -686,6 +686,8 @@
       if (f.lastCivil && y - f.lastCivil < 30) din -= 10;
       if (sp >= 0) din -= 6;
     }
+    const memory = this.humanAge ? this.documentedLegitimacy(f, ru) : 0;
+    din += memory;
     // religiosa
     let rel = 22 + D.relShare * 68 + (f.gov === 'teocracia' ? 10 : 0) + (f.blessed > y ? 14 : 0) - (f.excom > y ? 35 : 0);
     // militar

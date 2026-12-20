@@ -137,9 +137,22 @@
   }
   function recommend(s, excluded = new Set(), limit = 8) {
     const index = O.indexed(s);
+    const categories = { 'school.mentorship': ['Escuelas y discípulos', 'c'],
+      'manuscript.rediscovery': ['Redescubrimiento documentado', 'a'],
+      'diaspora.return': ['Retorno de la diáspora', 'c'], 'exile.restorationSupport': ['Pretendientes y apoyos', 'p'],
+      'diplomacy.mediation': ['Mediación diplomática', 'f'], 'diplomacy.guarantee': ['Garantías de paz', 'f'],
+      'diplomacy.breach': ['Treguas incumplidas', 'f'], 'guild.apprenticeship': ['Formación gremial', 'c'],
+      'power.crisis': ['Crisis energética', 'f'], 'power.crisisEnd': ['Recuperación energética', 'f'],
+      'power.interruption': ['Combustible interrumpido', 'c'], 'power.depletion': ['Yacimiento agotado', 'c'],
+      'power.gridLoss': ['Red eléctrica interrumpida', 'f'], 'power.hospitalService': ['Salud pública', 'c'],
+      'power.demographicTransition': ['Transición demográfica', 'f'], 'power.expansion': ['Ampliación industrial', 'c'] };
     const group = id => {
-      const war = s.historyArchive?.records.get(id)?.war ?? s.getEvent(id)?.parts?.find(ref => ref?.k === 'w')?.id;
-      return war == null ? 'event/' + id : 'war/' + war;
+      const entry = s.historyArchive?.records.get(id);
+      const [category, kind] = categories[entry?.rule] || [];
+      const war = entry?.war ?? s.getEvent(id)?.parts?.find(ref => ref?.k === 'w')?.id;
+      if (war != null) return 'war/' + war;
+      const anchor = entry?.primary.find(ref => ref.k === kind);
+      return anchor ? category + '/' + anchor.id : 'event/' + id;
     };
     const disputed = id => (index.myths.get(id) || []).some(m => new Set((m.versions || []).map(v => O.normal(v.txt)).filter(Boolean)).size > 1);
     if (!index.recommended) {
@@ -147,9 +160,9 @@
       for (const entry of s.historyArchive?.records.values() || []) {
         if (O.eventState(s, entry.id) !== 'conservado') continue;
         const event = s.getEvent(entry.id), related = s.historyEffects(entry.id).length;
-        const category = entry.rule === 'artifactStep.hallazgo' ? 'Hallazgo patrimonial' : entry.rule === 'refugeeStep' ? 'Migración documentada'
+        const category = categories[entry.rule]?.[0] || (entry.rule === 'artifactStep.hallazgo' ? 'Hallazgo patrimonial' : entry.rule === 'refugeeStep' ? 'Migración documentada'
           : entry.rule === 'uniteCrowns' ? 'Unión dinástica' : entry.rule === 'endWar' && s.wars[entry.war]?.peace ? 'Tratado'
-            : disputed(entry.id) ? 'Relatos en disputa' : entry.decision?.strategy ? 'Proyecto nacional en acción' : null;
+            : disputed(entry.id) ? 'Relatos en disputa' : entry.decision?.strategy ? 'Proyecto nacional en acción' : null);
         if (!category && !related && event.imp < 3) continue;
         const weight = (event.imp || 0) + Math.min(6, related + entry.causes.length) + (event.rare ? 2 : 0) + (category ? 2 : 0);
         ranks.set(entry.id, { id: entry.id, year: entry.year, category: category || (entry.rule === 'endWar' ? 'Fin de una guerra' : 'Episodio causal'),

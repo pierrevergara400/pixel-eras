@@ -14,7 +14,13 @@ var PX = globalThis.PX || (globalThis.PX = {});
   PX.MYTHS_RULES_VERSION = 7;
   PX.RENAISSANCE_RULES_VERSION = 8;
   PX.RENAISSANCE_II_RULES_VERSION = 9;
-  PX.rulesFor = sim => sim.renaissanceII ? PX.RENAISSANCE_II_RULES_VERSION
+  PX.HUMAN_AGE_RULES_VERSION = 10;
+  PX.FINAL_FOUNDATIONS_RULES_VERSION = 11;
+  PX.AGE_OF_POWER_RULES_VERSION = 12;
+  PX.rulesFor = sim => sim.agePower ? PX.AGE_OF_POWER_RULES_VERSION
+    : sim.finalFoundations ? PX.FINAL_FOUNDATIONS_RULES_VERSION
+    : sim.humanAge ? PX.HUMAN_AGE_RULES_VERSION
+    : sim.renaissanceII ? PX.RENAISSANCE_II_RULES_VERSION
     : sim.renaissance ? PX.RENAISSANCE_RULES_VERSION
     : sim.mythology?.activated ? PX.MYTHS_RULES_VERSION
     : sim.greatWorks?.activated ? PX.WORKS_RULES_VERSION
@@ -22,7 +28,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
     : sim.institutions?.activated ? PX.INSTITUTION_RULES_VERSION
     : sim.national?.activated ? PX.STRATEGY_RULES_VERSION : PX.RULES_VERSION;
   // lo que se puede reconstruir no se guarda
-  const SKIP = new Set(['pather', 'pathCache', '_best', '_seen', '_cost', 'toastQ', 'grid', '_gcx', '_gcy', '_mapCache', 'phaseStatus', 'yearFailure', 'phaseProfile', 'pathProfile', 'fullPathInvalidation', 'workAudit', 'historyProfile', 'historyDisabled', 'strategyProfile', 'institutionProfile']);
+  const SKIP = new Set(['pather', 'pathCache', '_best', '_seen', '_cost', 'toastQ', 'grid', '_gcx', '_gcy', '_mapCache', 'phaseStatus', 'yearFailure', 'phaseProfile', 'pathProfile', 'fullPathInvalidation', 'workAudit', 'historyProfile', 'historyDisabled', 'strategyProfile', 'institutionProfile', 'coarsePathDependencies', 'foundationExposure']);
   const CLASSES = () => ({ Rand: PX.Rand });
   const TYPED = { Int32Array, Uint8Array, Float32Array, Int16Array, Uint16Array, Int8Array, Uint32Array, Float64Array, Uint8ClampedArray };
 

@@ -59,13 +59,18 @@
     if (!work || work.forest.length < n) {
       const size = Math.max(32, n, (work?.forest.length || 0) * 2);
       work = { forest: new Float32Array(size), rock: new Float32Array(size), mines: new Float32Array(size),
-        lux: new Float32Array(size), measuredMetal: new Float64Array(size) };
+        lux: new Float32Array(size), coal: new Float32Array(size), measuredMetal: new Float64Array(size) };
       buffers.set(s, work);
     }
-    const { forest, rock, mines, lux, measuredMetal } = work;
+    const { forest, rock, mines, lux, coal, measuredMetal } = work;
     forest.fill(0, 0, n); rock.fill(0, 0, n); mines.fill(0, 0, n); lux.fill(0, 0, n);
+    if (s.finalFoundations) coal.fill(0, 0, n);
     const environment = s.environment && s.environment.mode !== 'off';
     if (environment) measuredMetal.fill(0, 0, n);
+    if (s.humanAge) for (const c of s.cities) {
+      if (c.alive) s.allocateLabor(c, s.factions[c.faction]);
+    }
+    if (s.agePower) s.powerPrepare();
     let segment = started;
     const sample = profile ? name => {
       const now = performance.now(), list = profile.get(name) || [];
@@ -79,13 +84,26 @@
       const ri = s.w.res[t], R = ri >= 0 ? PX.RES[ri] : null;
       const deposit = R?.k === 'hierro' || R?.k === 'cobre';
       const city = deposit && environment ? s.cities[o] : null;
-      const output = city?.alive ? s.environmentMine(t, city, 16 * (1 + s.factions[city.faction].era * 0.25)) : null;
+      const output = city?.alive ? s.environmentMine(t, city, 16 * (1 + s.factions[city.faction].era * 0.25) *
+        (s.humanAge ? s.laborEffect(city, 'mining') : 1)) : null;
       if (output != null) measuredMetal[o] += output;
       else { if (u === Uu.MINE) mines[o]++; if (deposit) mines[o]++; }
       if (R?.lux) lux[o] += R.lux;
+      if (s.finalFoundations && R?.k === 'carbon' && u === Uu.MINE) coal[o]++;
+      if (s.agePower && (R?.k === 'carbon' || R?.k === 'petroleo')) s.powerDepositTile(t, o, R.k);
       if (R?.k === 'madera') forest[o] += 4;
     }
     sample?.('economía / recursos');
+    if (s.agePower) {
+      // Extracción y transporte de combustible antes de producir: la energía usa inventarios reales.
+      const present = new Map();
+      for (const c of s.cities) if (c.alive && s.factions[c.faction]?.alive && c.eco) {
+        if (!present.has(c.faction)) present.set(c.faction, []);
+        present.get(c.faction).push(c);
+      }
+      s.powerMarketStart(present);
+      sample?.('economía / combustible');
+    }
     // producción y necesidad por ciudad
     const byF = new Map();
     for (const c of s.cities) {
@@ -97,10 +115,12 @@
       e.h = H;
       const p = e.p, nd = e.n;
       p[0] = c.cap * H; nd[0] = pop;
+      if (s.humanAge) p[0] *= s.laborEffect(c, 'agriculture');
       if (environment && era >= 1) p[0] = s.environmentCrop(c, f, p[0]);
       const pp = Math.pow(Math.max(1, pop), 0.8);
       p[1] = forest[c.id] * 5 * (1 + era * 0.15) + (era >= 2 ? 0 : 6); nd[1] = era >= 1 ? pp * 0.03 * (era >= 6 ? 0.9 - (era - 6) * 0.2 : 1) : 0; // con el hierro, el ladrillo y el hormigón, la madera pesa menos
       p[2] = (rock[c.id] * 0.9 + mines[c.id] * 8) * (1 + era * 0.25); nd[2] = era >= 2 ? pp * 0.012 * (1 + era * 0.15) : 0;
+      if (s.humanAge) p[2] *= s.laborEffect(c, 'mining');
       if (environment) {
         const fallback = era >= 2 ? 0 : 6;
         if (s.environmentActive('forest')) p[1] = fallback + (p[1] - fallback) * s.environmentWood(c);
@@ -108,7 +128,9 @@
       }
       p[3] = lux[c.id] * 5 * (1 + era * 0.1); nd[3] = era >= 1 ? pp * 0.006 : 0;
       p[4] = 0; nd[4] = era >= 5 ? pp * 0.02 * (era - 4) : 0;
-      if (s.renaissanceII) {
+      if (s.agePower) s.powerCity(c, f);
+      else if (s.finalFoundations) s.industryEnergy(c, f, coal[c.id]);
+      if (s.renaissanceII && !s.humanAge) {
         const workforce = Math.floor(pop * 0.48);
         const constructionReserve = Math.min(workforce, 10, Math.floor(Math.sqrt(pop) / 5));
         let remaining = workforce - constructionReserve;
@@ -125,6 +147,7 @@
       let L = byF.get(f.id); if (!L) byF.set(f.id, L = []); L.push(c);
     }
     sample?.('economía / producción');
+    if (s.agePower) { s.powerGrid(byF); sample?.('economía / red eléctrica'); }
     if (s.greatWorks?.mode && s.greatWorks.mode !== 'off') s.greatWorksMarket(byF);
     sample?.('economía / obras');
     // mercado interior: el excedente viaja por los caminos con pérdidas; luego, el comercio exterior con los socios
@@ -133,7 +156,8 @@
       const f = s.factions[fid], eff = Math.min(0.95, 0.35 + 0.08 * f.era);
       const sur = new Array(NG).fill(0), def = new Array(NG).fill(0);
       for (const c of cs) for (let g = 0; g < 4; g++) { const d = c.eco.p[g] - c.eco.n[g]; if (d > 0) sur[g] += d * eff; else def[g] -= d; }
-      pool.set(fid, { sur, def, eff, cs, imp: new Array(NG).fill(0), exp: new Array(NG).fill(0), from: [], to: [] });
+      const trade = s.humanAge ? cs.reduce((total, city) => total + s.laborEffect(city, 'trade'), 0) / cs.length : 1;
+      pool.set(fid, { sur, def, eff, cs, trade, imp: new Array(NG).fill(0), exp: new Array(NG).fill(0), from: [], to: [] });
     }
     // comercio exterior: de los socios con excedente a quien le falta
     for (const [fid, A] of pool) {
@@ -143,7 +167,8 @@
         for (const pid of f.partners || []) {
           const Bp = pool.get(pid); if (!Bp) continue;
           const avail = Bp.sur[g] - Bp.def[g] - Bp.exp[g]; if (avail <= 0) continue;
-          const q = Math.min(need, avail * 0.6) * 0.8;
+          const q = Math.min(need, avail * 0.6) * 0.8 *
+            (s.humanAge ? Math.min(A.trade, Bp.trade) : 1);
           if (q <= 0) continue;
           A.imp[g] += q; Bp.exp[g] += q / 0.8; need -= q;
           A.from.push([g, pid, q]); Bp.to.push([g, fid, q]);
@@ -159,6 +184,8 @@
       const fill = new Array(NG).fill(0);
       for (let g = 0; g < 4; g++) fill[g] = A.def[g] > 0 ? Math.min(1, (A.sur[g] + A.imp[g]) / A.def[g]) : 1;
       let tP = 0, tN = 0, coalFactor;
+      const pooled = s.agePower ? [0, A.sur[1] + A.imp[1] - A.def[1], A.sur[2] + A.imp[2] - A.def[2]] : null;
+      const inputs = s.agePower ? { total: A.cs.reduce((t, city) => t + city.eco.n[4], 0), drawn: [0, 0, 0] } : null;
       for (const c of A.cs) {
         const e = c.eco;
         for (let g = 0; g < 4; g++) {
@@ -167,7 +194,7 @@
           e.sat[g] = clamp((own + gap * fill[g]) / e.n[g], 0, 1);
         }
         // la industria transforma metal y madera en manufacturas
-        if (e.n[4] > 0) { const inp = Math.min(e.sat[1], e.sat[2]); e.p[4] = e.n[4] * (0.5 + 0.9 * inp) * (coalFactor ??= (s.hasRes(f, 'carbon') ? 1.25 : 1)) * (c.level >= 3 ? 1.15 : 0.8); tP += e.p[4]; tN += e.n[4]; }
+        if (e.n[4] > 0) { const inp = s.agePower ? s.powerManufacture(c, pooled, inputs) : Math.min(e.sat[1], e.sat[2]); e.p[4] = e.n[4] * (0.5 + 0.9 * inp) * (s.agePower ? 0.70 + 0.55 * s.energyServiceRatio(c) : s.finalFoundations ? 0.70 + 0.55 * e.energy.used / e.energy.demand : (coalFactor ??= (s.hasRes(f, 'carbon') ? 1.25 : 1))) * (c.level >= 3 ? 1.15 : 0.8) * (s.humanAge ? s.laborEffect(c, 'industry') : 1); tP += e.p[4]; tN += e.n[4]; }
       }
       const mfill = tN > 0 ? Math.min(1, tP / tN) : 1;
       // las manufacturas que sobran se venden: ingresos
@@ -179,12 +206,16 @@
         for (let g = 0; g < NG; g++) { if (e.n[g] <= 0) continue; pr += GOODS[g].w * e.sat[g]; ws += GOODS[g].w; }
         pr = ws ? pr / ws : 0.7;
         const routes = c.routesN || 0;
-        pr = clamp(pr * 0.85 + Math.min(0.15, routes * 0.03), 0, 1);
+        pr = clamp(pr * (s.humanAge ? 0.75 + 0.10 * s.laborEffect(c, 'services') : 0.85) *
+          (s.agePower && e.energy?.electricDemand > 0 ? 0.9 + 0.1 * e.energy.electricUsed / e.energy.electricDemand : 1) +
+          Math.min(0.15, routes * 0.03), 0, 1);
         e.prosp = e.prosp * 0.6 + pr * 0.4;
         // hambre
         if (f.era >= 1 && e.sat[0] < 0.82 && c.pop > 60) {
           const loss = Math.min(0.22, (0.82 - e.sat[0]) * 0.55);
           const dead = c.pop * loss;
+          if (s.finalFoundations) s.populationChange('hambruna', -dead);
+          if (s.agePower) s.ageLoss(c, dead, 'hambruna');
           c.pop -= dead; if (c.unrest != null) c.unrest = Math.min(1, c.unrest + loss);
           c.stability = Math.max(0.05, (c.stability || 0.5) - loss * 0.6);
           famines.push({ c, f, dead, h: e.h });
@@ -195,6 +226,7 @@
     s.econFlows = {};
     for (const [fid, A] of pool) s.econFlows[fid] = { from: A.from.map(x => [x[0], x[1], Math.round(x[2])]), to: A.to.map(x => [x[0], x[1], Math.round(x[2])]), def: A.def.map((d, g) => Math.max(0, Math.round(d - A.sur[g] - A.imp[g]))) };
     sample?.('economía / satisfacción');
+    if (s.agePower) { s.powerAfterMarket(byF); sample?.('economía / energía, salud y crisis'); }
     this.famineReport(famines);
     if (environment) this.environmentAfterMarket();
     this.boomStep(byF);

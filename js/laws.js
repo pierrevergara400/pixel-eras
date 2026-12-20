@@ -94,11 +94,15 @@
       if (L.susp && AUTO.indexOf(f.gov) < 0 && t.lim >= 2) {
         const S = L.susp; L.susp = null; L.lim = Math.max(L.lim, 2);
         histPush(this, f, 'rest', 'Restaurada ' + S.n);
+        const restoration = this.strategyLawPlan?.(f, 'restoration');
+        if (restoration?.baseline.suspended === S.y) restoration.applied = y;
         if (big || gap(this, 'rest', 30)) this.log(2, 'politica', [cap1(this.art(f)), this.rf(f), ` restaura ${S.n}, suspendida desde ${fy(S.y)}.`], `Los presos políticos salieron a la calle, los periódicos volvieron a los quioscos y el parlamento, polvoriento, abrió de nuevo sus puertas.`);
         continue;
       }
       // límites al poder: cartas y constituciones
-      if (t.lim > L.lim && !L.susp && r.chance(L.lim === 0 ? 0.08 : 0.15)) {
+      const reform = this.strategyLawPlan?.(f, 'reform');
+      if (t.lim > L.lim && !L.susp && r.chance((L.lim === 0 ? 0.08 : 0.15) + (reform ? 0.18 : 0))) {
+        if (reform) reform.applied = y;
         const nl = L.lim + 1;
         if (nl === 1) {
           const n = this.lawName(f, 'carta'); L.lim = 1; L.pol = Math.max(L.pol, 2); L.charter = { n, y };
@@ -131,7 +135,9 @@
       }
       if (t.vote < L.vote && AUTO.indexOf(f.gov) >= 0) { L.vote = t.vote; histPush(this, f, 'voto', 'Se suprimen las elecciones'); }
       // libertad religiosa
-      if (t.relf !== L.relf && r.chance(0.1)) {
+      const religious = t.relf > L.relf && this.strategyLawPlan?.(f, 'religion');
+      if (t.relf !== L.relf && r.chance(religious ? 0.3 : 0.1)) {
+        if (religious) religious.applied = y;
         const up = t.relf > L.relf; L.relf += up ? 1 : -1;
         if (up && L.relf === 1 && f.cities.length >= 4) {
           const n = this.lawName(f, 'edicto'); histPush(this, f, 'fe', cap1(n));

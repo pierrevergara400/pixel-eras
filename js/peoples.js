@@ -70,7 +70,7 @@
     norm(city, this.year);
   };
   // Las cohortes elegibles viajan en proporción a su tamaño.
-  P.movePeople = function (from, to, cul, rel, n) {
+  P.movePeople = function (from, to, cul, rel, n, kind) {
     if (!from?.alive || !to?.alive || from === to || !Number.isFinite(n) || n <= 0 || !(from.pop > 0)) return 0;
     const eligible = this.mixOf(from).filter(m => (cul == null || m.cul === cul) && (rel == null || m.rel === rel));
     const available = eligible.reduce((sum, m) => sum + m.p * from.pop, 0);
@@ -87,6 +87,7 @@
     from.pop -= transferred; norm(from, this.year);
     to.pop += transferred; to.peak = Math.max(to.peak || 0, to.pop);
     this.receiveCohorts(to, moved, previous);
+    if (this.finalFoundations) this.recordMovement(from, to, moved, kind);
     return transferred;
   };
 
@@ -179,7 +180,7 @@
       const c = this.cities[r0.c]; if (!c || !c.alive) continue;
       const own = this.factions[c.faction]; if (own && own.culture === r0.cul) continue;
       const dst = this.haven(c, r0.cul, null, 30, c.faction) || this.haven(c, null, r0.rel, 22, c.faction); if (!dst) continue;
-      const n = this.movePeople(c, dst, r0.cul, null, c.pop * this.shareOf(c, r0.cul) * 0.15);
+      const n = this.movePeople(c, dst, r0.cul, null, c.pop * this.shareOf(c, r0.cul) * 0.15, 'refugiados');
       if (n > 0) {
         this.notePassage?.('refugee', c, dst, n);
         const k = r0.cul + '>' + dst.faction, t = tot.get(k) || { n: 0, cul: r0.cul, dst, src: c };
@@ -211,7 +212,7 @@
         for (const m of this.mixOf(c).slice()) {
           if (m.rel === f.religion || m.p < 0.08) continue;
           const dst = this.haven(c, null, m.rel, 40, f.id); if (!dst) continue;
-          const n = this.movePeople(c, dst, m.cul, m.rel, c.pop * m.p * 0.35);
+          const n = this.movePeople(c, dst, m.cul, m.rel, c.pop * m.p * 0.35, 'persecución religiosa');
           if (n > 0) { moved += n; dst0 = dst0 || dst; relX = relX != null ? relX : m.rel; if (this.addMemory) try { this.addMemory(m.cul, 'persecucion', 30, { tgt: f.religion }); } catch (e) { /* */ } }
         }
       }
@@ -229,11 +230,12 @@
     const rs = this.routes || []; if (!rs.length) return;
     const r = this.rng;
     for (let k = 0; k < 18; k++) {
-      const ro = rs[r.int(0, rs.length - 1)]; if (!ro) continue;
+      const ro = rs[r.int(0, rs.length - 1)]; if (!ro || this.humanAge && (ro.dead || ro.blocked)) continue;
       let a = this.cities[ro.a], b = this.cities[ro.b]; if (!a || !b || !a.alive || !b.alive) continue;
       if (a.pop > b.pop) { const t = a; a = b; b = t; }
       if (a.culture === b.culture || a.pop < 100) continue;
-      this.movePeople(a, b, a.culture, null, a.pop * (ro.sea ? 0.006 : 0.004));
+      const moved = this.movePeople(a, b, a.culture, null, a.pop * (ro.sea ? 0.006 : 0.004), 'mercantil');
+      if (this.humanAge && !this.finalFoundations && moved > 0) this.recordDiaspora(a, b, a.culture, moved);
     }
   };
   P.famineFlight = function () {
@@ -244,7 +246,7 @@
       const c = this.cities[w.c]; if (!c || !c.alive) continue;
       let dst = null, bd = 1e9;
       for (const o of this.citiesNear ? this.citiesNear(c, 16) : []) { if (o.faction === c.faction || !o.alive) continue; const d = dist(c, o); if (d < bd) { bd = d; dst = o; } }
-      if (dst) this.movePeople(c, dst, c.culture, null, c.pop * 0.05);
+      if (dst) this.movePeople(c, dst, c.culture, null, c.pop * 0.05, 'hambruna');
     }
     x.famY = y;
   };
@@ -271,8 +273,10 @@
           const ex = { id: X(this).exiles.length, fid: f.id, name: f.name, base: f.baseName, gov: f.gov, art: this.art(f), head: ru.id, host: host.id, y: this.year, cul: f.culture, rel: f.religion, cap: cap ? cap.id : -1, alive: true };
           if (this.renaissance) ex.originRuler = ru.id;
           X(this).exiles.push(ex); ru.exile = ex.id; ru.court = host.id;
-          if (gap(this, 'exile', 30)) { const event = this.log(2, 'politica', [this.rp(ru), ', ' + (ru.female ? 'última soberana' : 'último soberano') + ' ', f.art === 'la ' || this.art(f) === 'la ' ? 'de la ' : 'del ', this.rf(f), ', huye a la corte ', this.art(host) === 'la ' ? 'de la ' : 'del ', this.rf(host), ': allí mantiene un gobierno en el exilio.'], 'Llevaba consigo el sello real, unos pocos fieles y la certeza de que volvería.');
+          if (this.finalFoundations || gap(this, 'exile', 30)) { const event = this.log(2, 'politica', [this.rp(ru), ', ' + (ru.female ? 'última soberana' : 'último soberano') + ' ', f.art === 'la ' || this.art(f) === 'la ' ? 'de la ' : 'del ', this.rf(f), ', huye a la corte ', this.art(host) === 'la ' ? 'de la ' : 'del ', this.rf(host), ': allí mantiene un gobierno en el exilio.'], 'Llevaba consigo el sello real, unos pocos fieles y la certeza de que volvería.');
             if (this.renaissance) { ex.departure = event.id; if (this.mythology?.mode === 'active') this.pinEvent(event.id); }
+            if (this.finalFoundations) this.distinguishHistory('Rey sin Reino', ru.id, event,
+              [{ k: 'f', id: f.id }, { k: 'f', id: host.id }]);
           }
         }
       }
@@ -291,11 +295,15 @@
       if (y - ex.y > 180) { ex.alive = false; ex.end = y; this.mythHeirOutcome?.(ex, 'pretensión expirada'); continue; }
       const host = this.factions[ex.host]; if (!host || !host.alive) { ex.alive = false; ex.end = y; this.mythHeirOutcome?.(ex, 'pérdida de la corte de acogida'); continue; }
       if (this.factions.some(g => g.alive && g.ruler === h.id)) { ex.alive = false; continue; }
+      if (this.humanAge && !(h.amb || []).some(goal => goal.exile === ex.id)) {
+        this.addAmbition(h, 'patria', ex.fid, { exile: ex.id });
+      }
       const cap = this.cities[ex.cap]; if (!cap || !cap.alive) continue;
       const own = this.factions[cap.faction]; if (!own || !own.alive || own.cities.length < 2) continue;
       const rl = this.peekRel(host.id, own.id);
       if (y - ex.y < 15) continue;
-      const chance = own.id === host.id ? 0.05 : (rl && rl.st === 'guerra' ? 0.12 : 0) + (cap.stability < 0.35 ? 0.08 : 0) + (this.shareOf(cap, ex.cul) > 0.5 && own.culture !== ex.cul ? 0.04 : 0);
+      let chance = own.id === host.id ? 0.05 : (rl && rl.st === 'guerra' ? 0.12 : 0) + (cap.stability < 0.35 ? 0.08 : 0) + (this.shareOf(cap, ex.cul) > 0.5 && own.culture !== ex.cul ? 0.04 : 0);
+      if (this.humanAge) chance += this.exileSupport(ex, h, cap, own, host);
       this.mythHeirClaim?.(ex, h, cap, chance);
       if (!r.chance(chance)) continue;
       const group = [cap, ...this.citiesNear(cap, 8).filter(o => o.alive && o.faction === own.id && o.id !== cap.id && this.shareOf(o, ex.cul) >= 0.4).slice(0, 2)];
@@ -308,7 +316,24 @@
       if (own.id !== host.id) { const rr = this.getRel(nf.id, host.id); rr.op = Math.min(100, rr.op + 40); }
       const eX = this.log(3, 'politica', ['Tras ' + (y - ex.y) + ' años de exilio, ', this.rp(h), ' regresa a ', this.rc(cap), ' y restaura ', this.art(nf), this.rf(nf), '.'], own.id === host.id ? `La corte que le dio asilo le devolvió también el trono: ${own.name} prefería un aliado agradecido a una provincia rebelde.` : `Los suyos nunca habían dejado de esperarlo, y ${own.name} no pudo retener la ciudad.`);
       if (eX) eX.great = true;
+      if (this.humanAge && ex.support?.year === y) {
+        const { spouse, general } = ex.support;
+        const patrons = [spouse, general].filter(id => id != null).map(id => this.rp(this.chars[id]));
+        const support = this.log(2, 'dinastia', [this.rp(h), ' obtiene apoyo para la restauración de ', this.rf(nf),
+          ' de ', ...patrons.flatMap((patron, i) => i ? [' y ', patron] : [patron]), '.']);
+        ex.support.event = support.id;
+        this.historyRecord(support, { rule: 'exile.restorationSupport', causes: [eX.id],
+          primary: [{ k: 'p', id: h.id }, { k: 'f', id: nf.id }, ...patrons.map(patron => ({ k: 'p', id: patron.id }))] });
+      }
       this.mythHeirOutcome?.(ex, 'restauración', eX);
+      if (this.finalFoundations) {
+        if (h.id !== ex.originRuler && this.chars[h.father]?.children.includes(h.id) && h.father === ex.originRuler ||
+            h.id !== ex.originRuler && this.chars[h.mother]?.children.includes(h.id) && h.mother === ex.originRuler) {
+          this.distinguishHistory('Hijos del Exilio', h.id, eX, [{ k: 'p', id: ex.originRuler }, { k: 'f', id: nf.id }]);
+        }
+        if (y - ex.y >= 50 && group.length >= 3) this.distinguishHistory('Gran Restauración', h.id, eX,
+          [{ k: 'f', id: ex.fid }, { k: 'f', id: nf.id }]);
+      }
     }
   };
 

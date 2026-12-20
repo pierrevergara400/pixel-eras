@@ -46,9 +46,13 @@ var PX = globalThis.PX || (globalThis.PX = {});
         if (o.faction === c.faction) v *= 0.6;
         if (sea) v *= 1.3;
         const access = this.greatWorksTradeFactor?.(key, sea) ?? 1;
-        const base = v / (1 + d / (sea ? 60 : 30)) * (sea ? 1.6 : 1) * access;
+        const plan = sea && this.humanAge && this.national?.mode === 'active' &&
+          this.strategyOf(f.id)?.plans.find(p => p.family === 'maritime' && p.city === c.id &&
+            p.grant != null && this.year - p.grant < 15 && p.status === 'active');
+        const portPlan = plan && { state: f.id, year: plan.grant };
+        const base = v / (1 + d / (sea ? 60 : 30)) * (sea ? 1.6 : 1) * access * (portPlan ? 1.14 : 1);
         const strategy = this.national?.mode === 'active' ? this.strategyRouteScore(f, g, base) : null;
-        cands.push({ o, d, sea, key, v, s: strategy?.after ?? base, base, strategy });
+        cands.push({ o, d, sea, key, v, s: strategy?.after ?? base, base, strategy, portPlan });
       }
       cands.sort((a, b) => b.s - a.s);
       for (let i = 0; i < cands.length; i++) {
@@ -64,6 +68,7 @@ var PX = globalThis.PX || (globalThis.PX = {});
         const prev = old.get(cd.key);
         const a = c.id < o.id ? c : o, b = c.id < o.id ? o : c;
         const rt = { key: cd.key, a: a.id, b: b.id, sea: cd.sea, track, v: cd.v, since: prev ? prev.since : this.year, rev: track === null ? false : (c.id !== a.id && !cd.sea) };
+        if (cd.portPlan || prev?.portPlan) rt.portPlan = cd.portPlan || prev.portPlan;
         routes.push(rt);
         const e = !prev && c.faction !== o.faction ? this.noteRoute(rt, c, o) : undefined;
         if (cd.strategy) {
@@ -112,7 +117,8 @@ var PX = globalThis.PX || (globalThis.PX = {});
         if (f.golden > 0) m *= 1.2;
         if (rt.sea) m *= 1.15;
         m *= Math.max(0.5, 1 + (f.invTrade || 0) + this.ethosTrade(f));
-        const gross = rt.v * m * 0.5;
+        const staffing = this.humanAge ? Math.min(this.laborEffect(mine, 'trade'), this.laborEffect(other, 'trade')) : 1;
+        const gross = rt.v * m * 0.5 * staffing;
         f.income += gross * service;
         if (service > 1) this.greatWorksTradeEffect(gross * (service - 1));
         if (other.faction !== f.id) { f.partners.add(other.faction); for (const k of other.res) f._imp.add(k); }
@@ -127,7 +133,8 @@ var PX = globalThis.PX || (globalThis.PX = {});
       // ingresos del territorio: lujos propios y población
       let own = 0; for (const k of f.res) if (PX.RES[k].lux) own += PX.RES[k].lux * 0.4;
       if (has(this.cultures[f.culture].traditions, 'orfebres') && (this.hasRes(f, 'oro') || this.hasRes(f, 'plata'))) own *= 1.5;
-      f.income += own + Math.sqrt(f.pop) * 0.01 * f.era;
+      const collection = this.humanAge ? this.laborEffect(this.cities[f.capital], 'administration') : 1;
+      f.income += (own + Math.sqrt(f.pop) * 0.01 * f.era) * collection;
       f.gold = Math.max(0, f.gold * 0.97 + f.income - f.wars * f.cities.length * 0.3);
     }
   };

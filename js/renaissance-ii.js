@@ -84,7 +84,7 @@
     if (!original || !from || !operator || !payer || payer.gold < 80 || from === destination || !linked(this, from, destination)) return;
     if (original.copies.length >= 5 || original.copies.some(id => !this.artifacts[id]?.lost && this.artifacts[id]?.city === destination.id)) return;
     const sameLanguage = from.culture === destination.culture;
-    if (!sameLanguage && payer.era < 5) return;
+    if (!sameLanguage && payer.era < 5 && !this.hasTranslationContact?.(from.culture, destination.culture)) return;
     const brief = sameLanguage ? 'Copia cotejada con el manuscrito de origen.' : 'Traducción cotejada con el manuscrito de origen.';
     const copy = this.newArtifact('libro', original.written.n, payer, this.chars[original.author], brief, '', destination, null, true);
     if (!copy) return;

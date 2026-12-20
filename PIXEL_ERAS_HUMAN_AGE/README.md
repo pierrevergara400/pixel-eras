@@ -1,0 +1,14 @@
+# Pixel Eras 1.8.7 — The Human Age
+
+Las partidas nuevas abren con las reglas 10. La versión del formato de guardado sigue siendo 2. Las partidas de Renaissance Part II conservan sus reglas 9 cuando se cargan.
+
+- La economía reparte una sola población laboral por ciudad y pulso. Agricultura, extracción, manufactura, reserva para obras, intercambio, servicios, recaudación y actividad escolar consumen capacidad del mismo reparto. La escasez reciente de alimentos aumenta la proporción asignada a agricultura. Las obras siguen pagando por materiales y trabajadores.
+- El banco urbano recibe capital del tesoro y puede financiar una obra cuando la casa mercantil no concede el préstamo. El contrato es el mismo objeto en la cartera y en la obra. Las cuotas vencidas pueden acabar en impago. La liquidación recupera caja para su titular si sigue activo y registra las pérdidas.
+- Matrimonios comprobados y generales de la misma casa pueden reforzar una pretensión exiliada durante una crisis local. La restitución sigue pasando por la autoridad territorial existente. El pretendiente puede perseguir la corona como ambición y el éxito exige que la restauración lo devuelva al trono.
+- Los planes nacionales pueden financiar rutas marítimas, priorizar una obra productiva, deliberar sobre límites al poder, preparar una restitución constitucional o promover garantías religiosas. El archivo conserva el resultado de cada revisión. La mediación gasta recursos de un tercero con vínculos con ambos bandos y usa el tratado de paz del motor.
+- Las diásporas mercantiles conservan el asentamiento de origen, la cultura y las llegadas y retornos acumulados. Los retornos requieren ruta utilizable y pasan por el traslado normal de cohortes. Los totales son movimientos registrados y pueden incluir varias generaciones.
+- La mentoría en una escuela activa consume fondos, vincula a dos personas y conserva la obra que se transmitió. Un inventor puede documentar una técnica en la escuela de la ciudad donde se registró el descubrimiento. La recuperación documental exige un ejemplar físico auténtico, personal escolar, acceso a la técnica según la era, pérdida previa y un desembolso.
+- La memoria documentada puede aportar hasta tres puntos de legitimidad dinástica a un restaurador en la comunidad de su capital. El punto de partida es un epíteto atribuido a esa persona y respaldado por un hecho conservado en la crónica.
+- El inspector distingue era estatal y mediana mundial. El encabezado muestra también la frontera tecnológica en la ayuda emergente. Las etiquetas próximas usan más posiciones de colocación. El mapa dibuja embarcaderos, barrios absorbidos y barcos de apoyo en casillas de agua. El Cronista agrupa historias nuevas por guerra, asentamiento, pretendiente o ejemplar según su evidencia.
+
+[Matriz y handoff](MATRIZ-Y-HANDOFF.md) · [Pruebas y rendimiento](VALIDACION.md)

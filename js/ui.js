@@ -212,6 +212,8 @@ var PX = globalThis.PX || (globalThis.PX = {});
         ['Gobernante', ruler && f.alive ? `${this.lp(ruler, true)} <span class="muted">(${s.age(ruler)} años)</span>` : '—'],
         !PX.GOV[f.gov].elective && ['Heredero', heir ? `${this.lp(heir)} <span class="muted">(${s.age(heir)})</span>` : '<span class="muted">ninguno</span>'],
         ['Dinastía', this.lh(house)],
+        s.humanAge && ['Era estatal', esc(era.n)],
+        s.humanAge && ['Era mundial', esc(PX.ERAS[s.kno?.worldEra ?? s.leadingEra()].n)],
         ['Capital', this.lc(cap)],
         ['Población', fmtNum(f.pop)],
         ['Ciudades', String(f.cities.length) + ` <span class="muted">(máx. observado ${Math.max(f.peakCities || 0, f.cities.length)})</span>`],

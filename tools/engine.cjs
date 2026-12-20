@@ -36,14 +36,14 @@ function loadEngine({ read = file => fs.readFileSync(path.join(root, file), "utf
   const { PX } = sandbox;
   return { PX, errors, omittedScripts: [...omit],
     track(sim) { current = sim; },
-    create({ seed = 42, scenario = "continente", size = "pequeno", noResources = false, renaissance = false, partII = false } = {}) {
+    create({ seed = 42, scenario = "continente", size = "pequeno", noResources = false, renaissance = false, partII = false, humanAge = false, finalFoundations = false, agePower = false } = {}) {
       if (!noResources && PX.createSimulation) {
-        current = PX.createSimulation(scenario, seed, size, { renaissance, partII });
+        current = PX.createSimulation(scenario, seed, size, { renaissance, partII, humanAge, finalFoundations, agePower });
         return current;
       }
       const world = PX.generateWorld(scenario, seed, size);
       if (noResources) world.res.fill(-1);
-      current = new PX.Sim(world, scenario, seed, { renaissance, partII });
+      current = new PX.Sim(world, scenario, seed, { renaissance, partII, humanAge, finalFoundations, agePower });
       return current;
     },
   };
